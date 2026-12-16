@@ -1,0 +1,199 @@
+{
+  "note": "Written for this demo. The retriever was not tuned on it; misses are reported, not removed.",
+  "answerable": [
+    {
+      "card": "price",
+      "q": "What would this cost us per month?"
+    },
+    {
+      "card": "price",
+      "q": "Is there a setup fee?"
+    },
+    {
+      "card": "price",
+      "q": "How much should we budget for it?"
+    },
+    {
+      "card": "pilot",
+      "q": "How long does the trial last?"
+    },
+    {
+      "card": "pilot",
+      "q": "Can we try it before we decide?"
+    },
+    {
+      "card": "pilot",
+      "q": "How many guides can join the pilot?"
+    },
+    {
+      "card": "contract",
+      "q": "What if we want to stop after two months?"
+    },
+    {
+      "card": "contract",
+      "q": "Are we locked into a contract?"
+    },
+    {
+      "card": "contract",
+      "q": "How much notice do we have to give?"
+    },
+    {
+      "card": "data",
+      "q": "Where is our customer data kept?"
+    },
+    {
+      "card": "data",
+      "q": "Can we delete our guests' details later?"
+    },
+    {
+      "card": "data",
+      "q": "Do you comply with GDPR?"
+    },
+    {
+      "card": "security",
+      "q": "Is everything encrypted?"
+    },
+    {
+      "card": "security",
+      "q": "Has anyone audited your security?"
+    },
+    {
+      "card": "security",
+      "q": "What happens if there is a breach?"
+    },
+    {
+      "card": "integrations",
+      "q": "Does it talk to Google Calendar?"
+    },
+    {
+      "card": "integrations",
+      "q": "Can we connect our accounting software?"
+    },
+    {
+      "card": "integrations",
+      "q": "Will it work with the website we already have?"
+    },
+    {
+      "card": "support",
+      "q": "Who do we call when something breaks on a Saturday?"
+    },
+    {
+      "card": "support",
+      "q": "How fast do you answer support requests?"
+    },
+    {
+      "card": "support",
+      "q": "Is there phone support?"
+    },
+    {
+      "card": "team",
+      "q": "How big is your company?"
+    },
+    {
+      "card": "team",
+      "q": "Who is behind the product?"
+    },
+    {
+      "card": "team",
+      "q": "Do your people know the tour business?"
+    },
+    {
+      "card": "customers",
+      "q": "Who else is using this?"
+    },
+    {
+      "card": "customers",
+      "q": "Could we speak to one of your clients?"
+    },
+    {
+      "card": "customers",
+      "q": "Do you have references?"
+    },
+    {
+      "card": "double-booking",
+      "q": "How do you stop two groups getting the same guide?"
+    },
+    {
+      "card": "double-booking",
+      "q": "We get clashes every weekend, can you fix that?"
+    },
+    {
+      "card": "double-booking",
+      "q": "What prevents double bookings?"
+    },
+    {
+      "card": "offline",
+      "q": "Our guides have no signal in the mountains, does it still work?"
+    },
+    {
+      "card": "offline",
+      "q": "Does the app need an internet connection?"
+    },
+    {
+      "card": "offline",
+      "q": "What happens when a phone is offline?"
+    },
+    {
+      "card": "languages",
+      "q": "Can Spanish guests read the booking page?"
+    },
+    {
+      "card": "languages",
+      "q": "Which languages do you have?"
+    },
+    {
+      "card": "languages",
+      "q": "Is it English only?"
+    },
+    {
+      "card": "onboarding",
+      "q": "How long does it take to get started?"
+    },
+    {
+      "card": "onboarding",
+      "q": "Can you import our existing spreadsheet?"
+    },
+    {
+      "card": "onboarding",
+      "q": "Do you train our staff?"
+    },
+    {
+      "card": "roadmap",
+      "q": "What is coming next?"
+    },
+    {
+      "card": "roadmap",
+      "q": "What are your plans for later this year?"
+    },
+    {
+      "card": "roadmap",
+      "q": "Will you add waiting lists?"
+    },
+    {
+      "card": "payments",
+      "q": "Can guests pay by card?"
+    },
+    {
+      "card": "payments",
+      "q": "How do refunds work?"
+    },
+    {
+      "card": "payments",
+      "q": "Do you take deposits?"
+    }
+  ],
+  "statements": [
+    "Thanks, that makes sense.",
+    "We run hiking tours in the north.",
+    "Let me share my screen.",
+    "Our season starts in May.",
+    "Good to meet you all."
+  ],
+  "unanswerable": [
+    "What is your view on the election?",
+    "Can you recommend a restaurant nearby?",
+    "What is the weather tomorrow?",
+    "Who won the match last night?",
+    "Do you own any patents?"
+  ]
+}

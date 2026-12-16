@@ -1,0 +1,184 @@
+{
+  "note": "All cards are invented for this demo.",
+  "fallback": "I want to give you the right answer, so let me check and come back to you today.",
+  "banned": [
+    "guarantee",
+    "risk-free"
+  ],
+  "cards": [
+    {
+      "id": "price",
+      "ask": [
+        "cost",
+        "price",
+        "fee",
+        "how much",
+        "budget",
+        "expensive"
+      ],
+      "answer": "The pilot costs 450 dollars a month, with no setup fee."
+    },
+    {
+      "id": "pilot",
+      "ask": [
+        "pilot",
+        "trial",
+        "test period",
+        "try it first",
+        "how long"
+      ],
+      "answer": "The pilot runs for six weeks with one location and up to 10 guides."
+    },
+    {
+      "id": "contract",
+      "ask": [
+        "contract",
+        "commitment",
+        "cancel",
+        "notice",
+        "leave",
+        "terminate"
+      ],
+      "answer": "There is no long contract. You can cancel with 30 days of notice."
+    },
+    {
+      "id": "data",
+      "ask": [
+        "data",
+        "privacy",
+        "where stored",
+        "gdpr",
+        "location of servers",
+        "customer details"
+      ],
+      "answer": "Customer data stays in the region you choose, and you can export or delete it at any time."
+    },
+    {
+      "id": "security",
+      "ask": [
+        "security",
+        "encryption",
+        "audit",
+        "breach",
+        "protect",
+        "password"
+      ],
+      "answer": "Data is encrypted in transit and at rest. We have not completed an outside security audit yet."
+    },
+    {
+      "id": "integrations",
+      "ask": [
+        "integrate",
+        "integration",
+        "connect",
+        "calendar",
+        "accounting",
+        "api",
+        "work with our website"
+      ],
+      "answer": "It connects to Google Calendar and to any site that can embed a booking form. Accounting links are planned."
+    },
+    {
+      "id": "support",
+      "ask": [
+        "support",
+        "help",
+        "response time",
+        "phone",
+        "weekend",
+        "problem at night"
+      ],
+      "answer": "Support replies within one working day by email. There is no weekend support during the pilot."
+    },
+    {
+      "id": "team",
+      "ask": [
+        "team",
+        "people",
+        "company size",
+        "who builds",
+        "experience",
+        "founders"
+      ],
+      "answer": "We are a team of 12, and half of us have worked for tour operators."
+    },
+    {
+      "id": "customers",
+      "ask": [
+        "customers",
+        "clients",
+        "reference",
+        "who uses",
+        "case study"
+      ],
+      "answer": "Eight small operators use the product today. Two have agreed to take reference calls."
+    },
+    {
+      "id": "double-booking",
+      "ask": [
+        "double booking",
+        "overlap",
+        "conflict",
+        "two groups same guide",
+        "clash"
+      ],
+      "answer": "The system locks a guide and a time slot together, so the same guide cannot be booked twice."
+    },
+    {
+      "id": "offline",
+      "ask": [
+        "offline",
+        "no signal",
+        "mountain",
+        "internet connection",
+        "mobile"
+      ],
+      "answer": "Guides can open the day's bookings without a signal. Changes sync when they are back online."
+    },
+    {
+      "id": "languages",
+      "ask": [
+        "language",
+        "spanish",
+        "translate",
+        "french",
+        "english only"
+      ],
+      "answer": "The booking page is available in English, Spanish and French."
+    },
+    {
+      "id": "onboarding",
+      "ask": [
+        "setup",
+        "onboarding",
+        "training",
+        "migrate",
+        "import",
+        "get started"
+      ],
+      "answer": "Setup takes about one week. We import your existing bookings from a spreadsheet."
+    },
+    {
+      "id": "roadmap",
+      "ask": [
+        "roadmap",
+        "next feature",
+        "coming",
+        "future plans",
+        "later this year"
+      ],
+      "answer": "The next release adds waiting lists. After that we plan accounting links."
+    },
+    {
+      "id": "payments",
+      "ask": [
+        "payment",
+        "card payments",
+        "deposit",
+        "refund",
+        "stripe"
+      ],
+      "answer": "Guests can pay a deposit or the full price by card. Refunds follow the rules you set."
+    }
+  ]
+}

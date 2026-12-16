@@ -1,0 +1,104 @@
+"""Suggest an approved answer during a meeting, and refuse to say what the cards do not support.
+
+  python copilot.py "How much is the pilot?"            answer from the cards, no model needed
+  python copilot.py "How much is the pilot?" --model qwen2.5:7b    let a local Ollama model word it
+
+Standard library only. The only network address used is the local Ollama server.
+"""
+import argparse
+import json
+import math
+import re
+import sys
+import urllib.request
+from collections import Counter
+from pathlib import Path
+
+CARDS = Path(__file__).parent / "examples" / "cards.json"
+STOP = set("a an and are as at be by can could do does for from have how i if in is it me my of on or our please "
+           "so tell that the their them there they this to us was we what when which who will with would you your".split())
+OPENERS = r"(?:who|what|when|where|why|how|which|do|does|did|is|are|can|could|will|would|should|have|has|tell me|talk me through)\b"
+
+
+def tokens(text):
+    out = []
+    for w in re.findall(r"[a-z0-9]+", text.lower()):
+        if w not in STOP:
+            out.append(w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w)
+    return out
+
+
+def is_question(text):
+    """Gate: the copilot stays silent unless someone asked something."""
+    text = text.strip().lower()
+    return text.endswith("?") or bool(re.match(OPENERS, text))
+
+
+class Retriever:
+    """BM25 over short answer cards. Words in a card's "ask" list count three times."""
+
+    def __init__(self, cards, k1=1.5, b=.75):
+        self.cards, self.k1, self.b = cards, k1, b
+        self.docs = [Counter(tokens(c["answer"]) + 3 * tokens(" ".join(c["ask"]))) for c in cards]
+        self.avg = sum(sum(d.values()) for d in self.docs) / len(self.docs)
+        seen = Counter(w for d in self.docs for w in d)
+        self.idf = {w: math.log(1 + (len(cards) - n + .5) / (n + .5)) for w, n in seen.items()}
+
+    def search(self, question, top=3):
+        q, scored = tokens(question), []
+        for card, d in zip(self.cards, self.docs):
+            size = self.k1 * (1 - self.b + self.b * sum(d.values()) / self.avg)
+            s = sum(self.idf[w] * d[w] * (self.k1 + 1) / (d[w] + size) for w in q if w in d)
+            scored.append((s, card))
+        scored.sort(key=lambda x: (-x[0], x[1]["id"]))
+        return [(round(s, 2), c) for s, c in scored[:top] if s > 0]
+
+
+def guard(draft, cards, banned=()):
+    """Keep only sentences whose numbers appear in the cards and that use no banned phrase."""
+    allowed = set(re.findall(r"\d+(?:\.\d+)?", " ".join(c["answer"] for c in cards).replace(",", "")))
+    kept, removed = [], []
+    for s in re.split(r"(?<=[.!?])\s+", draft.strip()):
+        numbers = set(re.findall(r"\d+(?:\.\d+)?", s.replace(",", "")))
+        bad = not numbers <= allowed or any(b.lower() in s.lower() for b in banned)
+        (removed if bad else kept).append(s)
+    return " ".join(kept), removed
+
+
+def ask_model(model, question, cards):
+    facts = "\n".join(f"- {c['answer']}" for c in cards)
+    body = {"model": model, "stream": False, "options": {"temperature": 0},
+            "prompt": f"Answer in at most two spoken sentences. Use only these facts; if they do not answer, say you will check.\n{facts}\n\nQuestion: {question}\nAnswer:"}
+    req = urllib.request.Request("http://127.0.0.1:11434/api/generate", json.dumps(body).encode(), {"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return json.loads(r.read())["response"]
+
+
+def suggest(question, data, model=None, min_score=2.0):
+    if not is_question(question):
+        return {"action": "silent", "text": "", "cards": [], "removed": []}
+    hits = Retriever(data["cards"]).search(question)
+    if not hits or hits[0][0] < min_score:
+        return {"action": "fallback", "text": data["fallback"], "cards": [], "removed": []}
+    cards = [c for _, c in hits]
+    draft = ask_model(model, question, cards) if model else cards[0]["answer"]
+    text, removed = guard(draft, cards, data["banned"])
+    return {"action": "answer" if text else "fallback", "text": text or data["fallback"], "cards": [c["id"] for c in cards], "removed": removed}
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("question")
+    ap.add_argument("--cards", default=CARDS)
+    ap.add_argument("--model")
+    a = ap.parse_args()
+    data = json.loads(Path(a.cards).read_text(encoding="utf-8"))
+    try:
+        print(json.dumps(suggest(a.question, data, a.model), indent=2, ensure_ascii=False))
+    except OSError as e:
+        sys.exit(f"The local model did not answer ({e}). Is Ollama running? Run without --model to use the cards only.")
+
+
+if __name__ == "__main__":
+    main()

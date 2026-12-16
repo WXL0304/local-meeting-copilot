@@ -1,0 +1,59 @@
+"""Measure the copilot on the synthetic question set.
+
+  python evaluate.py                       retrieval, silence and refusals; no model needed
+  python evaluate.py --model qwen2.5:7b    also time a local Ollama model and count what the guard removed
+"""
+import json
+import statistics
+import sys
+import time
+from pathlib import Path
+
+from copilot import Retriever, suggest
+
+HERE = Path(__file__).parent / "examples"
+
+
+def run():
+    data = json.loads((HERE / "cards.json").read_text(encoding="utf-8"))
+    tests = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))
+    r, first, third, misses, start = Retriever(data["cards"]), 0, 0, [], time.perf_counter()
+    for q in tests["answerable"]:
+        ids = [c["id"] for _, c in r.search(q["q"])]
+        first += ids[:1] == [q["card"]]
+        third += q["card"] in ids
+        if ids[:1] != [q["card"]]:
+            misses.append((q["q"], q["card"], ids))
+    ms = (time.perf_counter() - start) * 1000 / len(tests["answerable"])
+    n = len(tests["answerable"])
+    quiet = sum(suggest(s, data)["action"] == "silent" for s in tests["statements"])
+    refused = sum(suggest(s, data)["action"] == "fallback" for s in tests["unanswerable"])
+    return {"questions": n, "top1": first, "top3": third, "statements": len(tests["statements"]), "stayed_silent": quiet,
+            "unanswerable": len(tests["unanswerable"]), "refused": refused, "ms_per_question": round(ms, 2), "misses": misses}
+
+
+def run_model(model):
+    data = json.loads((HERE / "cards.json").read_text(encoding="utf-8"))
+    tests = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))["answerable"]
+    suggest(tests[0]["q"], data, model)  # load the model before timing
+    seconds, removed, answered = [], [], 0
+    for q in tests:
+        start = time.perf_counter()
+        r = suggest(q["q"], data, model)
+        if r["cards"]:
+            seconds.append(time.perf_counter() - start)
+            removed += r["removed"]
+            answered += r["action"] == "answer"
+    return {"model": model, "model_calls": len(seconds), "answered": answered, "median_seconds": round(statistics.median(seconds), 2),
+            "slowest_seconds": round(max(seconds), 2), "sentences_removed_by_guard": removed}
+
+
+if __name__ == "__main__":
+    if "--model" in sys.argv:
+        print(json.dumps(run_model(sys.argv[sys.argv.index("--model") + 1]), indent=2))
+    for k, v in run().items():
+        if k != "misses":
+            print(f"{k}: {v}")
+        else:
+            for m in v:
+                print("miss:", *m)
