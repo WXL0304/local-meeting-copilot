@@ -1,6 +1,8 @@
 # Local meeting copilot
 
-![Project cover illustration](docs/cover.svg)
+![Local meeting copilot, with its real terminal output](docs/cover.png)
+
+**[Case study](https://wxl0304.github.io/ai-skills-hub/projects/local-meeting-copilot/)** · **[39-second demo](https://wxl0304.github.io/ai-skills-hub/projects/#tour)**
 
 Suggests an approved answer while a meeting is running, and stays quiet when it has no support for one. It needs no cloud service.
 
