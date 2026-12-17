@@ -4,7 +4,7 @@
 
 **[Case study](https://wxl0304.github.io/ai-skills-hub/projects/local-meeting-copilot/)** · **[39-second demo](https://wxl0304.github.io/ai-skills-hub/projects/#tour)**
 
-Suggests an approved answer while a meeting is running, and stays quiet when it has no support for one. It needs no cloud service.
+Takes a typed question, suggests an approved answer, and stays quiet when it has no support for one. It needs no cloud service. Live audio and transcription are not part of this public version.
 
 This is a small, independent rewrite of a private tool, built with Claude. All cards and questions here are invented.
 
@@ -17,9 +17,26 @@ In a live call, often in a second language, a detailed question needs a correct 
 Python 3.10 or later, no packages to install.
 
 ```
+git clone https://github.com/WXL0304/local-meeting-copilot.git
+cd local-meeting-copilot
 python copilot.py "How much is the pilot?"
 python evaluate.py
 python -m unittest discover tests
+```
+
+The first command prints:
+
+```
+{
+  "action": "answer",
+  "text": "The pilot costs 450 dollars a month, with no setup fee.",
+  "cards": [
+    "price",
+    "pilot",
+    "support"
+  ],
+  "removed": []
+}
 ```
 
 Optional, with [Ollama](https://ollama.com) running on the same computer:
