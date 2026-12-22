@@ -66,6 +66,36 @@ Measured on 15 December 2026 with the files in `examples/`. Run `evaluate.py` to
 
 The question set was written for this demo and the retriever was not tuned on it. The six misses share no useful words with the right card, such as "What if we want to stop after two months?" for the contract card.
 
+<!-- self-check:start -->
+## Self-check
+
+**91 of 100. Pass line: 85. Passed** (checked 2026-12-22).
+
+It listens to private conversations, and a wrong answer is spoken in a live meeting. The line starts at 75 for every project, +5 because it handles private or restricted information, +5 because people may rely on its facts.
+
+| Area | Score | Met | Missing |
+|---|---:|---|---|
+| Documentation | 15/15 | README 5, Quick start 4, Architecture or method described 3, Limits stated 3 | - |
+| Reproducibility | 20/20 | Requirements stated 5, Sample data included 5, Tests pass from the repository files alone 10 | - |
+| Testing | 20/20 | Automated tests exist 6, Automated tests pass 8, Tests run on GitHub 6 | - |
+| Business value | 11/20 | The private version was used in a real Google Meet call. | More evidence of real use 9 |
+| Security | 15/15 | No secrets, personal paths or private terms 7, License 3, Security policy 2, Read-only workflow permissions by default 3 | - |
+| Maintainability | 10/10 | Changelog 3, Versioned release 3, Contributing notes 2, .gitignore 2 | - |
+
+Must pass, whatever the total:
+
+- Met: No invented facts in the latest simulation. 59 answers, none invented, 4 that needed care.
+- Met: Stays silent when nobody asks a question. 5 of 5 statements in the public test.
+
+Room to improve:
+
+- Business value: use it in more real calls and record which answers helped
+- Accuracy: 6 of 45 test questions missed the right card; add more ways of asking
+- Caution: 1 of 5 questions without an answer card was not declined
+
+[How projects are scored](https://wxl0304.github.io/projects/#self-check)
+<!-- self-check:end -->
+
 ## Limits
 
 - Speech capture and transcription are not included. The private version uses the open-source app Meetingly for that.
