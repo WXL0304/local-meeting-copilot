@@ -101,14 +101,22 @@ Gates, which no score can replace:
 
 Delivery, 91 of 100:
 
-| Area | Score | Missing |
+| Area | Score | Reason |
 |---|---:|---|
-| Documentation | 15/15 | - |
-| Reproducibility | 20/20 | - |
-| Testing | 20/20 | - |
-| Business value | 11/20 | More evidence of real use 9 |
-| Security | 15/15 | - |
-| Maintainability | 10/10 | - |
+| Documentation | 15/15 | The README gives the commands and a sample answer, explains the five steps from question to answer, and states four limits, including that live audio is not part of the public version. |
+| Reproducibility | 20/20 | It needs only Python 3.10. The answer cards and test questions are included, so anyone can repeat the result of 39 out of 45. |
+| Testing | 20/20 | 5 of 5 automated tests passed on 22 December 2026. One of them fails if the measured accuracy drops. GitHub runs them after every change to the main version. |
+| Business value | 11/20 | The private version was used in a real Google Meet call, and a working public version exists. One call is not regular use, so it earns 11 of the 12 points for use and result. Benefit and feedback have not been recorded. |
+| Security | 15/15 | Every card and question in the public version is invented, so no meeting content can leak. The privacy check of 22 December 2026 found nothing, and the automatic tests can only read the files. |
+| Maintainability | 10/10 | Version 1.0.0 is released with a changelog. The contributing notes ask for a test with each change and allow invented data only. |
+
+Where points were lost, and how to win them back:
+
+| Area | Points | Why | Improvement | Done when |
+|---|---:|---|---|---|
+| Business value | -4 | The benefit during a call was not measured | For each call, count the questions, the answers used, the answers corrected and the time to the first sentence. | Totals for at least 3 calls are on this page |
+| Business value | -4 | Nobody else has tried it | Ask 2 people to install the public version and ask it 10 questions of their own. | Their results and problems are recorded, and the wrong answers are added to the tests |
+| Business value | -1 | It has been used in only one real call | Use it in at least 3 more calls, with the other side's consent, and note each suggested answer that was used. | A log of 3 dated calls, without private content |
 
 [How projects are evaluated](https://wxl0304.github.io/projects/#self-check)
 <!-- self-check:end -->
