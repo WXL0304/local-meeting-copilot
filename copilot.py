@@ -17,7 +17,14 @@ from pathlib import Path
 CARDS = Path(__file__).parent / "examples" / "cards.json"
 STOP = set("a an and are as at be by can could do does for from have how i if in is it me my of on or our please "
            "so tell that the their them there they this to us was we what when which who will with would you your".split())
-OPENERS = r"(?:who|what|when|where|why|how|which|do|does|did|is|are|can|could|will|would|should|have|has|tell me|talk me through)\b"
+AUX = r"(?:do|does|did|is|are|was|were|can|could|will|would|should|have|has)"
+SUBJECT = r"(?:you|we|i|it|they|he|she|there|the|your|our|my|that|this|these|those|any|anyone|people|guests|a|an)"
+ASKED = re.compile(  # questions that arrive without a question mark, as speech recognition often writes them
+    rf"^(?:so |and |but |well |okay |then )*(?:{AUX} {SUBJECT}\b(?!,)"
+    rf"|(?:who|what|when|where|why|how|which)(?:'s)? (?!(?:we|i|you|they|it|he|she|a|an)\b)(?:\w+ ){{0,3}}?{AUX} {SUBJECT}\b"
+    r"|(?:what|how) (?:about|if)\b|what happens\b|what's (?:the|your|our)\b|how (?:much|many|long|soon|big)\b)"
+    r"|\b(?:tell me|(?:talk|walk) (?:me|us) through|wondering|curious|let me know)\b"
+    r"|\bi(?:'d| would) (?:like|love|need|want) to (?:know|understand|hear|see)\b|\bi need (?:a|an|to know)\b")
 
 
 def tokens(text):
@@ -31,7 +38,7 @@ def tokens(text):
 def is_question(text):
     """Gate: the copilot stays silent unless someone asked something."""
     text = text.strip().lower()
-    return text.endswith("?") or bool(re.match(OPENERS, text))
+    return text.endswith("?") or bool(ASKED.search(text))
 
 
 class Retriever:

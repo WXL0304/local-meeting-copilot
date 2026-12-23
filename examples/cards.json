@@ -194,10 +194,8 @@
     {
       "id": "weather",
       "ask": [
-        "weather",
         "storm",
         "rain",
-        "bad weather",
         "call off a tour"
       ],
       "answer": "You can call off a tour in one step. Every guest gets a message and can pick a new date or a refund."
