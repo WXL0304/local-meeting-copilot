@@ -31,6 +31,19 @@ class Copilot(unittest.TestCase):
         self.assertEqual(text, "It costs 450 dollars.")
         self.assertEqual(len(removed), 2)
 
+    def test_search_by_meaning(self):
+        cards, real = DATA["cards"], c.ollama
+        try:
+            c.ollama = lambda *a, **k: "[contract]"
+            self.assertEqual(c.choose_card("m", "What if we want to stop?", cards, [])["id"], "contract")
+            c.ollama = lambda *a, **k: "[none]"
+            hits = c.Retriever(cards).search("Is there a setup fee?")
+            self.assertEqual(c.choose_card("m", "Is there a setup fee?", cards, hits)["id"], "price")
+            self.assertIsNone(c.choose_card("m", "Who won the match?", cards, []))
+            self.assertEqual(c.suggest("Who won the match last night?", DATA, "m")["action"], "fallback")
+        finally:
+            c.ollama = real
+
     def test_measured_result_has_not_dropped(self):
         r = evaluate.run()
         self.assertGreaterEqual(r["top1"], 39)

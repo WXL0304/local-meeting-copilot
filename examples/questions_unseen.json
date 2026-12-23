@@ -1,0 +1,242 @@
+[
+  {
+    "card": "price",
+    "q": "How much does the pilot plan cost each month?"
+  },
+  {
+    "card": "price",
+    "q": "Is there any setup fee for the pilot plan?"
+  },
+  {
+    "card": "price",
+    "q": "Can you tell me the monthly cost for the pilot?"
+  },
+  {
+    "card": "price",
+    "q": "What's the monthly price for the pilot plan without any setup fee?"
+  },
+  {
+    "card": "pilot",
+    "q": "How long does the pilot program last?"
+  },
+  {
+    "card": "pilot",
+    "q": "How many locations are included in the pilot?"
+  },
+  {
+    "card": "pilot",
+    "q": "What is the maximum number of guides involved in the pilot?"
+  },
+  {
+    "card": "pilot",
+    "q": "Can you tell me more about the pilot program?"
+  },
+  {
+    "card": "contract",
+    "q": "Can we cancel the service at any time?"
+  },
+  {
+    "card": "contract",
+    "q": "Is there a minimum commitment period for your service?"
+  },
+  {
+    "card": "contract",
+    "q": "Do we have to sign a long-term agreement?"
+  },
+  {
+    "card": "contract",
+    "q": "What happens if we want to stop using the software?"
+  },
+  {
+    "card": "data",
+    "q": "Is the customer data stored in a location I can choose?"
+  },
+  {
+    "card": "data",
+    "q": "Can I move the data to another region if I want to?"
+  },
+  {
+    "card": "data",
+    "q": "Do I have the ability to download all my data whenever I need to?"
+  },
+  {
+    "card": "data",
+    "q": "Is there a way to permanently remove my data if I decide to leave?"
+  },
+  {
+    "card": "security",
+    "q": "Is your software secure during data transfer and storage?"
+  },
+  {
+    "card": "security",
+    "q": "Have you had any external security experts review your system?"
+  },
+  {
+    "card": "security",
+    "q": "Can you confirm that data is protected both when moving and when stored?"
+  },
+  {
+    "card": "security",
+    "q": "Are there any external security assessments of your software to ensure its safety?"
+  },
+  {
+    "card": "integrations",
+    "q": "Does the software integrate with Google Calendar?"
+  },
+  {
+    "card": "integrations",
+    "q": "Can it connect to other booking sites besides its own?"
+  },
+  {
+    "card": "integrations",
+    "q": "Will there be accounting features included in the future?"
+  },
+  {
+    "card": "integrations",
+    "q": "Is it possible to link the software with accounting systems?"
+  },
+  {
+    "card": "support",
+    "q": "How soon can I expect a response if I have a question about the software?"
+  },
+  {
+    "card": "support",
+    "q": "Can you guarantee support every day of the week?"
+  },
+  {
+    "card": "support",
+    "q": "Will you provide support on weekends or only during the pilot phase?"
+  },
+  {
+    "card": "support",
+    "q": "What is the support availability during the pilot period?"
+  },
+  {
+    "card": "team",
+    "q": "How many of your team members have experience working with tour operators?"
+  },
+  {
+    "card": "team",
+    "q": "Does more than half of your team have background in the travel industry?"
+  },
+  {
+    "card": "team",
+    "q": "Can you tell me how many of your employees have worked directly for tour operators?"
+  },
+  {
+    "card": "team",
+    "q": "What percentage of your team has prior experience in the travel sector?"
+  },
+  {
+    "card": "customers",
+    "q": "How many customers are currently using your software?"
+  },
+  {
+    "card": "customers",
+    "q": "Can you arrange a reference call for us?"
+  },
+  {
+    "card": "customers",
+    "q": "How many operators have expressed interest so far?"
+  },
+  {
+    "card": "customers",
+    "q": "Are there any existing customers I can speak to?"
+  },
+  {
+    "card": "double-booking",
+    "q": "Does the system ensure that a guide is only assigned once per booking?"
+  },
+  {
+    "card": "double-booking",
+    "q": "Can the same guide be scheduled for multiple bookings at the same time?"
+  },
+  {
+    "card": "double-booking",
+    "q": "How does the system prevent double-booking of guides?"
+  },
+  {
+    "card": "double-booking",
+    "q": "Is it possible to book the same guide for different time slots on the same day?"
+  },
+  {
+    "card": "offline",
+    "q": "Can guides access booking information even if they have no internet connection?"
+  },
+  {
+    "card": "offline",
+    "q": "Do changes made by guides sync automatically when they reconnect?"
+  },
+  {
+    "card": "offline",
+    "q": "Will changes guide staff make be available immediately after they get back online?"
+  },
+  {
+    "card": "offline",
+    "q": "Can guides view bookings even when they don't have a strong internet signal?"
+  },
+  {
+    "card": "languages",
+    "q": "Can customers book in English, Spanish, or French?"
+  },
+  {
+    "card": "languages",
+    "q": "Which languages are supported for the booking process?"
+  },
+  {
+    "card": "languages",
+    "q": "Are the booking options available in English, Spanish, or French?"
+  },
+  {
+    "card": "languages",
+    "q": "Do you offer the booking service in multiple languages like English, Spanish, and French?"
+  },
+  {
+    "card": "onboarding",
+    "q": "How long does it take to set up the software?"
+  },
+  {
+    "card": "onboarding",
+    "q": "Can you transfer our current bookings to the system?"
+  },
+  {
+    "card": "onboarding",
+    "q": "Is one week the typical duration for installation?"
+  },
+  {
+    "card": "onboarding",
+    "q": "Do you need our data from a spreadsheet to get started?"
+  },
+  {
+    "card": "roadmap",
+    "q": "When will the waiting list feature be available?"
+  },
+  {
+    "card": "roadmap",
+    "q": "What's the timeline for adding accounting links?"
+  },
+  {
+    "card": "roadmap",
+    "q": "Can you tell me when the next release will include waiting lists?"
+  },
+  {
+    "card": "roadmap",
+    "q": "When can we expect the update with accounting links?"
+  },
+  {
+    "card": "payments",
+    "q": "How do guests pay for the bookings?"
+  },
+  {
+    "card": "payments",
+    "q": "Can guests choose to pay a deposit instead of the full amount?"
+  },
+  {
+    "card": "payments",
+    "q": "What payment methods are accepted for bookings?"
+  },
+  {
+    "card": "payments",
+    "q": "Under what conditions will a refund be given?"
+  }
+]
