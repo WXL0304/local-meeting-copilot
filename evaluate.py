@@ -1,7 +1,7 @@
 """Measure the copilot on the synthetic question set.
 
   python evaluate.py                       retrieval, silence and refusals; no model needed
-  python evaluate.py --model qwen2.5:7b    also time a local Ollama model and count what the guard removed
+  python evaluate.py --model qwen2.5:7b    also measure a local Ollama model: right card, refusals, time and removed sentences
 """
 import json
 import statistics
@@ -9,7 +9,7 @@ import sys
 import time
 from pathlib import Path
 
-from copilot import Retriever, suggest
+from copilot import Retriever, choose_card, suggest
 
 HERE = Path(__file__).parent / "examples"
 
@@ -32,6 +32,20 @@ def run():
             "unanswerable": len(tests["unanswerable"]), "refused": refused, "ms_per_question": round(ms, 2), "misses": misses}
 
 
+def by_meaning(model):
+    """The right card, chosen by a local model, on the written questions and on questions made by a model."""
+    cards = json.loads((HERE / "cards.json").read_text(encoding="utf-8"))["cards"]
+    tests = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))
+    r, out = Retriever(cards), {}
+    pick = lambda q: (choose_card(model, q, cards, r.search(q)) or {}).get("id")  # noqa: E731
+    for name, qs in (("written", tests["answerable"]), ("generated", json.loads((HERE / "questions_unseen.json").read_text(encoding="utf-8")))):
+        wrong = [(q["q"], q["card"], got) for q in qs if (got := pick(q["q"])) != q["card"]]
+        words = sum([c["id"] for _, c in r.search(q["q"])][:1] == [q["card"]] for q in qs)
+        out[name] = {"questions": len(qs), "by_meaning": len(qs) - len(wrong), "by_words": words, "misses": wrong}
+    out["refused"] = sum(pick(q) is None for q in tests["unanswerable"])
+    return out
+
+
 def run_model(model):
     data = json.loads((HERE / "cards.json").read_text(encoding="utf-8"))
     tests = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))["answerable"]
@@ -50,7 +64,8 @@ def run_model(model):
 
 if __name__ == "__main__":
     if "--model" in sys.argv:
-        print(json.dumps(run_model(sys.argv[sys.argv.index("--model") + 1]), indent=2))
+        name = sys.argv[sys.argv.index("--model") + 1]
+        print(json.dumps({"search": by_meaning(name), "answers": run_model(name)}, indent=2))
     for k, v in run().items():
         if k != "misses":
             print(f"{k}: {v}")

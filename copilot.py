@@ -1,7 +1,7 @@
 """Suggest an approved answer during a meeting, and refuse to say what the cards do not support.
 
   python copilot.py "How much is the pilot?"            answer from the cards, no model needed
-  python copilot.py "How much is the pilot?" --model qwen2.5:7b    let a local Ollama model word it
+  python copilot.py "How much is the pilot?" --model qwen2.5:7b    let a local Ollama model find the card and word it
 
 Standard library only. The only network address used is the local Ollama server.
 """
@@ -65,22 +65,40 @@ def guard(draft, cards, banned=()):
     return " ".join(kept), removed
 
 
-def ask_model(model, question, cards):
-    facts = "\n".join(f"- {c['answer']}" for c in cards)
-    body = {"model": model, "stream": False, "options": {"temperature": 0},
-            "prompt": f"Answer in at most two spoken sentences. Use only these facts; if they do not answer, say you will check.\n{facts}\n\nQuestion: {question}\nAnswer:"}
+def ollama(model, prompt, **options):
+    body = {"model": model, "stream": False, "options": {"temperature": 0, **options}, "prompt": prompt}
     req = urllib.request.Request("http://127.0.0.1:11434/api/generate", json.dumps(body).encode(), {"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=120) as r:
         return json.loads(r.read())["response"]
+
+
+def choose_card(model, question, cards, hits, sure=5.0):
+    """Search by meaning: a local model names the card. If it finds none, only a strong word match counts."""
+    facts = "\n".join(f"[{c['id']}] ({', '.join(c['ask'])}) {c['answer']}" for c in cards)
+    said = ollama(model, f"Facts:\n{facts}\n\nQuestion on a call: \"{question}\"\n\nWhich fact answers the question? "
+                         "Reply with the label in brackets only. Reply [none] if no fact is about that topic.", num_predict=12).lower()
+    for c in sorted(cards, key=lambda c: -len(c["id"])):
+        if re.search(rf"(?<![a-z-]){re.escape(c['id'])}(?![a-z-])", said):
+            return c
+    return hits[0][1] if hits and hits[0][0] >= sure else None
+
+
+def ask_model(model, question, cards):
+    facts = "\n".join(f"- {c['answer']}" for c in cards)
+    return ollama(model, f"Answer in at most two spoken sentences. Use only these facts; if they do not answer, say you will check.\n{facts}\n\nQuestion: {question}\nAnswer:")
 
 
 def suggest(question, data, model=None, min_score=2.0):
     if not is_question(question):
         return {"action": "silent", "text": "", "cards": [], "removed": []}
     hits = Retriever(data["cards"]).search(question)
-    if not hits or hits[0][0] < min_score:
+    if model:
+        best = choose_card(model, question, data["cards"], hits)
+        cards = [best] + [c for _, c in hits if c is not best][:2] if best else []
+    else:
+        cards = [c for _, c in hits] if hits and hits[0][0] >= min_score else []
+    if not cards:
         return {"action": "fallback", "text": data["fallback"], "cards": [], "removed": []}
-    cards = [c for _, c in hits]
     draft = ask_model(model, question, cards) if model else cards[0]["answer"]
     text, removed = guard(draft, cards, data["banned"])
     return {"action": "answer" if text else "fallback", "text": text or data["fallback"], "cards": [c["id"] for c in cards], "removed": removed}
