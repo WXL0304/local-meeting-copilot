@@ -179,6 +179,166 @@
         "stripe"
       ],
       "answer": "Guests can pay a deposit or the full price by card. Refunds follow the rules you set."
+    },
+    {
+      "id": "waivers",
+      "ask": [
+        "waiver",
+        "liability form",
+        "sign",
+        "signature",
+        "risk form"
+      ],
+      "answer": "Guests can sign your waiver on their phone when they book. The signed copy is kept with the booking."
+    },
+    {
+      "id": "weather",
+      "ask": [
+        "storm",
+        "rain",
+        "call off a tour"
+      ],
+      "answer": "You can call off a tour in one step. Every guest gets a message and can pick a new date or a refund."
+    },
+    {
+      "id": "reports",
+      "ask": [
+        "report",
+        "statistics",
+        "dashboard",
+        "numbers",
+        "export figures"
+      ],
+      "answer": "There is a weekly report of bookings, income and empty seats. You can export it as a spreadsheet."
+    },
+    {
+      "id": "roles",
+      "ask": [
+        "staff account",
+        "permission",
+        "access rights",
+        "who can see",
+        "login"
+      ],
+      "answer": "Each person has their own login. Owners see everything, and guides see only their own tours."
+    },
+    {
+      "id": "branding",
+      "ask": [
+        "logo",
+        "brand",
+        "colors",
+        "look and feel",
+        "white label"
+      ],
+      "answer": "You can add your logo and colors to the booking page. Our name stays in small print at the bottom."
+    },
+    {
+      "id": "locations",
+      "ask": [
+        "second location",
+        "branch",
+        "several sites",
+        "multiple offices"
+      ],
+      "answer": "One account can hold several locations. During the pilot we set up only one."
+    },
+    {
+      "id": "uptime",
+      "ask": [
+        "uptime",
+        "downtime",
+        "outage",
+        "reliable",
+        "maintenance"
+      ],
+      "answer": "The service was available 99.7 percent of the time last quarter. We publish every outage on a status page."
+    },
+    {
+      "id": "equipment",
+      "ask": [
+        "equipment",
+        "bikes",
+        "kayaks",
+        "gear",
+        "inventory"
+      ],
+      "answer": "You can list bikes, boats and other gear. The system stops a tour from selling more places than you have gear for."
+    },
+    {
+      "id": "vouchers",
+      "ask": [
+        "voucher",
+        "gift card",
+        "promo code",
+        "coupon"
+      ],
+      "answer": "You can sell gift vouchers and create promo codes. Each code can have an end date."
+    },
+    {
+      "id": "discount",
+      "ask": [
+        "discount",
+        "annual plan",
+        "yearly",
+        "cheaper",
+        "nonprofit"
+      ],
+      "answer": "If you pay for a year in advance, the price drops by 10 percent. We have no other discounts today."
+    },
+    {
+      "id": "guide-pay",
+      "ask": [
+        "guide pay",
+        "wages",
+        "payroll",
+        "tips",
+        "hours worked"
+      ],
+      "answer": "The system counts the hours each guide worked. It does not run payroll, so you export the hours to your payroll tool."
+    },
+    {
+      "id": "reminders",
+      "ask": [
+        "reminder",
+        "text message",
+        "no-show",
+        "notification",
+        "confirmation email"
+      ],
+      "answer": "Guests get an email when they book and a text message the day before. Most of the wording can be changed."
+    },
+    {
+      "id": "tax",
+      "ask": [
+        "tax",
+        "invoice",
+        "receipt",
+        "sales tax"
+      ],
+      "answer": "Each guest gets a receipt with the tax rate you enter. We do not file taxes for you."
+    },
+    {
+      "id": "difference",
+      "ask": [
+        "competitor",
+        "different",
+        "compare",
+        "why you",
+        "alternative"
+      ],
+      "answer": "We build only for guided tours, so guides, gear and group sizes are handled together. General booking tools treat them separately."
+    },
+    {
+      "id": "funding",
+      "ask": [
+        "funding",
+        "investor",
+        "profitable",
+        "who owns",
+        "financially stable"
+      ],
+      "answer": "The company is owned by its two founders and has no outside investors. It has covered its own costs since last year."
     }
   ]
 }
