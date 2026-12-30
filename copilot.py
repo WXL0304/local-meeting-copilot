@@ -15,6 +15,7 @@ import json
 import math
 import re
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -144,7 +145,7 @@ def check_local(model):
 
 
 def ollama(model, prompt, timeout=30, **options):
-    body = {"model": model, "stream": False, "options": {"temperature": 0, **options}, "prompt": prompt}
+    body = {"model": model, "stream": False, "keep_alive": "1h", "options": {"temperature": 0, **options}, "prompt": prompt}
     text = post("generate", body, timeout).get("response")
     if not isinstance(text, str):
         raise ModelError("Ollama sent a reply without a text.")
@@ -238,29 +239,40 @@ def main():
     except (OSError, ValueError, RecursionError) as e:
         sys.exit(f"{a.cards} is not a usable file of cards: {e}. See examples/cards.json.")
     note = lambda text: print(text, file=sys.stderr, flush=True)  # noqa: E731
-    words, state = Retriever(data["cards"]), {"meaning": None, "checked": False, "wait_until": 0}
+    words, state = Retriever(data["cards"]), {"ready": False, "meaning": None, "again_at": 0, "thread": None}
+
+    def get_ready():
+        """Can take minutes, so after the start it runs beside the meeting."""
+        try:
+            if a.embed:
+                state["meaning"] = ByMeaning(data["cards"], a.embed)
+            else:
+                prepare(a.model, data["cards"])
+            state["ready"] = True
+        except ModelError as e:
+            failed(e)
+
+    def failed(why):
+        state.update(ready=False, again_at=time.monotonic() + 10)
+        note(f"{why} Searching by words until the model is back, which finds fewer right cards.")
 
     def answer(question):
-        """With the model, or by words while the model is away. No question: only get the model ready."""
-        if (a.embed or a.model) and time.monotonic() >= state["wait_until"]:
+        if state["ready"]:
             try:
-                if a.embed and not state["meaning"]:
-                    note("Reading the cards...")
-                    state["meaning"] = ByMeaning(data["cards"], a.embed)
-                if a.model and not state["checked"]:
-                    note("Loading the model...")
-                    prepare(a.model, data["cards"])
-                    state["checked"] = True
-                return question is None or suggest(question, data, a.model, state["meaning"])
+                return suggest(question, data, a.model, state["meaning"])
             except ModelError as e:
-                state["wait_until"] = time.monotonic() + 60  # do not let every question wait for a model that is away
-                note(f"{e} Searching by words for the next minute, which finds fewer right cards.")
-        return question is None or suggest(question, data, search=words)
+                failed(e)
+        elif (a.embed or a.model) and time.monotonic() >= state["again_at"] and not (state["thread"] and state["thread"].is_alive()):
+            state["thread"] = threading.Thread(target=get_ready, daemon=True)
+            state["thread"].start()
+        return suggest(question, data, search=words)
 
+    if a.embed or a.model:
+        note("Getting the model ready...")
+        get_ready()
     if a.question is not None:
         print(json.dumps(answer(a.question), indent=2, ensure_ascii=False))
         return
-    answer(None)
     note("Ready. Type a question on each line.")
     for line in sys.stdin:
         print(json.dumps(answer(line.strip()), ensure_ascii=False), flush=True)

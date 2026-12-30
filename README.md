@@ -51,7 +51,7 @@ For a whole meeting, leave the question out. The cards are read once, and each l
 python copilot.py --embed bge-m3
 ```
 
-If Ollama stops, does not have the model or takes too long (10 seconds for `--embed`, 30 for `--model`), the program says so and searches by words for the next minute. A larger language model finds more right cards, but needs a fast computer: `--model qwen2.5:7b`.
+If Ollama stops, does not have the model or takes too long (10 seconds for `--embed`, 30 for `--model`), the program says so and searches by words. It gets the model ready again in the background, so the meeting does not wait. A larger language model finds more right cards, but needs a fast computer: `--model qwen2.5:7b`.
 
 ## How it works
 
@@ -72,16 +72,19 @@ Before the first question, the file of cards is checked: every field, repeated i
 | Right card | 24 of 60 | 18 of 60 | 46 of 60 | 49 of 60 |
 | Wrong card | 34 of 60 | 11 of 60 | 3 of 60 | 2 of 60 |
 | "Let me check", although a card has the answer | 2 of 60 | 31 of 60 | 11 of 60 | 9 of 60 |
-| Declined questions with no answer card | 9 of 40 | 25 of 40 | 31 of 40 | 37 of 40 |
+| Declined, no answer card, about tours or the software | 0 of 20 | 7 of 20 | 11 of 20 | 17 of 20 |
+| Declined, no answer card, about something else | 9 of 20 | 18 of 20 | 20 of 20 | 20 of 20 |
 
-| Older set, shorter and more casual | Before, words | Now, words | Now, `--embed bge-m3` |
-|---|---|---|---|
-| Right card | 19 of 90 | 14 of 90 | 30 of 90 |
-| Wrong card | 61 of 90 | 30 of 90 | 5 of 90 |
-| "Let me check", although a card has the answer | 10 of 90 | 46 of 90 | 55 of 90 |
-| Declined questions with no answer card | 5 of 20 | 13 of 20 | 15 of 20 |
+| Older set, shorter and more casual (`questions_heldout.json`) | Before, words | Now, words | Now, `--embed bge-m3` | Now, `--model qwen2.5:7b` |
+|---|---|---|---|---|
+| Right card | 19 of 90 | 14 of 90 | 30 of 90 | 62 of 90 |
+| Wrong card | 61 of 90 | 30 of 90 | 5 of 90 | 8 of 90 |
+| "Let me check", although a card has the answer | 10 of 90 | 46 of 90 | 55 of 90 | 20 of 90 |
+| Declined questions with no answer card | 5 of 20 | 13 of 20 | 15 of 20 | 20 of 20 |
 
-The program is careful on purpose: a missing suggestion costs less than a wrong one. With casual wording the embedding model declines most questions. Between 1 in 4 and 1 in 5 questions with no answer card still get a card, usually one about the same subject. Read the suggestion before you say it.
+The program is careful on purpose: a missing suggestion costs less than a wrong one. With casual wording the embedding model declines most questions: asking it to be clearly closer than the next card lowered the wrong cards on the older set from 17 to 5, and the right ones from 41 to 30.
+
+**The main risk:** a question about your business that no card answers. With `--embed`, 9 of 20 of these still got a card about a similar subject. Read the suggestion before you say it.
 
 | Seconds on that computer | bge-m3 | qwen2.5:7b |
 |---|---|---|
@@ -93,9 +96,9 @@ The language model needs about 5 GB of memory, and without a graphics card it is
 
 Ranking alone, right card first on the final questions: meaning 52 of 60, words 24, both merged by reciprocal rank 35. Merging was worse than meaning alone on every set, so it is not used.
 
-**Earlier results, 22 December 2026**, with the 30 cards and the question files in `examples/`. Words only now declines more often, so its numbers there are different today.
+**Earlier results, 22 December 2026**, of the previous version, with the 30 cards and the question files in `examples/`. The program has changed since, so these commands give other numbers today.
 
-**The fairest numbers are these.** 90 conversational questions, 20 questions with no answer card and 20 statements, kept apart for the final measurement. Claude wrote them, not the local model under test. Repeat with `python evaluate.py --set heldout --model qwen2.5:7b`.
+**The fairest numbers of that version.** 90 conversational questions, 20 questions with no answer card and 20 statements, kept apart for the final measurement. Claude wrote them, not the local model under test. Repeat with `python evaluate.py --set heldout --model qwen2.5:7b`.
 
 | Check | Words only | With a local 7B model |
 |---|---|---|
@@ -177,10 +180,10 @@ Where points were lost, and how to win them back:
 ## Limits
 
 - Speech capture and transcription are not included. The private version uses the open-source app Meetingly for that.
-- Without a question mark, about 4 in 10 questions are missed. Speech recognition often leaves the mark out.
+- Without a question mark, 4 to 5 in 10 questions are missed. Speech recognition often leaves the mark out.
 - BM25 matches words, not meaning. It declines about half of the questions that have a card; use `--embed` where you can.
 - The limit for "close enough" fits bge-m3 and these cards. Another model or other cards need their own, chosen on questions that are not used for the final measurement.
-- Ollama keeps the embedding model in memory for an hour after the last question. `ollama stop bge-m3` frees it.
+- Ollama keeps the model in memory for an hour after the last question. `ollama stop bge-m3` frees it.
 - The sets are synthetic, so these results do not predict accuracy in a real meeting.
 
 ## License

@@ -40,13 +40,13 @@ class FakeOllama:
     """A server on this computer that answers like Ollama, or fails in one chosen way after some good replies."""
 
     def __init__(self, problem=None, good=0, about=None):
-        self.seen, self.location, fake = [], "", self
+        self.seen, self.location, self.plan, fake = [], "", [], self
 
         class Handler(BaseHTTPRequestHandler):
             def do_POST(self):
                 body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                 fake.seen.append((self.path, body))
-                now = problem if len(fake.seen) > good else None
+                now = fake.plan.pop(0) if fake.plan else problem if len(fake.seen) > good else None
                 if now == "hangs up":
                     return
                 if now == "slow":
@@ -123,7 +123,7 @@ class Copilot(unittest.TestCase):
         with FakeOllama() as fake:
             self.assertEqual(c.ollama("m", "hi", num_predict=12), "hello")
             self.assertEqual(c.embed("m", ["hi"]), [[1, 0]])
-        self.assertEqual(fake.seen[0], ("/api/generate", {"model": "m", "stream": False, "options": {"temperature": 0, "num_predict": 12}, "prompt": "hi"}))
+        self.assertEqual(fake.seen[0], ("/api/generate", {"model": "m", "stream": False, "keep_alive": "1h", "options": {"temperature": 0, "num_predict": 12}, "prompt": "hi"}))
         self.assertEqual(fake.seen[1], ("/api/embed", {"model": "m", "input": ["hi"], "keep_alive": "1h"}))
 
     def test_every_failure_of_ollama_is_explained(self):
@@ -227,6 +227,19 @@ class Copilot(unittest.TestCase):
             r = run(COPILOT.format(fake.url), "--embed", "m", input="How much is the pilot?\n" * 4)
         self.assertEqual([json.loads(line)["cards"][0] for line in r.stdout.splitlines()], ["price"] * 4)
         self.assertEqual((len(fake.seen), r.stderr.count("Searching by words")), (3, 1))
+
+    def test_the_meeting_does_not_wait_while_the_model_comes_back(self):
+        with FakeOllama() as fake:  # away at the start, then very slow, then well
+            fake.plan = ["missing", "slow"]
+            script = ("import sys, time, copilot as c\nc.OLLAMA = '%s'\nclock, late = time.monotonic, [0]\nc.time.monotonic = lambda: clock() + late[0]\n"
+                      "def lines():\n    for wait in (0, 0, 2.5):\n        late[0] += 60\n        time.sleep(wait)\n        yield 'How much is the pilot?'\n        print(round(clock() - start, 1), file=sys.stderr)\n"
+                      "class In:\n    reconfigure = lambda *a, **k: None\n    __iter__ = lambda self: lines()\nsys.stdin = In()\nstart = clock()\nc.main()" % fake.url)
+            r = run(script, "--embed", "m")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(len(r.stdout.splitlines()), 3)
+        times = [float(x) for x in r.stderr.splitlines() if x.replace(".", "").isdigit()]
+        self.assertLess(times[1], 1)  # two answers while the slow request was still open
+        self.assertGreater(sum(path == "/api/embed" for path, _ in fake.seen), 1)  # and the model is used again
 
     def test_reads_one_question_on_each_line(self):
         r = run(str(ROOT / "copilot.py"), input="How much is the pilot?\nNice view.\n")
