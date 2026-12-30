@@ -52,7 +52,7 @@ For a whole meeting, leave the question out. The cards are read once, and each l
 python copilot.py --embed bge-m3
 ```
 
-If Ollama stops or the model is missing, the program says so and searches by words instead. A larger language model can also name the card: `--model qwen2.5:7b`.
+If Ollama stops, takes more than 10 seconds for a question or does not have the model, the program says so and searches by words instead. A larger language model finds more right cards, but needs a fast computer: `--model qwen2.5:7b`.
 
 ## How it works
 
@@ -64,21 +64,26 @@ If Ollama stops or the model is missing, the program says so and searches by wor
 
 ## Test results
 
-**Search by meaning, 30 December 2026.** `questions_final.json` was written after the program and its limits were finished, and run once: 60 questions, and 20 with no answer card. Claude wrote it, after seeing the cards and the earlier sets. Ollama 0.40.26 with bge-m3 (ID 790764642607), on a two-core cloud computer without a graphics card. Repeat with `python evaluate.py --set final --embed bge-m3`.
+**What the program shows, 30 December 2026.** `questions_final.json` was written after the search and its limits were finished: 60 questions, and 20 with no answer card. Claude wrote it after seeing the cards and the earlier sets; one question, "How big is your company?", is also in an earlier set. `questions_heldout.json` is the older set of 90 and 20. Ollama 0.40.26 on a two-core cloud computer without a graphics card, with bge-m3 (ID 790764642607). Repeat with `python evaluate.py --set final --embed bge-m3`, or `--model qwen2.5:7b`.
 
-| What the program shows | Before | Now, words only | Now, `--embed bge-m3` |
+| New questions | Before, words | Now, words | Now, `--embed bge-m3` | Now, `--model qwen2.5:7b` |
+|---|---|---|---|---|
+| Right card | 20 of 60 | 15 of 60 | 40 of 60 | 51 of 60 |
+| Wrong card | 34 of 60 | 12 of 60 | 14 of 60 | 4 of 60 |
+| "Let me check", although a card has the answer | 6 of 60 | 33 of 60 | 6 of 60 | 5 of 60 |
+| Declined questions with no answer card | 6 of 20 | 15 of 20 | 14 of 20 | 17 of 20 |
+| Seconds for a question, median | under 0.01 | under 0.01 | 0.15 | 4.9 |
+
+| Older set of 90 | Before, words | Now, words | Now, `--embed bge-m3` |
 |---|---|---|---|
-| Right card | 20 of 60 | 15 of 60 | 40 of 60 |
-| Wrong card | 34 of 60 | 12 of 60 | 14 of 60 |
-| "Let me check", although a card has the answer | 6 of 60 | 33 of 60 | 6 of 60 |
-| Declined questions with no answer card | 6 of 20 | 15 of 20 | 14 of 20 |
+| Right card | 19 of 90 | 14 of 90 | 41 of 90 |
+| Wrong card | 61 of 90 | 30 of 90 | 17 of 90 |
+| "Let me check", although a card has the answer | 10 of 90 | 46 of 90 | 32 of 90 |
+| Declined questions with no answer card | 5 of 20 | 13 of 20 | 11 of 20 |
 
-So about 1 in 4 answerable questions still gets a wrong card, and 6 of 20 others get a card that does not answer them. Read the suggestion before you say it.
+The language model is the most accurate and needs about 5 GB of memory; without a graphics card it is too slow for a live call. The small embedding model answers at once, but shows a wrong card for about 1 in 4 or 5 questions, and an answer to 6 to 9 of 20 questions that have none. Read the suggestion before you say it.
 
-| Time with bge-m3 on that computer | Seconds |
-|---|---|
-| One question, once the cards are read: median, 95 of 100 within, slowest | 0.14, 0.19, 0.22 |
-| Reading the 30 cards at the start | 8 to 11 |
+With bge-m3, 95 of 100 questions took 0.21 seconds or less and the slowest 0.34. Reading the 30 cards at the start took 8 to 12 seconds. The 4.9 seconds were measured on 20 questions of `questions_dev.json`.
 
 Ranking alone, right card first: meaning 57 of 90 on `questions_heldout.json`, words 19, both merged by reciprocal rank 40. Merging was worse than meaning alone on every set, so it is not used.
 

@@ -86,24 +86,29 @@ def guard(draft, cards, banned=()):
 
     It cannot see a changed meaning made from the same words, so a reworded answer still needs a look.
     """
+    text = " ".join(c["answer"] for c in cards)
     known = GLUE.union(*(tokens(c["answer"]) for c in cards))
-    allowed = set(re.findall(r"\d+(?:\.\d+)?", " ".join(c["answer"] for c in cards).replace(",", "")))
+    allowed = set(re.findall(r"\d+(?:\.\d+)?", text.replace(",", "")))
     kept, removed = [], []
     for s in re.split(r"(?<=[.!?])\s+", draft.strip()):
         numbers = set(re.findall(r"\d+(?:\.\d+)?", s.replace(",", "")))
-        bad = not numbers <= allowed or not known.issuperset(tokens(s)) or any(b.lower() in s.lower() for b in banned)
+        other_script = {x for x in s if x.isalnum() and not x.isascii()}  # tokens() reads only a-z and 0-9
+        bad = (not numbers <= allowed or not known.issuperset(tokens(s)) or not other_script <= set(text)
+               or any(b.lower() in s.lower() for b in banned))
         (removed if bad else kept).append(s)
     return " ".join(kept), removed
 
 
 def post(path, body, timeout=120):
+    """One request to Ollama. Every failure becomes a ModelError. A proxy setting is ignored, so nothing leaves this computer."""
     req = urllib.request.Request(f"{OLLAMA}/{path}", json.dumps(body).encode(), {"Content-Type": "application/json"})
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            reply = json.loads(r.read())
-    except urllib.error.HTTPError as e:
-        with e:
-            raise ModelError(f"Ollama refused the request ({e.code}): {e.read().decode(errors='replace')[:300]}") from e
+        try:
+            with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(req, timeout=timeout) as r:
+                reply = json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            with e:
+                raise ModelError(f"Ollama refused the request ({e.code}): {e.read().decode(errors='replace')[:300]}") from e
     except (OSError, http.client.HTTPException) as e:
         why = getattr(e, "reason", e)
         if isinstance(why, TimeoutError):
@@ -111,7 +116,7 @@ def post(path, body, timeout=120):
         if isinstance(why, ConnectionRefusedError):
             raise ModelError("Ollama is not running on this computer.") from e
         raise ModelError(f"The connection to Ollama broke ({why or type(e).__name__}).") from e
-    except ValueError as e:
+    except (ValueError, RecursionError) as e:
         raise ModelError("Ollama sent a reply that is not JSON.") from e
     if not isinstance(reply, dict):
         raise ModelError("Ollama sent a reply without the expected fields.")
@@ -126,16 +131,20 @@ def ollama(model, prompt, **options):
     return text
 
 
-def embed(model, texts, size=None):
+def embed(model, texts, size=None, timeout=120):
     """One vector of length 1 for each text, from a local Ollama embedding model. Unusable vectors are an error, not a result."""
-    vectors = post("embed", {"model": model, "input": texts}).get("embeddings")
+    vectors = post("embed", {"model": model, "input": texts, "keep_alive": "1h"}, timeout).get("embeddings")
     if not isinstance(vectors, list) or len(vectors) != len(texts):
         raise ModelError(f"{model} did not return one vector for each text.")
     out = []
     for v in vectors:
         if not isinstance(v, list) or not v or len(v) != (size := size or len(v)):
             raise ModelError(f"{model} returned vectors of different or zero size.")
-        if not all(type(x) in (int, float) and math.isfinite(x) for x in v) or not 0 < (length := math.hypot(*v)) < math.inf:
+        try:
+            length = math.hypot(*v) if all(type(x) in (int, float) for x in v) else 0
+        except OverflowError:  # a whole number too large for a float
+            length = 0
+        if not 0 < length < math.inf:  # also false for nan
             raise ModelError(f"{model} returned a vector that is not usable numbers.")
         out.append([x / length for x in v])
     return out
@@ -149,7 +158,7 @@ class ByMeaning:
         self.facts = embed(model, [f"{', '.join(c['ask'])}. {c['answer']}" for c in cards])
 
     def search(self, question, top=3):
-        v = embed(self.model, [question], len(self.facts[0]))[0]
+        v = embed(self.model, [question], len(self.facts[0]), timeout=10)[0]  # in a meeting, words now are better than meaning later
         scored = [(sum(a * b for a, b in zip(v, f)), c) for f, c in zip(self.facts, self.cards)]
         scored.sort(key=lambda x: (-x[0], x[1]["id"]))
         return [(round(s, 3), c) for s, c in scored[:top]]
@@ -196,6 +205,7 @@ def suggest(question, data, model=None, search=None, reword=False):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
+    sys.stdin.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("question", nargs="?")
     ap.add_argument("--cards", default=CARDS)
@@ -206,27 +216,34 @@ def main():
     a = ap.parse_args()
     if a.reword and not a.model:
         ap.error("--reword needs --model")
-    data = json.loads(Path(a.cards).read_text(encoding="utf-8"))
-    words, meaning = Retriever(data["cards"]), None
-
-    def by_words(why):
-        print(f"{why} Searching by words instead, which finds fewer right cards.", file=sys.stderr)
-
+    if "" in (a.embed, a.model):
+        ap.error("the name of the model is empty")
+    try:
+        data = json.loads(Path(a.cards).read_text(encoding="utf-8"))
+        words, meaning = Retriever(data["cards"]), None
+    except (OSError, ValueError, KeyError, TypeError, ZeroDivisionError) as e:
+        sys.exit(f"{a.cards} is not a usable file of cards ({type(e).__name__}: {e}). See examples/cards.json.")
+    note = lambda text: print(text, file=sys.stderr, flush=True)  # noqa: E731
+    by_words = lambda why: note(f"{why} Searching by words instead, which finds fewer right cards.")  # noqa: E731
     if a.embed:
+        note("Reading the cards...")
         try:
             meaning = ByMeaning(data["cards"], a.embed)
         except ModelError as e:
             by_words(e)
+    if a.question is None:
+        note("Ready. Type a question on each line.")
     for question in [a.question] if a.question is not None else map(str.strip, sys.stdin):
         try:
             result = suggest(question, data, a.model, search=meaning or words, reword=a.reword)
         except ModelError as e:
-            if a.model:
-                sys.exit(f"{e} Run without --model to use the cards only.")
             by_words(e)
             result = suggest(question, data, search=words)
         print(json.dumps(result, indent=2 if a.question is not None else None, ensure_ascii=False), flush=True)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        sys.exit(130)

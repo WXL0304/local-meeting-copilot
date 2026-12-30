@@ -1,4 +1,5 @@
 import math
+import os
 import socket
 import subprocess
 import sys
@@ -7,6 +8,7 @@ import time
 import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -49,10 +51,10 @@ class FakeOllama:
                 if now == "slow":
                     time.sleep(1)
                 reply = {"response": "hello", "embeddings": [[1, 0]] * len(body.get("input", []))}
-                text = {"missing": '{"error": "no such model"}', "not json": "<html>", "a list": "[]"}.get(now) or json.dumps(reply)
+                text = {"missing": '{"error": "no such model"}', "not json": "<html>", "a list": "[]", "deep": "[" * 200_000}.get(now) or json.dumps(reply)
                 try:
-                    self.send_response(404 if now == "missing" else 200)
-                    self.send_header("Content-Length", str(len(text) + (9 if now == "cut short" else 0)))
+                    self.send_response({"missing": 404, "cut error": 500}.get(now, 200))
+                    self.send_header("Content-Length", str(len(text) + (9 if now in ("cut short", "cut error") else 0)))
                     self.end_headers()
                     self.wfile.write(text.encode())
                 except OSError:
@@ -125,11 +127,11 @@ class Copilot(unittest.TestCase):
             self.assertEqual(c.ollama("m", "hi", num_predict=12), "hello")
             self.assertEqual(c.embed("m", ["hi"]), [[1, 0]])
         self.assertEqual(fake.seen[0], ("/api/generate", {"model": "m", "stream": False, "options": {"temperature": 0, "num_predict": 12}, "prompt": "hi"}))
-        self.assertEqual(fake.seen[1], ("/api/embed", {"model": "m", "input": ["hi"]}))
+        self.assertEqual(fake.seen[1], ("/api/embed", {"model": "m", "input": ["hi"], "keep_alive": "1h"}))
 
     def test_every_failure_of_ollama_has_its_own_message(self):
-        for problem, expected in (("missing", "no such model"), ("hangs up", "connection to Ollama broke"), ("cut short", "connection to Ollama broke"),
-                                  ("not json", "not JSON"), ("a list", "expected fields"), ("slow", "did not finish within")):
+        for problem, expected in (("missing", "no such model"), ("hangs up", "connection to Ollama broke"), ("cut short", "connection to Ollama broke"), ("cut error", "connection to Ollama broke"),
+                                  ("not json", "not JSON"), ("deep", "not JSON"), ("a list", "expected fields"), ("slow", "did not finish within")):
             with self.subTest(problem), FakeOllama(problem), self.assertRaisesRegex(c.ModelError, expected):
                 c.post("embed", {"model": "m", "input": ["hi"]}, timeout=.3 if problem == "slow" else 5)
         real, c.OLLAMA = c.OLLAMA, f"http://127.0.0.1:{unused_port()}/api"
@@ -145,7 +147,7 @@ class Copilot(unittest.TestCase):
             for name, vectors in {"none": None, "too few": [[1, 0]], "too many": [[1, 0]] * 3, "empty": [[], []], "one empty": [[1, 0], []],
                                   "zero": [[1, 0], [0, 0]], "nan": [[1, 0], [math.nan, 1]], "infinite": [[1, 0], [math.inf, 1]],
                                   "overflow": [[1, 0], [1.7e308, 1.7e308]], "sizes differ": [[1, 0], [1, 0, 0]], "text": [[1, 0], ["1", 0]],
-                                  "true": [[1, 0], [True, 0]], "null": [[1, 0], None], "numbers only": [1, 2]}.items():
+                                  "true": [[1, 0], [True, 0]], "huge": [[1, 0], [10 ** 400, 1]], "null": [[1, 0], None], "numbers only": [1, 2]}.items():
                 c.post = lambda *a, vectors=vectors, **k: {"embeddings": vectors}
                 with self.subTest(name), self.assertRaises(c.ModelError):
                     c.embed("m", ["a", "b"])
@@ -161,7 +163,7 @@ class Copilot(unittest.TestCase):
         near = {"What if we want to stop?": "contract", "Who is behind the product?": "team"}
         axis = lambda i: [float(i == j) for j in range(len(cards) + 1)]  # noqa: E731
         try:  # a perfect embedding model: a known question points at its card, any other points away from every card
-            c.embed = lambda m, texts, size=None: [axis(i) for i in range(len(cards))] if size is None else [
+            c.embed = lambda m, texts, size=None, timeout=0: [axis(i) for i in range(len(cards))] if size is None else [
                 axis([k["id"] for k in cards].index(near[t]) if t in near else len(cards)) for t in texts]
             search = c.ByMeaning(cards, "m")
             for q, card in near.items():
@@ -173,13 +175,25 @@ class Copilot(unittest.TestCase):
             c.embed = real
 
     def test_program_falls_back_to_words_and_says_so(self):
-        for broken_from in (0, 1):  # Ollama fails at the start, or after the cards were read
-            with self.subTest(broken_from), FakeOllama("missing", broken_from) as fake:
-                r = run(COPILOT.format(fake.url), "How much is the pilot?", "--embed", "m")
-                self.assertEqual((r.returncode, json.loads(r.stdout)["cards"][0]), (0, "price"))
-                self.assertIn("no such model", r.stderr)
-                self.assertIn("Searching by words instead", r.stderr)
-                self.assertNotIn("Traceback", r.stderr)
+        for problem, broken_from in (("missing", 0), ("missing", 1), ("cut error", 1)):  # at the start, or after the cards were read
+            with self.subTest((problem, broken_from)), FakeOllama(problem, broken_from) as fake:
+                for way in ("--embed", "--model") if broken_from == 0 else ("--embed",):
+                    r = run(COPILOT.format(fake.url), "How much is the pilot?", way, "m")
+                    self.assertEqual((r.returncode, json.loads(r.stdout)["cards"][0]), (0, "price"))
+                    self.assertIn("Searching by words instead", r.stderr)
+                    self.assertNotIn("Traceback", r.stderr)
+
+    def test_a_proxy_setting_does_not_send_anything_away(self):
+        with FakeOllama() as fake, FakeOllama() as proxy, mock.patch.dict(os.environ, {"http_proxy": proxy.url, "HTTP_PROXY": proxy.url, "no_proxy": ""}):
+            c.OLLAMA = fake.url
+            c.embed("m", ["hi"])
+        self.assertEqual((len(fake.seen), proxy.seen), (1, []))
+
+    def test_a_bad_file_of_cards_is_explained(self):
+        for name in ("missing.json", "README.md", "examples/questions_dev.json"):
+            r = run(str(ROOT / "copilot.py"), "Why?", "--cards", name)
+            self.assertIn("not a usable file of cards", r.stderr)
+            self.assertNotIn("Traceback", r.stderr)
 
     def test_reads_one_question_on_each_line(self):
         r = run(str(ROOT / "copilot.py"), input="How much is the pilot?\nNice view.\n")
@@ -197,7 +211,7 @@ class Copilot(unittest.TestCase):
     def test_model_wording_is_used_only_on_request_and_only_with_the_words_of_the_cards(self):
         price, real = next(k["answer"] for k in DATA["cards"] if k["id"] == "price"), c.ollama
         try:
-            for draft, shown in (("The pilot costs 450 dollars.", "The pilot costs 450 dollars."), ("Installation is free.", price),
+            for draft, shown in (("The pilot costs 450 dollars.", "The pilot costs 450 dollars."), ("Installation is free.", price), ("The pilot costs 450 dollars. 试用完全免费。", price),
                                  ("The pilot costs 450 dollars a month. We will also visit you for free.", price), ("", price)):
                 c.ollama = lambda m, prompt, draft=draft, **k: "[price]" if "label" in prompt else draft
                 self.assertEqual(c.suggest("How much is it?", DATA, "m", reword=True)["text"], shown)
@@ -214,7 +228,7 @@ class Copilot(unittest.TestCase):
         tests = json.loads((ROOT / "examples" / "questions_dev.json").read_text(encoding="utf-8"))
         place = {q["q"]: [k["id"] for k in cards].index(q["card"]) for q in tests["answerable"]}
         try:  # a perfect embedding model, as above
-            c.embed = lambda m, texts, size=None: [[float(j == (i if size is None else place.get(t, len(cards)))) for j in range(len(cards) + 1)]
+            c.embed = lambda m, texts, size=None, timeout=0: [[float(j == (i if size is None else place.get(t, len(cards)))) for j in range(len(cards) + 1)]
                                                    for i, t in enumerate(texts)]
             r = evaluate.by_embedding("dev", "m")
         finally:
