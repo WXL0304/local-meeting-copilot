@@ -4,6 +4,7 @@
   python evaluate.py --model qwen2.5:7b    also measure a local Ollama model: right card, refusals, time and removed sentences
   python evaluate.py --set dev             one of the larger sets, with or without --model: dev is for adjusting the program,
   python evaluate.py --set heldout         heldout is for the final measurement only
+  python evaluate.py --v2 --set sealed_v2  version 2, on one set. Sealed sets print totals only, so that nobody tunes on them
 """
 import json
 import statistics
@@ -72,6 +73,50 @@ def by_set(name, model=None):
             "misses": wrong, "wrongly_answered": wrongly_answered}
 
 
+def version_2(name, model=None):
+    """Totals for version 2: the right card first, both cards, follow-ups, questions back, and silence."""
+    from dialogue import Dialogue
+    from facts import load
+    tests = json.loads((HERE / f"questions_{name}.json").read_text(encoding="utf-8"))
+    bank, cards = load(), json.loads((HERE / "cards.json").read_text(encoding="utf-8"))["cards"]
+    seconds, misses, d = [], [], Dialogue(bank, model, cards)
+
+    def ask(*turns):
+        d.start_over()
+        for q in turns[:-1]:
+            d.reply(q)
+        start = time.perf_counter()
+        r = d.reply(turns[-1])
+        seconds.append(time.perf_counter() - start)
+        return r
+
+    def share(kind, ok):
+        items = tests.get(kind, [])
+        results = [ok(x) for x in items]
+        misses.extend((kind, x) for x, good in zip(items, results, strict=True) if not good)
+        return f"{sum(results)} of {len(items)}"
+
+    actions = []
+
+    def right(q):
+        r = ask(q["q"])
+        actions.append((r["action"], r["cards"][:1] == [q["card"]]))
+        return actions[-1] == ("answer", True)
+
+    out = {"set": name, "version": 2, "finding": model or "no language model", "right_answer": share("answerable", right)}
+    n = len(actions)
+    out |= {"wrong_answer": f"{actions.count(('answer', False))} of {n}",
+            "no_direct_answer": f"{sum(a != 'answer' for a, _ in actions)} of {n}",
+            "two_questions_both_answered": share("two_questions", lambda q: set(ask(q["q"])["cards"]) == set(q["cards"])),
+            "follow_ups": share("follow_ups", lambda q: (r := ask(q["before"], q["q"]))["action"] == "answer" and r["cards"][:1] == [q["card"]]),
+            "asked_back_when_unclear": share("unclear", lambda q: ask(q)["action"] == "clarify"),
+            "declined": share("unanswerable", lambda q: ask(q)["action"] != "answer"),
+            "silent_on_statements": share("statements", lambda q: ask(q)["action"] == "silent")}
+    seconds.sort()
+    out["milliseconds_95_percent"] = round(seconds[int(len(seconds) * .95)] * 1000, 1)
+    return out if name.startswith("sealed") else {**out, "misses": misses}
+
+
 def run_model(model):
     data = json.loads((HERE / "cards.json").read_text(encoding="utf-8"))
     tests = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))["answerable"]
@@ -92,6 +137,9 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     option = lambda flag: sys.argv[sys.argv.index(flag) + 1] if flag in sys.argv else None  # noqa: E731
     name = option("--model")
+    if "--v2" in sys.argv:
+        print(json.dumps(version_2(option("--set") or "dev", name), indent=2, ensure_ascii=False))
+        sys.exit()
     if option("--set"):
         print(json.dumps(by_set(option("--set"), name), indent=2))
         sys.exit()
