@@ -4,18 +4,17 @@
   python evaluate.py --model qwen2.5:7b    also measure a local Ollama model: right card, refusals, time and removed sentences
   python evaluate.py --set dev             one of the larger sets, with or without --model: dev is for adjusting the program,
   python evaluate.py --set heldout         heldout is for the final measurement only
-  python evaluate.py --set dev --embed bge-m3    compare three ways to rank the cards: by words, by embeddings, and both together
+  python evaluate.py --set final           a third set, written after the program was finished
+  python evaluate.py --set dev --embed bge-m3    compare search by words with search by meaning: ranking, answers, refusals and time
 """
 import argparse
 import json
-import math
 import statistics
 import sys
 import time
-import urllib.error
 from pathlib import Path
 
-from copilot import Retriever, choose_card, embed, is_question, suggest
+from copilot import ByMeaning, ModelError, Retriever, choose_card, is_question, suggest
 
 HERE = Path(__file__).parent / "examples"
 
@@ -52,22 +51,23 @@ def by_meaning(model):
     return out
 
 
-def by_set(name, model=None):
+def by_set(name, model=None, search=None):
     """Right card, declined questions and the question gate, on examples/questions_<name>.json."""
     cards = json.loads((HERE / "cards.json").read_text(encoding="utf-8"))["cards"]
     tests = json.loads((HERE / f"questions_{name}.json").read_text(encoding="utf-8"))
-    r = Retriever(cards)
+    r = search or Retriever(cards)
 
     def pick(q):
         hits = r.search(q)
-        best = choose_card(model, q, cards, hits) if model else (hits[0][1] if hits and hits[0][0] >= 2 else None)
+        best = choose_card(model, q, cards, hits) if model else (hits[0][1] if r.answers(q, hits) else None)
         return (best or {}).get("id")
 
     wrong = [(q["q"], q["card"], got) for q in tests["answerable"] if (got := pick(q["q"])) != q["card"]]
     wrongly_answered = [(q, got) for q in tests["unanswerable"] if (got := pick(q))]
     asked = [q["q"] for q in tests["answerable"]] + tests["unanswerable"]
-    return {"set": name, "search": model or "words only",
+    return {"set": name, "search": model or ("meaning" if search else "words only"),
             "right_card": f"{len(tests['answerable']) - len(wrong)} of {len(tests['answerable'])}",
+            "wrong_card": f"{sum(got is not None for _, _, got in wrong)} of {len(tests['answerable'])}",
             "gave_no_card": f"{sum(got is None for _, _, got in wrong)} of {len(tests['answerable'])}",
             "declined": f"{len(tests['unanswerable']) - len(wrongly_answered)} of {len(tests['unanswerable'])}",
             "heard_as_question": f"{sum(map(is_question, asked))} of {len(asked)}",
@@ -86,36 +86,41 @@ def fuse(rankings, k=60):
 
 
 def by_embedding(name, model):
-    """Right card first, and right card in the first three, for each way to rank.
+    """Search by words against search by meaning, on one set of questions.
 
-    Refusals are not measured. No query prefix is added, so a model that expects one scores lower than it could.
+    ranking: right card first, and in the first three, for words, meaning and both together (fuse).
+    answers: what suggest() would show, with its limit for "no good card", including the refusals.
+    seconds: one question at a time through suggest(), after the cards were read.
     """
-    cards = json.loads((HERE / "cards.json").read_text(encoding="utf-8"))["cards"]
-    asked = json.loads((HERE / f"questions_{name}.json").read_text(encoding="utf-8"))["answerable"]
-    unit = lambda v: [x / (math.hypot(*v) or 1) for x in v]  # noqa: E731
-    facts = [unit(v) for v in embed(model, [f"{', '.join(c['ask'])}. {c['answer']}" for c in cards])]
-    r, places = Retriever(cards), {"words": [], "embeddings": [], "both": []}
+    data = json.loads((HERE / "cards.json").read_text(encoding="utf-8"))
+    cards, tests = data["cards"], json.loads((HERE / f"questions_{name}.json").read_text(encoding="utf-8"))
     start = time.perf_counter()
-    vectors = embed(model, [q["q"] for q in asked])
-    ms = (time.perf_counter() - start) * 1000 / len(asked)
-    for q, v in zip(asked, map(unit, vectors), strict=True):
-        near = {c["id"]: sum(a * b for a, b in zip(v, f, strict=True)) for c, f in zip(cards, facts, strict=True)}
-        words = [c["id"] for _, c in r.search(q["q"], len(cards))]
-        meaning = sorted(near, key=lambda card: (-near[card], card))
-        for way, ranking in (("words", words), ("embeddings", meaning), ("both", fuse([words, meaning]))):
+    meaning, words = ByMeaning(cards, model), Retriever(cards)
+    ready, places = time.perf_counter() - start, {"words": [], "meaning": [], "both": []}
+    for q in tests["answerable"]:
+        ranks = [[c["id"] for _, c in r.search(q["q"], len(cards))] for r in (words, meaning)]
+        for way, ranking in zip(places, (*ranks, fuse(ranks))):
             places[way].append(ranking.index(q["card"]) + 1 if q["card"] in ranking else None)
-    return {"set": name, "embedding_model": model, "questions": len(asked), "embedding_ms_per_question_in_one_batch": round(ms, 1),
-            **{way: {"first": p.count(1), "in_first_three": sum(x is not None and x <= 3 for x in p)} for way, p in places.items()}}
+    seconds = []
+    for q in [q["q"] for q in tests["answerable"]] + tests["unanswerable"]:
+        start = time.perf_counter()
+        suggest(q, data, search=meaning)
+        seconds.append(time.perf_counter() - start)
+    return {"set": name, "embedding_model": model,
+            "ranking": {way: {"first": p.count(1), "in_first_three": sum(x is not None and x <= 3 for x in p)} for way, p in places.items()},
+            "answers": [by_set(name), by_set(name, search=meaning)],
+            "seconds": {"read_the_cards": round(ready, 2), "median": round(statistics.median(seconds), 3),
+                        "95_of_100_within": round(statistics.quantiles(seconds, n=20)[-1], 3), "slowest": round(max(seconds), 3)}}
 
 
 def run_model(model):
     data = json.loads((HERE / "cards.json").read_text(encoding="utf-8"))
     tests = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))["answerable"]
-    suggest(tests[0]["q"], data, model)  # load the model before timing
+    suggest(tests[0]["q"], data, model, reword=True)  # load the model before timing
     seconds, removed, answered = [], [], 0
     for q in tests:
         start = time.perf_counter()
-        r = suggest(q["q"], data, model)
+        r = suggest(q["q"], data, model, reword=True)
         if r["cards"]:
             seconds.append(time.perf_counter() - start)
             removed += r["removed"]
@@ -124,32 +129,31 @@ def run_model(model):
             "slowest_seconds": round(max(seconds), 2), "sentences_removed_by_guard": removed}
 
 
-if __name__ == "__main__":
+def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    for flag in ("--model", "--set", "--embed"):
-        ap.add_argument(flag)
-    given = vars(ap.parse_args())
-    option = lambda flag: given[flag[2:]]  # noqa: E731
-    name = option("--model")
-    if option("--embed"):
-        if name:
-            sys.exit("Use --embed or --model, not both.")
-        try:
-            print(json.dumps(by_embedding(option("--set") or "dev", option("--embed")), indent=2))
-        except urllib.error.HTTPError as e:
-            sys.exit(f"Ollama refused the request ({e}): {e.read().decode(errors='replace')[:300]}")
-        except (urllib.error.URLError, TimeoutError) as e:
-            sys.exit(f"Ollama did not answer ({getattr(e, 'reason', e)}). Is it running?")
-        sys.exit()
-    if option("--set"):
-        print(json.dumps(by_set(option("--set"), name), indent=2))
-        sys.exit()
-    if name:
-        print(json.dumps({"search": by_meaning(name), "answers": run_model(name)}, indent=2))
-    for k, v in run().items():
-        if k != "misses":
-            print(f"{k}: {v}")
-        else:
-            for m in v:
-                print("miss:", *m)
+    ap.add_argument("--set", choices=sorted(p.stem[10:] for p in HERE.glob("questions_*.json") if p.stem != "questions_unseen"))
+    way = ap.add_mutually_exclusive_group()
+    way.add_argument("--embed", metavar="MODEL")
+    way.add_argument("--model")
+    a = ap.parse_args()
+    if a.embed:
+        print(json.dumps(by_embedding(a.set or "dev", a.embed), indent=2))
+    elif a.set:
+        print(json.dumps(by_set(a.set, a.model), indent=2))
+    else:
+        if a.model:
+            print(json.dumps({"search": by_meaning(a.model), "answers": run_model(a.model)}, indent=2))
+        for k, v in run().items():
+            if k != "misses":
+                print(f"{k}: {v}")
+            else:
+                for m in v:
+                    print("miss:", *m)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except ModelError as e:
+        sys.exit(str(e))

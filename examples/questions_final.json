@@ -1,0 +1,281 @@
+{
+ "note": "For the final measurement of search by meaning only, written after the program and its limits were finished and before the first run. Do not adjust the program or the cards after reading these results; write a new set instead. Invented, written by Claude, who had seen the cards and the earlier sets.",
+ "answerable": [
+  {
+   "q": "What would we be paying you each month?",
+   "card": "price"
+  },
+  {
+   "q": "Is there anything to pay up front before we begin?",
+   "card": "price"
+  },
+  {
+   "q": "Could we give it a go for a while before deciding?",
+   "card": "pilot"
+  },
+  {
+   "q": "How many of our guides could join while we're testing it?",
+   "card": "pilot"
+  },
+  {
+   "q": "If it isn't working for us, how fast can we get out?",
+   "card": "contract"
+  },
+  {
+   "q": "Are you going to lock us in for a year?",
+   "card": "contract"
+  },
+  {
+   "q": "If we part ways, can we take our guest list with us?",
+   "card": "data"
+  },
+  {
+   "q": "Which country does our guests' information sit in?",
+   "card": "data"
+  },
+  {
+   "q": "Has an independent firm ever checked how safe this is?",
+   "card": "security"
+  },
+  {
+   "q": "What stops someone from snooping on our bookings?",
+   "card": "security"
+  },
+  {
+   "q": "Our bookings all live in Google, would they show up there?",
+   "card": "integrations"
+  },
+  {
+   "q": "We built our own web page years ago, can the booking form go on it?",
+   "card": "integrations"
+  },
+  {
+   "q": "If I write to you with a problem, when will I hear back?",
+   "card": "support"
+  },
+  {
+   "q": "It's Sunday morning and something is broken, is anyone there?",
+   "card": "support"
+  },
+  {
+   "q": "How big is your company?",
+   "card": "team"
+  },
+  {
+   "q": "Have any of you actually worked in tourism?",
+   "card": "team"
+  },
+  {
+   "q": "How many businesses like ours are already on this?",
+   "card": "customers"
+  },
+  {
+   "q": "Could I speak to somebody who already uses it?",
+   "card": "customers"
+  },
+  {
+   "q": "Last month one guide was sent to two tours at once, would you prevent that?",
+   "card": "double-booking"
+  },
+  {
+   "q": "What happens if two people try to book the same guide for ten o'clock?",
+   "card": "double-booking"
+  },
+  {
+   "q": "There's no reception up in the canyon, will the app still show the day's list?",
+   "card": "offline"
+  },
+  {
+   "q": "What if a guide loses their connection halfway through the day?",
+   "card": "offline"
+  },
+  {
+   "q": "Half our visitors come from Paris, can they read the booking page?",
+   "card": "languages"
+  },
+  {
+   "q": "Would a guest from Madrid manage without English?",
+   "card": "languages"
+  },
+  {
+   "q": "How soon could we be up and running?",
+   "card": "onboarding"
+  },
+  {
+   "q": "We have years of bookings in Excel, do we have to type them in again?",
+   "card": "onboarding"
+  },
+  {
+   "q": "What are you building next?",
+   "card": "roadmap"
+  },
+  {
+   "q": "When a tour is full, will people be able to queue for a spot at some point?",
+   "card": "roadmap"
+  },
+  {
+   "q": "Can guests put down part of the money and pay the rest later?",
+   "card": "payments"
+  },
+  {
+   "q": "Do people pay by credit card when they book?",
+   "card": "payments"
+  },
+  {
+   "q": "We still have everyone fill in a paper release at the trailhead, can that go digital?",
+   "card": "waivers"
+  },
+  {
+   "q": "Where do the signed release papers end up?",
+   "card": "waivers"
+  },
+  {
+   "q": "Lightning is forecast and I have to scrap the morning trip, how do I tell everyone?",
+   "card": "weather"
+  },
+  {
+   "q": "If we cancel because of high winds, what do the guests get?",
+   "card": "weather"
+  },
+  {
+   "q": "Can I see how much money we took in last week?",
+   "card": "reports"
+  },
+  {
+   "q": "How would I know which tours run half full?",
+   "card": "reports"
+  },
+  {
+   "q": "I don't want guides looking at our income, can I hide it?",
+   "card": "roles"
+  },
+  {
+   "q": "Would every employee sign in separately?",
+   "card": "roles"
+  },
+  {
+   "q": "Can we make the booking page look like our own?",
+   "card": "branding"
+  },
+  {
+   "q": "Will your company name be visible to our guests?",
+   "card": "branding"
+  },
+  {
+   "q": "We also run a shop in the next town, can both be under one roof?",
+   "card": "locations"
+  },
+  {
+   "q": "Do we need a separate account for each town we work in?",
+   "card": "locations"
+  },
+  {
+   "q": "How often does the system go down?",
+   "card": "uptime"
+  },
+  {
+   "q": "If your service crashes, how would we find out?",
+   "card": "uptime"
+  },
+  {
+   "q": "We only own eight canoes, will it stop us from selling a ninth seat?",
+   "card": "equipment"
+  },
+  {
+   "q": "Can it keep track of our helmets and paddles?",
+   "card": "equipment"
+  },
+  {
+   "q": "People often want to give a tour as a birthday present, is that possible?",
+   "card": "vouchers"
+  },
+  {
+   "q": "Can we run a spring special with a code that runs out in May?",
+   "card": "vouchers"
+  },
+  {
+   "q": "Do we save anything by paying for twelve months at once?",
+   "card": "discount"
+  },
+  {
+   "q": "We're a charity, do you have a special rate?",
+   "card": "discount"
+  },
+  {
+   "q": "Can I see how long each guide was out this week?",
+   "card": "guide-pay"
+  },
+  {
+   "q": "Will it pay our guides' salaries for us?",
+   "card": "guide-pay"
+  },
+  {
+   "q": "People forget their tour and never turn up, what do you do about that?",
+   "card": "reminders"
+  },
+  {
+   "q": "Can I change what the message to guests says?",
+   "card": "reminders"
+  },
+  {
+   "q": "Does the guest get a proper bill with VAT on it?",
+   "card": "tax"
+  },
+  {
+   "q": "Will you send our VAT return to the government?",
+   "card": "tax"
+  },
+  {
+   "q": "I already looked at a big-name booking tool, why should I pick yours?",
+   "card": "difference"
+  },
+  {
+   "q": "What can you do that a normal scheduling app can't?",
+   "card": "difference"
+  },
+  {
+   "q": "Are you going to run out of money next year?",
+   "card": "funding"
+  },
+  {
+   "q": "Is there a big fund behind you that could sell the company?",
+   "card": "funding"
+  }
+ ],
+ "unanswerable": [
+  "Can I bring my dog on a tour?",
+  "What's the exchange rate for the euro today?",
+  "Could you lend us a van for the summer?",
+  "Do you also build websites from scratch?",
+  "Which airline should our guests fly with?",
+  "Can you find us two new guides to hire?",
+  "What salary do your own engineers get?",
+  "Do you have a mobile app for ski lifts?",
+  "Would you buy our business one day?",
+  "Can the system translate a phone call live?",
+  "Who is going to win the election?",
+  "Do you rent out office space?",
+  "Can you write our safety manual?",
+  "What did you think of the film last night?",
+  "Will you pay for our advertising?",
+  "Can it tell us which mushrooms are safe to eat?",
+  "Do you repair broken bikes?",
+  "Are you hiring at the moment?",
+  "Can you get us a permit for the national park?",
+  "What did your lawyer say about the dispute?"
+ ],
+ "statements": [
+  "We had a lovely group from Norway last week.",
+  "The new trail is finally open.",
+  "My colleague joins in five minutes.",
+  "That sounds sensible to me.",
+  "I'll share my screen now.",
+  "We started the company in 2009.",
+  "Our guides love the early shift.",
+  "It has been raining here since Monday.",
+  "Let's move on to the next point.",
+  "I wrote that down, thanks.",
+  "Our busiest month is August.",
+  "The kids enjoyed the kayaks most."
+ ]
+}
