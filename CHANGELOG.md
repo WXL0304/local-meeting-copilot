@@ -2,7 +2,13 @@
 
 ## Unreleased
 
-- `evaluate.py --embed` compares ranking by words, by a local embedding model, and by both. It only measures; the answers are unchanged
+- `--embed bge-m3` finds the card by meaning with a local embedding model: 40 of 60 new questions instead of 20, with fewer wrong cards and more refusals. Without Ollama it searches by words and says so
+- Without a question, `copilot.py` reads one on each line, so the cards are read only once
+- The answer is the approved card, word for word. A language model changes the wording only with `--reword`, and then only with the words and numbers of the cards
+- Search by words declines when the match is weak: 15 of 20 new questions with no answer card instead of 6, and it also finds fewer right cards
+- Every failure of Ollama has its own message, and vectors that cannot be used are refused
+- `evaluate.py --embed` compares words and meaning: ranking, answers, refusals and time. `--set final` is a new question set
+- `suggest()` no longer takes `min_score`; each kind of search has its own limit
 - 30 invented cards instead of 15, and two new question sets: one for adjusting, one kept for the final measurement
 - The gate recognizes indirect questions and stays silent on more statements
 - `evaluate.py --set dev` and `--set heldout`

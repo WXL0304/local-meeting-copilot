@@ -39,23 +39,50 @@ The first command prints:
 }
 ```
 
-Better, with [Ollama](https://ollama.com) running on the same computer. The local model then finds the card by meaning:
+Better, with [Ollama](https://ollama.com) running on the same computer. A small embedding model (1.2 GB) then finds the card by meaning:
 
 ```
-python copilot.py "How much is the pilot?" --model qwen2.5:7b
+ollama pull bge-m3
+python copilot.py "What if we want to stop after two months?" --embed bge-m3
 ```
+
+For a whole meeting, leave the question out. The cards are read once, and each line you type is answered in a fraction of a second:
+
+```
+python copilot.py --embed bge-m3
+```
+
+If Ollama stops or the model is missing, the program says so and searches by words instead. A larger language model can also name the card: `--model qwen2.5:7b`.
 
 ## How it works
 
 1. **Gate.** Statements are ignored. Only questions continue, including indirect ones such as "I was wondering whether...".
-2. **Retrieve.** BM25 ranks 30 short answer cards. Words from a card's question list count three times. With a local model, the model names the card instead, and a strong word match is the backup.
-3. **Word the answer.** The best card is used as it is, or a local model rewrites the top three.
-4. **Guard.** A sentence is removed if it has a number that is not in the cards, or a banned phrase.
-5. **Fall back.** With no good card, it suggests a polite "let me check".
+2. **Retrieve.** BM25 ranks 30 short answer cards by words. With `--embed`, a local embedding model ranks them by meaning. With `--model`, a local language model names the card, and a strong word match is the backup.
+3. **Answer or decline.** If the best card is not close enough, it suggests a polite "let me check". The limits were chosen on `questions_dev.json`.
+4. **Show the card.** The answer is the text of the approved card, word for word, so nothing in it is invented. It can still be the wrong card.
+5. **Guard, for `--model` with `--reword` only.** The model may then change the wording. If any sentence has a number or a word that is not in the cards, or a banned phrase, the card itself is shown.
 
 ## Test results
 
-Measured on 22 December 2026 with the 30 cards and the question files in `examples/`.
+**Search by meaning, 30 December 2026.** `questions_final.json` was written after the program and its limits were finished, and run once: 60 questions, and 20 with no answer card. Claude wrote it, after seeing the cards and the earlier sets. Ollama 0.40.26 with bge-m3 (ID 790764642607), on a two-core cloud computer without a graphics card. Repeat with `python evaluate.py --set final --embed bge-m3`.
+
+| What the program shows | Before | Now, words only | Now, `--embed bge-m3` |
+|---|---|---|---|
+| Right card | 20 of 60 | 15 of 60 | 40 of 60 |
+| Wrong card | 34 of 60 | 12 of 60 | 14 of 60 |
+| "Let me check", although a card has the answer | 6 of 60 | 33 of 60 | 6 of 60 |
+| Declined questions with no answer card | 6 of 20 | 15 of 20 | 14 of 20 |
+
+So about 1 in 4 answerable questions still gets a wrong card, and 6 of 20 others get a card that does not answer them. Read the suggestion before you say it.
+
+| Time with bge-m3 on that computer | Seconds |
+|---|---|
+| One question, once the cards are read: median, 95 of 100 within, slowest | 0.14, 0.19, 0.22 |
+| Reading the 30 cards at the start | 8 to 11 |
+
+Ranking alone, right card first: meaning 57 of 90 on `questions_heldout.json`, words 19, both merged by reciprocal rank 40. Merging was worse than meaning alone on every set, so it is not used.
+
+**Earlier results, 22 December 2026**, with the 30 cards and the question files in `examples/`. Words only now declines more often, so its numbers there are different today.
 
 **The fairest numbers are these.** 90 conversational questions, 20 questions with no answer card and 20 statements, kept apart for the final measurement. Claude wrote them, not the local model under test. Repeat with `python evaluate.py --set heldout --model qwen2.5:7b`.
 
@@ -140,8 +167,9 @@ Where points were lost, and how to win them back:
 
 - Speech capture and transcription are not included. The private version uses the open-source app Meetingly for that.
 - Without a question mark, about 4 in 10 questions are missed. Speech recognition often leaves the mark out.
-- BM25 matches words, not meaning. More phrasings per card help; embeddings are the next thing to test, with `python evaluate.py --embed bge-m3`. It measures ranking only, not refusals, and adds no query prefix.
-- The guard checks numbers and phrases. It cannot tell whether a sentence without numbers is true.
+- BM25 matches words, not meaning. It declines about half of the questions that have a card; use `--embed` where you can.
+- The limit for "close enough" fits bge-m3 and these cards. Another model or other cards need their own, chosen on questions that are not used for the final measurement.
+- With `--reword`, the guard cannot see a changed meaning made from the words of the cards, such as a missing "not".
 - The sets are synthetic, so these results do not predict accuracy in a real meeting.
 
 ## License
