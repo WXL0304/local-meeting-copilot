@@ -51,7 +51,7 @@ class FakeOllama:
                     return
                 if now == "slow":
                     time.sleep(1)
-                reply = about or {} if self.path == "/api/show" else {"response": "hello", "embeddings": [[1, 0]] * len(body.get("input", []))}
+                reply = ({"details": {"family": "f"}} if about is None else about) if self.path == "/api/show" else {"response": "hello", "embeddings": [[1, 0]] * len(body.get("input", []))}
                 text = {"missing": '{"error": "no such model"}', "not json": "<html>", "a list": "[]", "deep": "[" * 200_000}.get(now) or json.dumps(reply)
                 try:
                     self.send_response({"missing": 404, "cut error": 500, "redirect": 307}.get(now, 200))
@@ -108,9 +108,9 @@ class Copilot(unittest.TestCase):
     def test_model_only_chooses_an_approved_card(self):
         cards, real = DATA["cards"], c.ollama
         try:
-            for said, card in (("[price]", "price"), ("price", "price"), (" [Price].\n", "price"), ("[double-booking]", "double-booking"),
+            for said, card in (("[price]", "price"), ("price", None), (" [Price]\n", "price"), ("[price", None), ("price]", None), ("[double-booking]", "double-booking"),
                                ("[none]", None), ("[none] not [price]", None), ("[price] [contract]", None), ("This is not price", None),
-                               ("[prices]", None), ("[price", "price"), ("There is weekend support.", None), ("", None)):
+                               ("[prices]", None), ("There is weekend support.", None), ("", None)):
                 c.ollama = lambda *a, said=said, **k: said
                 with self.subTest(said):
                     self.assertEqual((c.choose_card("m", "Is there a setup fee?", cards) or {}).get("id"), card)
@@ -123,8 +123,8 @@ class Copilot(unittest.TestCase):
         with FakeOllama() as fake:
             self.assertEqual(c.ollama("m", "hi", num_predict=12), "hello")
             self.assertEqual(c.embed("m", ["hi"]), [[1, 0]])
-        self.assertEqual(fake.seen[0], ("/api/generate", {"model": "m", "stream": False, "keep_alive": "1h", "options": {"temperature": 0, "num_predict": 12}, "prompt": "hi"}))
-        self.assertEqual(fake.seen[1], ("/api/embed", {"model": "m", "input": ["hi"], "keep_alive": "1h"}))
+        self.assertEqual(fake.seen[1], ("/api/generate", {"model": "m", "stream": False, "keep_alive": "1h", "options": {"temperature": 0, "num_predict": 12}, "prompt": "hi"}))
+        self.assertEqual(fake.seen[2], ("/api/embed", {"model": "m", "input": ["hi"], "keep_alive": "1h"}))
 
     def test_every_failure_of_ollama_is_explained(self):
         for problem, expected in (("missing", "no such model"), ("hangs up", "connection to Ollama broke"), ("cut short", "connection to Ollama broke"), ("cut error", "connection to Ollama broke"),
@@ -139,21 +139,22 @@ class Copilot(unittest.TestCase):
             c.OLLAMA = real
 
     def test_unusable_vectors_are_refused(self):
-        real = c.post
+        real, check = c.post, c.check_local
+        c.check_local = lambda m: None
         try:
             for name, vectors in {"none": None, "too few": [[1, 0]], "too many": [[1, 0]] * 3, "empty": [[], []], "one empty": [[1, 0], []],
                                   "zero": [[1, 0], [0, 0]], "nan": [[1, 0], [math.nan, 1]], "infinite": [[1, 0], [math.inf, 1]],
                                   "overflow": [[1, 0], [1.7e308, 1.7e308]], "sizes differ": [[1, 0], [1, 0, 0]], "text": [[1, 0], ["1", 0]],
                                   "true": [[1, 0], [True, 0]], "huge": [[1, 0], [10 ** 400, 1]], "tiny": [[1, 0], [5e-324, 5e-324]], "null": [[1, 0], None], "numbers only": [1, 2]}.items():
                 c.post = lambda *a, vectors=vectors, **k: {"embeddings": vectors}
-                with self.subTest(name), self.assertRaises(c.ModelError):
+                with self.subTest(name), self.assertRaisesRegex(c.ModelError, "vector"):
                     c.embed("m", ["a", "b"])
             c.post = lambda *a, **k: {"embeddings": [[3, 4]]}
             self.assertEqual(c.embed("m", ["a"]), [[.6, .8]])
-            with self.assertRaises(c.ModelError):
+            with self.assertRaisesRegex(c.ModelError, "vector"):
                 c.embed("m", ["a"], size=3)  # the question must have as many numbers as the cards
         finally:
-            c.post = real
+            c.post, c.check_local = real, check
 
     def test_search_by_meaning_answers_with_the_card_or_not_at_all(self):
         cards, real = DATA["cards"], c.embed
@@ -185,7 +186,7 @@ class Copilot(unittest.TestCase):
         with FakeOllama() as fake, FakeOllama() as proxy, mock.patch.dict(os.environ, {"http_proxy": proxy.url, "HTTP_PROXY": proxy.url, "no_proxy": ""}):
             c.OLLAMA = fake.url
             c.embed("m", ["hi"])
-        self.assertEqual((len(fake.seen), proxy.seen), (1, []))
+        self.assertEqual((len(fake.seen), proxy.seen), (2, []))
 
     def test_a_redirect_is_not_followed(self):
         with FakeOllama() as other, FakeOllama("redirect") as fake:
@@ -195,13 +196,27 @@ class Copilot(unittest.TestCase):
         self.assertEqual(other.seen, [])
 
     def test_a_model_in_the_cloud_is_refused_before_it_gets_a_card(self):
-        for about, name in (({"remote_host": "https://ollama.com"}, "m"), ({"remote_model": "big"}, "m"), ({}, "big:120b-cloud"), ({}, "big:cloud")):
+        for about, name in (({"remote_host": "https://ollama.com"}, "m"), ({"remote_model": "big"}, "m"), ({}, "big:120b-cloud"), ({}, "big:cloud"), ({"details": {"family": "f"}}, "big:cloud")):
             with self.subTest(name), FakeOllama(about=about) as fake:
                 with self.assertRaisesRegex(c.ModelError, "runs in the cloud"):
                     c.ByMeaning(DATA["cards"], name)
                 r = run(COPILOT.format(fake.url), "How much is the pilot?", "--model", name)
                 self.assertEqual(json.loads(r.stdout)["cards"][0], "price")
                 self.assertEqual({path for path, _ in fake.seen}, {"/api/show"})
+
+    def test_every_way_to_a_model_checks_where_it_runs(self):
+        for about, why in (({"remote_host": "https://ollama.com"}, "in the cloud"), ({}, "did not say where"), ({"details": []}, "did not say where")):
+            for call in (lambda: c.embed("m", ["hi"]), lambda: c.ollama("m", "hi"), lambda: c.ByMeaning(DATA["cards"], "m"), lambda: c.suggest("How much is it?", DATA, "m")):
+                with self.subTest(about), FakeOllama(about=about) as fake:
+                    with self.assertRaisesRegex(c.ModelError, why):
+                        call()
+                    self.assertEqual({path for path, _ in fake.seen}, {"/api/show"})
+
+    def test_the_limit_for_clearly_closer_is_exact(self):
+        answers = lambda *s: c.ByMeaning.answers(None, "", [(x, {}) for x in s])  # noqa: E731
+        self.assertTrue(answers(.58, .55))
+        self.assertFalse(answers(.58, .551))
+        self.assertFalse(answers(.499, .1))
 
     def test_a_bad_file_of_cards_is_explained(self):
         for name in ("missing.json", "README.md", "examples/questions_dev.json"):

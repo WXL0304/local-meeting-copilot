@@ -23,6 +23,7 @@ from collections import Counter
 from pathlib import Path
 
 OLLAMA = "http://127.0.0.1:11434/api"
+LOCAL = set()  # models that check_local() has found on this computer
 CARDS = Path(__file__).parent / "examples" / "cards.json"
 STOP = set("a an and are as at be by can could do does for from have how i if in is it me my of on or our please "
            "so tell that the their them there they this to us was we what when which who will with would you your".split())
@@ -139,12 +140,18 @@ def post(path, body, timeout=120):
 
 def check_local(model):
     """Ollama can also pass a request on to a model in the cloud. Such a model is refused before it gets a card or a question."""
+    if (OLLAMA, model) in LOCAL:
+        return
     about = post("show", {"model": model}, timeout=10)
     if about.get("remote_host") or about.get("remote_model") or re.search(r"[:-]cloud$", model):
         raise ModelError(f"{model} runs in the cloud, not on this computer, so it is not used.")
+    if not isinstance(about.get("details"), dict) or not about["details"]:
+        raise ModelError(f"Ollama did not say where {model} runs, so it is not used.")
+    LOCAL.add((OLLAMA, model))
 
 
 def ollama(model, prompt, timeout=30, **options):
+    check_local(model)
     body = {"model": model, "stream": False, "keep_alive": "1h", "options": {"temperature": 0, **options}, "prompt": prompt}
     text = post("generate", body, timeout).get("response")
     if not isinstance(text, str):
@@ -154,6 +161,7 @@ def ollama(model, prompt, timeout=30, **options):
 
 def embed(model, texts, size=None, timeout=120):
     """One vector of length 1 for each text, from a local Ollama embedding model. Unusable vectors are an error, not a result."""
+    check_local(model)
     vectors = post("embed", {"model": model, "input": texts, "keep_alive": "1h"}, timeout).get("embeddings")
     if not isinstance(vectors, list) or len(vectors) != len(texts):
         raise ModelError(f"{model} did not return one vector for each text.")
@@ -175,7 +183,6 @@ class ByMeaning:
     """Ranks the cards by cosine similarity to the question. Same use as Retriever; the cards are read once."""
 
     def __init__(self, cards, model):
-        check_local(model)
         self.cards, self.model = cards, model
         self.facts = embed(model, [f"{', '.join(c['ask'])}. {c['answer']}" for c in cards])
 
@@ -188,7 +195,7 @@ class ByMeaning:
     def answers(self, question, hits):
         """Close enough, and clearly closer than the next card. Limits chosen on questions_dev.json and questions_dev2.json
         with bge-m3; another model needs its own."""
-        return hits[0][0] >= .5 and (len(hits) < 2 or hits[0][0] - hits[1][0] >= .03)
+        return hits[0][0] >= .5 and (len(hits) < 2 or round(hits[0][0] - hits[1][0], 3) >= .03)
 
 
 def choose_card(model, question, cards, timeout=30):
@@ -196,13 +203,12 @@ def choose_card(model, question, cards, timeout=30):
     facts = "\n".join(f"[{c['id']}] ({', '.join(c['ask'])}) {c['answer']}" for c in cards)
     said = ollama(model, f"Facts:\n{facts}\n\nQuestion on a call: \"{question}\"\n\nWhich fact answers the question? "
                          "Reply with the label in brackets only. Reply [none] if no fact is about that topic.", timeout=timeout, num_predict=12)
-    label = re.fullmatch(r"\[?([a-z0-9-]+)\]?\.?", said.strip().lower())
+    label = re.fullmatch(r"\[([a-z0-9-]+)\]", said.strip().lower())
     return next((c for c in cards if label and c["id"] == label[1]), None)
 
 
 def prepare(model, cards):
-    """Before the first question: the model must be on this computer, and loading it can take minutes."""
-    check_local(model)
+    """Before the first question, because loading the model can take minutes."""
     choose_card(model, "Are you there?", cards, timeout=300)
 
 
@@ -249,6 +255,8 @@ def main():
             else:
                 prepare(a.model, data["cards"])
             state["ready"] = True
+            if state["thread"]:
+                note("The model is back.")
         except ModelError as e:
             failed(e)
 
@@ -259,13 +267,13 @@ def main():
     def answer(question):
         if state["ready"]:
             try:
-                return suggest(question, data, a.model, state["meaning"])
+                return {**suggest(question, data, a.model, state["meaning"]), "search": "meaning" if a.embed else "model"}
             except ModelError as e:
                 failed(e)
         elif (a.embed or a.model) and time.monotonic() >= state["again_at"] and not (state["thread"] and state["thread"].is_alive()):
             state["thread"] = threading.Thread(target=get_ready, daemon=True)
             state["thread"].start()
-        return suggest(question, data, search=words)
+        return {**suggest(question, data, search=words), "search": "words"}
 
     if a.embed or a.model:
         note("Getting the model ready...")

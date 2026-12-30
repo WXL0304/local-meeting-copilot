@@ -34,7 +34,8 @@ The first command prints:
     "price",
     "pilot",
     "locations"
-  ]
+  ],
+  "search": "words"
 }
 ```
 
@@ -51,7 +52,7 @@ For a whole meeting, leave the question out. The cards are read once, and each l
 python copilot.py --embed bge-m3
 ```
 
-If Ollama stops, does not have the model or takes too long (10 seconds for `--embed`, 30 for `--model`), the program says so and searches by words. It gets the model ready again in the background, so the meeting does not wait. A larger language model finds more right cards, but needs a fast computer: `--model qwen2.5:7b`.
+If Ollama stops, does not have the model or takes too long (10 seconds for `--embed`, 30 for `--model`), the program says so and searches by words. The next question starts getting the model ready again in the background, so the meeting does not wait. "search" in each answer says which way was used. A larger language model finds more right cards, but needs a fast computer: `--model qwen2.5:7b`.
 
 ## How it works
 
@@ -84,7 +85,7 @@ Before the first question, the file of cards is checked: every field, repeated i
 
 The program is careful on purpose: a missing suggestion costs less than a wrong one. With casual wording the embedding model declines most questions: asking it to be clearly closer than the next card lowered the wrong cards on the older set from 17 to 5, and the right ones from 41 to 30.
 
-**The main risk:** a question about your business that no card answers. With `--embed`, 9 of 20 of these still got a card about a similar subject. Read the suggestion before you say it.
+**The main risk:** a question about your business that no card answers. With `--embed`, 9 of 20 of these still got a card, often about a similar subject. Read the suggestion before you say it.
 
 | Seconds on that computer | bge-m3 | qwen2.5:7b |
 |---|---|---|
@@ -183,7 +184,7 @@ Where points were lost, and how to win them back:
 - Without a question mark, 4 to 5 in 10 questions are missed. Speech recognition often leaves the mark out.
 - BM25 matches words, not meaning. It declines about half of the questions that have a card; use `--embed` where you can.
 - The limit for "close enough" fits bge-m3 and these cards. Another model or other cards need their own, chosen on questions that are not used for the final measurement.
-- Ollama keeps the model in memory for an hour after the last question. `ollama stop bge-m3` frees it.
+- Ollama keeps the model in memory for an hour after the last question. `ollama stop bge-m3` or `ollama stop qwen2.5:7b` frees it.
 - The sets are synthetic, so these results do not predict accuracy in a real meeting.
 
 ## License
