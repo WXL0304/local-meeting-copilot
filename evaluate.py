@@ -4,14 +4,18 @@
   python evaluate.py --model qwen2.5:7b    also measure a local Ollama model: right card, refusals, time and removed sentences
   python evaluate.py --set dev             one of the larger sets, with or without --model: dev is for adjusting the program,
   python evaluate.py --set heldout         heldout is for the final measurement only
+  python evaluate.py --set dev --embed bge-m3    compare three ways to rank the cards: by words, by embeddings, and both together
 """
+import argparse
 import json
+import math
 import statistics
 import sys
 import time
+import urllib.error
 from pathlib import Path
 
-from copilot import Retriever, choose_card, is_question, suggest
+from copilot import Retriever, choose_card, embed, is_question, suggest
 
 HERE = Path(__file__).parent / "examples"
 
@@ -72,6 +76,38 @@ def by_set(name, model=None):
             "misses": wrong, "wrongly_answered": wrongly_answered}
 
 
+def fuse(rankings, k=60):
+    """Reciprocal rank fusion: a card scores 1 / (k + place) in each ranking, and the sums decide."""
+    score = {}
+    for ranking in rankings:
+        for place, card in enumerate(ranking, 1):
+            score[card] = score.get(card, 0) + 1 / (k + place)
+    return sorted(score, key=lambda card: (-score[card], card))
+
+
+def by_embedding(name, model):
+    """Right card first, and right card in the first three, for each way to rank.
+
+    Refusals are not measured. No query prefix is added, so a model that expects one scores lower than it could.
+    """
+    cards = json.loads((HERE / "cards.json").read_text(encoding="utf-8"))["cards"]
+    asked = json.loads((HERE / f"questions_{name}.json").read_text(encoding="utf-8"))["answerable"]
+    unit = lambda v: [x / (math.hypot(*v) or 1) for x in v]  # noqa: E731
+    facts = [unit(v) for v in embed(model, [f"{', '.join(c['ask'])}. {c['answer']}" for c in cards])]
+    r, places = Retriever(cards), {"words": [], "embeddings": [], "both": []}
+    start = time.perf_counter()
+    vectors = embed(model, [q["q"] for q in asked])
+    ms = (time.perf_counter() - start) * 1000 / len(asked)
+    for q, v in zip(asked, map(unit, vectors), strict=True):
+        near = {c["id"]: sum(a * b for a, b in zip(v, f, strict=True)) for c, f in zip(cards, facts, strict=True)}
+        words = [c["id"] for _, c in r.search(q["q"], len(cards))]
+        meaning = sorted(near, key=lambda card: (-near[card], card))
+        for way, ranking in (("words", words), ("embeddings", meaning), ("both", fuse([words, meaning]))):
+            places[way].append(ranking.index(q["card"]) + 1 if q["card"] in ranking else None)
+    return {"set": name, "embedding_model": model, "questions": len(asked), "embedding_ms_per_question_in_one_batch": round(ms, 1),
+            **{way: {"first": p.count(1), "in_first_three": sum(x is not None and x <= 3 for x in p)} for way, p in places.items()}}
+
+
 def run_model(model):
     data = json.loads((HERE / "cards.json").read_text(encoding="utf-8"))
     tests = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))["answerable"]
@@ -90,8 +126,22 @@ def run_model(model):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    option = lambda flag: sys.argv[sys.argv.index(flag) + 1] if flag in sys.argv else None  # noqa: E731
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    for flag in ("--model", "--set", "--embed"):
+        ap.add_argument(flag)
+    given = vars(ap.parse_args())
+    option = lambda flag: given[flag[2:]]  # noqa: E731
     name = option("--model")
+    if option("--embed"):
+        if name:
+            sys.exit("Use --embed or --model, not both.")
+        try:
+            print(json.dumps(by_embedding(option("--set") or "dev", option("--embed")), indent=2))
+        except urllib.error.HTTPError as e:
+            sys.exit(f"Ollama refused the request ({e}): {e.read().decode(errors='replace')[:300]}")
+        except (urllib.error.URLError, TimeoutError) as e:
+            sys.exit(f"Ollama did not answer ({getattr(e, 'reason', e)}). Is it running?")
+        sys.exit()
     if option("--set"):
         print(json.dumps(by_set(option("--set"), name), indent=2))
         sys.exit()

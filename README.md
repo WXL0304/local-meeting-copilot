@@ -140,7 +140,7 @@ Where points were lost, and how to win them back:
 
 - Speech capture and transcription are not included. The private version uses the open-source app Meetingly for that.
 - Without a question mark, about 4 in 10 questions are missed. Speech recognition often leaves the mark out.
-- BM25 matches words, not meaning. More phrasings per card help; embeddings are the next thing to test.
+- BM25 matches words, not meaning. More phrasings per card help; embeddings are the next thing to test, with `python evaluate.py --embed bge-m3`. It measures ranking only, not refusals, and adds no query prefix.
 - The guard checks numbers and phrases. It cannot tell whether a sentence without numbers is true.
 - The sets are synthetic, so these results do not predict accuracy in a real meeting.
 

@@ -1,5 +1,9 @@
+import subprocess
 import sys
+import threading
 import unittest
+import urllib.error
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -57,6 +61,63 @@ class Copilot(unittest.TestCase):
             self.assertEqual(c.suggest("Who won the match last night?", DATA, "m")["action"], "fallback")
         finally:
             c.ollama = real
+
+    def test_requests_to_ollama(self):
+        seen, real = [], c.OLLAMA
+
+        class Fake(BaseHTTPRequestHandler):
+            def do_POST(self):
+                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                seen.append((self.path, body))
+                self.send_response(404 if body["model"] == "missing" else 200)
+                self.end_headers()
+                self.wfile.write(json.dumps({"response": "hello", "embeddings": [[1, 0]]}).encode())
+
+            def log_message(self, *a):
+                pass
+
+        server = HTTPServer(("127.0.0.1", 0), Fake)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            c.OLLAMA = f"http://127.0.0.1:{server.server_port}/api"
+            self.assertEqual(c.ollama("m", "hi", num_predict=12), "hello")
+            self.assertEqual(c.embed("m", ["hi"]), [[1, 0]])
+            with self.assertRaises(urllib.error.HTTPError) as refused:
+                c.embed("missing", ["hi"])
+            refused.exception.close()
+        finally:
+            c.OLLAMA = real
+            server.shutdown()
+            server.server_close()
+        self.assertEqual(seen[0], ("/api/generate", {"model": "m", "stream": False, "options": {"temperature": 0, "num_predict": 12}, "prompt": "hi"}))
+        self.assertEqual(seen[1], ("/api/embed", {"model": "m", "input": ["hi"]}))
+
+    def test_wrong_options_are_not_blamed_on_ollama(self):
+        run = lambda *a: subprocess.run([sys.executable, str(ROOT / "evaluate.py"), *a], capture_output=True, text=True).stderr  # noqa: E731
+        self.assertIn("not both", run("--embed", "m", "--model", "m"))
+        for incomplete in (("--embed",), ("--embed", "--set", "dev")):
+            self.assertIn("expected one argument", run(*incomplete))
+        typo = run("--embed", "m", "--set", "typo")
+        self.assertIn("questions_typo.json", typo)
+        self.assertNotIn("Ollama", typo)
+
+    def test_fusion_rewards_agreement(self):
+        self.assertEqual(evaluate.fuse([["a", "b", "c"], ["b", "d", "a"]])[0], "b")
+        self.assertEqual(evaluate.fuse([[], ["x", "y"]]), ["x", "y"])
+
+    def test_embedding_comparison(self):
+        cards, real = DATA["cards"], evaluate.embed
+        asked = json.loads((ROOT / "examples" / "questions_dev.json").read_text(encoding="utf-8"))["answerable"]
+        ids = [card["id"] for card in cards]
+        right = [ids.index(q["card"]) for q in asked]
+        try:  # a perfect embedding model: each question points the same way as its card
+            evaluate.embed = lambda m, texts: [[float(i == j) * 2 for j in range(len(ids))]
+                                               for i in (range(len(ids)) if len(texts) == len(ids) else right)]
+            r = evaluate.by_embedding("dev", "m")
+        finally:
+            evaluate.embed = real
+        self.assertEqual(r["embeddings"], {"first": 60, "in_first_three": 60})
+        self.assertLess(r["words"]["first"], r["both"]["first"])
 
     def test_measured_result_has_not_dropped(self):
         r = evaluate.run()

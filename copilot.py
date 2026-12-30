@@ -14,6 +14,7 @@ import urllib.request
 from collections import Counter
 from pathlib import Path
 
+OLLAMA = "http://127.0.0.1:11434/api"
 CARDS = Path(__file__).parent / "examples" / "cards.json"
 STOP = set("a an and are as at be by can could do does for from have how i if in is it me my of on or our please "
            "so tell that the their them there they this to us was we what when which who will with would you your".split())
@@ -72,11 +73,20 @@ def guard(draft, cards, banned=()):
     return " ".join(kept), removed
 
 
+def post(path, body):
+    req = urllib.request.Request(f"{OLLAMA}/{path}", json.dumps(body).encode(), {"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return json.loads(r.read())
+
+
 def ollama(model, prompt, **options):
     body = {"model": model, "stream": False, "options": {"temperature": 0, **options}, "prompt": prompt}
-    req = urllib.request.Request("http://127.0.0.1:11434/api/generate", json.dumps(body).encode(), {"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return json.loads(r.read())["response"]
+    return post("generate", body)["response"]
+
+
+def embed(model, texts):
+    """One vector for each text, from a local Ollama embedding model."""
+    return post("embed", {"model": model, "input": texts})["embeddings"]
 
 
 def choose_card(model, question, cards, hits, sure=5.0):

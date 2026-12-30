@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `evaluate.py --embed` compares ranking by words, by a local embedding model, and by both. It only measures; the answers are unchanged
 - 30 invented cards instead of 15, and two new question sets: one for adjusting, one kept for the final measurement
 - The gate recognizes indirect questions and stays silent on more statements
 - `evaluate.py --set dev` and `--set heldout`
