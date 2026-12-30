@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased
+## 2.0.0 (unreleased)
+
+- Answers are composed from approved facts and phrase blocks, in English and Chinese. No language model writes any part of them
+- `facts.json`: 60 facts from the 30 cards, each with a key that is never split, sentence patterns and example questions
+- `finder.py`: finds the fact without a language model, 83 of 90 questions of a new sealed set instead of 33
+- Follow-ups, two questions at once, repeats, and a question back when it is not clear what was meant
+- Every sentence is checked against the fact bank. The old check let through 11 of 12 wrong sentences written to test it
+- `python copilot.py` without a question starts a conversation. `--v1` gives the old behavior, and `--model` now only helps to find the topic
+
+### Before that
 
 - 30 invented cards instead of 15, and two new question sets: one for adjusting, one kept for the final measurement
 - The gate recognizes indirect questions and stays silent on more statements

@@ -4,9 +4,9 @@
 
 **[Case study](https://wxl0304.github.io/ai-skills-hub/projects/local-meeting-copilot/)** · **[39-second demo](https://wxl0304.github.io/ai-skills-hub/projects/#tour)**
 
-Takes a typed question, suggests an approved answer, and stays quiet when it has no support for one. It needs no cloud service. Live audio and transcription are not part of this public version.
+Takes a typed question, in English or Chinese, and suggests an approved answer. It stays quiet when nobody asked anything, and says it will check when it has no support for an answer. No language model writes any part of the answer, and nothing leaves the computer. Live audio and transcription are not part of this public version.
 
-This is a small, independent rewrite of a private tool, built with Claude. All cards and questions here are invented.
+This is a small, independent rewrite of a private tool, built with Claude. All facts and questions here are invented.
 
 ## Problem
 
@@ -20,7 +20,7 @@ Python 3.10 or later, no packages to install.
 git clone https://github.com/WXL0304/local-meeting-copilot.git
 cd local-meeting-copilot
 python copilot.py "How much is the pilot?"
-python evaluate.py
+python copilot.py
 python -m unittest discover tests
 ```
 
@@ -29,58 +29,64 @@ The first command prints:
 ```
 {
   "action": "answer",
-  "text": "The pilot costs 450 dollars a month, with no setup fee.",
-  "cards": [
-    "price",
-    "pilot",
-    "locations"
+  "text": "Sure. The pilot is 450 dollars a month. And there is no setup fee.",
+  "facts": [
+    "price.monthly",
+    "price.setup"
   ],
-  "removed": []
+  "cards": [
+    "price"
+  ]
 }
 ```
 
-Better, with [Ollama](https://ollama.com) running on the same computer. The local model then finds the card by meaning:
+The second one starts a conversation, with follow-ups, two questions at once and Chinese:
 
 ```
-python copilot.py "How much is the pilot?" --model qwen2.5:7b
+> Is there a long contract, and how fast can we start?
+Sure. You sign no long contract. Setting up takes about one week.
+> 周末有人吗
+我们在试用期间没有周末支持。另外，我们的客服会在一个工作日内通过邮件回复。
+> Really?
+As I said, we have no weekend support during the pilot.
 ```
 
 ## How it works
 
-1. **Gate.** Statements are ignored. Only questions continue, including indirect ones such as "I was wondering whether...".
-2. **Retrieve.** BM25 ranks 30 short answer cards. Words from a card's question list count three times. With a local model, the model names the card instead, and a strong word match is the backup.
-3. **Word the answer.** The best card is used as it is, or a local model rewrites the top three.
-4. **Guard.** A sentence is removed if it has a number that is not in the cards, or a banned phrase.
-5. **Fall back.** With no good card, it suggests a polite "let me check".
+1. **Gate.** Statements are ignored. Questions continue, also without a question mark, which speech recognition often leaves out.
+2. **Find.** A small table of word weights, learned in advance from about 2,900 example questions, picks one of 60 facts or "not about us". It takes about a millisecond. A follow-up is read together with the question before it, and two questions in one sentence are answered separately.
+3. **Ask back.** When a question could mean two things, or nothing clear, it asks which one instead of guessing.
+4. **Compose.** Each fact has a key, such as "450 dollars a month", that is never split or changed. Phrase blocks around it change, and wording used recently is avoided. A fact with a condition always brings the condition along.
+5. **Check.** There are 1,454 sentences that can be built, and tests go through all of them. A sentence that is not one of them is not shown.
+
+With `--model qwen2.5:7b`, a local [Ollama](https://ollama.com) model names the topic when step 2 is not sure. It never words an answer. This combination has not been measured yet.
+
+To use your own facts, edit `examples/facts.json`, then run `python finder.py` to learn the table again (about 10 seconds).
 
 ## Test results
 
-Measured on 22 December 2026 with the 30 cards and the question files in `examples/`.
+Measured on 30 December 2026. **The fairest numbers are these**: a sealed set, a third of it in Chinese, written before version 2 and kept closed while version 2 was made. The table shows the first run.
 
-**The fairest numbers are these.** 90 conversational questions, 20 questions with no answer card and 20 statements, kept apart for the final measurement. Claude wrote them, not the local model under test. Repeat with `python evaluate.py --set heldout --model qwen2.5:7b`.
+| Check | Version 1, words only | Version 2, no language model | Goal |
+|---|---|---|---|
+| Right answer | 33 of 90 | 83 of 90 | 85% |
+| Wrong answer given | not measured | 3 of 90 | |
+| Declined questions with no answer | 8 of 20 | 17 of 20 | 90%, not met |
+| Recognized a question | not measured in full | 107 of 110 | 85% |
+| Stayed silent on statements | 15 of 15 | 15 of 15 | |
+| Two questions, both answered | not possible | 9 of 12 | |
+| Follow-up questions | not possible | 10 of 12 | |
+| Asked back when unclear | not possible | 2 of 6 | |
 
-| Check | Words only | With a local 7B model |
-|---|---|---|
-| Right card | 19 of 90 | 63 of 90 |
-| Declined questions with no answer card | 5 of 20 | 16 of 20 |
+After that run, asking back and a few wordings were improved, using other questions. The same set then gave 83, 16, 11 and 3 for right answers, declined, follow-ups and asking back. It is no longer unseen, so the next version needs a new one.
 
-| Question gate, no model used | Before | Now |
-|---|---|---|
-| Recognized a question | 107 of 110 | 110 of 110 |
-| The same questions with the question mark removed | 73 of 110 | 67 of 110 |
-| Stayed silent on statements | 8 of 20 | 19 of 20 |
+Version 1 is measured only on finding the card, and it reads English only.
 
-The first run gave 64 of 90. One over-broad keyword was then removed from a card because an existing test failed, and the result became 63. The same author wrote the cards, the questions and the new gate, so real calls may be harder.
+An older, harder set of 90 English questions gives a lower result: 75 right answers, against 19 for version 1 and 63 for version 1 with a local 7B model. 16 of its 20 questions with no answer were declined, and 16 of 20 statements were ignored. Its totals were checked several times while version 2 was made, but its questions were not read while writing it.
 
-**Earlier, easier sets**, repeated with 30 cards. Their wording stays close to the cards, so they overstate the result:
+Claude wrote the facts, the example questions and all the sets, so real calls may be harder. Repeat with `python evaluate.py --v2 --set sealed_v2` or `--set heldout`; without `--v2` the same script measures version 1.
 
-| Check | Words only | With a local 7B model |
-|---|---|---|
-| Right card, 45 written questions | 38 | 45 |
-| Right card, 60 questions generated by the same local model | 45 | 57 |
-| Declined questions with no answer card | 3 of 5 | 5 of 5 |
-
-`questions_dev.json` holds 60 more questions for adjusting the program (53 of 60 with the model). Please do not adjust anything on the held-out set.
+The evaluation below is of version 1. Version 2 has not been scored yet.
 
 <!-- self-check:start -->
 ## Project evaluation
@@ -139,9 +145,10 @@ Where points were lost, and how to win them back:
 ## Limits
 
 - Speech capture and transcription are not included. The private version uses the open-source app Meetingly for that.
-- Without a question mark, about 4 in 10 questions are missed. Speech recognition often leaves the mark out.
-- BM25 matches words, not meaning. More phrasings per card help; embeddings are the next thing to test.
-- The guard checks numbers and phrases. It cannot tell whether a sentence without numbers is true.
+- The finder knows words and phrases, not meaning. An unusual way of asking can still lead to the wrong fact, said with confidence.
+- About 1 in 6 questions with no answer still gets one that does not fit.
+- The check proves that a sentence comes from the approved facts. It cannot tell whether the facts are true, or whether they answer the question.
+- The wording has not been judged by a person yet, in either language.
 - The sets are synthetic, so these results do not predict accuracy in a real meeting.
 
 ## License

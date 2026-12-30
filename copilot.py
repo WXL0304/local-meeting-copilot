@@ -1,7 +1,9 @@
 """Suggest an approved answer during a meeting, and refuse to say what the cards do not support.
 
-  python copilot.py "How much is the pilot?"            answer from the cards, no model needed
-  python copilot.py "How much is the pilot?" --model qwen2.5:7b    let a local Ollama model find the card and word it
+  python copilot.py "How much is the pilot?"     answer from approved facts, in English or Chinese; no language model
+  python copilot.py                              a whole conversation: follow-ups, two questions at once, questions back
+  python copilot.py "How much is the pilot?" --model qwen2.5:7b    a local Ollama model helps to find the fact, never to word it
+  python copilot.py "How much is the pilot?" --v1                  version 1, kept for comparison
 
 Standard library only. The only network address used is the local Ollama server.
 """
@@ -111,18 +113,37 @@ def suggest(question, data, model=None, min_score=2.0):
     return {"action": "answer" if text else "fallback", "text": text or data["fallback"], "cards": [c["id"] for c in cards], "removed": removed}
 
 
+def show(reply):
+    return json.dumps(reply, indent=2, ensure_ascii=False)
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("question")
-    ap.add_argument("--cards", default=CARDS)
-    ap.add_argument("--model")
+    ap.add_argument("question", nargs="?")
+    ap.add_argument("--model", help="a local Ollama model, asked to name the card only when the finder is not sure")
+    ap.add_argument("--v1", action="store_true", help="version 1: fixed card answers, or wording by the local model")
+    ap.add_argument("--cards", help="your own cards, version 1 only")
     a = ap.parse_args()
-    data = json.loads(Path(a.cards).read_text(encoding="utf-8"))
+    data = json.loads(Path(a.cards or CARDS).read_text(encoding="utf-8"))
+    if (a.v1 or a.cards) and not a.question:
+        ap.error("version 1 needs a question")
     try:
-        print(json.dumps(suggest(a.question, data, a.model), indent=2, ensure_ascii=False))
+        if a.v1 or a.cards:
+            print(show(suggest(a.question, data, a.model)))
+            return
+        from dialogue import Dialogue
+        talk = Dialogue(model=a.model, cards=data["cards"])
+        if a.question:
+            print(show(talk.reply(a.question)))
+            return
+        print("Type what the other side says. An empty line ends the conversation.")
+        while line := input("> ").strip():
+            print(talk.reply(line)["text"] or "(silent)")
+    except EOFError:
+        pass
     except OSError as e:
-        sys.exit(f"The local model did not answer ({e}). Is Ollama running? Run without --model to use the cards only.")
+        sys.exit(f"The local model did not answer ({e}). Is Ollama running? Run without --model to use the approved facts only.")
 
 
 if __name__ == "__main__":

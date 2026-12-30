@@ -1,0 +1,216 @@
+"""Version 2: find the approved facts, put them into words from phrase blocks, and remember the conversation.
+
+No language model writes any part of an answer. A local model can be used for one thing only: to name the card when
+the finder is not sure.
+"""
+import random
+import re
+
+import copilot
+from facts import Check, forms, load, sayable
+from finder import Finder
+
+SURE, UNSURE, CLOSE = .34, .2, .7
+ALONE, NEAR = .75, 2.5
+WHO = r"(?:is|are|do|does|did|can|could|will|would|should|has|have)"
+ASKED_EN = re.compile(rf"^(?:{WHO} (?!(?:not|what|why|how|that and|this and)\b)\w+ \w+|(?:under|at|in|on|for|by|from|to|with) (?:what|which|whom)\b"
+                      r"|what then|what else\b|who else\b|who (?:owns|do|pays|runs|decides)\b)"
+                      r"|\b(?:i|we)(?:'d| would)? (?:need|want|like) (?:a|an|the|some|to have a|to get a) (?:\w+ )?(?:figure|number|idea|quote|price)\b"
+                      r"|\b(?:any idea|do you know|can you say|not sure (?:if|how|what|whether)|remind me|explain|i wonder|we were wondering|i'm interested in)\b")
+OPENS_EN = re.compile(r"^(?:(?:what|who|how|why|where|which)\b(?! (?:an?|we|i|you|they|it|he|she|reminds|means|matters|works|knows|time flies|nice|lovely|funny|great|is (?:what|why|fine|great|good))\b)"
+                      r"|any(?:one|body|thing)? (?!day|time|questions|way|more)(?:\w+ ?){1,14}$|even (?:on|at|in|if|for|with)\b)")
+FILLER = re.compile(r"^(?:(?:so|and|but|well|okay|ok|then|or|also|right|sorry|just|hey|hi)[, ]+)+")
+NOT_EN = re.compile(r"\b(?:can you (?:hear|see) (?:me|my|it|us)|let me know (?:when|once|if)|love to see|is it \w+ already|who knows|tell you what)\b")
+ASKED_ZH = re.compile(r"[吗呢么]$|什么|啥|怎么|怎样|如何|咋|多少|多久|多大|多长|多高|多快|(?<![有好])几(?:个|家|天|周|位|条|种|次|点)|哪|谁|是否|为什么|为何|凭什么|请问|想知道|想了解|想问|"
+                      r"介绍一下|说说|讲讲|说一下|讲一下|报个|([\u4e00-\u9fff])不\1|有没有|能否|可否|还是.+[呢吗]?$|行不|好不")
+NOT_ZH = re.compile(r"(?:谁|哪.?|哪里|什么时候|怎么.?)都|多少有[点些]|我(?:也|都)?知道|怎么.{0,4}就怎么|(?:了|着)几|没什么|没有什么|不知道怎么|怎么说呢|不管怎么|无论|什么都")
+LEAD_EN = re.compile(r"^(?:and|but|also|even|what about|how about|or)\b", re.I)
+POINTS = re.compile(r"\b(?:it|that|this|those|these|they|them|one)\b", re.I)
+EMPTY = set("a about again all and any anything be but can could did do does else explain for go how i is it just may me mean more of on one ones or "
+            "bit catch didn exactly help included little now possible really somehow think two "
+            "other please repeat say so sorry t tell that the them then there these they thing things this those to was what which who why will work would you".split())
+EMPTY_ZH = re.compile(r"(?:[那这个呢怎么说什意思是啊吧吗一下再讲遍能可以请你您的了还有别另外呀么样些解释回事该如何真对行点多帮我弄做具体到底,，。？?！!\s]|为什么|哪个|哪一个|哪种|然后|包括|在内|包含)*")
+SURPRISE = re.compile(r"^(?:oh )?really\b|^is that (?:so|right|true)\b|真的|是吗|确定", re.I)
+AGAIN = re.compile(r"\b(?:again|repeat|say that|didn't catch|pardon)\b|再说|再讲|重复|没听清", re.I)
+
+
+def is_question(text):
+    """A question mark, or a clause that asks something. Speech recognition often leaves the mark out."""
+    text = text.strip().replace("\u2019", "'")
+    if re.search(r"[?？]", text):
+        return True
+    if re.search("[\u4e00-\u9fff]", text):
+        clauses = [c for c in re.split(r"[，。,.；;！!\s]+", text) if c]
+        return any(ASKED_ZH.search(c) and not NOT_ZH.search(c) for c in clauses)
+    low = FILLER.sub("", NOT_EN.sub("", text.lower()).strip(" .!,"))
+    if OPENS_EN.search(low):
+        return True
+    if copilot.is_question(low):
+        return True
+    clauses = [c.strip() for c in re.split(r"[,.;:]+|\s-+\s", low) if c.strip()]
+    return any(ASKED_EN.search(FILLER.sub("", c)) or copilot.is_question(c) for c in clauses)
+
+
+def split(text):
+    """The parts of a message that may be separate questions."""
+    parts = [p for p in re.split(r"(?<=[?？])\s*|[；;。]|(?<=[a-z])\.\s+", text) if p and p.strip()]
+    out = []
+    for p in parts:
+        halves = re.split(rf",?\s+(?:and|plus|also)(?:,? also)?\s+(?=(?:{WHO}|what|how|when|where|who|which|why)\b)|[，,]\s*(?:还有|另外|以及|而且|顺便问一下|同时)[，,]?", p, flags=re.I)
+        out += [h.strip(" ,，") for h in halves if h and h.strip(" ,，")]
+    return out
+
+
+class Dialogue:
+    def __init__(self, bank=None, model=None, cards=None, seed=0):
+        self.bank = bank or load()
+        self.finder, self.check = Finder(self.bank), Check(self.bank)
+        self.facts = {f["id"]: f for f in self.bank["facts"] if sayable(f)}
+        self.model, self.cards, self.seed = model, cards, seed
+        self.queues = {}
+        self.start_over()
+
+    def start_over(self):
+        """A new conversation. The wording used before is still remembered."""
+        self.said, self.before, self.asking = [], None, None
+
+    # Finding -------------------------------------------------------------------------------------------------------
+
+    def best_fact(self, found, card, fresh=False):
+        own = [i for i, f in self.facts.items() if f["card"] == card]
+        return max(own, key=lambda i: found.get(i, 0) * (.3 if fresh and i in self.said else 1), default=None)
+
+    def empty(self, text):
+        if re.search("[\u4e00-\u9fff]", text):
+            return bool(EMPTY_ZH.fullmatch(text))
+        return set(re.findall(r"[a-z]+", text.lower().replace("'s", ""))) <= EMPTY
+
+    def follows(self, text):
+        """Short, or pointing back at something: it may need the question before it."""
+        if re.search("[\u4e00-\u9fff]", text):
+            return len(text) <= 9 or bool(re.match("那|还有|另外|它|这", text))
+        return bool(LEAD_EN.match(text)) or len(text.split()) <= 5 or (len(text.split()) <= 9 and bool(POINTS.search(text)))
+
+    def find(self, text):
+        """(fact id, None) when sure, (None, two cards) when it could be either, (None, None) when nothing fits."""
+        found = self.finder(text)
+        ranked = self.finder.cards(found)
+        (card, p), (second, p2) = ranked[0], ranked[1] if len(ranked) > 1 else (None, 0)
+        if self.before and self.follows(text) and not (card and p >= ALONE):
+            joined = self.finder(f"{self.before['question']} {text}")
+            here = self.before["card"]
+            found = {i: (found.get(i, 0) + joined.get(i, 0)) * (NEAR if i and self.finder.card[i] == here else 1) / 2 for i in joined}
+            ranked = self.finder.cards(found)
+            (card, p), (second, p2) = ranked[0], ranked[1]
+            if card and p >= UNSURE + .05:
+                return self.best_fact(found, card, fresh=True), None
+        if card and p >= SURE:
+            return self.best_fact(found, card), None
+        if card and second and p >= UNSURE and p2 >= CLOSE * p:
+            return None, (card, second)
+        if self.model and self.cards:
+            hits = copilot.Retriever(self.cards).search(text)
+            chosen = copilot.choose_card(self.model, text, self.cards, hits)
+            if chosen:
+                return self.best_fact(found, chosen["id"]), None
+        if card and p >= UNSURE and p >= 1.5 * p2:
+            return self.best_fact(found, card), None
+        return None, None
+
+    # Wording -------------------------------------------------------------------------------------------------------
+
+    def turn(self, name, options):
+        """The option used longest ago. The order is mixed once, so neighbours do not sound alike."""
+        if name not in self.queues:
+            q = list(options)
+            random.Random(f"{self.seed}{name}").shuffle(q)
+            self.queues[name] = q
+        q = self.queues[name]
+        q.append(q.pop(0))
+        return q[-1]
+
+    def sentence(self, i, lang, first):
+        options = forms(self.facts[i], lang)
+        if not first:  # a second sentence goes without its own lead-in when it can
+            options = [s for s in options if not re.match(r"[^,，：:]{1,40}[,，：:]", s)] or options
+        return self.turn(f"{i}/{lang}/{'first' if first else 'next'}", options)
+
+    def compose(self, ids, lang, again=False):
+        frames, stop, space = self.bank["frames"][lang], "." if lang == "en" else "。", " " if lang == "en" else ""
+        out = []
+        for n, i in enumerate(ids):
+            s = self.sentence(i, lang, n == 0)
+            lead = self.turn(f"{'again' if again else 'open'}/{lang}", frames["again" if again else "open"]) if n == 0 else ""
+            if n and re.match(r"(?:The|Our|We|You|It|There|There's) " if lang == "en" else "[^，：]+$", s):
+                lead = self.turn(f"join/{lang}", frames["join"])
+            if lead and not lead.rstrip().endswith((".", "。")) and re.match(r"(?:The|Our|We|You|It|There|There's|A|On|As|In|If|For|To|This|That|Half|Each|Every|Guests|After|During|Most|Two|Eight|Accounting|Changes|General|Refunds|Setup|Setting) ", s):
+                s = s[0].lower() + s[1:]
+            out.append(lead + s + stop)
+        return space.join(out)
+
+    def answer_facts(self, ids, lang, question, again=False):
+        full = []
+        for i in ids:
+            full += [i, *self.facts[i]["needs"]]
+        ids = [i for i in dict.fromkeys(full)]
+        if any(i not in self.facts for i in ids):  # a condition that may not be said also blocks the fact
+            return self.fallback(lang)
+        text = self.compose(ids, lang, again)
+        checked = self.check(text)
+        if not checked["ok"]:
+            return {**self.fallback(lang), "removed": checked["removed"]}
+        self.said += [i for i in ids if i not in self.said]
+        self.before = {"question": question, "card": self.facts[ids[0]]["card"], "ids": ids}
+        return {"action": "answer", "text": text, "facts": ids, "cards": list(dict.fromkeys(self.facts[i]["card"] for i in ids))}
+
+    def fallback(self, lang):
+        return {"action": "fallback", "text": self.bank["frames"][lang]["fallback"], "facts": [], "cards": []}
+
+    def clarify(self, lang, cards=None, question=""):
+        f = self.bank["frames"][lang]
+        self.asking = question
+        if cards:
+            a, b = (self.bank["labels"][c][lang] for c in cards)
+            return {"action": "clarify", "text": f["which"].format(a=a, b=b), "facts": [], "cards": list(cards)}
+        return {"action": "clarify", "text": f["unclear"], "facts": [], "cards": []}
+
+    # One turn ------------------------------------------------------------------------------------------------------
+
+    def reply(self, text):
+        lang = "zh" if re.search("[\u4e00-\u9fff]", text) else "en"
+        asking, self.asking = self.asking, None
+        if asking is None and not is_question(text):
+            return {"action": "silent", "text": "", "facts": [], "cards": []}
+        if self.before and AGAIN.search(text) and self.empty(re.sub(AGAIN, "", text)):
+            return self.answer_facts(self.before["ids"], lang, self.before["question"], again=True)
+        if self.empty(text):
+            if self.before and SURPRISE.search(text):
+                return self.answer_facts(self.before["ids"][:1], lang, self.before["question"], again=True)
+            return self.more(lang) if self.before else self.clarify(lang)
+
+        parts = split(text)
+        if len(parts) > 1:
+            heard = [(p, self.finder.cards(self.finder(p))[0]) for p in parts if not self.empty(p)]
+            sure = [(p, c) for p, (c, share) in heard if c and share >= SURE + .06 and (is_question(p) or is_question(p + "?") and len(parts) == 2)]
+            if len({c for _, c in sure}) > 1:
+                ids = [self.best_fact(self.finder(p), c) for p, c in {c: (p, c) for p, c in reversed(sure)}.values()][::-1]
+                return self.answer_facts([i for i in ids if i][:3], lang, sure[-1][0])
+
+        fact, two = self.find(text)
+        if not fact and asking:
+            fact, two = self.find(f"{asking} {text}")
+        if two:
+            return self.clarify(lang, two, text)
+        if not fact:
+            return self.fallback(lang)
+        if fact in self.said and self.before and fact == self.before["ids"][0]:  # asked twice in a row: only the point itself
+            return self.answer_facts([fact], lang, text, again=True)
+        card = self.facts[fact]["card"]
+        rest = [i for i, f in self.facts.items() if f["card"] == card and i != fact and i not in self.facts[fact]["needs"]]
+        if self.before and self.before["card"] == card:  # still the same topic: do not say the other facts again
+            rest = [i for i in rest if i not in self.said]
+        return self.answer_facts([fact, *rest], lang, text)
+
+    def more(self, lang):
+        rest = [i for i, f in self.facts.items() if f["card"] == self.before["card"] and i not in self.said]
+        return self.answer_facts(rest, lang, self.before["question"]) if rest else self.clarify(lang)
