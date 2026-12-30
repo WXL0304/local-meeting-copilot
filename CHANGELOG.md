@@ -2,14 +2,16 @@
 
 ## Unreleased
 
-- `--embed bge-m3` finds the card by meaning with a local embedding model: 40 of 60 new questions instead of 20, with fewer wrong cards and more refusals. Without Ollama it searches by words and says so
+- `--embed bge-m3` finds the card by meaning with a local embedding model. On 60 new questions written by GPT: 46 right and 3 wrong cards, instead of 24 and 34. Without Ollama it searches by words and says so
 - Without a question, `copilot.py` reads one on each line, so the cards are read only once
-- The answer is the approved card, word for word. A language model changes the wording only with `--reword`, and then only with the words and numbers of the cards
-- Search by words declines when the match is weak: 15 of 20 new questions with no answer card instead of 6, and it also finds fewer right cards
+- The answer is always the approved card, word for word. A model no longer changes the wording, so `ask_model()` and `guard()` are gone; banned phrases are now looked for in the file of cards
+- A language model must name exactly one card. Any other reply, including "none", means "let me check"; a strong word match no longer overrides it
+- Search by words declines when the match is weak: 25 of 40 new questions with no answer card instead of 9, and it also finds fewer right cards
 - When Ollama fails, the program explains why and goes on with words, also in the middle of a meeting. Vectors that cannot be used are refused
-- Requests to Ollama ignore a proxy setting, so the cards and questions stay on this computer
-- `evaluate.py --embed` compares words and meaning: ranking, answers, refusals and time. `--set final` is a new question set
-- `suggest()` no longer takes `min_score`; each kind of search has its own limit
+- Requests to Ollama use no proxy and follow no redirect, and models that run in the cloud are refused
+- The file of cards is checked before the first question
+- `evaluate.py --embed` compares words and meaning: ranking, answers, refusals and time. `--set final` and `--set dev2` are new question sets
+- `suggest()` no longer takes `min_score` and no longer returns `removed`
 - 30 invented cards instead of 15, and two new question sets: one for adjusting, one kept for the final measurement
 - The gate recognizes indirect questions and stays silent on more statements
 - `evaluate.py --set dev` and `--set heldout`

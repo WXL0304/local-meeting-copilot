@@ -34,8 +34,7 @@ The first command prints:
     "price",
     "pilot",
     "locations"
-  ],
-  "removed": []
+  ]
 }
 ```
 
@@ -52,40 +51,47 @@ For a whole meeting, leave the question out. The cards are read once, and each l
 python copilot.py --embed bge-m3
 ```
 
-If Ollama stops, takes more than 10 seconds for a question or does not have the model, the program says so and searches by words instead. A larger language model finds more right cards, but needs a fast computer: `--model qwen2.5:7b`.
+If Ollama stops, does not have the model or takes too long (10 seconds for `--embed`, 30 for `--model`), the program says so and searches by words for the next minute. A larger language model finds more right cards, but needs a fast computer: `--model qwen2.5:7b`.
 
 ## How it works
 
+Before the first question, the file of cards is checked: every field, repeated ids and banned phrases. Then:
+
 1. **Gate.** Statements are ignored. Only questions continue, including indirect ones such as "I was wondering whether...".
 2. **Retrieve.** BM25 ranks 30 short answer cards by words. With `--embed`, a local embedding model ranks them by meaning. With `--model`, a local language model names the card, and a strong word match is the backup.
-3. **Answer or decline.** If the best card is not close enough, it suggests a polite "let me check". The limits were chosen on `questions_dev.json`.
-4. **Show the card.** The answer is the text of the approved card, word for word, so nothing in it is invented. It can still be the wrong card.
-5. **Guard, for `--model` with `--reword` only.** The model may then change the wording. If any sentence has a number or a word that is not in the cards, or a banned phrase, the card itself is shown.
+3. **Answer or decline.** If the best card is not close enough, it suggests a polite "let me check". With `--embed` it must also be clearly closer than the next card. The limits were chosen on `questions_dev.json` and `questions_dev2.json`.
+4. **Show the card.** The answer is always the text of an approved card, word for word. A model only chooses the card, so it cannot invent a price or a promise. It can still choose the wrong card.
+5. **Stay local.** Requests go only to Ollama on this computer. Proxies and redirects are not used, and a model that Ollama would run in the cloud is refused.
 
 ## Test results
 
-**What the program shows, 30 December 2026.** `questions_final.json` was written after the search and its limits were finished: 60 questions, and 20 with no answer card. Claude wrote it after seeing the cards and the earlier sets; one question, "How big is your company?", is also in an earlier set. `questions_heldout.json` is the older set of 90 and 20. Ollama 0.40.26 on a two-core cloud computer without a graphics card, with bge-m3 (ID 790764642607). Repeat with `python evaluate.py --set final --embed bge-m3`, or `--model qwen2.5:7b`.
+**What the program shows, 30 December 2026.** `questions_final.json` has 60 questions, and 40 with no answer card, half of them close to the subject. GPT wrote it, not the author of the program, after the search and its limits were finished; the program then ran once on it. Ollama 0.40.26 on a two-core cloud computer without a graphics card, bge-m3 (ID 790764642607). Repeat with `python evaluate.py --set final --embed bge-m3`, or `--model qwen2.5:7b`.
 
-| New questions | Before, words | Now, words | Now, `--embed bge-m3` | Now, `--model qwen2.5:7b` |
+| Final questions | Before, words | Now, words | Now, `--embed bge-m3` | Now, `--model qwen2.5:7b` |
 |---|---|---|---|---|
-| Right card | 20 of 60 | 15 of 60 | 40 of 60 | 51 of 60 |
-| Wrong card | 34 of 60 | 12 of 60 | 14 of 60 | 4 of 60 |
-| "Let me check", although a card has the answer | 6 of 60 | 33 of 60 | 6 of 60 | 5 of 60 |
-| Declined questions with no answer card | 6 of 20 | 15 of 20 | 14 of 20 | 17 of 20 |
-| Seconds for a question, median | under 0.01 | under 0.01 | 0.15 | 4.9 |
+| Right card | 24 of 60 | 18 of 60 | 46 of 60 | 49 of 60 |
+| Wrong card | 34 of 60 | 11 of 60 | 3 of 60 | 2 of 60 |
+| "Let me check", although a card has the answer | 2 of 60 | 31 of 60 | 11 of 60 | 9 of 60 |
+| Declined questions with no answer card | 9 of 40 | 25 of 40 | 31 of 40 | 37 of 40 |
 
-| Older set of 90 | Before, words | Now, words | Now, `--embed bge-m3` |
+| Older set, shorter and more casual | Before, words | Now, words | Now, `--embed bge-m3` |
 |---|---|---|---|
-| Right card | 19 of 90 | 14 of 90 | 41 of 90 |
-| Wrong card | 61 of 90 | 30 of 90 | 17 of 90 |
-| "Let me check", although a card has the answer | 10 of 90 | 46 of 90 | 32 of 90 |
-| Declined questions with no answer card | 5 of 20 | 13 of 20 | 11 of 20 |
+| Right card | 19 of 90 | 14 of 90 | 30 of 90 |
+| Wrong card | 61 of 90 | 30 of 90 | 5 of 90 |
+| "Let me check", although a card has the answer | 10 of 90 | 46 of 90 | 55 of 90 |
+| Declined questions with no answer card | 5 of 20 | 13 of 20 | 15 of 20 |
 
-The language model is the most accurate and needs about 5 GB of memory; without a graphics card it is too slow for a live call. The small embedding model answers at once, but shows a wrong card for about 1 in 4 or 5 questions, and an answer to 6 to 9 of 20 questions that have none. Read the suggestion before you say it.
+The program is careful on purpose: a missing suggestion costs less than a wrong one. With casual wording the embedding model declines most questions. Between 1 in 4 and 1 in 5 questions with no answer card still get a card, usually one about the same subject. Read the suggestion before you say it.
 
-With bge-m3, 95 of 100 questions took 0.21 seconds or less and the slowest 0.34. Reading the 30 cards at the start took 8 to 12 seconds. The 4.9 seconds were measured on 20 questions of `questions_dev.json`.
+| Seconds on that computer | bge-m3 | qwen2.5:7b |
+|---|---|---|
+| One question, median | 0.19 | 4.5 |
+| 95 of 100 within, and the slowest | 0.24, 0.28 | not measured, 6.07 |
+| Getting ready at the start | 9 to 12 | 4 when Ollama has it loaded, more than 30 the first time |
 
-Ranking alone, right card first: meaning 57 of 90 on `questions_heldout.json`, words 19, both merged by reciprocal rank 40. Merging was worse than meaning alone on every set, so it is not used.
+The language model needs about 5 GB of memory, and without a graphics card it is too slow for a live call. Its times are from 20 questions of `questions_dev.json`.
+
+Ranking alone, right card first on the final questions: meaning 52 of 60, words 24, both merged by reciprocal rank 35. Merging was worse than meaning alone on every set, so it is not used.
 
 **Earlier results, 22 December 2026**, with the 30 cards and the question files in `examples/`. Words only now declines more often, so its numbers there are different today.
 
@@ -174,7 +180,7 @@ Where points were lost, and how to win them back:
 - Without a question mark, about 4 in 10 questions are missed. Speech recognition often leaves the mark out.
 - BM25 matches words, not meaning. It declines about half of the questions that have a card; use `--embed` where you can.
 - The limit for "close enough" fits bge-m3 and these cards. Another model or other cards need their own, chosen on questions that are not used for the final measurement.
-- With `--reword`, the guard cannot see a changed meaning made from the words of the cards, such as a missing "not".
+- Ollama keeps the embedding model in memory for an hour after the last question. `ollama stop bge-m3` frees it.
 - The sets are synthetic, so these results do not predict accuracy in a real meeting.
 
 ## License
