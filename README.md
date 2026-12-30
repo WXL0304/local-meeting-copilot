@@ -58,7 +58,7 @@ If Ollama stops, does not have the model or takes too long (10 seconds for `--em
 Before the first question, the file of cards is checked: every field, repeated ids and banned phrases. Then:
 
 1. **Gate.** Statements are ignored. Only questions continue, including indirect ones such as "I was wondering whether...".
-2. **Retrieve.** BM25 ranks 30 short answer cards by words. With `--embed`, a local embedding model ranks them by meaning. With `--model`, a local language model names the card, and a strong word match is the backup.
+2. **Retrieve.** BM25 ranks 30 short answer cards by words. With `--embed`, a local embedding model ranks them by meaning. With `--model`, a local language model names the card instead; any reply that is not exactly one card counts as no card.
 3. **Answer or decline.** If the best card is not close enough, it suggests a polite "let me check". With `--embed` it must also be clearly closer than the next card. The limits were chosen on `questions_dev.json` and `questions_dev2.json`.
 4. **Show the card.** The answer is always the text of an approved card, word for word. A model only chooses the card, so it cannot invent a price or a promise. It can still choose the wrong card.
 5. **Stay local.** Requests go only to Ollama on this computer. Proxies and redirects are not used, and a model that Ollama would run in the cloud is refused.
