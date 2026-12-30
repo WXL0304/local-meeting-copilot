@@ -1,5 +1,5 @@
 {
- "note": "For the final measurement of search by meaning only, written after the program and its limits were finished and before the first run. Do not adjust the program or the cards after reading these results; write a new set instead. Invented, written by Claude, who had seen the cards and the earlier sets.",
+ "note": "For adjusting the program, like questions_dev.json. It was the final measurement of an earlier version. Invented, written by Claude.",
  "answerable": [
   {
    "q": "What would we be paying you each month?",

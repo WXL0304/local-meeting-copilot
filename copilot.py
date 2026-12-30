@@ -5,9 +5,9 @@
   python copilot.py "How much is the pilot?" --model qwen2.5:7b    let a local Ollama language model name the card
   python copilot.py --embed bge-m3                                 no question: read one on each line, until the input ends
 
-The answer is the text of an approved card, word for word. Only --model with --reword lets the model change the wording.
+The answer is always the text of an approved card, word for word. A model only chooses the card.
 
-Standard library only. The only network address used is the local Ollama server.
+Standard library only. The only network address used is the local Ollama server. Ollama models that run in the cloud are refused.
 """
 import argparse
 import http.client
@@ -15,6 +15,7 @@ import json
 import math
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from collections import Counter
@@ -24,8 +25,6 @@ OLLAMA = "http://127.0.0.1:11434/api"
 CARDS = Path(__file__).parent / "examples" / "cards.json"
 STOP = set("a an and are as at be by can could do does for from have how i if in is it me my of on or our please "
            "so tell that the their them there they this to us was we what when which who will with would you your".split())
-GLUE = set("about after all also any before both but during each every here into just more most only other out over per same "
-           "some such than then these those through under until up while yes".split())  # allowed in a reworded answer
 AUX = r"(?:do|does|did|is|are|was|were|can|could|will|would|should|have|has)"
 SUBJECT = r"(?:you|we|i|it|they|he|she|there|the|your|our|my|that|this|these|those|any|anyone|people|guests|a|an)"
 ASKED = re.compile(  # questions that arrive without a question mark, as speech recognition often writes them
@@ -81,30 +80,44 @@ class Retriever:
         return hits[0][0] >= 5 or 2 * sum(w in found for w in asked) >= len(asked)
 
 
-def guard(draft, cards, banned=()):
-    """Keep only sentences whose numbers and words all appear in the answers, and that use no banned phrase.
+def read_cards(path):
+    """The file of cards, or a ValueError that names what is wrong with it."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    text = lambda x: isinstance(x, str) and bool(x.strip())  # noqa: E731
+    if not isinstance(data, dict) or not text(data.get("fallback")):
+        raise ValueError('"fallback" must be a sentence')
+    banned = data.setdefault("banned", [])
+    if not isinstance(banned, list) or not all(map(text, banned)):
+        raise ValueError('"banned" must be a list of phrases')
+    if not isinstance(data.get("cards"), list) or not data["cards"]:
+        raise ValueError('"cards" must be a list with at least one card')
+    seen = {"none"}  # the word a model uses for "no card"
+    for n, card in enumerate(data["cards"], 1):
+        if not isinstance(card, dict) or not isinstance(card.get("id"), str) or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", card["id"]):
+            raise ValueError(f'card {n}: "id" must be small letters, digits and single hyphens')
+        if card["id"] in seen:
+            raise ValueError(f'card {n}: the id "{card["id"]}" is already used')
+        seen.add(card["id"])
+        if not isinstance(card.get("ask"), list) or not card["ask"] or not all(map(text, card["ask"])):
+            raise ValueError(f'card {n} ({card["id"]}): "ask" must be a list of words or phrases')
+        if not text(card.get("answer")) or not tokens(card["answer"]):
+            raise ValueError(f'card {n} ({card["id"]}): "answer" must be a sentence')
+        if found := [b for b in banned if b.lower() in card["answer"].lower()]:
+            raise ValueError(f'card {n} ({card["id"]}): the answer has the banned phrase "{found[0]}"')
+    return data
 
-    It cannot see a changed meaning made from the same words, so a reworded answer still needs a look.
-    """
-    text = " ".join(c["answer"] for c in cards)
-    known = GLUE.union(*(tokens(c["answer"]) for c in cards))
-    allowed = set(re.findall(r"\d+(?:\.\d+)?", text.replace(",", "")))
-    kept, removed = [], []
-    for s in re.split(r"(?<=[.!?])\s+", draft.strip()):
-        numbers = set(re.findall(r"\d+(?:\.\d+)?", s.replace(",", "")))
-        other_script = {x for x in s if x.isalnum() and not x.isascii()}  # tokens() reads only a-z and 0-9
-        bad = (not numbers <= allowed or not known.issuperset(tokens(s)) or not other_script <= set(text)
-               or any(b.lower() in s.lower() for b in banned))
-        (removed if bad else kept).append(s)
-    return " ".join(kept), removed
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a):
+        return None  # a redirect becomes an error, so no request goes on to another address
 
 
 def post(path, body, timeout=120):
-    """One request to Ollama. Every failure becomes a ModelError. A proxy setting is ignored, so nothing leaves this computer."""
+    """One request to Ollama on this computer: no proxy, no redirects. Every failure becomes a ModelError."""
     req = urllib.request.Request(f"{OLLAMA}/{path}", json.dumps(body).encode(), {"Content-Type": "application/json"})
     try:
         try:
-            with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(req, timeout=timeout) as r:
+            with urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect).open(req, timeout=timeout) as r:
                 reply = json.loads(r.read())
         except urllib.error.HTTPError as e:
             with e:
@@ -123,9 +136,16 @@ def post(path, body, timeout=120):
     return reply
 
 
+def check_local(model):
+    """Ollama can also pass a request on to a model in the cloud. Such a model is refused before it gets a card or a question."""
+    about = post("show", {"model": model}, timeout=10)
+    if about.get("remote_host") or about.get("remote_model") or re.search(r"[:-]cloud$", model):
+        raise ModelError(f"{model} runs in the cloud, not on this computer, so it is not used.")
+
+
 def ollama(model, prompt, **options):
     body = {"model": model, "stream": False, "options": {"temperature": 0, **options}, "prompt": prompt}
-    text = post("generate", body).get("response")
+    text = post("generate", body, timeout=30).get("response")
     if not isinstance(text, str):
         raise ModelError("Ollama sent a reply without a text.")
     return text
@@ -144,7 +164,7 @@ def embed(model, texts, size=None, timeout=120):
             length = math.hypot(*v) if all(type(x) in (int, float) for x in v) else 0
         except OverflowError:  # a whole number too large for a float
             length = 0
-        if not 0 < length < math.inf:  # also false for nan
+        if not 1e-100 < length < math.inf:  # false for nan too; smaller numbers lose their digits
             raise ModelError(f"{model} returned a vector that is not usable numbers.")
         out.append([x / length for x in v])
     return out
@@ -154,6 +174,7 @@ class ByMeaning:
     """Ranks the cards by cosine similarity to the question. Same use as Retriever; the cards are read once."""
 
     def __init__(self, cards, model):
+        check_local(model)
         self.cards, self.model = cards, model
         self.facts = embed(model, [f"{', '.join(c['ask'])}. {c['answer']}" for c in cards])
 
@@ -164,43 +185,34 @@ class ByMeaning:
         return [(round(s, 3), c) for s, c in scored[:top]]
 
     def answers(self, question, hits):
-        """The limit was chosen on questions_dev.json with bge-m3. Another model needs its own."""
-        return hits[0][0] >= .5
+        """Close enough, and clearly closer than the next card. Limits chosen on questions_dev.json and questions_dev2.json
+        with bge-m3; another model needs its own."""
+        return hits[0][0] >= .5 and (len(hits) < 2 or hits[0][0] - hits[1][0] >= .03)
 
 
-def choose_card(model, question, cards, hits, sure=5.0):
-    """Search by meaning: a local model names the card. If it finds none, only a strong word match counts."""
+def choose_card(model, question, cards):
+    """A local language model names the card. Anything but the label of exactly one card means that no card fits."""
     facts = "\n".join(f"[{c['id']}] ({', '.join(c['ask'])}) {c['answer']}" for c in cards)
     said = ollama(model, f"Facts:\n{facts}\n\nQuestion on a call: \"{question}\"\n\nWhich fact answers the question? "
-                         "Reply with the label in brackets only. Reply [none] if no fact is about that topic.", num_predict=12).lower()
-    for c in sorted(cards, key=lambda c: -len(c["id"])):
-        if re.search(rf"(?<![a-z-]){re.escape(c['id'])}(?![a-z-])", said):
-            return c
-    return hits[0][1] if hits and hits[0][0] >= sure else None
+                         "Reply with the label in brackets only. Reply [none] if no fact is about that topic.", num_predict=12)
+    label = re.fullmatch(r"\[?([a-z0-9-]+)\]?\.?", said.strip().lower())
+    return next((c for c in cards if label and c["id"] == label[1]), None)
 
 
-def ask_model(model, question, cards):
-    facts = "\n".join(f"- {c['answer']}" for c in cards)
-    return ollama(model, f"Answer in at most two spoken sentences. Use only these facts; if they do not answer, say you will check.\n{facts}\n\nQuestion: {question}\nAnswer:")
-
-
-def suggest(question, data, model=None, search=None, reword=False):
+def suggest(question, data, model=None, search=None):
     """search ranks the cards: a Retriever (the default) or a ByMeaning. With a model, the model names the card instead."""
     if not is_question(question):
-        return {"action": "silent", "text": "", "cards": [], "removed": []}
-    search = search or Retriever(data["cards"])
-    hits = search.search(question)
+        return {"action": "silent", "text": "", "cards": []}
     if model:
-        best = choose_card(model, question, data["cards"], hits)
-        cards = [best] + [c for _, c in hits if c is not best][:2] if best else []
+        best = choose_card(model, question, data["cards"])
+        cards = [best] if best else []
     else:
+        search = search or Retriever(data["cards"])
+        hits = search.search(question)
         cards = [c for _, c in hits] if search.answers(question, hits) else []
     if not cards:
-        return {"action": "fallback", "text": data["fallback"], "cards": [], "removed": []}
-    text, removed = guard(ask_model(model, question, cards), cards, data["banned"]) if model and reword else ("", [])
-    if removed or not text:  # the approved card, word for word
-        text = cards[0]["answer"]
-    return {"action": "answer", "text": text, "cards": [c["id"] for c in cards], "removed": removed}
+        return {"action": "fallback", "text": data["fallback"], "cards": []}
+    return {"action": "answer", "text": cards[0]["answer"], "cards": [c["id"] for c in cards]}
 
 
 def main():
@@ -212,34 +224,39 @@ def main():
     way = ap.add_mutually_exclusive_group()
     way.add_argument("--embed", metavar="MODEL")
     way.add_argument("--model")
-    ap.add_argument("--reword", action="store_true", help="with --model: let the model change the wording of the card")
     a = ap.parse_args()
-    if a.reword and not a.model:
-        ap.error("--reword needs --model")
     if "" in (a.embed, a.model):
         ap.error("the name of the model is empty")
     try:
-        data = json.loads(Path(a.cards).read_text(encoding="utf-8"))
-        words, meaning = Retriever(data["cards"]), None
-    except (OSError, ValueError, KeyError, TypeError, ZeroDivisionError) as e:
-        sys.exit(f"{a.cards} is not a usable file of cards ({type(e).__name__}: {e}). See examples/cards.json.")
+        data = read_cards(a.cards)
+    except (OSError, ValueError, RecursionError) as e:
+        sys.exit(f"{a.cards} is not a usable file of cards: {e}. See examples/cards.json.")
     note = lambda text: print(text, file=sys.stderr, flush=True)  # noqa: E731
-    by_words = lambda why: note(f"{why} Searching by words instead, which finds fewer right cards.")  # noqa: E731
-    if a.embed:
-        note("Reading the cards...")
-        try:
-            meaning = ByMeaning(data["cards"], a.embed)
-        except ModelError as e:
-            by_words(e)
-    if a.question is None:
-        note("Ready. Type a question on each line.")
-    for question in [a.question] if a.question is not None else map(str.strip, sys.stdin):
-        try:
-            result = suggest(question, data, a.model, search=meaning or words, reword=a.reword)
-        except ModelError as e:
-            by_words(e)
-            result = suggest(question, data, search=words)
-        print(json.dumps(result, indent=2 if a.question is not None else None, ensure_ascii=False), flush=True)
+    words, state = Retriever(data["cards"]), {"meaning": None, "checked": False, "wait_until": 0}
+
+    def answer(question):
+        """With the model, or by words while the model is away. No question: only get the model ready."""
+        if (a.embed or a.model) and time.monotonic() >= state["wait_until"]:
+            try:
+                if a.embed and not state["meaning"]:
+                    note("Reading the cards...")
+                    state["meaning"] = ByMeaning(data["cards"], a.embed)
+                if a.model and not state["checked"]:
+                    check_local(a.model)
+                    state["checked"] = True
+                return question is None or suggest(question, data, a.model, state["meaning"])
+            except ModelError as e:
+                state["wait_until"] = time.monotonic() + 60  # do not let every question wait for a model that is away
+                note(f"{e} Searching by words for the next minute, which finds fewer right cards.")
+        return question is None or suggest(question, data, search=words)
+
+    if a.question is not None:
+        print(json.dumps(answer(a.question), indent=2, ensure_ascii=False))
+        return
+    answer(None)
+    note("Ready. Type a question on each line.")
+    for line in sys.stdin:
+        print(json.dumps(answer(line.strip()), ensure_ascii=False), flush=True)
 
 
 if __name__ == "__main__":

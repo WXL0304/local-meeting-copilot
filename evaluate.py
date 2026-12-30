@@ -1,10 +1,9 @@
 """Measure the copilot on the synthetic question set.
 
   python evaluate.py                       retrieval, silence and refusals; no model needed
-  python evaluate.py --model qwen2.5:7b    also measure a local Ollama model: right card, refusals, time and removed sentences
-  python evaluate.py --set dev             one of the larger sets, with or without --model: dev is for adjusting the program,
-  python evaluate.py --set heldout         heldout is for the final measurement only
-  python evaluate.py --set final           a third set, written after the program was finished
+  python evaluate.py --model qwen2.5:7b    also measure a local Ollama model: right card, refusals and time
+  python evaluate.py --set dev             one of the larger sets, with or without --model: dev and dev2 are for adjusting the program,
+  python evaluate.py --set heldout         heldout and final are for the final measurement only
   python evaluate.py --set dev --embed bge-m3    compare search by words with search by meaning: ranking, answers, refusals and time
 """
 import argparse
@@ -14,7 +13,7 @@ import sys
 import time
 from pathlib import Path
 
-from copilot import ByMeaning, ModelError, Retriever, choose_card, is_question, suggest
+from copilot import ByMeaning, ModelError, Retriever, check_local, choose_card, is_question, suggest
 
 HERE = Path(__file__).parent / "examples"
 
@@ -42,7 +41,7 @@ def by_meaning(model):
     cards = json.loads((HERE / "cards.json").read_text(encoding="utf-8"))["cards"]
     tests = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))
     r, out = Retriever(cards), {}
-    pick = lambda q: (choose_card(model, q, cards, r.search(q)) or {}).get("id")  # noqa: E731
+    pick = lambda q: (choose_card(model, q, cards) or {}).get("id")  # noqa: E731
     for name, qs in (("written", tests["answerable"]), ("generated", json.loads((HERE / "questions_unseen.json").read_text(encoding="utf-8")))):
         wrong = [(q["q"], q["card"], got) for q in qs if (got := pick(q["q"])) != q["card"]]
         words = sum([c["id"] for _, c in r.search(q["q"])][:1] == [q["card"]] for q in qs)
@@ -59,7 +58,7 @@ def by_set(name, model=None, search=None):
 
     def pick(q):
         hits = r.search(q)
-        best = choose_card(model, q, cards, hits) if model else (hits[0][1] if r.answers(q, hits) else None)
+        best = choose_card(model, q, cards) if model else (hits[0][1] if r.answers(q, hits) else None)
         return (best or {}).get("id")
 
     wrong = [(q["q"], q["card"], got) for q in tests["answerable"] if (got := pick(q["q"])) != q["card"]]
@@ -116,17 +115,14 @@ def by_embedding(name, model):
 def run_model(model):
     data = json.loads((HERE / "cards.json").read_text(encoding="utf-8"))
     tests = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))["answerable"]
-    suggest(tests[0]["q"], data, model, reword=True)  # load the model before timing
-    seconds, removed, answered = [], [], 0
+    suggest(tests[0]["q"], data, model)  # load the model before timing
+    seconds, answered = [], 0
     for q in tests:
         start = time.perf_counter()
-        r = suggest(q["q"], data, model, reword=True)
-        if r["cards"]:
-            seconds.append(time.perf_counter() - start)
-            removed += r["removed"]
-            answered += r["action"] == "answer"
-    return {"model": model, "model_calls": len(seconds), "answered": answered, "median_seconds": round(statistics.median(seconds), 2),
-            "slowest_seconds": round(max(seconds), 2), "sentences_removed_by_guard": removed}
+        answered += suggest(q["q"], data, model)["action"] == "answer"
+        seconds.append(time.perf_counter() - start)
+    return {"model": model, "questions": len(tests), "answered": answered, "median_seconds": round(statistics.median(seconds), 2),
+            "slowest_seconds": round(max(seconds), 2)}
 
 
 def main():
@@ -137,6 +133,8 @@ def main():
     way.add_argument("--embed", metavar="MODEL")
     way.add_argument("--model")
     a = ap.parse_args()
+    if a.model:
+        check_local(a.model)
     if a.embed:
         print(json.dumps(by_embedding(a.set or "dev", a.embed), indent=2))
     elif a.set:
