@@ -13,7 +13,7 @@ import sys
 import time
 from pathlib import Path
 
-from copilot import ByMeaning, ModelError, Retriever, check_local, choose_card, is_question, suggest
+from copilot import ByMeaning, ModelError, Retriever, choose_card, is_question, prepare, suggest
 
 HERE = Path(__file__).parent / "examples"
 
@@ -115,7 +115,6 @@ def by_embedding(name, model):
 def run_model(model):
     data = json.loads((HERE / "cards.json").read_text(encoding="utf-8"))
     tests = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))["answerable"]
-    suggest(tests[0]["q"], data, model)  # load the model before timing
     seconds, answered = [], 0
     for q in tests:
         start = time.perf_counter()
@@ -134,7 +133,7 @@ def main():
     way.add_argument("--model")
     a = ap.parse_args()
     if a.model:
-        check_local(a.model)
+        prepare(a.model, json.loads((HERE / "cards.json").read_text(encoding="utf-8"))["cards"])
     if a.embed:
         print(json.dumps(by_embedding(a.set or "dev", a.embed), indent=2))
     elif a.set:

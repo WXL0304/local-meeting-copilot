@@ -143,9 +143,9 @@ def check_local(model):
         raise ModelError(f"{model} runs in the cloud, not on this computer, so it is not used.")
 
 
-def ollama(model, prompt, **options):
+def ollama(model, prompt, timeout=30, **options):
     body = {"model": model, "stream": False, "options": {"temperature": 0, **options}, "prompt": prompt}
-    text = post("generate", body, timeout=30).get("response")
+    text = post("generate", body, timeout).get("response")
     if not isinstance(text, str):
         raise ModelError("Ollama sent a reply without a text.")
     return text
@@ -190,13 +190,19 @@ class ByMeaning:
         return hits[0][0] >= .5 and (len(hits) < 2 or hits[0][0] - hits[1][0] >= .03)
 
 
-def choose_card(model, question, cards):
+def choose_card(model, question, cards, timeout=30):
     """A local language model names the card. Anything but the label of exactly one card means that no card fits."""
     facts = "\n".join(f"[{c['id']}] ({', '.join(c['ask'])}) {c['answer']}" for c in cards)
     said = ollama(model, f"Facts:\n{facts}\n\nQuestion on a call: \"{question}\"\n\nWhich fact answers the question? "
-                         "Reply with the label in brackets only. Reply [none] if no fact is about that topic.", num_predict=12)
+                         "Reply with the label in brackets only. Reply [none] if no fact is about that topic.", timeout=timeout, num_predict=12)
     label = re.fullmatch(r"\[?([a-z0-9-]+)\]?\.?", said.strip().lower())
     return next((c for c in cards if label and c["id"] == label[1]), None)
+
+
+def prepare(model, cards):
+    """Before the first question: the model must be on this computer, and loading it can take minutes."""
+    check_local(model)
+    choose_card(model, "Are you there?", cards, timeout=300)
 
 
 def suggest(question, data, model=None, search=None):
@@ -242,7 +248,8 @@ def main():
                     note("Reading the cards...")
                     state["meaning"] = ByMeaning(data["cards"], a.embed)
                 if a.model and not state["checked"]:
-                    check_local(a.model)
+                    note("Loading the model...")
+                    prepare(a.model, data["cards"])
                     state["checked"] = True
                 return question is None or suggest(question, data, a.model, state["meaning"])
             except ModelError as e:

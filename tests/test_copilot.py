@@ -91,7 +91,7 @@ class Copilot(unittest.TestCase):
             self.assertFalse(c.is_question(s), s)
 
     def test_question_sets_are_complete_and_do_not_overlap(self):
-        sets = {n: json.loads((ROOT / "examples" / f"questions_{n}.json").read_text(encoding="utf-8")) for n in ("dev", "dev2", "heldout")}
+        sets = {n: json.loads((ROOT / "examples" / f"questions_{n}.json").read_text(encoding="utf-8")) for n in ("dev", "dev2", "heldout", "final")}
         ids = {card["id"] for card in DATA["cards"]}
         texts = [q["q"].lower() for s in sets.values() for q in s["answerable"]]
         for s in sets.values():
