@@ -73,8 +73,9 @@ The second command reads about 5,400 example questions once, which took 5 minute
 
 - Each new question is compared with the examples in both languages: about 3,800 that a fact answers and 1,600 that no fact answers. The three closest examples count. A fact is used only if it is clearly closer than the questions without an answer. The topic that the words point to gets a small advantage. Otherwise the program says that it will check, or asks back if two topics are both close.
 - A short question in the middle of a conversation can depend on the one before it, so the words and the topic before it still choose the fact. The model stops it when a question without an answer is closer than that topic, and corrects it when the question clearly has a meaning of its own.
+- If only one of two questions has an answer, the program answers it and says that it will check the other one.
 - The model only finds a fact. The sentence is still built from phrase blocks and checked, so nothing can be made up. The wrong fact can still be chosen.
-- A conversation begins by loading the model, at most 40 seconds. After that a question waits at most 5 seconds. If Ollama fails, the program says so, uses the words alone, and tries again after a minute. If waiting cannot help, as with a missing or changed model, it does not try again.
+- A conversation begins by loading the model, at most 40 seconds. After that everything the other side says at once waits at most 5 seconds for the model in all. If Ollama fails, the program says so, uses the words alone, and tries again after a minute. If waiting cannot help, as with a missing or changed model, it does not try again.
 - The model stays in memory for an hour after the last question. `ollama stop bge-m3` frees it at once.
 
 What keeps the questions on this computer:
@@ -128,6 +129,7 @@ In the first six, version 2 only had to reach the right topic, and reading the a
 | Wrong topic | 3 of 60 | 0 of 60 | |
 | No fact has the answer, but answered | 16 of 40 | 4 of 40 | 10% |
 | **Short, after another question:** right topic | 50 of 59 | 48 of 59 | 85%, not met |
+| Right fact in the answer | 44 of 59 | 42 of 59 | |
 | Wrong topic | 9 of 59 | 2 of 59 | |
 | No fact has the answer, but answered | 47 of 60 | 15 of 60 | 10%, not met |
 
@@ -140,18 +142,22 @@ In the first six, version 2 only had to reach the right topic, and reading the a
 
 So with `--embed` a short question in the middle of a conversation still gets an answer that does not fit in 15 of 60 cases, where no fact has the answer. All 15 are about a detail near an approved fact, such as "Any nonprofit rate?" after a question on the price; the 20 short questions of small talk were all declined.
 
-Every answer is in [results/](results/), with the version of the model and of Ollama. The older sets are no longer unseen, and all those with `gpt` in their name were used to choose the examples and limits:
+After that run an audit led to four small changes: one time limit for the whole message, an answer to one question of two, "Really?" after "let me check", and two examples on how long a refund takes, which were wrongly marked as answered. The last one touches a question of this set, so the set is no longer quite unseen. It now gives the same numbers, but 14 of 60 instead of 15. One of the 64 lines of the meetings, "你喜欢吃辣吗？", is also in `dev3`, a set for adjusting.
+
+Every answer is in [results/](results/); the files with questions also name the version of the model and of Ollama. The older sets are no longer unseen, and `gpt_1` to `gpt_4` with their meetings were used to choose the examples and limits:
 
 | Set | Right topic | Wrong topic | No fact has the answer, but answered |
 |---|---|---|---|
 | `heldout` | 71, now 75 of 90 | 9, now 3 | 4, now 1 of 20 |
-| `sealed_v2` | 82, now **81** of 90 | 3, now 1 | 4, now 0 of 20 |
+| `sealed_v2` | 82, now **81** of 90 | 3, now 1 | 4, now 1 of 20 |
 | `gpt_1` | 40, now 52 of 60 | 7, now 1 | 19, now 4 of 40 |
 | `gpt_2` | 79, now 83 of 90 | 6, now 2 | 18, now 1 of 40 |
 | `gpt_3` | 110, now 114 of 120 | 1, now 0 | 32, now 8 of 60 |
 | `gpt_4`, asked alone | 49, now 52 of 60 | 3, now 0 | 15, now 0 of 40 |
 | `gpt_4`, after another question | 48, now 51 of 58 | 10, now 2 | 50, now 6 of 56 |
 | Nine older meetings | 146, now **143** of 155 | 6, now 6 | 2, now 0 of 12 |
+| `meetings_gpt` | 31, now 31 of 34 | 1, now 0 | 2, now 0 of 12 |
+| `meetings_gpt_2` | 27, now 27 of 31 | 3, now 0 | 13, now 2 of 17 |
 
 Follow-ups in `sealed_v2` go from 11 to **9** of 12: the program says more often that it will check.
 

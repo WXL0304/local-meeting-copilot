@@ -91,7 +91,7 @@ class Dialogue:
 
     def start_over(self):
         """A new conversation. The wording used before is still remembered."""
-        self.said, self.before, self.asking, self.heard = [], None, None, ""
+        self.said, self.before, self.asking, self.heard, self.declined = [], None, None, "", False
 
     # Finding -------------------------------------------------------------------------------------------------------
 
@@ -251,12 +251,18 @@ class Dialogue:
         if not is_question(text) and not (named and named[0] and named[1] >= SURE):
             self.heard = text
             return {"action": "silent", "text": "", "facts": [], "cards": []}
+        if self.meaning:
+            self.meaning.start()
         try:
-            return self.respond(text, lang, asking)
+            r = self.respond(text, lang, asking)
+            self.declined = r["action"] == "fallback"
+            return r
         finally:
             self.heard = ""
 
     def respond(self, text, lang, asking):
+        if self.meaning and self.declined and self.empty(re.sub(AGAIN, "", text)) and (AGAIN.search(text) or SURPRISE.search(text)):
+            return self.fallback(lang)  # "Really?" is about "let me check", not about the answer before that
         if self.before and AGAIN.search(text) and self.empty(re.sub(AGAIN, "", text)):
             return self.answer_facts(self.before["ids"], lang, self.before["question"], again=True)
         if self.empty(text):
@@ -264,23 +270,25 @@ class Dialogue:
                 return self.answer_facts(self.before["ids"][:1], lang, self.before["question"], again=True)
             return self.more(lang) if self.before else self.clarify(lang)
 
-        parts = split(text)
+        parts, found, sure = split(text), [], []
         if len(parts) > 1:
-            found = []
             for n, p in enumerate(parts):
                 if is_question(p) and not self.empty(p):
                     shares = self.finder(p)
                     if n and points(p) and self.finder.cards(shares)[0][1] < ALONE + .15:  # "and what happens if they cancel"
                         shares = self.finder(f"{parts[n - 1]} {p}")
                     found.append((p, shares, *self.finder.cards(shares)[0]))
-            sure = [(shares, c) for p, shares, c, share in found if c and share >= SURE + .06 and not self.strange(p, c)]
-            if len({c for _, c in sure}) > 1:
-                ids = [self.best_fact(shares, c) for shares, c in {c: (shares, c) for shares, c in reversed(sure)}.values()][::-1]
+            sure = [(shares, c, p) for p, shares, c, share in found if c and share >= SURE + .06 and not self.strange(p, c)]
+            if len({c for _, c, _ in sure}) > 1:
+                ids = [self.best_fact(shares, c) for shares, c in {c: (shares, c) for shares, c, _ in reversed(sure)}.values()][::-1]
                 return self.answer_facts([i for i in ids if i][:3], lang, found[-1][0])
 
         fact, two = self.find(text)
         if not fact and asking:
             fact, two = self.find(f"{asking} {text}")
+        if not fact and self.meaning and len(sure) == 1 < len(found) and not self.strange(sure[0][2], sure[0][1], CLEAR):  # one question of two has an answer
+            r = self.answer_facts([self.best_fact(*sure[0][:2])], lang, text)
+            return {**r, "text": r["text"] + (" " if lang == "en" else "") + self.bank["frames"][lang]["rest"]} if r["action"] == "answer" else r
         if two:
             return self.clarify(lang, two, text)
         if not fact:

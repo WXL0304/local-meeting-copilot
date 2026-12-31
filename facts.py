@@ -55,7 +55,7 @@ class Check:
     def __init__(self, bank, today=None):
         self.known = {plain(s): f for f in bank["facts"] if sayable(f, today) for lang in LANGUAGES for s in forms(f, lang)}
         self.frames = sorted({plain(x) for kind in ("open", "join", "again") for lang in LANGUAGES
-                              for x in bank["frames"][lang][kind] if x}, key=len, reverse=True)
+                              for x in [*bank["frames"][lang][kind], bank["frames"][lang]["rest"]] if x}, key=len, reverse=True)
 
     def __call__(self, text):
         said, removed = [], []

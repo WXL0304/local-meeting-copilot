@@ -45,7 +45,7 @@ class Copilot(unittest.TestCase):
         cards, real = DATA["cards"], c.ollama
         try:
             for said, card in (("[price]", "price"), ("price", None), (" [Price]\n", "price"), ("[price", None), ("price]", None), ("[double-booking]", "double-booking"),
-                               ("[none]", None), ("[none] not [price]", None), ("[price] [contract]", None), ("This is not price", None),
+                               ("**[price]**.", "price"), ("[none].", None), ("[price] It is 450 dollars.", None), ("[none]", None), ("[none] not [price]", None), ("[price] [contract]", None), ("This is not price", None),
                                ("[prices]", None), ("There is weekend support.", None), ("", None)):
                 c.ollama = lambda *a, said=said, **k: said
                 with self.subTest(said):

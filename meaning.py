@@ -119,6 +119,7 @@ def read(path):
 class Meaning:
     def __init__(self, bank, model, path=None, note=None):
         path, self.again = Path(path or file_for(model)), f"Run: python meaning.py {model}"
+        self.end = None
         self.note, self.loaded, self.last = note or (lambda text: None), False, (None, None)
         self.model, self.ids = model, [i for _, i in examples(bank)]
         self.card = {f["id"]: f["card"] for f in bank["facts"]}
@@ -132,9 +133,13 @@ class Meaning:
         except (OSError, ValueError, KeyError, TypeError, RecursionError):
             raise UnusableModel(f"{path.name} is damaged or does not fit the fact bank any more. {self.again}") from None
 
-    def vector(self, text, seconds):
+    def start(self):
+        """What the other side says now has 5 seconds in all, however many questions are in it."""
+        self.end = until(5)
+
+    def vector(self, text, end):
         try:
-            return embed(self.model, [text], until(seconds), self.digest, self.size)[0][0]
+            return embed(self.model, [text], end, self.digest, self.size)[0][0]
         except UnusableModel as e:
             raise UnusableModel(f"{e} {self.again}" if "not the same" in str(e) else str(e)) from e
 
@@ -142,16 +147,16 @@ class Meaning:
         """Load the model, which takes longer than a question."""
         self.note(f"Loading {self.model}, at most 40 seconds.")
         self.loaded = True  # tried once: later, a conversation is waiting
-        self.vector("Hello", 40)
+        self.vector("Hello", until(40))
 
     def near(self, question):
-        """How close the question is to each fact, and to None: {fact id: the average similarity of its closest examples}.
-        After loading, at most 5 seconds."""
+        """How close the question is to each fact, and to None: {fact id: the average similarity of its closest examples}."""
         if question == self.last[0]:  # a follow-up can be compared twice in one turn
             return self.last[1]
         if not self.loaded:
             self.wake()
-        v, all_of = self.vector(question, 5), {}
+            self.start()
+        v, all_of = self.vector(question, self.end or until(5)), {}
         for i, row in zip(self.ids, self.rows):
             all_of.setdefault(i, []).append(times(v, row))
         best = {i: statistics.fmean(heapq.nlargest(EXAMPLES, s)) for i, s in all_of.items()}

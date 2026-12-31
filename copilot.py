@@ -97,7 +97,7 @@ def choose_card(model, question, cards):
     facts = "\n".join(f"[{c['id']}] ({', '.join(c['ask'])}) {c['answer']}" for c in cards)
     said = ollama(model, f"Facts:\n{facts}\n\nQuestion on a call: \"{question}\"\n\nWhich fact answers the question? "
                          "Reply with the label in brackets only. Reply [none] if no fact is about that topic.", num_predict=12)
-    label = re.fullmatch(r"\[([a-z0-9-]+)\]", said.strip().lower())
+    label = re.fullmatch(r"\W*\[([a-z0-9-]+)\]\W*", said.lower())  # "**[price]**." names one card, "[none] not [price]" does not
     return next((c for c in cards if label and c["id"] == label[1]), None)
 
 

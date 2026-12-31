@@ -209,7 +209,7 @@ class Meaning(unittest.TestCase):
 
     def test_three_close_examples_count_more_than_one(self):
         x = object.__new__(meaning.Meaning)
-        x.last, x.loaded, x.vector = (None, None), True, lambda text, seconds: [1., 0.]
+        x.end, x.last, x.loaded, x.vector = None, (None, None), True, lambda text, seconds: [1., 0.]
         x.ids, x.rows = ["a.1"] * 4 + [None] * 4, [[.7, 0], [.7, 0], [.7, 0], [0, 1], [.9, 0], [.3, 0], [.3, 0], [0, 1]]
         self.assertEqual({i: round(s, 6) for i, s in x.near("?").items()}, {"a.1": .7, None: .5})
 
@@ -315,6 +315,9 @@ class Meaning(unittest.TestCase):
         more = meaning.more_examples()
         self.assertEqual(set(more["ask"]), {f["id"] for f in BANK["facts"]})
         mine = {facts.plain(q).rstrip("?？") for q in [*more["not_ours"], *(q for qs in more["ask"].values() for q in qs)]}
+        for path in (ROOT / "examples").glob("meetings*.json"):
+            said = {facts.plain(text).rstrip("?？") for x in json.loads(path.read_text(encoding="utf-8"))["meetings"] for text, _ in x["turns"]}
+            self.assertEqual(said & mine, set(), path.name)
         for path in (ROOT / "examples").glob("questions*.json"):
             tests = json.loads(path.read_text(encoding="utf-8"))
             if isinstance(tests, dict):
@@ -334,6 +337,7 @@ class Asking(unittest.TestCase):
                 raise answer
             return answer, set(close)
         find.strange = lambda text, card, *lead: asked.append((text, "strange", card, *lead)) or strange
+        find.start = lambda: None
         find.alone = lambda text, here: asked.append((text, "alone", here)) or alone
         return dialogue.Dialogue(BANK, meaning=find, note=notes.append), asked, notes
 
@@ -376,7 +380,7 @@ class Asking(unittest.TestCase):
 
     def test_a_fact_that_may_not_be_said_is_not_said(self):
         bank = {**BANK, "facts": [{**f, "status": "never"} if f["card"] == "roadmap" else f for f in BANK["facts"]]}
-        d = dialogue.Dialogue(bank, meaning=lambda *a: ("roadmap.next", set()))
+        d = dialogue.Dialogue(bank, meaning=mock.Mock(return_value=("roadmap.next", set()), strange=lambda *a: False))
         self.assertEqual(d.reply(self.q)["action"], "fallback")
 
     def test_a_follow_up_is_not_sent_without_its_context(self):
@@ -392,6 +396,33 @@ class Asking(unittest.TestCase):
         d, _, _ = self.talk("price.monthly", alone="weather.cancel")
         d.reply("How much is the pilot?")
         self.assertEqual(d.reply("And could we pay less?")["facts"][0], "weather.cancel")
+
+    def test_really_after_let_me_check_does_not_confirm_an_older_answer(self):
+        d, _, _ = self.talk("price.monthly")
+        d.reply("How much is the pilot?")
+        self.assertEqual(d.reply("Really?")["action"], "answer")
+        d.meaning = self.talk(None, strange=True)[0].meaning
+        for text in ("Do you like jazz?", "Really?", "Can you say that again?"):
+            self.assertEqual(d.reply(text)["action"], "fallback", text)
+
+    def test_one_question_of_two_is_answered_and_the_other_is_not_forgotten(self):
+        d, _, _ = self.talk(None)
+        d.meaning.strange = lambda text, card, *lead: "insurance" in text
+        r = d.reply("Can we cancel whenever we like, and do you also sell insurance?")
+        self.assertEqual((r["action"], r["cards"]), ("answer", ["contract"]))
+        self.assertTrue(r["text"].endswith(BANK["frames"]["en"]["rest"]))
+        self.assertEqual(facts.Check(BANK)(r["text"])["removed"], [])
+
+    def test_all_questions_of_a_message_share_one_time_limit(self):
+        with FakeOllama() as fake, tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "v"
+            meaning.learn(BANK, "m", path)
+            d = dialogue.Dialogue(BANK, meaning=meaning.Meaning(BANK, "m", path))
+            d.meaning.wake()
+            fake.problem, start = "slow", time.monotonic()
+            with mock.patch.object(meaning, "until", lambda seconds: m.until(1)):
+                d.reply("Is there a setup fee? Do you have refunds? Is there weekend support? How big is the team? Can we add a logo?")
+            self.assertLess(time.monotonic() - start, 1.6)
 
     def test_a_strange_follow_up_is_declined(self):
         for strange, action in ((False, "answer"), (True, "fallback")):

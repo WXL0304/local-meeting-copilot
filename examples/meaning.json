@@ -506,9 +506,7 @@
    "我们可以自己规定退款政策吗？",
    "客人想退款按什么规则处理？",
    "Can guests get money back?",
-   "When is the refund paid?",
    "怎么退钱？",
-   "退款几天到？",
    "We only give people half back if they cancel late. Can the program work the way we do it?",
    "我们规定临时取消只退一半，系统能按照我们自己的退款办法来处理吗？"
   ],
@@ -2173,6 +2171,8 @@
   "秘鲁的首都是哪里？",
   "一米等于几英尺？",
   "你会骑马吗？",
-  "太阳几点下山？"
+  "太阳几点下山？",
+  "When is the refund paid?",
+  "退款几天到？"
  ]
 }

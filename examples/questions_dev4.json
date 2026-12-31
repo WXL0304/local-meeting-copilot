@@ -54,11 +54,6 @@
    "card": "payments"
   },
   {
-   "before": "Can guests pay by card?",
-   "q": "How long do refunds take?",
-   "card": "payments"
-  },
-  {
    "before": "Does it work offline?",
    "q": "And when they reconnect?",
    "card": "offline"
@@ -221,11 +216,6 @@
   {
    "before": "客人能刷卡吗？",
    "q": "能退款吗？",
-   "card": "payments"
-  },
-  {
-   "before": "客人能刷卡吗？",
-   "q": "退款要多久？",
    "card": "payments"
   },
   {
@@ -1329,6 +1319,14 @@
   {
    "before": "客人能签免责书吗？",
    "q": "有深色模式吗？"
+  },
+  {
+   "before": "Can guests pay by card?",
+   "q": "How long do refunds take?"
+  },
+  {
+   "before": "客人能刷卡吗？",
+   "q": "退款要多久？"
   }
  ]
 }
