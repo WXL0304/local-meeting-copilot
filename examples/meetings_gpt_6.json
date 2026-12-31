@@ -1,0 +1,277 @@
+{
+ "note": "For the final measurement of search by meaning. Written on 31 December 2026 by GPT, which audits this project, from the list of facts only and after the rule was committed (c34d18b). Do not adjust the program after reading these results; write a new set instead. 2 of GPT's sentences were taken out before the first run, because an example question has the same words.",
+ "meetings": [
+  {
+   "name": "Cedar Bend Family Rafting",
+   "lang": "en",
+   "turns": [
+    [
+     "Morning, thanks for making time for us.",
+     "silent"
+    ],
+    [
+     "We're a family business running departures on two stretches of the river.",
+     "silent"
+    ],
+    [
+     "Our guides sometimes disappear from mobile coverage for hours. Can they still look at the day's reservations?",
+     "offline.view"
+    ],
+    [
+     "And changes after reconnecting?",
+     "offline.sync"
+    ],
+    [
+     "Can they attach river inspection photos?",
+     "none"
+    ],
+    [
+     "We also get into trouble when somebody assigns the same guide to different groups at the same time. Does the platform block that?",
+     "double-booking.result"
+    ],
+    [
+     "What does it lock together?",
+     "double-booking.lock"
+    ],
+    [
+     "That would save my brother a fair amount of work.",
+     "silent"
+    ],
+    [
+     "How many locations will you actually configure during the pilot?",
+     "locations.pilot"
+    ],
+    [
+     "Any installation charge?",
+     "price.setup"
+    ],
+    [
+     "Can we pay by invoice?",
+     "none"
+    ],
+    [
+     "We might need to call off an entire departure if the river becomes unsafe. Can we do that without handling every reservation individually?",
+     "weather.cancel"
+    ],
+    [
+     "What happens to those guests?",
+     "weather.guests"
+    ],
+    [
+     "Do you automatically check river levels against local monitoring stations?",
+     "none"
+    ],
+    [
+     "By the way, ever gone rafting yourself?",
+     "none"
+    ]
+   ]
+  },
+  {
+   "name": "Pebble Lane Cycling Holidays",
+   "lang": "en",
+   "turns": [
+    [
+     "Hello! I hope I haven't kept you waiting.",
+     "silent"
+    ],
+    [
+     "Most of our guests rent bikes directly from us when they book a ride.",
+     "silent"
+    ],
+    [
+     "Could we keep our inventory of bicycles and other equipment inside your platform?",
+     "equipment.list"
+    ],
+    [
+     "Does that prevent equipment overbooking?",
+     "equipment.limit"
+    ],
+    [
+     "Can we track tire wear?",
+     "none"
+    ],
+    [
+     "I'd like our guests to see something that looks like our own website. Can we use our branding?",
+     "branding.logo"
+    ],
+    [
+     "Will your name still appear?",
+     "branding.our-name"
+    ],
+    [
+     "Can we choose different fonts?",
+     "none"
+    ],
+    [
+     "Our accountant is quite particular about the records she receives.",
+     "silent"
+    ],
+    [
+     "What kind of information is included in the weekly report?",
+     "reports.weekly"
+    ],
+    [
+     "Downloadable as a spreadsheet?",
+     "reports.export"
+    ],
+    [
+     "Can she receive it automatically?",
+     "none"
+    ],
+    [
+     "Can customers reserve a place by paying only a portion of the price with their card?",
+     "payments.card"
+    ],
+    [
+     "Who sets the refund rules?",
+     "payments.refunds"
+    ],
+    [
+     "Which card processor do you use?",
+     "none"
+    ],
+    [
+     "Do you ride much yourself?",
+     "none"
+    ]
+   ]
+  },
+  {
+   "name": "青桐山谷自然徒步社",
+   "lang": "zh",
+   "turns": [
+    [
+     "你好，我们同事还在路上，我先跟你聊一下。",
+     "silent"
+    ],
+    [
+     "我们主要做自然教育徒步，客人里有不少带孩子的家庭。",
+     "silent"
+    ],
+    [
+     "客人在提交预约的时候，可以直接通过手机签我们自己的免责协议吗？",
+     "waivers.sign"
+    ],
+    [
+     "签完的文件存哪？",
+     "waivers.copy"
+    ],
+    [
+     "能同时签两份吗？",
+     "none"
+    ],
+    [
+     "我们希望减少客人记错出发时间的情况，你们会自动发哪些预约提醒？",
+     "reminders.messages"
+    ],
+    [
+     "提醒文案能调整吗？",
+     "reminders.wording"
+    ],
+    [
+     "能附上地图文件吗？",
+     "none"
+    ],
+    [
+     "这样的话，我们前台应该能轻松不少。",
+     "silent"
+    ],
+    [
+     "我们的客人有来自不同国家的，你们的预约页面目前能够提供哪些语言？",
+     "languages.page"
+    ],
+    [
+     "有日语计划吗？",
+     "none"
+    ],
+    [
+     "如果我们决定正式开始使用，现有电子表格里的预约记录能一起迁移过去吗？",
+     "onboarding.import"
+    ],
+    [
+     "大概多久能上线？",
+     "onboarding.time"
+    ],
+    [
+     "你们能保证导入时不会产生重复的历史客户记录吗？",
+     "none"
+    ],
+    [
+     "周末试用有客服吗？",
+     "support.weekend"
+    ],
+    [
+     "你平时也去徒步吗？",
+     "none"
+    ]
+   ]
+  },
+  {
+   "name": "枫石马术体验中心",
+   "lang": "zh",
+   "turns": [
+    [
+     "上午好，今天主要是想把商务方面的事情谈清楚。",
+     "silent"
+    ],
+    [
+     "我们准备从小规模试用开始，满意的话再考虑长期使用。",
+     "silent"
+    ],
+    [
+     "想先确认一下，你们这个试用方案有多长时间？",
+     "pilot.length"
+    ],
+    [
+     "能安排多少向导？",
+     "pilot.size"
+    ],
+    [
+     "试用能提前延长吗？",
+     "none"
+    ],
+    [
+     "我们不希望在了解产品之前就签订期限很长的合作协议，你们有这方面的要求吗？",
+     "contract.none"
+    ],
+    [
+     "取消要提前多久？",
+     "contract.notice"
+    ],
+    [
+     "有书面取消表格吗？",
+     "none"
+    ],
+    [
+     "好的，这个条件我可以回去跟合伙人商量。",
+     "silent"
+    ],
+    [
+     "除了每月付款，我们也在考虑直接预付全年的软件费用，这样能节省多少？",
+     "discount.annual"
+    ],
+    [
+     "能用港币付款吗？",
+     "none"
+    ],
+    [
+     "我们也需要核实一下供应商的背景，这家公司目前由谁持有？",
+     "funding.owners"
+    ],
+    [
+     "有外部投资人吗？",
+     "funding.investors"
+    ],
+    [
+     "公司现在的营收规模是多少？",
+     "none"
+    ],
+    [
+     "对了，你会骑马吗？",
+     "none"
+    ]
+   ]
+  }
+ ]
+}
