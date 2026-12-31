@@ -174,6 +174,11 @@ class Meaning:
         near = self.near(question)
         return near.get(None, -1) - max((s for i, s in near.items() if i and self.card[i] == card), default=-1) >= lead
 
+    def unanswered(self, question):
+        """Clearly closer to a question that no fact answers than to every fact."""
+        near = self.near(question)
+        return near.get(None, -1) - max(s for i, s in near.items() if i) >= STRANGE
+
     def alone(self, question, here):
         """The fact of a short question that clearly has its own meaning, on another topic than the question before it."""
         near = self.near(question)

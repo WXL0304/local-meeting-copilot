@@ -1,0 +1,99 @@
+{
+ "note": "Messages with two questions, written by Claude in December 2026 for adjusting, not for a final measurement. one_of_two: only one question has an answer. unanswerable: the first question has no answer, and the second is about the first.",
+ "answerable": [],
+ "one_of_two": [
+  {
+   "q": "How much is the pilot, and do you sponsor local events?",
+   "card": "price"
+  },
+  {
+   "q": "Can we cancel whenever we like, and do you also sell insurance?",
+   "card": "contract"
+  },
+  {
+   "q": "How long does setup take, and who designed your logo?",
+   "card": "onboarding"
+  },
+  {
+   "q": "How many people work with you, and what do they earn?",
+   "card": "team"
+  },
+  {
+   "q": "Can guests sign the waiver on their phone, and do you give legal advice?",
+   "card": "waivers"
+  },
+  {
+   "q": "Is there a setup fee? Do you own a boat yourself?",
+   "card": "price"
+  },
+  {
+   "q": "Which languages do you support, and how many users do you have in Japan?",
+   "card": "languages"
+  },
+  {
+   "q": "试点多少钱？你们在日本有客户吗？",
+   "card": "price"
+  },
+  {
+   "q": "可以随时取消吗？你们卖保险吗？",
+   "card": "contract"
+  },
+  {
+   "q": "多久能上线？你们的标志是谁设计的？",
+   "card": "onboarding"
+  },
+  {
+   "q": "有设置费吗？你们老板多大年纪？",
+   "card": "price"
+  },
+  {
+   "q": "Do you sponsor local events, and what does the pilot cost per month?",
+   "card": "price"
+  },
+  {
+   "q": "你们在日本有客户吗？试点每个月多少钱？",
+   "card": "price"
+  },
+  {
+   "q": "Do you have references, and which car do you drive?",
+   "card": "customers"
+  },
+  {
+   "q": "Is my data encrypted, and do you sell phones?",
+   "card": "security"
+  },
+  {
+   "q": "Can I get a refund, and do you play golf?",
+   "card": "payments"
+  },
+  {
+   "q": "Is there support on weekends, and can your team repair our van?",
+   "card": "support"
+  },
+  {
+   "q": "有退款吗？你们会修车吗？",
+   "card": "payments"
+  },
+  {
+   "q": "周末有客服吗？你们办公室有多大？",
+   "card": "support"
+  }
+ ],
+ "unanswerable": [
+  "Do you charge a commission, and how much is it?",
+  "Do you sell training sessions, and how much do they cost?",
+  "Do you offer on-site visits? What do they cost?",
+  "Could you build a custom report, and how long would it take?",
+  "有上门培训吗？多少钱？",
+  "能定制开发吗？要多久？",
+  "有实体设备卖吗？价格多少？",
+  "Did you turn a profit in 2025, and how much?",
+  "Do you rent out boats, and what is the price?",
+  "Can you print our brochures, and when would they be ready?",
+  "Do you run ads for us, and is there a fee?",
+  "你们帮忙拍照吗？怎么收费？",
+  "能帮我们印传单吗？几天能好？",
+  "你们办保险吗？一年多少钱？"
+ ],
+ "statements": []
+}

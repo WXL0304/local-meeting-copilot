@@ -137,6 +137,8 @@ def version_2(name, model=None, embed=None, save=None):
         ask("answerable", {"cards": [q["card"], *q.get("or", [])], **({"facts": q["facts"]} if "facts" in q else {})}, q["q"])
     for q in tests.get("two_questions", []):
         ask("two_questions", {"cards": q["cards"]}, q["q"])
+    for q in tests.get("one_of_two", []):
+        ask("one_of_two", {"cards": [q["card"]]}, q["q"])
     for q in tests.get("follow_ups", []):
         ask("follow_ups", {"cards": [q["card"], *q.get("or", [])], **({"facts": q["facts"]} if "facts" in q else {})}, q["before"], q["q"])
     for q in tests.get("follow_ups_unanswerable", []):
@@ -157,6 +159,9 @@ def version_2(name, model=None, embed=None, save=None):
             "no_answer_and_declined": about("unanswerable", "fallback"), "no_answer_but_asked_back": about("unanswerable", "clarify"),
             "no_answer_and_silent": about("unanswerable", "silent"), "no_answer_but_answered": about("unanswerable", "answer"),
             "two_questions_both_answered": count("two_questions", lambda a: a["action"] == "answer" and set(a["cards"]) == set(a["wanted"]["cards"])),
+            **({"one_of_two_right_topic": count("one_of_two", topic),
+                "one_of_two_and_the_other_stays_open": count("one_of_two", lambda a: topic(a) and a["text"].endswith(tuple(f["rest"] for f in bank["frames"].values())))}
+               if "one_of_two" in tests else {}),
             "follow_ups": count("follow_ups", topic),
             **({"follow_ups_right_fact_said_first": count("follow_ups", lambda a: a["action"] == "answer" and a["facts"][0] in a["wanted"]["facts"])}
                if any("facts" in q for q in tests.get("follow_ups", [])) else {}),
@@ -172,7 +177,7 @@ def version_2(name, model=None, embed=None, save=None):
         if embed:
             around |= {"model": embed, "digest": meaning.digest, "ollama": request("version", None, until(10)).get("version")}
         Path(save).write_text(json.dumps({"measured_with": around, "result": out, "answers": answers}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    good = {"answerable": topic, "two_questions": lambda a: set(a["cards"]) == set(a["wanted"]["cards"]), "follow_ups": topic,
+    good = {"answerable": topic, "two_questions": lambda a: set(a["cards"]) == set(a["wanted"]["cards"]), "one_of_two": topic, "follow_ups": topic,
             "unclear": lambda a: a["action"] == "clarify", "unanswerable": lambda a: a["action"] != "answer", "follow_ups_unanswerable": lambda a: a["action"] != "answer",
             "statements": lambda a: a["action"] == "silent"}
     return out if name.startswith("sealed") else {**out, "misses": [(a["kind"], a["turns"][-1], a["action"], a["cards"]) for a in answers if not good[a["kind"]](a)]}

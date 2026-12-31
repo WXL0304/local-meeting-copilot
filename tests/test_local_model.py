@@ -1,3 +1,5 @@
+import contextlib
+import io
 import json
 import math
 import os
@@ -19,6 +21,7 @@ sys.path.insert(0, str(ROOT))
 
 import dialogue  # noqa: E402
 import facts  # noqa: E402
+import fit  # noqa: E402
 import local_model as m  # noqa: E402
 import meaning  # noqa: E402
 
@@ -327,6 +330,7 @@ class Meaning(unittest.TestCase):
 
 class Asking(unittest.TestCase):
     q = "Which improvement will customers see first in the upcoming version of the software?"
+    two = "How much is the pilot, and do you sponsor local events?"
 
     def talk(self, answer, close=(), strange=False, alone=None):
         asked, notes = [], []
@@ -337,7 +341,7 @@ class Asking(unittest.TestCase):
                 raise answer
             return answer, set(close)
         find.strange = lambda text, card, *lead: asked.append((text, "strange", card, *lead)) or strange
-        find.start = lambda: None
+        find.start, find.unanswered = lambda: None, lambda text: False
         find.alone = lambda text, here: asked.append((text, "alone", here)) or alone
         return dialogue.Dialogue(BANK, meaning=find, note=notes.append), asked, notes
 
@@ -412,6 +416,31 @@ class Asking(unittest.TestCase):
         self.assertEqual((r["action"], r["cards"]), ("answer", ["contract"]))
         self.assertTrue(r["text"].endswith(BANK["frames"]["en"]["rest"]))
         self.assertEqual(facts.Check(BANK)(r["text"])["removed"], [])
+
+    def test_a_second_question_about_an_unanswered_first_one_is_declined(self):
+        d, _, _ = self.talk(None)
+        d.meaning.strange = lambda text, card, *lead: text.startswith(("Do you sell", "Could you", "有"))
+        for q in ("Do you sell training sessions, and how much do they cost?", "Could you build a custom report, and how long would it take?", "有上门培训吗？多少钱？"):
+            d.start_over()
+            self.assertEqual(d.reply(q)["action"], "fallback", q)
+
+    def test_an_answer_for_the_whole_message_also_says_that_one_question_is_open(self):
+        d, _, _ = self.talk("price.monthly")
+        self.assertFalse(d.reply(self.two)["text"].endswith(BANK["frames"]["en"]["rest"]))
+        d.start_over()
+        d.meaning.unanswered = lambda text: "sponsor" in text
+        self.assertTrue(d.reply(self.two)["text"].endswith(BANK["frames"]["en"]["rest"]))
+        d.start_over()
+        d.meaning.unanswered = mock.Mock(side_effect=m.ModelError("Ollama is gone."))
+        self.assertEqual(d.reply(self.two)["cards"], ["price"])
+
+    def test_the_tool_for_the_limits_has_time_for_every_question(self):
+        started = []
+        with mock.patch.object(fit, "SETS", ("two",)), mock.patch.object(meaning, "WORDS", 0), mock.patch.object(meaning, "LEAD", 0), \
+                mock.patch.object(meaning, "Meaning") as made, contextlib.redirect_stdout(io.StringIO()):
+            made.return_value = mock.Mock(card={}, start=lambda: started.append(1), near=lambda q: {None: len(started)}, choose=lambda *a: None)
+            fit.main("m")
+        self.assertEqual(len(started), len(json.loads((ROOT / "examples/questions_two.json").read_text(encoding="utf-8"))["unanswerable"]))
 
     def test_all_questions_of_a_message_share_one_time_limit(self):
         with FakeOllama() as fake, tempfile.TemporaryDirectory() as folder:

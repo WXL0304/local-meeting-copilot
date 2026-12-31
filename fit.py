@@ -24,6 +24,7 @@ def main(model):
     for name in SETS:
         tests = json.loads((Path(__file__).parent / "examples" / f"questions_{name}.json").read_text(encoding="utf-8"))
         for q, cards in [(x["q"], [x["card"], *x.get("or", [])]) for x in tests["answerable"]] + [(q, []) for q in tests["unanswerable"]]:
+            search.start()
             rows.append((cards, search.near(q), *finder.cards(finder(q))[0]))
     ours = sum(bool(cards) for cards, *_ in rows)
     print(f"{ours} questions with an answer, {len(rows) - ours} without\nWORDS  LEAD  right  wrong  without an answer, not answered")

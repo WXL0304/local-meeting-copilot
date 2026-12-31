@@ -286,9 +286,10 @@ class Dialogue:
         fact, two = self.find(text)
         if not fact and asking:
             fact, two = self.find(f"{asking} {text}")
-        if not fact and self.meaning and len(sure) == 1 < len(found) and not self.strange(sure[0][2], sure[0][1], CLEAR):  # one question of two has an answer
-            r = self.answer_facts([self.best_fact(*sure[0][:2])], lang, text)
-            return {**r, "text": r["text"] + (" " if lang == "en" else "") + self.bank["frames"][lang]["rest"]} if r["action"] == "answer" else r
+        # The first question has an answer and the next one does not. The other way round, the second may be about the first:
+        # "Do you sell training, and how much is it?" does not ask for the price of the pilot.
+        if not fact and self.meaning and len(sure) == 1 < len(found) and found[0][0] == sure[0][2] and not self.strange(sure[0][2], sure[0][1], CLEAR):
+            return self.and_the_rest(self.answer_facts([self.best_fact(*sure[0][:2])], lang, text), lang)
         if two:
             return self.clarify(lang, two, text)
         if not fact:
@@ -299,7 +300,12 @@ class Dialogue:
         rest = [i for i, f in self.facts.items() if f["card"] == card and i != fact and i not in self.facts[fact]["needs"]]
         if self.before and self.before["card"] == card:  # still the same topic: do not say the other facts again
             rest = [i for i in rest if i not in self.said]
-        return self.answer_facts([fact, *rest], lang, text)
+        r = self.answer_facts([fact, *rest], lang, text)
+        return self.and_the_rest(r, lang) if self.meaning and len(found) > 1 and self.ask_model(lambda: any(self.meaning.unanswered(p) for p, *_ in found))[1] else r
+
+    def and_the_rest(self, r, lang):
+        """One of the questions stays open, so say so."""
+        return {**r, "text": r["text"] + (" " if lang == "en" else "") + self.bank["frames"][lang]["rest"]} if r["action"] == "answer" else r
 
     def more(self, lang):
         rest = [i for i, f in self.facts.items() if f["card"] == self.before["card"] and i not in self.said]
