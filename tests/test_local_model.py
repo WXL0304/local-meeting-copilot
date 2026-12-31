@@ -159,8 +159,8 @@ class LocalModel(unittest.TestCase):
             m.request("show", {"model": "m" * 30}, SOON())
 
     def test_reading_the_reply_counts_too(self):
-        real = json.loads
-        with FakeOllama(), mock.patch.object(m.json, "loads", lambda text: (time.sleep(.3), real(text))[1]), self.assertRaisesRegex(m.ModelError, "did not finish"):
+        real, here = json.loads, threading.current_thread()  # the stand-in for Ollama reads JSON too, but in its own thread
+        with FakeOllama(), mock.patch.object(m.json, "loads", lambda text: (here is threading.current_thread() and time.sleep(.3), real(text))[1]), self.assertRaisesRegex(m.ModelError, "did not finish"):
             m.request("show", {"model": "m"}, m.until(.2))
 
     def test_a_redirect_is_not_followed(self):
@@ -212,16 +212,16 @@ class Meaning(unittest.TestCase):
             x.near = lambda q, none=none: {"a.1": .8, "a.2": .5, "b.1": .7, None: none}
             self.assertEqual(x.strange("?", card, *lead), strange)
         # a, b: how close the facts are; none: how close the closest question without an answer is
-        for a, b, none, card, here, fact in ((.8, .7, .73, None, "c", "a.1"), (.8, .7, .75, None, "c", None), (.8, .7, .76, "a", "c", "a.1"), (.8, .7, .75, None, "a", "a.1"),
-                                             (.8, .7, .77, None, "a", None), (.8, .77, .7, "b", "b", "b.1"), (.49, .1, .1, "a", "a", None), (.8, .7, .78, "a", "a", "a.1")):
+        for a, b, none, card, here, fact in ((.8, .7, .74, None, "c", "a.1"), (.8, .7, .76, None, "c", None), (.8, .7, .77, "a", "c", "a.1"), (.8, .7, .755, None, "a", "a.1"),
+                                             (.8, .7, .77, None, "a", None), (.8, .77, .7, "b", "b", "b.1"), (.49, .1, .1, "a", "a", None), (.8, .7, .785, "a", "a", "a.1")):
             x.near = lambda q, near={"a.1": a, "b.1": b, None: none}: near
             with self.subTest((a, b, none, card, here)):
                 self.assertEqual(x.short("?", card, here), fact)
         x.near = lambda q: {None: .5}
         self.assertIsNone(x.short("?", None, "a"))
-        # a question that leans on the one before: the topics count double, and a fifth comes from the two together
-        for alone, both, card, here, fact in ((.7, .7, "a", "a", "a.1"), (.74, .7, "a", "a", "a.1"), (.75, .7, "a", "a", None), (.75, .7, None, "a", None),
-                                              (.66, .7, None, "c", None), (.64, .5, None, "c", "a.1")):
+        # a question that leans on the one before: the topics count double, 30% comes from the two together, and another topic counts less
+        for alone, both, card, here, fact in ((.7, .7, "a", "a", "a.1"), (.74, .7, "a", "a", "a.1"), (.76, .7, "a", "a", None), (.68, .7, None, "a", None),
+                                              (.65, .7, None, "a", "a.1"), (.65, .7, None, "c", None), (.62, .6, None, "c", "a.1")):
             x.near = lambda q, alone=alone, both=both: {"a.1": .7, "b.1": .3, None: both if q == "Before? And?" else alone}
             with self.subTest((alone, both, card, here)):
                 self.assertEqual(x.short("And?", card, here, "Before?"), fact)
@@ -518,6 +518,31 @@ class Asking(unittest.TestCase):
         d.start_over()
         r = d.reply("How much is the pilot? Can we cancel the contract? Is there a setup fee?")
         self.assertEqual({f.split(".")[1] for f in r["facts"]} >= {"monthly", "setup"}, True, r)
+
+    def test_two_questions_on_one_topic_are_both_answered_also_the_second_time(self):
+        for q, both in (("How much is the pilot? Is there a setup fee?", ["price.monthly", "price.setup"]), ("试用多少钱？有设置费吗？", ["price.monthly", "price.setup"]),
+                        ("Is there a setup fee, and how much is the pilot?", ["price.setup", "price.monthly"])):
+            d, _, _ = self.talk("price.monthly")
+            for before in ("", "How much is the pilot?", q):
+                if before:
+                    d.reply(before)
+                with self.subTest((q, before)):
+                    self.assertEqual(d.reply(q)["facts"], both)
+
+    def test_a_follow_up_is_about_the_last_question_that_got_an_answer(self):
+        for q, last, card in (("How much is the pilot? Can we cancel the contract?", "Can we cancel the contract?", "contract"), ("Can we cancel the contract? How much is the pilot?", "How much is the pilot?", "price"),
+                              ("How much is the pilot? Can we cancel the contract? Do you sell insurance?", "Can we cancel the contract?", "contract")):
+            d, asked, _ = self.talk("price.monthly")
+            d.reply(q)
+            asked.clear()
+            with self.subTest(q):
+                d.reply("And after that?")
+                self.assertEqual((asked[0][1], *asked[0][3:]), ("short", card, last))
+                d.reply(q)
+                for again in ("Can you say that again?", "Really?"):  # the topic stays with its question
+                    r = d.reply(again)
+                    self.assertEqual((d.before["question"], d.before["card"]), (last, card), again)
+                self.assertEqual(r["cards"], [card])
 
     def test_the_tool_for_the_limits_has_time_for_every_question(self):
         started = []

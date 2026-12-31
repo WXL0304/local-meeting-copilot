@@ -14,7 +14,7 @@ from local_model import ModelError, UnusableModel
 
 SURE, UNSURE, CLOSE = .34, .2, .7
 ALONE, NEAR = .75, 2.5
-CLEAR = -.03  # a short question with sure words: its topic must lead the closest question without an answer by this much
+CLEAR = -.02  # a short question with sure words: its topic must lead the closest question without an answer by this much
 SURE_BY_WORDS = .65  # as sure as this of the topic, the words also choose the fact in it
 PAUSE = 60  # seconds without the local model after it failed
 WHO = r"(?:is|are|do|does|did|can|could|will|would|should|has|have)"
@@ -89,11 +89,15 @@ def points(text):
     return bool(POINTS.search(text) or re.search("这些|那些|这种|那种|这样|那样|他们|它们", text))
 
 
+BARE = EMPTY | set("afterwards begin did day days end exactly far fast happen happens hours large last later long longer many month months much often "
+                   "old quick quickly soon start starts was week weeks were when where whom whose year years yet".split())
+
+
 def leans(text):
-    """A short question that hardly says what it is about: "And after that?", "那之后呢？"."""
+    """A short question that hardly says what it is about: "And after that?", "How much exactly?", "那之后呢？"."""
     if re.search("[\u4e00-\u9fff]", text):
-        return bool(re.match("那|还|也|它|这|具体", text) or re.search("这些|那些|它", text)) or len(re.sub("[？?呢吗]", "", text)) <= 4
-    return points(text) or bool(re.match(r"(?:and|but|or|then|so)\b", text, re.I))
+        return bool(re.match("那|还|也|它|这|具体|都", text) or re.search("这些|那些|它", text)) or len(re.sub("[？?呢吗]", "", text)) <= 4
+    return points(text) or bool(re.match(r"(?:and|but|or|then|so)\b", text, re.I)) or set(re.findall(r"[a-z]+", text.lower())) <= BARE
 
 
 class Dialogue:
@@ -192,8 +196,8 @@ class Dialogue:
         if card and second and p >= UNSURE and p2 >= CLOSE * p:
             return None, (card, second)
         if self.model and self.cards:
-            worked, chosen = self.ask_model(lambda: copilot.choose_card(self.model, text, self.cards, 10 if self.warm else 60))
-            self.warm = self.warm or worked
+            seconds, self.warm = 10 if self.warm else 60, True  # once is enough, also when it fails: a conversation is waiting
+            _, chosen = self.ask_model(lambda: copilot.choose_card(self.model, text, self.cards, seconds))
             if chosen:
                 return self.best_fact(found, chosen["id"]), None
         if card and p >= UNSURE and p >= 1.5 * p2:
@@ -231,7 +235,7 @@ class Dialogue:
             out.append(lead + s + stop)
         return space.join(out)
 
-    def answer_facts(self, ids, lang, question, again=False):
+    def answer_facts(self, ids, lang, question, again=False, card=None):
         full = []
         for i in ids:
             full += [i, *self.facts[i]["needs"]]
@@ -243,7 +247,7 @@ class Dialogue:
         if not checked["ok"]:
             return {**self.fallback(lang), "removed": checked["removed"]}
         self.said += [i for i in ids if i not in self.said]
-        self.before = {"question": question, "card": self.facts[ids[0]]["card"], "ids": ids}
+        self.before = {"question": question, "card": card or self.facts[ids[0]]["card"], "ids": ids}
         return {"action": "answer", "text": text, "facts": ids, "cards": list(dict.fromkeys(self.facts[i]["card"] for i in ids))}
 
     def fallback(self, lang):
@@ -279,10 +283,10 @@ class Dialogue:
         if self.meaning and self.declined and self.empty(re.sub(AGAIN, "", text)) and (AGAIN.search(text) or SURPRISE.search(text)):
             return self.fallback(lang)  # "Really?" is about "let me check", not about the answer before that
         if self.before and AGAIN.search(text) and self.empty(re.sub(AGAIN, "", text)):
-            return self.answer_facts(self.before["ids"], lang, self.before["question"], again=True)
+            return self.answer_facts(self.before["ids"], lang, self.before["question"], again=True, card=self.before["card"])
         if self.empty(text):
             if self.before and SURPRISE.search(text):
-                return self.answer_facts(self.before["ids"][:1], lang, self.before["question"], again=True)
+                return self.answer_facts([i for i in self.before["ids"] if self.facts[i]["card"] == self.before["card"]][:1], lang, self.before["question"], again=True)
             return self.more(lang) if self.before else self.clarify(lang)
 
         parts, found, sure = split(text), [], []
@@ -298,13 +302,16 @@ class Dialogue:
                         shares = self.finder(f"{parts[n - 1]} {p}")
                     found.append((p, shares, *self.finder.cards(shares)[0]))
             sure = [(shares, c, p) for p, shares, c, share in found if c and share >= SURE + .06 and not self.strange(p, c)]
-            if len({c for _, c, _ in sure}) > 1:
+            own = [(self.best_fact(shares, c), p) for shares, c, p in sure] if self.meaning else []
+            if len({c for _, c, _ in sure}) > 1 or len({i for i, _ in own}) > 1:
                 if self.meaning:  # each question gets its own fact, also when two are on one topic
-                    ids = list(dict.fromkeys(filter(None, (self.best_fact(shares, c) for shares, c, _ in sure))))
+                    ids = list(dict.fromkeys(i for i, _ in own if i))
                 else:
                     ids = [self.best_fact(shares, c) for shares, c in {c: (shares, c) for shares, c, _ in reversed(sure)}.values()][::-1]
                 r = self.answer_facts([i for i in ids if i][:3], lang, found[-1][0])
                 left = any(i not in r["facts"] for i in ids)  # three facts are enough at once
+                if said := [(i, p) for i, p in own if i in r["facts"]]:  # a follow-up is about the last question that got an answer
+                    self.before.update(question=said[-1][1], card=self.facts[said[-1][0]]["card"])
                 return self.and_the_rest(r, lang, None if self.meaning and left else [p for p, *_ in found if p not in {p for _, _, p in sure}])
 
         fact, two = self.find(text)
@@ -313,7 +320,7 @@ class Dialogue:
         # The first question has an answer and the next one does not. The other way round, the second may be about the first:
         # "Do you sell training, and how much is it?" does not ask for the price of the pilot.
         if not fact and self.meaning and len(sure) == 1 < len(found) and found[0][0] == sure[0][2] and not self.strange(sure[0][2], sure[0][1], CLEAR):
-            return self.and_the_rest(self.answer_facts([self.best_fact(*sure[0][:2])], lang, text), lang)
+            return self.and_the_rest(self.answer_facts([self.best_fact(*sure[0][:2])], lang, sure[0][2]), lang)
         if two:
             return self.clarify(lang, two, text)
         if not fact:

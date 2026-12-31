@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -14,6 +15,7 @@ import evaluate  # noqa: E402
 import facts  # noqa: E402
 import finder  # noqa: E402
 from dialogue import Dialogue, is_question, split  # noqa: E402
+from local_model import ModelError  # noqa: E402
 
 BANK = facts.load()
 CARDS = json.loads((ROOT / "examples" / "cards.json").read_text(encoding="utf-8"))["cards"]
@@ -162,6 +164,13 @@ class Conversation(unittest.TestCase):
             self.assertEqual(len(prompts), 1)  # sure without help
             d.reply("Do you own any patents?")
             self.assertEqual(seconds, [60, 10])  # the first question also loads the model
+            seconds.clear()
+            with mock.patch.object(copilot, "ollama", lambda model, prompt, **k: seconds.append(k["seconds"]) or (_ for _ in ()).throw(ModelError("gone"))):
+                d = Dialogue(BANK, "m", CARDS)
+                for _ in range(3):
+                    d.reply("Do you own any patents?")
+                    d.back_at = 0  # a minute later
+            self.assertEqual(seconds, [60, 10, 10])  # also after a failure, so that a conversation does not stand still
         finally:
             copilot.ollama = real
 

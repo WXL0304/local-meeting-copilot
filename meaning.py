@@ -29,8 +29,9 @@ HERE = Path(__file__).parent
 FOLDER = HERE / "local"
 EXAMPLES = 3  # one example alone can be close by accident
 CLOSE_ENOUGH = .5  # less than this is not about the same thing
-LEAD, WORDS = .05, .05  # chosen for bge-m3 with fit.py; another model needs its own
-POINTED, SAME, TOGETHER, SHORT_LEAD = .03, .02, .2, .06  # for a short question after another one, chosen on questions_dev4, _gpt_4, _gpt_5 and _gpt_6
+LEAD, WORDS = .045, .05  # chosen for bge-m3 with fit.py; another model needs its own
+POINTED, SAME, SHORT_LEAD = .03, .01, .05  # for a short question after another one, chosen on questions_dev4, _check, _gpt_4, _gpt_5 and _gpt_6
+TOGETHER, ELSEWHERE = .3, .02  # the same, for one that leans on the question before
 STRANGE = .05  # chosen on meetings.json, questions_dev2.json and questions_dev4.json
 
 times = getattr(math, "sumprod", None) or (lambda a, b: sum(map(mul, a, b)))  # sumprod is faster and needs Python 3.12
@@ -181,20 +182,22 @@ class Meaning:
         return near.get(None, -1) - max((s for i, s in near.items() if i and self.card[i] == card), default=-1) >= lead
 
     def unanswered(self, question):
-        """Clearly closer to a question that no fact answers than to every fact."""
+        """Closer to a question that no fact answers than to every fact."""
         near = self.near(question)
-        return near.get(None, -1) - max(s for i, s in near.items() if i) >= STRANGE
+        return near.get(None, -1) >= max(s for i, s in near.items() if i)
 
     def short(self, question, card, here, before=None):
         """The fact for a short question after another one, or None. The topic that the words point to and the topic of the
         question before count a little more, because "And for a year?" does not show its whole meaning. For a question
-        that leans on the one before, given as before, both count double, and what the two mean together counts for a part."""
+        that leans on the one before, given as before, both count double, what the two mean together counts for a part, and a
+        fact of another topic than before needs a little more."""
         both = self.near(f"{before} {question}") if before else {}
         near = self.near(question)
         if before:
             near = {i: (1 - TOGETHER) * s + TOGETHER * both[i] for i, s in near.items()}
-        extra = 2 if before else 1
-        scores = {i: s + extra * (POINTED * (self.card[i] == card) + SAME * (self.card[i] == here)) for i, s in near.items() if i and s >= CLOSE_ENOUGH}
+        extra, less = (2, ELSEWHERE) if before else (1, 0)
+        scores = {i: s + extra * POINTED * (self.card[i] == card) + (extra * SAME if self.card[i] == here else -less)
+                  for i, s in near.items() if i and s >= CLOSE_ENOUGH}
         fact = max(scores, key=scores.get, default=None)
         return fact if fact and scores[fact] - near.get(None, -1) >= SHORT_LEAD else None
 

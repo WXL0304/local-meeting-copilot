@@ -12,7 +12,7 @@ import threading
 import time
 
 HOST, PORT = "127.0.0.1", 11434
-LARGEST = 32 * 1024 * 1024  # bytes in one reply; 64 vectors need about 1.5 million
+LARGEST = 8 * 1024 * 1024  # bytes in one reply; 64 vectors need about 1.5 million. It also limits the time to read the JSON
 KEEP = "1h"  # Ollama unloads the model after this time without a question
 
 
@@ -32,7 +32,8 @@ def until(seconds):
 def request(path, body, end):
     """One request to Ollama. At the end of the time limit the connection is closed, which also makes Ollama stop.
 
-    http.client knows no proxies and follows no redirects.
+    http.client knows no proxies and follows no redirects. The JSON is read after that and cannot be stopped, but LARGEST
+    keeps it to a fraction of a second, and a reply that is late by then is not used.
     """
     late, (end, limit) = threading.Event(), end
     too_slow = ModelError(f"Ollama did not finish within {limit:g} seconds.")
