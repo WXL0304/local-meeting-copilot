@@ -145,11 +145,11 @@ In the first six, version 2 only had to reach the right topic, and reading the a
 
 What still goes wrong: a detail near an approved fact can get that fact. "Does the equipment inventory support individual serial numbers for every bicycle?" is answered with the list of gear, and "有德语版本吗？" with the languages that there are. Two long questions of small talk were answered as well.
 
-This was the fifth set by GPT that was new when it was run. After each of the first four the rule was changed, so those are for adjusting now. 19 of the 114 short questions have the same words as a question in one of the older sets, though not as an example. Without them the numbers are 38 of 42 and 1 of 53. Each set is small, and GPT always wrote from the same list of facts, so other people's questions can do worse: an independent check by another Claude, with 78 short questions of its own that no fact answers, found 15 answered (words only: 67).
+This was the seventh set by GPT that was new when it was run, counting the one for an earlier attempt with version 1. After each of the first six the rule was changed, so those are for adjusting now. 19 of the 114 short questions have the same words as a question in one of the older sets, though not as an example. Without them the numbers are 38 of 42 and 1 of 53. Each set is small, and GPT always wrote from the same list of facts, so other people's questions can do worse: an independent check by another Claude, with 78 short questions of its own that no fact answers, found 15 answered (words only: 67).
 
 None of these sets has messages in which only one of two questions has an answer. `questions_two` does, but Claude wrote it while making the rule for them, so it shows what the rule does and not how good it is on new messages. With `--embed`, 18 of 19 get the right topic (words only: 9) and 16 also hear that the other question is open (words only: 0). In 14 more, the second question is about a first one without an answer: 0 get an answer that does not fit (words only: 6).
 
-Every answer of the first runs is in [results/](results/); the files with questions also name the version of the model and of Ollama. The older sets are no longer unseen, and `gpt_1` to `gpt_6` with their meetings were used to choose the examples and limits:
+Every answer of the first runs since `gpt_3` is in [results/](results/); the files with questions also name the version of the model and of Ollama. The older sets are no longer unseen, and `gpt_1` to `gpt_6` with their meetings were used to choose the examples and limits:
 
 | Set | Right topic | Wrong topic | No fact has the answer, but answered |
 |---|---|---|---|
