@@ -1,4 +1,6 @@
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -25,7 +27,7 @@ class Copilot(unittest.TestCase):
             self.assertFalse(c.is_question(s), s)
 
     def test_question_sets_are_complete_and_do_not_overlap(self):
-        sets = {n: json.loads((ROOT / "examples" / f"questions_{n}.json").read_text(encoding="utf-8")) for n in ("dev", "heldout")}
+        sets = {n: json.loads((ROOT / "examples" / f"questions_{n}.json").read_text(encoding="utf-8")) for n in ("dev", "gpt_1", "heldout")}
         ids = {card["id"] for card in DATA["cards"]}
         texts = [q["q"].lower() for s in sets.values() for q in s["answerable"]]
         for s in sets.values():
@@ -39,24 +41,38 @@ class Copilot(unittest.TestCase):
     def test_unknown_topic_falls_back(self):
         self.assertEqual(c.suggest("What is the weather tomorrow?", DATA)["text"], DATA["fallback"])
 
-    def test_guard_removes_unsupported_numbers_and_banned_words(self):
-        cards = [{"answer": "It costs 450 dollars."}]
-        text, removed = c.guard("It costs 450 dollars. Most clients save 30 percent. We guarantee it.", cards, ["guarantee"])
-        self.assertEqual(text, "It costs 450 dollars.")
-        self.assertEqual(len(removed), 2)
-
-    def test_search_by_meaning(self):
+    def test_model_only_chooses_an_approved_card(self):
         cards, real = DATA["cards"], c.ollama
         try:
-            c.ollama = lambda *a, **k: "[contract]"
-            self.assertEqual(c.choose_card("m", "What if we want to stop?", cards, [])["id"], "contract")
-            c.ollama = lambda *a, **k: "[none]"
-            hits = c.Retriever(cards).search("Is there a setup fee?")
-            self.assertEqual(c.choose_card("m", "Is there a setup fee?", cards, hits)["id"], "price")
-            self.assertIsNone(c.choose_card("m", "Who won the match?", cards, []))
-            self.assertEqual(c.suggest("Who won the match last night?", DATA, "m")["action"], "fallback")
+            for said, card in (("[price]", "price"), ("price", None), (" [Price]\n", "price"), ("[price", None), ("price]", None), ("[double-booking]", "double-booking"),
+                               ("[none]", None), ("[none] not [price]", None), ("[price] [contract]", None), ("This is not price", None),
+                               ("[prices]", None), ("There is weekend support.", None), ("", None)):
+                c.ollama = lambda *a, said=said, **k: said
+                with self.subTest(said):
+                    self.assertEqual((c.choose_card("m", "Is there a setup fee?", cards) or {}).get("id"), card)
+                    r = c.suggest("Is there a setup fee?", DATA, "m")
+                    self.assertEqual(r["text"], DATA["fallback"] if card is None else next(k["answer"] for k in cards if k["id"] == card))
         finally:
             c.ollama = real
+
+    def test_a_bad_file_of_cards_is_explained(self):
+        for name in ("missing.json", "README.md", "examples/questions_dev.json"):
+            r = subprocess.run([sys.executable, str(ROOT / "copilot.py"), "Why?", "--cards", name], capture_output=True, text=True, cwd=ROOT)
+            self.assertIn("not a usable file of cards", r.stderr)
+            self.assertNotIn("Traceback", r.stderr)
+        good = {"id": "a", "ask": ["b"], "answer": "It is blue."}
+        bad = {"no fallback": {"cards": [good]}, "no cards": {"fallback": "x", "cards": []}, "a list": [good], "banned phrase": {"fallback": "x", "banned": ["is blue"], "cards": [good]},
+               "same id": {"fallback": "x", "cards": [good, good]}, "banned is text": {"fallback": "x", "banned": "no", "cards": [good]},
+               **{f"{k} is {v!r}": {"fallback": "x", "cards": [{**good, k: v}]} for k, v in
+                  (("id", None), ("id", "none"), ("id", "A b"), ("ask", []), ("ask", "b"), ("ask", [" "]), ("answer", 5), ("answer", ""), ("answer", "?!"))}}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "cards.json"
+            for name, data in bad.items():
+                path.write_text(json.dumps(data), encoding="utf-8")
+                with self.subTest(name), self.assertRaises(ValueError):
+                    c.read_cards(path)
+            path.write_text(json.dumps({"fallback": "x", "cards": [good]}), encoding="utf-8")
+            self.assertEqual(c.read_cards(path)["cards"], [good])
 
     def test_measured_result_has_not_dropped(self):
         r = evaluate.run()
