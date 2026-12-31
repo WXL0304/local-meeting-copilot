@@ -20,7 +20,7 @@ from pathlib import Path
 from local_model import ModelError, embed
 
 FOLDER = Path(__file__).parent / "local"
-CLOSE_ENOUGH, CLEARLY = .6, .04  # chosen for bge-m3 on questions_dev*.json and questions_gpt_1.json; another model needs its own
+CLOSE_ENOUGH, CLEARLY = .6, .04  # chosen for bge-m3 on questions_dev*.json, questions_gpt_1.json and meetings.json; another model needs its own
 
 
 def examples(bank):

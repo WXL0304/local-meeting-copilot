@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- `--embed bge-m3` searches by meaning when the words leave the finder unsure, with a local embedding model. On 90 new questions written by GPT: 83 right and 2 wrong, against 79 and 6
+- `meaning.py` reads the example questions once and keeps their vectors in `local/`
+- Requests to Ollama ignore proxies and redirects, refuse models that run in the cloud, and explain every failure. A conversation goes on with the words alone
+- A local language model must reply with the label of exactly one card. Before, a label anywhere in its reply counted, even in "[none] not [price]"
+- Version 1 no longer lets a model word an answer, and it explains what is wrong with a file of cards
+- Two question sets written by GPT, `gpt_1` for adjusting and `gpt_2` for the final measurement
+
 ## 2.0.0 (2026-12-30)
 
 - Answers are composed from approved facts and phrase blocks, in English and Chinese. No language model writes any part of them

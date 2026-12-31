@@ -59,7 +59,25 @@ As I said, we have no weekend support during the pilot.
 4. **Compose.** Each fact has a key, such as "450 dollars a month", that is never split or changed. Phrase blocks around it change, and wording used recently is avoided. A fact with a condition always brings the condition along.
 5. **Check.** There are 1,452 sentences that can be built, and tests go through all of them. A sentence that is not one of them is not shown.
 
-With `--model qwen2.5:7b`, a local [Ollama](https://ollama.com) model names the topic when step 2 is not sure. It never words an answer. This combination has not been measured yet.
+### Search by meaning, optional
+
+The finder knows words, not meaning. With [Ollama](https://ollama.com) on the same computer, a small embedding model (1.2 GB) can help when the words leave step 2 unsure:
+
+```
+ollama pull bge-m3
+python meaning.py bge-m3
+python copilot.py --embed bge-m3
+```
+
+The second command reads the 3,380 example questions once, which took 3 minutes on a four-core computer without a graphics card, and writes 14 MB to `local/`. Run it again after changing the facts. During a conversation:
+
+- When the finder gives a topic less than 65%, the question is compared with every example, in both languages. A fact is used only if it is close enough, no farther than the examples that are not about us, and either clearly closer than every other topic or on the topic the words point to as well. Otherwise the program declines or asks back.
+- When the finder is sure, or is at least 70% sure that the question is not about us, the model is not asked. A question on the topic just discussed, and one joined with the sentence before it, also stay with the finder.
+- The model only finds a fact. The sentence is still built from phrase blocks and checked, so nothing can be made up. The wrong fact can still be chosen.
+- If Ollama stops or takes more than 10 seconds, the program says so, uses the words alone, and tries again after a minute.
+- Requests go only to Ollama on this computer. Proxies and redirects are not used, and models that Ollama would run in the cloud are refused.
+
+With `--model qwen2.5:7b` instead, a local language model names the topic when step 2 is not sure. It never words an answer. This combination has not been measured yet.
 
 To use your own facts, edit `examples/facts.json`, then run `python finder.py` to learn the table again (about 10 seconds).
 
@@ -94,6 +112,28 @@ Version 1 is measured only on finding the card, and it reads English only.
 | Sentences outside the approved facts | not measured | 0 | not measured | 0 |
 
 In the first six, version 2 only had to reach the right topic, and reading the answers showed that it sometimes repeated the previous fact instead of the one asked for. That was improved before the three new meetings, where version 2 had to give the exact fact. After the improvement the first six give 100 of 103, but they are no longer unseen. Repeat with `python evaluate.py --meetings`, and add `--more` for the three new ones or `--transcript` to read every answer.
+
+**Search by meaning, measured on 30 December 2026.** GPT wrote `questions_gpt_2.json`, a third of it in Chinese, after the rule and its limits were committed, and the program then ran on it once. Half of the questions with no answer are close to the subject, the other half are small talk.
+
+| New questions, first run | Words only | With `--embed bge-m3` |
+|---|---|---|
+| Right answer | 79 of 90 | 83 of 90 |
+| Wrong answer given | 6 of 90 | 2 of 90 |
+| No direct answer, although a fact has it | 5 of 90 | 5 of 90 |
+| Declined, close to the subject | 11 of 20 | 12 of 20 |
+| Declined, small talk | 11 of 20 | 14 of 20 |
+| Milliseconds, 95 of 100 questions within | 0.5 | 143 |
+
+The gain is not the same everywhere, and some sets were used before:
+
+| Set | Right answer | Wrong answer | Declined |
+|---|---|---|---|
+| `gpt_1`, formal wording, used to choose the limits | 40, now 51 of 60 | 7, now 1 | 21, now 29 of 40 |
+| `heldout`, older and harder | 71, now 73 of 90 | 9, now 4 | 16, now 18 of 20 |
+| `sealed_v2` | 82, now **80** of 90 | 3, now **4** | 16, now 17 of 20 |
+| Nine meetings | 146, still 146 of 155 | 6, now **7** | 10, now 11 of 12 |
+
+Repeat with `python evaluate.py --v2 --set gpt_2 --embed bge-m3`, or `--meetings --embed bge-m3`; leave `--embed` out for words only.
 
 An older, harder set of 90 English questions gives a lower result: 71 right answers, against 19 for version 1 and 63 for version 1 with a local 7B model. 16 of its 20 questions with no answer were declined, and 16 of 20 statements were ignored. Its totals were checked several times while version 2 was made, but its questions were not read while writing it.
 
@@ -158,8 +198,9 @@ Where points were lost, and how to win them back:
 ## Limits
 
 - Speech capture and transcription are not included. The private version uses the open-source app Meetingly for that.
-- The finder knows words and phrases, not meaning. An unusual way of asking can still lead to the wrong fact, said with confidence.
-- About 1 in 6 questions with no answer still gets one that does not fit.
+- The finder knows words and phrases, not meaning. An unusual way of asking can still lead to the wrong fact, said with confidence. `--embed` helps only when the finder is unsure.
+- **Questions with no answer are the main risk.** On the newest set 18 of 40 still got an answer that does not fit, and 14 of 40 with `--embed`. Read the suggestion before you say it.
+- The limits of `--embed` fit bge-m3 and these facts. Another model or other facts need their own.
 - The check proves that a sentence comes from the approved facts. It cannot tell whether the facts are true, or whether they answer the question.
 - The wording has not been judged by a person yet, in either language.
 - The sets are synthetic, so these results do not predict accuracy in a real meeting.
