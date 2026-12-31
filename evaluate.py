@@ -9,6 +9,7 @@
   python evaluate.py --v2 --set sealed_v2  version 2, on one set. Sealed sets print totals only, so that nobody tunes on them
   python evaluate.py --v2 --set gpt_2 --embed bge-m3    the same, with search by meaning where the words leave it unsure
 """
+import argparse
 import json
 import statistics
 import sys
@@ -16,6 +17,7 @@ import time
 from pathlib import Path
 
 from copilot import Retriever, choose_card, is_question, suggest
+from local_model import ModelError
 
 HERE = Path(__file__).parent / "examples"
 
@@ -81,16 +83,26 @@ def stop(why):
     sys.exit(why)
 
 
+def ready(bank, embed):
+    """Search by meaning with its model loaded, so that loading does not count as answering."""
+    from meaning import Meaning
+    try:
+        meaning = Meaning(bank, embed)
+        meaning.wake()
+    except ModelError as e:
+        stop(str(e))
+    return meaning
+
+
 def version_2(name, model=None, embed=None):
     """Totals for version 2: the right card first, both cards, follow-ups, questions back, and silence."""
     from dialogue import Dialogue
     from facts import load
-    from meaning import Meaning
     tests = json.loads((HERE / f"questions_{name}.json").read_text(encoding="utf-8"))
     bank, cards = load(), json.loads((HERE / "cards.json").read_text(encoding="utf-8"))["cards"]
     seconds, misses, d = [], [], Dialogue(bank, model, cards, note=stop)
     if embed:
-        d.meaning = Meaning(bank, embed)
+        d.meaning = ready(bank, embed)
 
     def ask(*turns):
         d.start_over()
@@ -132,12 +144,11 @@ def meetings(transcript=False, name="meetings", embed=None):
     """The same meetings for both versions, turn by turn, each as one conversation."""
     from dialogue import Dialogue
     from facts import Check, load
-    from meaning import Meaning
     data, bank = json.loads((HERE / "cards.json").read_text(encoding="utf-8")), load()
     script = json.loads((HERE / f"{name}.json").read_text(encoding="utf-8"))["meetings"]
     check, talk, out, lines = Check(bank), Dialogue(bank, note=stop), {}, []
     if embed:
-        talk.meaning = Meaning(bank, embed)
+        talk.meaning = ready(bank, embed)
     for version in (1, 2):
         count = {k: 0 for k in ("questions", "right", "only_part", "off_topic", "no_direct_answer", "no_answer_exists", "declined",
                                 "statements", "silent", "unclear_or_repeat", "handled", "unsupported_sentences")}
@@ -189,24 +200,43 @@ def run_model(model):
             "slowest_seconds": round(max(seconds), 2)}
 
 
-if __name__ == "__main__":
+def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    option = lambda flag: sys.argv[sys.argv.index(flag) + 1] if flag in sys.argv else None  # noqa: E731
-    name = option("--model")
-    if "--meetings" in sys.argv:
-        print(json.dumps(meetings("--transcript" in sys.argv, "meetings_2" if "--more" in sys.argv else "meetings", option("--embed")), indent=2, ensure_ascii=False))
-        sys.exit()
-    if "--v2" in sys.argv:
-        print(json.dumps(version_2(option("--set") or "dev", name, option("--embed")), indent=2, ensure_ascii=False))
-        sys.exit()
-    if option("--set"):
-        print(json.dumps(by_set(option("--set"), name), indent=2))
-        sys.exit()
-    if name:
-        print(json.dumps({"search": by_meaning(name), "answers": run_model(name)}, indent=2))
-    for k, v in run().items():
-        if k != "misses":
-            print(f"{k}: {v}")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    what = ap.add_mutually_exclusive_group()
+    what.add_argument("--meetings", action="store_true", help="the simulated meetings, for both versions")
+    what.add_argument("--v2", action="store_true", help="version 2 on one set")
+    ap.add_argument("--set", metavar="NAME", choices=sorted(p.stem[10:] for p in HERE.glob("questions_*.json") if p.stem != "questions_unseen"), help="one of: %(choices)s")
+    ap.add_argument("--more", action="store_true", help="with --meetings: the three later ones")
+    ap.add_argument("--transcript", action="store_true", help="with --meetings: every answer")
+    way = ap.add_mutually_exclusive_group()
+    way.add_argument("--model", help="a local Ollama language model")
+    way.add_argument("--embed", metavar="MODEL", help="a local Ollama embedding model, for version 2")
+    a = ap.parse_args()
+    if "" in (a.model, a.embed):
+        ap.error("the name of the model is empty")
+    if a.embed and not (a.v2 or a.meetings):
+        ap.error("--embed needs --v2 or --meetings, because version 1 does not use it")
+    if a.meetings and (a.model or a.set):
+        ap.error("--meetings does not use --model or --set")
+    if (a.more or a.transcript) and not a.meetings:
+        ap.error("--more and --transcript need --meetings")
+    try:
+        if a.meetings:
+            print(json.dumps(meetings(a.transcript, "meetings_2" if a.more else "meetings", a.embed), indent=2, ensure_ascii=False))
+        elif a.v2:
+            print(json.dumps(version_2(a.set or "dev", a.model, a.embed), indent=2, ensure_ascii=False))
+        elif a.set:
+            print(json.dumps(by_set(a.set, a.model), indent=2))
         else:
-            for m in v:
-                print("miss:", *m)
+            if a.model:
+                print(json.dumps({"search": by_meaning(a.model), "answers": run_model(a.model)}, indent=2))
+            for k, v in run().items():
+                for line in ([f"{k}: {v}"] if k != "misses" else [" ".join(map(str, ("miss:", *m))) for m in v]):
+                    print(line)
+    except ModelError as e:
+        stop(str(e))
+
+
+if __name__ == "__main__":
+    main()

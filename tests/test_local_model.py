@@ -173,7 +173,7 @@ class Meaning(unittest.TestCase):
             meaning.learn(BANK, "m", self.path)
             self.assertEqual(sum(len(b["input"]) for p, b in fake.seen if p == "/api/embed"), len(self.texts))
             self.assertEqual(meaning.Meaning(BANK, "m", self.path).near("hi")[None], 1)
-            for name, data in {"another model": None, "cut short": self.path.read_bytes()[:-4], "not a multiple": self.path.read_bytes()[:-3], "empty": b"", "not JSON": b"x\n", "a list": b"[]\n", "no size": b"{}\n"}.items():
+            for name, data in {"another model": None, "cut short": self.path.read_bytes()[:-4], "not a multiple": self.path.read_bytes()[:-3], "empty": b"", "not JSON": b"x\n", "a list": b"[]\n", "too deep": b"[" * 200_000 + b"\n", "other numbers": self.path.read_bytes()[:-4] + b"\0\0\0@", "no size": b"{}\n"}.items():
                 other = Path(self.folder.name) / "other"
                 other.write_bytes(self.path.read_bytes() if data is None else data)
                 with self.subTest(name), self.assertRaisesRegex(m.ModelError, "Run: python meaning.py"):
@@ -189,7 +189,22 @@ class Meaning(unittest.TestCase):
         with FakeOllama():
             meaning.learn(BANK, "m", self.path)
         with mock.patch.object(meaning, "embed", lambda *a, **k: [[0, 1]]), self.assertRaisesRegex(m.ModelError, "not the same model"):
-            meaning.Meaning(BANK, "m", self.path)
+            meaning.Meaning(BANK, "m", self.path).near("hi")
+
+    def test_the_model_is_loaded_once_and_only_when_needed(self):
+        with FakeOllama() as fake:
+            meaning.learn(BANK, "m", self.path)
+            fake.seen.clear()
+            x = meaning.Meaning(BANK, "m", self.path)
+            self.assertEqual(fake.seen, [])
+            x.near("hi"), x.near("hello")
+            self.assertEqual([b["input"] for p, b in fake.seen if p == "/api/embed"], [[self.texts[0]], ["hi"], ["hello"]])
+
+    def test_a_folder_that_cannot_be_written_is_noticed_before_the_work(self):
+        self.path.write_text("a file, not a folder")
+        with FakeOllama() as fake, self.assertRaises(OSError):
+            meaning.learn(BANK, "m", self.path / "v")
+        self.assertEqual(fake.seen, [])
 
 
 class Asking(unittest.TestCase):
@@ -255,6 +270,13 @@ class Asking(unittest.TestCase):
             r = run(str(ROOT / "copilot.py"), *options)
             self.assertEqual((r.returncode, "Traceback" in r.stderr), (2, False))
             self.assertIn(expected, r.stderr)
+        for options, expected in ((("--set", "dev", "--embed", "m"), "needs --v2 or --meetings"), (("--v2", "--embed"), "expected one argument"),
+                                  (("--v2", "--set", "nothing"), "invalid choice"), (("--meetings", "--set", "dev"), "does not use")):
+            r = run(str(ROOT / "evaluate.py"), *options)
+            self.assertEqual((r.returncode, "Traceback" in r.stderr), (2, False))
+            self.assertIn(expected, r.stderr)
+        r = run(str(ROOT / "evaluate.py"), "--v2", "--embed", "never-prepared")
+        self.assertEqual((r.returncode, r.stderr.strip()), (1, "The examples have not been read by never-prepared yet. Run: python meaning.py never-prepared"))
 
 
 if __name__ == "__main__":

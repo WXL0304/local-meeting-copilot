@@ -40,6 +40,7 @@ def file_for(model):
 def learn(bank, model, path=None, batch=64, progress=lambda done, total: None):
     """The vectors, after one line of JSON that says what they were made from. Written whole or not at all."""
     path, texts, rows = Path(path or file_for(model)), [q for q, _ in examples(bank)], array("f")
+    path.parent.mkdir(parents=True, exist_ok=True)  # first, because the rest takes minutes
     size = None
     for n in range(0, len(texts), batch):
         for v in embed(model, texts[n:n + batch], size):
@@ -48,16 +49,15 @@ def learn(bank, model, path=None, batch=64, progress=lambda done, total: None):
         progress(min(n + batch, len(texts)), len(texts))
     if sys.byteorder == "big":
         rows.byteswap()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    half = path.with_suffix(".part")
-    half.write_bytes(json.dumps({"made_from": fingerprint(bank, model), "size": size}).encode() + b"\n" + rows.tobytes())
+    body, half = rows.tobytes(), path.with_suffix(".part")
+    half.write_bytes(json.dumps({"made_from": fingerprint(bank, model), "size": size, "sha256": hashlib.sha256(body).hexdigest()}).encode() + b"\n" + body)
     half.replace(path)
     return path
 
 
 class Meaning:
     def __init__(self, bank, model, path=None):
-        path, again = Path(path or file_for(model)), f"Run: python meaning.py {model}"
+        path, self.again, self.awake = Path(path or file_for(model)), f"Run: python meaning.py {model}", False
         self.model, self.ids = model, [i for _, i in examples(bank)]
         self.card = {f["id"]: f["card"] for f in bank["facts"]}
         try:
@@ -65,21 +65,28 @@ class Meaning:
             head, rows = json.loads(head), array("f")
             rows.frombytes(body)
             size = head["size"]
-            if head["made_from"] != fingerprint(bank, model) or type(size) is not int or size < 1 or len(rows) != size * len(self.ids):
+            if head["made_from"] != fingerprint(bank, model) or head["sha256"] != hashlib.sha256(body).hexdigest() or type(size) is not int or size < 1 or len(rows) != size * len(self.ids):
                 raise ValueError
         except FileNotFoundError:
-            raise ModelError(f"The examples have not been read by {model} yet. {again}") from None
-        except (OSError, ValueError, KeyError, TypeError):
-            raise ModelError(f"{path.name} does not fit the fact bank any more. {again}") from None
+            raise ModelError(f"The examples have not been read by {model} yet. {self.again}") from None
+        except (OSError, ValueError, KeyError, TypeError, RecursionError):
+            raise ModelError(f"{path.name} is damaged or does not fit the fact bank any more. {self.again}") from None
         if sys.byteorder == "big":
             rows.byteswap()
         self.size, self.rows = size, [rows[n:n + size] for n in range(0, len(rows), size)]
-        probe = embed(model, [examples(bank)[0][0]], size, timeout=120)[0]  # also loads the model before the first question
+        self.first = examples(bank)[0][0]
+
+    def wake(self):
+        """Load the model, which takes longer than a question, and make sure it is still the one that read the examples."""
+        probe = embed(self.model, [self.first], self.size, timeout=30)[0]
         if sum(map(mul, probe, self.rows[0])) < .99:
-            raise ModelError(f"{model} is not the same model as before. {again}")
+            raise ModelError(f"{self.model} is not the same model as before. {self.again}")
+        self.awake = True
 
     def near(self, question):
         """The closest example of each fact, and of None: {fact id: similarity}."""
+        if not self.awake:
+            self.wake()
         v, best = embed(self.model, [question], self.size, timeout=10)[0], {}
         for i, row in zip(self.ids, self.rows):
             s = sum(map(mul, v, row))
@@ -111,4 +118,6 @@ if __name__ == "__main__":
         made = learn(load(), sys.argv[1], progress=lambda done, total: print(f"\r{done} of {total}", end="", file=sys.stderr, flush=True))
     except ModelError as e:
         sys.exit(f"\n{e}")
+    except OSError as e:
+        sys.exit(f"\nThe vectors could not be saved: {e}")
     print(f"\n{made}, {made.stat().st_size // 1_000_000} MB", file=sys.stderr)

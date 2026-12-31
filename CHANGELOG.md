@@ -3,6 +3,7 @@
 ## Unreleased
 
 - `--embed bge-m3` searches by meaning when the words leave the finder unsure, with a local embedding model. On 90 new questions written by GPT: 83 right and 2 wrong, against 79 and 6
+- `evaluate.py` explains wrong options instead of ignoring them
 - `meaning.py` reads the example questions once and keeps their vectors in `local/`
 - Requests to Ollama ignore proxies and redirects, refuse models that run in the cloud, and explain every failure. A conversation goes on with the words alone
 - A local language model must reply with the label of exactly one card. Before, a label anywhere in its reply counted, even in "[none] not [price]"

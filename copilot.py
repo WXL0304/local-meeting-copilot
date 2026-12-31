@@ -153,7 +153,11 @@ def main():
     if a.embed:
         from meaning import Meaning
         try:
-            talk.meaning = Meaning(talk.bank, a.embed)
+            meaning = Meaning(talk.bank, a.embed)
+            if not a.question:  # a single question loads the model only if it needs it
+                note(f"Loading {a.embed}, at most 40 seconds.")
+                meaning.wake()
+            talk.meaning = meaning
         except ModelError as e:
             note(f"{e} Searching by words only.")
     if a.question:
