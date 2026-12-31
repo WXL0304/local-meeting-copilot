@@ -38,6 +38,15 @@ EMPTY_ZH = re.compile(r"(?:[那这个呢怎么说什意思是啊吧吗一下再�
 SURPRISE = re.compile(r"^(?:oh )?really\b|^is that (?:so|right|true)\b|真的|是吗|确定", re.I)
 AGAIN = re.compile(r"\b(?:again|repeat|say that|didn't catch|pardon)\b|再说|再讲|重复|没听清", re.I)
 
+POLITE = re.compile(
+    r"(?:(?:so|and|hi|hello|hey|thanks|thank you|good (?:morning|afternoon|evening)|nice to meet you|everyone|there)[ ,.!]+)*"
+    r"(?:how (?:are|have) (?:you|things)(?: all| both)?(?: been| doing| going)?|how(?:'s| is) (?:it going|everything|everything going|your (?:day|week|morning|afternoon)(?: going| so far)?)"
+    r"|(?:is (?:this|now|it)|did i catch you at) (?:still )?a (?:good|bad) (?:time|moment)(?: to (?:talk|chat|call|speak)| for you)?"
+    r"|are you (?:busy|well|okay|free|there)|(?:do you have|have you got) a (?:minute|moment|second|few minutes)|did you have a (?:good|nice) (?:weekend|day|week|holiday|lunch)"
+    r"|(?:can|could|may) i (?:just )?ask (?:you )?(?:something|a (?:quick )?question|a few (?:quick )?questions))(?: today| now| right now| this (?:morning|afternoon|week))?[ ?.!]*"
+    r"|(?:(?:你好|您好|大家好|早上好|上午好|下午好|晚上好|嗨|谢谢)[，,。！! ]*)*(?:[你您]们?)?(?:最近|今天|现在|这会儿|周末)?(?:[你您]们?)?(?:过得|身体|工作)?"
+    r"(?:还?好吗|好不好|怎么样|还?忙吗|忙不忙|方便吗|方便(?:说话|聊|聊聊|通话)吗|有空吗|有时间吗|(?:我)?(?:可以|能)(?:先)?(?:问|请教)(?:你|您)?(?:一个|个|几个)?(?:小)?(?:问题)?吗)[ ？?。！!]*", re.I)
+
 
 CHECKING = re.compile(r"\bcan (?:you|everyone) (?:hear|see) (?:me|my screen|us)\b|(?:听|看)得(?:到|见)(?:我|吗)|能(?:听|看)(?:到|见)我", re.I)
 
@@ -271,6 +280,10 @@ class Dialogue:
             return self.more(lang) if self.before else self.clarify(lang)
 
         parts, found, sure = split(text), [], []
+        if self.meaning:  # "How are you? Is there a setup fee?" is one question
+            asks = [p for p in parts if not POLITE.fullmatch(p.replace("\u2019", "'"))]
+            if len(asks) < len(parts) and any(is_question(p) and not self.empty(p) for p in asks):
+                parts, text = asks, " ".join(asks)
         if len(parts) > 1:
             for n, p in enumerate(parts):
                 if is_question(p) and not self.empty(p):
@@ -281,7 +294,7 @@ class Dialogue:
             sure = [(shares, c, p) for p, shares, c, share in found if c and share >= SURE + .06 and not self.strange(p, c)]
             if len({c for _, c, _ in sure}) > 1:
                 ids = [self.best_fact(shares, c) for shares, c in {c: (shares, c) for shares, c, _ in reversed(sure)}.values()][::-1]
-                return self.answer_facts([i for i in ids if i][:3], lang, found[-1][0])
+                return self.and_the_rest(self.answer_facts([i for i in ids if i][:3], lang, found[-1][0]), lang, [p for p, *_ in found if p not in {p for _, _, p in sure}])
 
         fact, two = self.find(text)
         if not fact and asking:
@@ -295,17 +308,22 @@ class Dialogue:
         if not fact:
             return self.fallback(lang)
         if fact in self.said and self.before and fact == self.before["ids"][0]:  # asked twice in a row: only the point itself
-            return self.answer_facts([fact], lang, text, again=True)
+            return self.and_the_rest(self.answer_facts([fact], lang, text, again=True), lang, [p for p, *_ in found] if len(found) > 1 else [])
         card = self.facts[fact]["card"]
         rest = [i for i, f in self.facts.items() if f["card"] == card and i != fact and i not in self.facts[fact]["needs"]]
         if self.before and self.before["card"] == card:  # still the same topic: do not say the other facts again
             rest = [i for i in rest if i not in self.said]
-        r = self.answer_facts([fact, *rest], lang, text)
-        return self.and_the_rest(r, lang) if self.meaning and len(found) > 1 and self.ask_model(lambda: any(self.meaning.unanswered(p) for p, *_ in found))[1] else r
+        return self.and_the_rest(self.answer_facts([fact, *rest], lang, text), lang, [p for p, *_ in found] if len(found) > 1 else [])
 
-    def and_the_rest(self, r, lang):
-        """One of the questions stays open, so say so."""
-        return {**r, "text": r["text"] + (" " if lang == "en" else "") + self.bank["frames"][lang]["rest"]} if r["action"] == "answer" else r
+    def open(self, parts):
+        """True when search by meaning sees that one of these questions has no answer."""
+        return bool(self.meaning and parts and self.ask_model(lambda: any(self.meaning.unanswered(p) for p in parts))[1])
+
+    def and_the_rest(self, r, lang, parts=None):
+        """One of the questions stays open, so say so. With parts, only if one of them has no answer."""
+        if r["action"] != "answer" or parts is not None and not self.open(parts):
+            return r
+        return {**r, "text": r["text"] + (" " if lang == "en" else "") + self.bank["frames"][lang]["rest"]}
 
     def more(self, lang):
         rest = [i for i, f in self.facts.items() if f["card"] == self.before["card"] and i not in self.said]

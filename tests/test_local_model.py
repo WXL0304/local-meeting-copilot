@@ -434,6 +434,28 @@ class Asking(unittest.TestCase):
         d.meaning.unanswered = mock.Mock(side_effect=m.ModelError("Ollama is gone."))
         self.assertEqual(d.reply(self.two)["cards"], ["price"])
 
+    def test_a_polite_opening_is_not_a_question_that_stays_open(self):
+        d, asked, _ = self.talk("price.setup")
+        d.meaning.unanswered = lambda text: "setup" not in text and "设置" not in text
+        for q, rest in (("Good morning, how are you? Is there a setup fee?", "Is there a setup fee?"), ("Is this a good time? Is there a setup fee?", "Is there a setup fee?"), ("今天忙吗？有设置费吗？", "有设置费吗？")):
+            asked.clear()
+            d.start_over()
+            r = d.reply(q)
+            self.assertEqual((asked[0][0], r["cards"]), (rest, ["price"]))
+            self.assertFalse(r["text"].endswith((BANK["frames"]["en"]["rest"], BANK["frames"]["zh"]["rest"])), q)
+        for q in ("How are things going with the integrations?", "你们的客服怎么样？", "Is this a good time to cancel?"):
+            self.assertIsNone(dialogue.POLITE.fullmatch(q), q)
+
+    def test_an_open_question_is_named_beside_two_answers_and_a_repeat(self):
+        d, _, _ = self.talk("price.monthly")
+        d.meaning.unanswered = lambda text: "insurance" in text
+        r = d.reply("How much is the pilot? Can we cancel? Do you sell insurance?")
+        self.assertEqual((set(r["cards"]), r["text"].endswith(BANK["frames"]["en"]["rest"])), ({"price", "contract"}, True))
+        d.start_over()
+        d.reply("How much is the pilot?")
+        r = d.reply("How much is the pilot, and do you sell insurance?")
+        self.assertTrue(r["text"].startswith("As I said") and r["text"].endswith(BANK["frames"]["en"]["rest"]), r["text"])
+
     def test_the_tool_for_the_limits_has_time_for_every_question(self):
         started = []
         with mock.patch.object(fit, "SETS", ("two",)), mock.patch.object(meaning, "WORDS", 0), mock.patch.object(meaning, "LEAD", 0), \
