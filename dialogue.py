@@ -39,13 +39,14 @@ SURPRISE = re.compile(r"^(?:oh )?really\b|^is that (?:so|right|true)\b|真的|�
 AGAIN = re.compile(r"\b(?:again|repeat|say that|didn't catch|pardon)\b|再说|再讲|重复|没听清", re.I)
 
 POLITE = re.compile(
-    r"(?:(?:so|and|hi|hello|hey|thanks|thank you|good (?:morning|afternoon|evening)|nice to meet you|everyone|there)[ ,.!]+)*"
+    r"(?:(?:so|and|hi|hello|hey|thanks|thank you|good (?:morning|afternoon|evening)|nice to (?:meet|see) you(?: all| both| again)?|everyone|there)[ ,.!]+)*"
     r"(?:how (?:are|have) (?:you|things)(?: all| both)?(?: been| doing| going)?|how(?:'s| is) (?:it going|everything|everything going|your (?:day|week|morning|afternoon)(?: going| so far)?)"
+    r"|how was your (?:\w+ )?(?:trip|weekend|flight|journey|day|week|morning|holiday|drive)|how(?:'s| is) the weather(?: over there| there| where you are)?"
     r"|(?:is (?:this|now|it)|did i catch you at) (?:still )?a (?:good|bad) (?:time|moment)(?: to (?:talk|chat|call|speak)| for you)?"
     r"|are you (?:busy|well|okay|free|there)|(?:do you have|have you got) a (?:minute|moment|second|few minutes)|did you have a (?:good|nice) (?:weekend|day|week|holiday|lunch)"
     r"|(?:can|could|may) i (?:just )?ask (?:you )?(?:something|a (?:quick )?question|a few (?:quick )?questions))(?: today| now| right now| this (?:morning|afternoon|week))?[ ?.!]*"
-    r"|(?:(?:你好|您好|大家好|早上好|上午好|下午好|晚上好|嗨|谢谢)[，,。！! ]*)*(?:[你您]们?)?(?:最近|今天|现在|这会儿|周末)?(?:[你您]们?)?(?:过得|身体|工作)?"
-    r"(?:还?好吗|好不好|怎么样|还?忙吗|忙不忙|方便吗|方便(?:说话|聊|聊聊|通话)吗|有空吗|有时间吗|(?:我)?(?:可以|能)(?:先)?(?:问|请教)(?:你|您)?(?:一个|个|几个)?(?:小)?(?:问题)?吗)[ ？?。！!]*", re.I)
+    r"|(?:(?:[你您]们?好|大家好|早上好|上午好|下午好|晚上好|嗨|谢谢)[，,。！! ]*)*(?:[你您]们?)?(?:最近|今天|现在|这会儿)?(?:[你您]们?)?(?:(?:周末)?过得|身体|工作)?"
+    r"(?:吃(?:过)?饭?了[吗没]|还?好吗|好不好|怎么样|还?忙吗|忙不忙|方便吗|方便(?:说话|聊|聊聊|通话)吗|有空吗|有时间吗|(?:我)?(?:可以|能)(?:先)?(?:问|请教)(?:你|您)?(?:一个|个|几个)?(?:小)?(?:问题)?吗)[ ？?。！!]*", re.I)
 
 
 CHECKING = re.compile(r"\bcan (?:you|everyone) (?:hear|see) (?:me|my screen|us)\b|(?:听|看)得(?:到|见)(?:我|吗)|能(?:听|看)(?:到|见)我", re.I)
@@ -281,7 +282,7 @@ class Dialogue:
 
         parts, found, sure = split(text), [], []
         if self.meaning:  # "How are you? Is there a setup fee?" is one question
-            asks = [p for p in parts if not POLITE.fullmatch(p.replace("\u2019", "'"))]
+            asks = parts[next((n for n, p in enumerate(parts) if not POLITE.fullmatch(p.replace("\u2019", "'"))), len(parts)):]
             if len(asks) < len(parts) and any(is_question(p) and not self.empty(p) for p in asks):
                 parts, text = asks, " ".join(asks)
         if len(parts) > 1:
