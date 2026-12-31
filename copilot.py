@@ -2,6 +2,7 @@
 
   python copilot.py "How much is the pilot?"     answer from approved facts, in English or Chinese; no language model
   python copilot.py                              a whole conversation: follow-ups, two questions at once, questions back
+  python copilot.py --embed bge-m3                                 also search by meaning when the words leave it unsure
   python copilot.py "How much is the pilot?" --model qwen2.5:7b    a local Ollama model helps to find the fact, never to word it
   python copilot.py "How much is the pilot?" --v1                  version 1, kept for comparison
 
@@ -12,9 +13,10 @@ import json
 import math
 import re
 import sys
-import urllib.request
 from collections import Counter
 from pathlib import Path
+
+from local_model import ModelError, ollama
 
 CARDS = Path(__file__).parent / "examples" / "cards.json"
 STOP = set("a an and are as at be by can could do does for from have how i if in is it me my of on or our please "
@@ -63,54 +65,55 @@ class Retriever:
         return [(round(s, 2), c) for s, c in scored[:top] if s > 0]
 
 
-def guard(draft, cards, banned=()):
-    """Keep only sentences whose numbers appear in the cards and that use no banned phrase."""
-    allowed = set(re.findall(r"\d+(?:\.\d+)?", " ".join(c["answer"] for c in cards).replace(",", "")))
-    kept, removed = [], []
-    for s in re.split(r"(?<=[.!?])\s+", draft.strip()):
-        numbers = set(re.findall(r"\d+(?:\.\d+)?", s.replace(",", "")))
-        bad = not numbers <= allowed or any(b.lower() in s.lower() for b in banned)
-        (removed if bad else kept).append(s)
-    return " ".join(kept), removed
+def read_cards(path):
+    """The file of cards, or a ValueError that names what is wrong with it."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    text = lambda x: isinstance(x, str) and bool(x.strip())  # noqa: E731
+    if not isinstance(data, dict) or not text(data.get("fallback")):
+        raise ValueError('"fallback" must be a sentence')
+    banned = data.setdefault("banned", [])
+    if not isinstance(banned, list) or not all(map(text, banned)):
+        raise ValueError('"banned" must be a list of phrases')
+    if not isinstance(data.get("cards"), list) or not data["cards"]:
+        raise ValueError('"cards" must be a list with at least one card')
+    seen = {"none"}  # the word a model uses for "no card"
+    for n, card in enumerate(data["cards"], 1):
+        if not isinstance(card, dict) or not isinstance(card.get("id"), str) or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", card["id"]):
+            raise ValueError(f'card {n}: "id" must be small letters, digits and single hyphens')
+        if card["id"] in seen:
+            raise ValueError(f'card {n}: the id "{card["id"]}" is already used')
+        seen.add(card["id"])
+        if not isinstance(card.get("ask"), list) or not card["ask"] or not all(map(text, card["ask"])):
+            raise ValueError(f'card {n} ({card["id"]}): "ask" must be a list of words or phrases')
+        if not text(card.get("answer")) or not tokens(card["answer"]):
+            raise ValueError(f'card {n} ({card["id"]}): "answer" must be a sentence')
+        if found := [b for b in banned if b.lower() in card["answer"].lower()]:
+            raise ValueError(f'card {n} ({card["id"]}): the answer has the banned phrase "{found[0]}"')
+    return data
 
 
-def ollama(model, prompt, **options):
-    body = {"model": model, "stream": False, "options": {"temperature": 0, **options}, "prompt": prompt}
-    req = urllib.request.Request("http://127.0.0.1:11434/api/generate", json.dumps(body).encode(), {"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return json.loads(r.read())["response"]
-
-
-def choose_card(model, question, cards, hits, sure=5.0):
-    """Search by meaning: a local model names the card. If it finds none, only a strong word match counts."""
+def choose_card(model, question, cards, timeout=30):
+    """A local language model names the card. Anything but the label of exactly one card means that no card fits."""
     facts = "\n".join(f"[{c['id']}] ({', '.join(c['ask'])}) {c['answer']}" for c in cards)
     said = ollama(model, f"Facts:\n{facts}\n\nQuestion on a call: \"{question}\"\n\nWhich fact answers the question? "
-                         "Reply with the label in brackets only. Reply [none] if no fact is about that topic.", num_predict=12).lower()
-    for c in sorted(cards, key=lambda c: -len(c["id"])):
-        if re.search(rf"(?<![a-z-]){re.escape(c['id'])}(?![a-z-])", said):
-            return c
-    return hits[0][1] if hits and hits[0][0] >= sure else None
-
-
-def ask_model(model, question, cards):
-    facts = "\n".join(f"- {c['answer']}" for c in cards)
-    return ollama(model, f"Answer in at most two spoken sentences. Use only these facts; if they do not answer, say you will check.\n{facts}\n\nQuestion: {question}\nAnswer:")
+                         "Reply with the label in brackets only. Reply [none] if no fact is about that topic.", timeout=timeout, num_predict=12)
+    label = re.fullmatch(r"\[([a-z0-9-]+)\]", said.strip().lower())
+    return next((c for c in cards if label and c["id"] == label[1]), None)
 
 
 def suggest(question, data, model=None, min_score=2.0):
+    """Version 1: the text of one approved card, word for word. A model only names the card."""
     if not is_question(question):
-        return {"action": "silent", "text": "", "cards": [], "removed": []}
-    hits = Retriever(data["cards"]).search(question)
+        return {"action": "silent", "text": "", "cards": []}
     if model:
-        best = choose_card(model, question, data["cards"], hits)
-        cards = [best] + [c for _, c in hits if c is not best][:2] if best else []
+        best = choose_card(model, question, data["cards"])
+        cards = [best] if best else []
     else:
+        hits = Retriever(data["cards"]).search(question)
         cards = [c for _, c in hits] if hits and hits[0][0] >= min_score else []
     if not cards:
-        return {"action": "fallback", "text": data["fallback"], "cards": [], "removed": []}
-    draft = ask_model(model, question, cards) if model else cards[0]["answer"]
-    text, removed = guard(draft, cards, data["banned"])
-    return {"action": "answer" if text else "fallback", "text": text or data["fallback"], "cards": [c["id"] for c in cards], "removed": removed}
+        return {"action": "fallback", "text": data["fallback"], "cards": []}
+    return {"action": "answer", "text": cards[0]["answer"], "cards": [c["id"] for c in cards]}
 
 
 def show(reply):
@@ -121,29 +124,47 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("question", nargs="?")
-    ap.add_argument("--model", help="a local Ollama model, asked to name the card only when the finder is not sure")
-    ap.add_argument("--v1", action="store_true", help="version 1: fixed card answers, or wording by the local model")
+    way = ap.add_mutually_exclusive_group()
+    way.add_argument("--embed", metavar="MODEL", help="a local Ollama embedding model, asked only when the finder is not sure; run meaning.py first")
+    way.add_argument("--model", help="a local Ollama language model, asked to name the card only when the finder is not sure")
+    ap.add_argument("--v1", action="store_true", help="version 1: fixed card answers")
     ap.add_argument("--cards", help="your own cards, version 1 only")
     a = ap.parse_args()
-    data = json.loads(Path(a.cards or CARDS).read_text(encoding="utf-8"))
-    if (a.v1 or a.cards) and not a.question:
+    old = a.v1 or a.cards
+    if "" in (a.embed, a.model):
+        ap.error("the name of the model is empty")
+    if old and not a.question:
         ap.error("version 1 needs a question")
+    if old and a.embed:
+        ap.error("--embed is for version 2")
     try:
-        if a.v1 or a.cards:
+        data = read_cards(a.cards or CARDS)
+    except (OSError, ValueError, RecursionError) as e:
+        sys.exit(f"{a.cards or CARDS} is not a usable file of cards: {e}. See examples/cards.json.")
+    note = lambda text: print(text, file=sys.stderr, flush=True)  # noqa: E731
+    if old:
+        try:
             print(show(suggest(a.question, data, a.model)))
-            return
-        from dialogue import Dialogue
-        talk = Dialogue(model=a.model, cards=data["cards"])
-        if a.question:
-            print(show(talk.reply(a.question)))
-            return
-        print("Type what the other side says. An empty line ends the conversation.")
+        except ModelError as e:
+            sys.exit(f"{e} Run without --model to search by words.")
+        return
+    from dialogue import Dialogue
+    talk = Dialogue(model=a.model, cards=data["cards"], note=note)
+    if a.embed:
+        from meaning import Meaning
+        try:
+            talk.meaning = Meaning(talk.bank, a.embed)
+        except ModelError as e:
+            note(f"{e} Searching by words only.")
+    if a.question:
+        print(show(talk.reply(a.question)))
+        return
+    print("Type what the other side says. An empty line ends the conversation.")
+    try:
         while line := input("> ").strip():
             print(talk.reply(line)["text"] or "(silent)")
     except EOFError:
         pass
-    except OSError as e:
-        sys.exit(f"The local model did not answer ({e}). Is Ollama running? Run without --model to use the approved facts only.")
 
 
 if __name__ == "__main__":

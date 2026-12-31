@@ -1,12 +1,13 @@
 """Measure the copilot on the synthetic question set.
 
   python evaluate.py                       retrieval, silence and refusals; no model needed
-  python evaluate.py --model qwen2.5:7b    also measure a local Ollama model: right card, refusals, time and removed sentences
+  python evaluate.py --model qwen2.5:7b    also measure a local Ollama model: right card, refusals and time
   python evaluate.py --set dev             one of the larger sets, with or without --model: dev is for adjusting the program,
   python evaluate.py --set heldout         heldout is for the final measurement only
   python evaluate.py --meetings            six simulated meetings, version 1 and version 2; add --transcript to read them
   python evaluate.py --meetings --more     three more meetings, where the exact fact counts
   python evaluate.py --v2 --set sealed_v2  version 2, on one set. Sealed sets print totals only, so that nobody tunes on them
+  python evaluate.py --v2 --set gpt_2 --embed bge-m3    the same, with search by meaning where the words leave it unsure
 """
 import json
 import statistics
@@ -42,7 +43,7 @@ def by_meaning(model):
     cards = json.loads((HERE / "cards.json").read_text(encoding="utf-8"))["cards"]
     tests = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))
     r, out = Retriever(cards), {}
-    pick = lambda q: (choose_card(model, q, cards, r.search(q)) or {}).get("id")  # noqa: E731
+    pick = lambda q: (choose_card(model, q, cards) or {}).get("id")  # noqa: E731
     for name, qs in (("written", tests["answerable"]), ("generated", json.loads((HERE / "questions_unseen.json").read_text(encoding="utf-8")))):
         wrong = [(q["q"], q["card"], got) for q in qs if (got := pick(q["q"])) != q["card"]]
         words = sum([c["id"] for _, c in r.search(q["q"])][:1] == [q["card"]] for q in qs)
@@ -59,7 +60,7 @@ def by_set(name, model=None):
 
     def pick(q):
         hits = r.search(q)
-        best = choose_card(model, q, cards, hits) if model else (hits[0][1] if hits and hits[0][0] >= 2 else None)
+        best = choose_card(model, q, cards) if model else (hits[0][1] if hits and hits[0][0] >= 2 else None)
         return (best or {}).get("id")
 
     wrong = [(q["q"], q["card"], got) for q in tests["answerable"] if (got := pick(q["q"])) != q["card"]]
@@ -75,13 +76,21 @@ def by_set(name, model=None):
             "misses": wrong, "wrongly_answered": wrongly_answered}
 
 
-def version_2(name, model=None):
+def stop(why):
+    """A measurement must not go on without its model."""
+    sys.exit(why)
+
+
+def version_2(name, model=None, embed=None):
     """Totals for version 2: the right card first, both cards, follow-ups, questions back, and silence."""
     from dialogue import Dialogue
     from facts import load
+    from meaning import Meaning
     tests = json.loads((HERE / f"questions_{name}.json").read_text(encoding="utf-8"))
     bank, cards = load(), json.loads((HERE / "cards.json").read_text(encoding="utf-8"))["cards"]
-    seconds, misses, d = [], [], Dialogue(bank, model, cards)
+    seconds, misses, d = [], [], Dialogue(bank, model, cards, note=stop)
+    if embed:
+        d.meaning = Meaning(bank, embed)
 
     def ask(*turns):
         d.start_over()
@@ -105,7 +114,7 @@ def version_2(name, model=None):
         actions.append((r["action"], r["cards"][:1] == [q["card"]]))
         return actions[-1] == ("answer", True)
 
-    out = {"set": name, "version": 2, "finding": model or "no language model", "right_answer": share("answerable", right)}
+    out = {"set": name, "version": 2, "finding": f"words, then meaning ({embed})" if embed else model or "no language model", "right_answer": share("answerable", right)}
     n = len(actions)
     out |= {"wrong_answer": f"{actions.count(('answer', False))} of {n}",
             "no_direct_answer": f"{sum(a != 'answer' for a, _ in actions)} of {n}",
@@ -119,13 +128,16 @@ def version_2(name, model=None):
     return out if name.startswith("sealed") else {**out, "misses": misses}
 
 
-def meetings(transcript=False, name="meetings"):
+def meetings(transcript=False, name="meetings", embed=None):
     """The same meetings for both versions, turn by turn, each as one conversation."""
     from dialogue import Dialogue
     from facts import Check, load
+    from meaning import Meaning
     data, bank = json.loads((HERE / "cards.json").read_text(encoding="utf-8")), load()
     script = json.loads((HERE / f"{name}.json").read_text(encoding="utf-8"))["meetings"]
-    check, talk, out, lines = Check(bank), Dialogue(bank), {}, []
+    check, talk, out, lines = Check(bank), Dialogue(bank, note=stop), {}, []
+    if embed:
+        talk.meaning = Meaning(bank, embed)
     for version in (1, 2):
         count = {k: 0 for k in ("questions", "right", "only_part", "off_topic", "no_direct_answer", "no_answer_exists", "declined",
                                 "statements", "silent", "unclear_or_repeat", "handled", "unsupported_sentences")}
@@ -166,16 +178,15 @@ def run_model(model):
     data = json.loads((HERE / "cards.json").read_text(encoding="utf-8"))
     tests = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))["answerable"]
     suggest(tests[0]["q"], data, model)  # load the model before timing
-    seconds, removed, answered = [], [], 0
+    seconds, answered = [], 0
     for q in tests:
         start = time.perf_counter()
         r = suggest(q["q"], data, model)
         if r["cards"]:
             seconds.append(time.perf_counter() - start)
-            removed += r["removed"]
             answered += r["action"] == "answer"
     return {"model": model, "model_calls": len(seconds), "answered": answered, "median_seconds": round(statistics.median(seconds), 2),
-            "slowest_seconds": round(max(seconds), 2), "sentences_removed_by_guard": removed}
+            "slowest_seconds": round(max(seconds), 2)}
 
 
 if __name__ == "__main__":
@@ -183,10 +194,10 @@ if __name__ == "__main__":
     option = lambda flag: sys.argv[sys.argv.index(flag) + 1] if flag in sys.argv else None  # noqa: E731
     name = option("--model")
     if "--meetings" in sys.argv:
-        print(json.dumps(meetings("--transcript" in sys.argv, "meetings_2" if "--more" in sys.argv else "meetings"), indent=2, ensure_ascii=False))
+        print(json.dumps(meetings("--transcript" in sys.argv, "meetings_2" if "--more" in sys.argv else "meetings", option("--embed")), indent=2, ensure_ascii=False))
         sys.exit()
     if "--v2" in sys.argv:
-        print(json.dumps(version_2(option("--set") or "dev", name), indent=2, ensure_ascii=False))
+        print(json.dumps(version_2(option("--set") or "dev", name, option("--embed")), indent=2, ensure_ascii=False))
         sys.exit()
     if option("--set"):
         print(json.dumps(by_set(option("--set"), name), indent=2))

@@ -1,17 +1,22 @@
 """Version 2: find the approved facts, put them into words from phrase blocks, and remember the conversation.
 
-No language model writes any part of an answer. A local model can be used for one thing only: to name the card when
-the finder is not sure.
+No language model writes any part of an answer. A local model can be used for one thing only: to find the fact when the
+finder is not sure. An embedding model compares meanings (meaning.py), a language model names the card.
 """
 import random
 import re
+import time
 
 import copilot
 from facts import Check, forms, load, sayable
 from finder import Finder
+from local_model import ModelError
 
 SURE, UNSURE, CLOSE = .34, .2, .7
 ALONE, NEAR = .75, 2.5
+SURE_BY_WORDS = .65  # with an embedding model at hand, less than this is checked by meaning
+NOT_OURS = .7  # as sure as this that no fact answers: nothing else is asked
+PAUSE = 60  # seconds without the local model after it failed
 WHO = r"(?:is|are|do|does|did|can|could|will|would|should|has|have)"
 ASKED_EN = re.compile(rf"^(?:{WHO} (?!(?:not|what|why|how|that and|this and)\b)\w+ \w+|(?:under|at|in|on|for|by|from|to|with) (?:what|which|whom)\b"
                       r"|what then|what else\b|who else\b|who (?:owns|do|pays|runs|decides)\b)"
@@ -75,11 +80,12 @@ def points(text):
 
 
 class Dialogue:
-    def __init__(self, bank=None, model=None, cards=None, seed=0):
+    def __init__(self, bank=None, model=None, cards=None, seed=0, meaning=None, note=None):
         self.bank = bank or load()
         self.finder, self.check = Finder(self.bank), Check(self.bank)
         self.facts = {f["id"]: f for f in self.bank["facts"] if sayable(f)}
         self.model, self.cards, self.seed = model, cards, seed
+        self.meaning, self.note, self.back_at = meaning, note or (lambda text: None), 0
         self.queues = {}
         self.start_over()
 
@@ -96,6 +102,17 @@ class Dialogue:
         if joined is None:
             return max(own, key=lambda i: found.get(i, 0), default=None)
         return max(own, key=lambda i: (share(found, i) + .3 * share(joined, i)) * (.4 if i in self.said else 1), default=None)
+
+    def ask_model(self, call):
+        """(True, its answer), or (False, None) when the local model fails: the words then decide, and it gets a pause."""
+        if time.monotonic() < self.back_at:
+            return False, None
+        try:
+            return True, call()
+        except ModelError as e:
+            self.back_at = time.monotonic() + PAUSE
+            self.note(f"{e} Searching by words only for the next minute.")
+            return False, None
 
     def empty(self, text):
         if re.search("[\u4e00-\u9fff]", text):
@@ -128,13 +145,18 @@ class Dialogue:
                 return self.best_fact(alone, card, joined if card == here else None), None
         elif self.before and card == self.before["card"] and p >= SURE:
             return self.best_fact(alone, card, alone), None
+        if self.meaning and not (card and p >= SURE_BY_WORDS) and found.get(None, 0) < NOT_OURS:
+            asked, fact = self.ask_model(lambda: self.meaning(text, card if p >= SURE else None))
+            if asked:
+                if fact in self.facts:
+                    return fact, None
+                return None, (card, second) if card and second and p >= UNSURE and p2 >= CLOSE * p else None
         if card and p >= SURE:
             return self.best_fact(found, card), None
         if card and second and p >= UNSURE and p2 >= CLOSE * p:
             return None, (card, second)
         if self.model and self.cards:
-            hits = copilot.Retriever(self.cards).search(text)
-            chosen = copilot.choose_card(self.model, text, self.cards, hits)
+            _, chosen = self.ask_model(lambda: copilot.choose_card(self.model, text, self.cards))
             if chosen:
                 return self.best_fact(found, chosen["id"]), None
         if card and p >= UNSURE and p >= 1.5 * p2:
