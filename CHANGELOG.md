@@ -2,15 +2,15 @@
 
 ## Unreleased
 
-- `--embed bge-m3` also searches by meaning, with a local embedding model. On 219 new questions written by GPT, right answers went from 90 to 102 of 119, wrong ones from 12 to 2, and answers to questions that no fact answers from 63 to 19 of 100
-- `meaning.py` turns the example questions into vectors once and keeps them in `local/`, bound to the version of the model. `examples/meaning.json` has about 2,000 more examples, `fit.py` shows how the limits were chosen
-- Before every request to Ollama, the program checks where the model runs and which version it is. It ignores proxies and redirects, refuses models that run in the cloud, closes the connection at the end of a time limit, and explains every failure. A conversation goes on with the words alone
-- With `--embed`, when only the first of two questions has an answer, the program often gives it and says that it will check the other one. A polite opening such as "How are you?" does not count as a question
+- `--embed bge-m3` also searches by meaning, with a local embedding model. On 214 new questions written by GPT, right topics went from 99 to 105 of 117, wrong ones from 8 to 1, and answers to questions that no fact answers from 70 to 7 of 97
+- `meaning.py` turns the example questions into vectors once and keeps them in `local/`, bound to the version of the model. `examples/meaning.json` has about 3,300 more examples, `fit.py` shows how the limits were chosen
+- Before every request to Ollama, the program checks where the model runs and which version it is. It ignores proxies and redirects, refuses models that run in the cloud, closes the connection at the end of a time limit, refuses replies over 32 MB, and explains every failure. A conversation goes on with the words alone
+- With `--embed`, when only the first of two questions has an answer, the program often gives it and adds "On the rest, let me check and come back to you today." The sentence can be changed in `facts.json` as `rest`; files without it still work. A polite opening such as "How are you?" does not count as a question
 - A local language model must reply with the label of exactly one card and nothing else but punctuation. Before, a label anywhere in its reply counted, even in "[none] not [price]". When the model names no card, a strong word match is no longer used instead
 - Version 1 no longer lets a model word an answer. Its output is the same as before; `removed` is always empty
 - `--cards` explains what is wrong with a file of cards. The id of a card must be small letters, digits and single hyphens, so `Price_1` is refused now. A card with a banned phrase is refused too; before, only the sentence was left out
-- `evaluate.py` counts every outcome by itself, explains wrong options, keeps every answer with `--save`, and reads any meetings with `--script`. "Both answered" now needs an answer; asking back about both topics no longer counts
-- Question sets by GPT: `gpt_1` to `gpt_4`, `meetings_gpt` and `meetings_gpt_2` for adjusting, `gpt_5` and `meetings_gpt_3` for the final measurement
+- `evaluate.py` counts every outcome by itself, explains wrong options, keeps every answer with `--save`, and reads any meetings with `--script`. "Both answered" now needs an answer; asking back about both topics no longer counts. In meetings, "declined" now only counts "let me check"; asking back and silence are counted apart
+- Question sets by GPT: `gpt_1` to `gpt_6` and `meetings_gpt` to `meetings_gpt_4` for adjusting, `gpt_7` and `meetings_gpt_5` for the final measurement
 - The tests also run on Windows and macOS, with Python 3.10 and 3.13
 
 ## 2.0.0 (2026-12-30)
