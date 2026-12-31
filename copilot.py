@@ -85,7 +85,7 @@ def read_cards(path):
         seen.add(card["id"])
         if not isinstance(card.get("ask"), list) or not card["ask"] or not all(map(text, card["ask"])):
             raise ValueError(f'card {n} ({card["id"]}): "ask" must be a list of words or phrases')
-        if not text(card.get("answer")) or not tokens(card["answer"]):
+        if not text(card.get("answer")) or not re.search(r"\w", card["answer"]):
             raise ValueError(f'card {n} ({card["id"]}): "answer" must be a sentence')
         if found := [b for b in banned if b.lower() in card["answer"].lower()]:
             raise ValueError(f'card {n} ({card["id"]}): the answer has the banned phrase "{found[0]}"')

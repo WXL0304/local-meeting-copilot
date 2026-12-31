@@ -196,9 +196,9 @@ class Meaning(unittest.TestCase):
                                   ({"a.1": .49, None: .1}, ("a", 1), None), ({"a.1": .5, None: .1}, (), "a.1"), ({None: .9}, (), None)):
             with self.subTest((near, words)):
                 self.assertEqual(x.choose(near, *words), fact)
-        for none, strange in ((.84, False), (.86, True)):
-            x.near = lambda q, none=none: {"a.1": .8, "b.1": .7, None: none}
-            self.assertEqual(x.strange("?"), strange)
+        for card, none, lead, strange in (("a", .84, (), False), ("a", .86, (), True), ("b", .74, (), False), ("b", .76, (), True), ("a", .79, (0,), False), ("a", .81, (0,), True)):
+            x.near = lambda q, none=none: {"a.1": .8, "a.2": .5, "b.1": .7, None: none}
+            self.assertEqual(x.strange("?", card, *lead), strange)
         self.assertEqual(x.topics({"a.1": .8, "b.1": .7, None: .75}), {"a"})
         self.assertEqual(x.topics({"a.1": .4, "b.1": .45, None: .1}), set())
 
@@ -209,7 +209,7 @@ class Meaning(unittest.TestCase):
             self.assertEqual(meaning.Meaning(BANK, "m", self.path).near("hi")[None], 1)
             whole = self.path.read_bytes()
             for name, data in {"another model": None, "cut short": whole[:-4], "not a multiple": whole[:-3], "empty": b"", "not JSON": b"x\n", "a list": b"[]\n",
-                               "too deep": b"[" * 200_000 + b"\n", "other numbers": whole[:-4] + b"\0\0\0@", "no size": b"{}\n"}.items():
+                               "too deep": b"[" * 200_000 + b"\n", "other numbers": whole[:-4] + b"\0\0\0@", "no size": b"{}\n", "no digest": whole.replace(b'"digest": "d1"', b'"digest": null')}.items():
                 other = Path(self.folder.name) / "other"
                 other.write_bytes(whole if data is None else data)
                 with self.subTest(name), self.assertRaisesRegex(m.UnusableModel, "Run: python meaning.py"):
@@ -230,6 +230,11 @@ class Meaning(unittest.TestCase):
             self.path.write_bytes(json.dumps(head).encode() + b"\n" + rows.tobytes())
             with self.subTest(wrong), self.assertRaisesRegex(m.UnusableModel, "damaged"):
                 meaning.Meaning(BANK, "m", self.path)
+
+    def test_the_tag_latest_means_the_same_model(self):
+        self.assertEqual(meaning.file_for("m:latest"), meaning.file_for("m"))
+        self.assertEqual(meaning.fingerprint(BANK, "m:latest"), meaning.fingerprint(BANK, "m"))
+        self.assertNotEqual(meaning.fingerprint(BANK, "m:567m"), meaning.fingerprint(BANK, "m"))
 
     def test_two_runs_at_once_do_not_disturb_each_other(self):
         errors = []
@@ -302,7 +307,7 @@ class Meaning(unittest.TestCase):
         for path in (ROOT / "examples").glob("questions*.json"):
             tests = json.loads(path.read_text(encoding="utf-8"))
             if isinstance(tests, dict):
-                asked = {facts.plain(q).rstrip("?？") for q in [*(x["q"] for x in tests["answerable"]), *tests["unanswerable"]]}
+                asked = {facts.plain(q).rstrip("?？") for q in [*(x["q"] for k in ("answerable", "follow_ups", "follow_ups_unanswerable") for x in tests.get(k, [])), *tests["unanswerable"]]}
                 self.assertEqual(asked & mine, set(), path.name)
 
 
@@ -317,7 +322,7 @@ class Asking(unittest.TestCase):
             if isinstance(answer, Exception):
                 raise answer
             return answer, set(close)
-        find.strange = lambda text: asked.append((text, "strange", None)) or strange
+        find.strange = lambda text, card, *lead: asked.append((text, "strange", card, *lead)) or strange
         return dialogue.Dialogue(BANK, meaning=find, note=notes.append), asked, notes
 
     def words(self, d, **share):
@@ -364,13 +369,12 @@ class Asking(unittest.TestCase):
 
     def test_a_follow_up_is_not_sent_without_its_context(self):
         d, asked, _ = self.talk("contract.notice")
-        ids = [f["id"] for f in BANK["facts"]]
-        with mock.patch.object(d, "finder", mock.Mock(return_value={None: .1, **{i: .9 / len(ids) for i in ids}}, cards=d.finder.cards, card=d.finder.card)):
+        with self.words(d, security=.3, price=.25):
             d.find("Would they?")
             self.assertEqual(len(asked), 1)  # nothing came before it
             d.before = {"question": "Is it safe?", "card": "security"}
             d.find("Would they?")
-            self.assertEqual(asked[1:], [("Would they?", "strange", None)])
+            self.assertEqual(asked[1:], [("Would they?", "strange", "security")])
 
     def test_a_strange_follow_up_is_declined(self):
         for strange, action in ((False, "answer"), (True, "fallback")):
@@ -378,6 +382,21 @@ class Asking(unittest.TestCase):
             d.reply("How much is the pilot?")
             with self.subTest(strange):
                 self.assertEqual(d.reply("And could we pay less?")["action"], action)
+
+    def test_a_short_question_on_a_new_topic_needs_the_topic_to_be_closest(self):
+        for strange, action in ((False, "answer"), (True, "fallback")):
+            d, asked, _ = self.talk("price.monthly", strange=strange)
+            d.reply("How much is the pilot?")
+            with self.subTest(strange):
+                self.assertEqual(d.reply("What about refunds?")["action"], action)
+                self.assertEqual(asked[1:], [("What about refunds?", "strange", "payments", 0)])
+
+    def test_a_remark_or_a_second_question_does_not_pass_unchecked(self):
+        for turns in (("Our canyon has no signal at all.", "Could it run there?"), ("What does it cost, and how do we get out if we don't like it?",)):
+            for strange, action in ((False, "answer"), (True, "fallback")):
+                d, _, _ = self.talk(None, strange=strange)
+                with self.subTest((turns, strange)):
+                    self.assertEqual([d.reply(t) for t in turns][-1]["action"], action)
 
     def test_when_the_model_fails_the_words_decide_and_it_gets_a_pause(self):
         now = [1000.]
@@ -422,7 +441,8 @@ class Asking(unittest.TestCase):
                 self.assertEqual((r.returncode, "Traceback" in r.stderr), (2, False))
                 self.assertIn(expected, r.stderr)
         for program, options, expected in (("evaluate", ("--v2", "--embed", "never-prepared"), "Run: python meaning.py never-prepared$"), ("fit", ("never-prepared",), "Run: python meaning.py never-prepared$"),
-                                           ("meaning", (), "^Usage"), ("fit", (" ",), "^Usage")):
+                                           ("meaning", (), "^Usage"), ("fit", (" ",), "^Usage"),
+                                           ("evaluate", ("--v2", "--save", "no/such/folder"), "^The answers cannot be saved")):
             r = run(str(ROOT / f"{program}.py"), *options)
             with self.subTest(options):
                 self.assertEqual((r.returncode, bool(re.search(expected, r.stderr.strip()))), (1, True), r.stderr)

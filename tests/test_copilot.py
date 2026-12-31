@@ -55,6 +55,12 @@ class Copilot(unittest.TestCase):
         finally:
             c.ollama = real
 
+    def test_answers_may_be_in_any_language(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "cards.json"
+            path.write_text(json.dumps({"fallback": "我确认一下。", "cards": [{"id": "price", "ask": ["price", "cost"], "answer": "每月四百五十美元。"}, {"id": "team", "ask": ["team"], "answer": "八个人。"}]}), encoding="utf-8")
+            self.assertEqual(c.suggest("What is the price and the cost?", c.read_cards(path))["text"], "每月四百五十美元。")
+
     def test_a_bad_file_of_cards_is_explained(self):
         for name in ("missing.json", "README.md", "examples/questions_dev.json"):
             r = subprocess.run([sys.executable, str(ROOT / "copilot.py"), "Why?", "--cards", name], capture_output=True, text=True, cwd=ROOT)

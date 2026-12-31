@@ -117,6 +117,10 @@ class Dialogue:
             self.note(f"{e} Searching by words only for the next minute.")
             return False, None
 
+    def strange(self, text, card, *lead):
+        """True when search by meaning sees that this topic does not fit: "Do you like jazz?" after a question on prices."""
+        return bool(self.meaning and card and self.ask_model(lambda: self.meaning.strange(text, card, *lead))[1])
+
     def empty(self, text):
         if re.search("[\u4e00-\u9fff]", text):
             return bool(EMPTY_ZH.fullmatch(text))
@@ -133,25 +137,30 @@ class Dialogue:
         alone = found = self.finder(text)
         ranked = self.finder.cards(found)
         (card, p), (second, p2) = ranked[0], ranked[1] if len(ranked) > 1 else (None, 0)
-        if self.heard and points(text) and not (card and p >= ALONE):  # "How would you stop that?" after a remark
+        clear = bool(card) and p >= ALONE
+        short = bool(self.before) and self.follows(text)
+        late = short and not clear  # its meaning may need the question before it
+        if self.heard and points(text) and not clear:  # "How would you stop that?" after a remark
             joined = self.finder(f"{self.heard} {text}")
             best, share = self.finder.cards(joined)[0]
-            if best and share >= SURE:
+            if best and share >= SURE and not self.strange(f"{self.heard} {text}", best):
                 return self.best_fact(alone, best, joined), None
-        if self.before and self.follows(text) and not (card and p >= ALONE):
+        if late:
             joined = self.finder(f"{self.before['question']} {text}")
             here = self.before["card"]
             found = {i: (alone.get(i, 0) + joined.get(i, 0)) * (NEAR if i and self.finder.card[i] == here else 1) / 2 for i in joined}
             ranked = self.finder.cards(found)
             (card, p), (second, p2) = ranked[0], ranked[1]
-            if self.meaning and self.ask_model(lambda: self.meaning.strange(text))[1]:  # "Do you like jazz?"
+            if self.strange(text, card):
                 return None, None
             if card and p >= UNSURE + .05:
                 return self.best_fact(alone, card, joined if card == here else None), None
-        elif self.before and card == self.before["card"] and p >= SURE and (not self.meaning or points(text)):
+        elif self.before and card == self.before["card"] and p >= SURE and (not self.meaning or points(text) and not self.strange(text, card)):
             return self.best_fact(alone, card, alone), None
-        late = self.before and self.follows(text)  # without the question before it, its meaning is not known
-        if self.meaning and not late:
+        if self.meaning and short and clear:  # "What about refunds?": the words are enough, unless a question without an answer is closer
+            if self.strange(text, card, 0):
+                return None, None
+        elif self.meaning and not late:
             asked, said = self.ask_model(lambda: self.meaning(text, card, p))
             if asked:
                 fact, close = said
@@ -259,7 +268,7 @@ class Dialogue:
                     if n and points(p) and self.finder.cards(shares)[0][1] < ALONE + .15:  # "and what happens if they cancel"
                         shares = self.finder(f"{parts[n - 1]} {p}")
                     found.append((p, shares, *self.finder.cards(shares)[0]))
-            sure = [(shares, c) for _, shares, c, share in found if c and share >= SURE + .06]
+            sure = [(shares, c) for p, shares, c, share in found if c and share >= SURE + .06 and not self.strange(p, c)]
             if len({c for _, c in sure}) > 1:
                 ids = [self.best_fact(shares, c) for shares, c in {c: (shares, c) for shares, c in reversed(sure)}.values()][::-1]
                 return self.answer_facts([i for i in ids if i][:3], lang, found[-1][0])

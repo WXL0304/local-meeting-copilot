@@ -14,6 +14,7 @@ import json
 import math
 import os
 import re
+import signal
 import sys
 import tempfile
 from array import array
@@ -26,7 +27,7 @@ HERE = Path(__file__).parent
 FOLDER = HERE / "local"
 CLOSE_ENOUGH = .5  # less than this is not about the same thing
 LEAD, WORDS = .06, .05  # chosen for bge-m3 with fit.py; another model needs its own
-STRANGE = .05  # for follow-ups, chosen on meetings.json and questions_dev2.json
+STRANGE = .05  # for short follow-ups, chosen on meetings.json, questions_dev2.json and questions_dev4.json
 
 
 def more_examples():
@@ -42,7 +43,7 @@ def examples(bank):
 
 
 def fingerprint(bank, model):
-    return hashlib.sha256(json.dumps([model, examples(bank)], ensure_ascii=False).encode()).hexdigest()[:16]
+    return hashlib.sha256(json.dumps([model.removesuffix(":latest"), examples(bank)], ensure_ascii=False).encode()).hexdigest()[:16]
 
 
 def mark(text):
@@ -50,7 +51,7 @@ def mark(text):
 
 
 def file_for(model):
-    return FOLDER / f"meaning-{re.sub('[^A-Za-z0-9._-]', '_', model)}.vectors"
+    return FOLDER / f"meaning-{re.sub('[^A-Za-z0-9._-]', '_', model.removesuffix(':latest'))}.vectors"
 
 
 def learn(bank, model, path=None, batch=64, progress=lambda done, total: None):
@@ -118,7 +119,7 @@ class Meaning:
         try:
             head, self.rows = read(path)
             self.size, self.digest = head["size"], head["digest"]
-            if head["made_from"] != fingerprint(bank, model) or len(self.rows) != len(self.ids):
+            if not isinstance(self.digest, str) or not self.digest or head["made_from"] != fingerprint(bank, model) or len(self.rows) != len(self.ids):
                 raise ValueError
         except FileNotFoundError:
             raise UnusableModel(f"The examples have not been read by {model} yet. {self.again}") from None
@@ -156,11 +157,11 @@ class Meaning:
         near = self.near(question)
         return self.choose(near, card, p), self.topics(near)
 
-    def strange(self, question):
-        """Clearly closer to a question that no fact answers than to any fact. Enough to stop a short follow-up, whose
-        meaning depends on the question before it."""
+    def strange(self, question, card, lead=STRANGE):
+        """Clearly closer to a question that no fact answers than to this topic. It stops an answer that the words chose
+        with the help of what was said before, where the question alone does not show the whole meaning."""
         near = self.near(question)
-        return near.get(None, -1) - max((s for i, s in near.items() if i), default=-1) >= STRANGE
+        return near.get(None, -1) - max((s for i, s in near.items() if i and self.card[i] == card), default=-1) >= lead
 
     def topics(self, near):
         """The topics closer than every question that no fact answers."""
@@ -178,6 +179,7 @@ if __name__ == "__main__":
     from facts import load
     if len(sys.argv) != 2 or not sys.argv[1].strip() or sys.argv[1].startswith("-"):
         sys.exit("Usage: python meaning.py bge-m3")
+    signal.signal(signal.SIGTERM, signal.default_int_handler)  # ended from outside: clean up as after Ctrl-C
     try:
         made = learn(load(), sys.argv[1], progress=lambda done, total: print(f"\r{done} of {total}", end="", file=sys.stderr, flush=True))
     except ModelError as e:

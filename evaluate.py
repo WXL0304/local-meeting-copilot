@@ -101,6 +101,11 @@ def version_2(name, model=None, embed=None, save=None):
     """Totals for version 2. Every outcome is counted by itself; save writes each answer to a file."""
     from dialogue import Dialogue
     from facts import load
+    if save:
+        try:
+            Path(save).open("a").close()
+        except OSError as e:  # before the work, not after it
+            sys.exit(f"The answers cannot be saved: {e}")
     tests = json.loads((HERE / f"questions_{name}.json").read_text(encoding="utf-8"))
     bank, cards = load(), json.loads((HERE / "cards.json").read_text(encoding="utf-8"))["cards"]
     answers, d = [], Dialogue(bank, model, cards, note=stop)
@@ -133,7 +138,9 @@ def version_2(name, model=None, embed=None, save=None):
     for q in tests.get("two_questions", []):
         ask("two_questions", {"cards": q["cards"]}, q["q"])
     for q in tests.get("follow_ups", []):
-        ask("follow_ups", {"cards": [q["card"]]}, q["before"], q["q"])
+        ask("follow_ups", {"cards": [q["card"], *q.get("or", [])]}, q["before"], q["q"])
+    for q in tests.get("follow_ups_unanswerable", []):
+        ask("follow_ups_unanswerable", "no answer", q["before"], q["q"])
     for kind, wanted in (("unclear", "a question back"), ("unanswerable", "no answer"), ("statements", "silence")):
         for q in tests.get(kind, []):
             ask(kind, wanted, q)
@@ -150,7 +157,9 @@ def version_2(name, model=None, embed=None, save=None):
             "no_answer_and_declined": about("unanswerable", "fallback"), "no_answer_but_asked_back": about("unanswerable", "clarify"),
             "no_answer_and_silent": about("unanswerable", "silent"), "no_answer_but_answered": about("unanswerable", "answer"),
             "two_questions_both_answered": count("two_questions", lambda a: a["action"] == "answer" and set(a["cards"]) == set(a["wanted"]["cards"])),
-            "follow_ups": count("follow_ups", topic), "asked_back_when_unclear": about("unclear", "clarify"),
+            "follow_ups": count("follow_ups", topic), "follow_ups_wrong_topic": count("follow_ups", lambda a: a["action"] == "answer" and not topic(a)),
+            "follow_ups_no_answer_but_answered": about("follow_ups_unanswerable", "answer"),
+            "asked_back_when_unclear": about("unclear", "clarify"),
             "silent_on_statements": about("statements", "silent")}
     for key, those in (("milliseconds", answers), ("milliseconds_when_the_model_was_asked", [a for a in answers if a["model_asked"]])):
         if times := sorted(a["milliseconds"] for a in those):
@@ -161,7 +170,8 @@ def version_2(name, model=None, embed=None, save=None):
             around |= {"model": embed, "digest": meaning.digest, "ollama": request("version", None, until(10)).get("version")}
         Path(save).write_text(json.dumps({"measured_with": around, "result": out, "answers": answers}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     good = {"answerable": topic, "two_questions": lambda a: set(a["cards"]) == set(a["wanted"]["cards"]), "follow_ups": topic,
-            "unclear": lambda a: a["action"] == "clarify", "unanswerable": lambda a: a["action"] != "answer", "statements": lambda a: a["action"] == "silent"}
+            "unclear": lambda a: a["action"] == "clarify", "unanswerable": lambda a: a["action"] != "answer", "follow_ups_unanswerable": lambda a: a["action"] != "answer",
+            "statements": lambda a: a["action"] == "silent"}
     return out if name.startswith("sealed") else {**out, "misses": [(a["kind"], a["turns"][-1], a["action"], a["cards"]) for a in answers if not good[a["kind"]](a)]}
 
 

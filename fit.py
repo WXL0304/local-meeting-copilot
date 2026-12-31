@@ -2,7 +2,7 @@
 
   python fit.py bge-m3
 
-Run this after a change of the model or of many examples, then set LEAD and WORDS in meaning.py. It takes about two
+Run this after a change of the model or of many examples, then set LEAD and WORDS in meaning.py. It takes about four
 minutes. Never use the held-out, sealed or final question sets here.
 """
 import json
