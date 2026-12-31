@@ -7,6 +7,7 @@
 - `finder.py`: finds the fact without a language model, 83 of 90 questions of a new sealed set instead of 33
 - Follow-ups, two questions at once, repeats, and a question back when it is not clear what was meant
 - Every sentence is checked against the fact bank. The old check let through 11 of 12 wrong sentences written to test it
+- Nine simulated meetings, `evaluate.py --meetings`: 91 of 103 and 46 of 52 right answers in the first runs, against 35 and 12 for version 1
 - `python copilot.py` without a question starts a conversation. `--v1` gives the old behavior, and `--model` now only helps to find the topic
 
 ### Before that

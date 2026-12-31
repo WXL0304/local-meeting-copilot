@@ -4,6 +4,8 @@
   python evaluate.py --model qwen2.5:7b    also measure a local Ollama model: right card, refusals, time and removed sentences
   python evaluate.py --set dev             one of the larger sets, with or without --model: dev is for adjusting the program,
   python evaluate.py --set heldout         heldout is for the final measurement only
+  python evaluate.py --meetings            six simulated meetings, version 1 and version 2; add --transcript to read them
+  python evaluate.py --meetings --more     three more meetings, where the exact fact counts
   python evaluate.py --v2 --set sealed_v2  version 2, on one set. Sealed sets print totals only, so that nobody tunes on them
 """
 import json
@@ -117,6 +119,49 @@ def version_2(name, model=None):
     return out if name.startswith("sealed") else {**out, "misses": misses}
 
 
+def meetings(transcript=False, name="meetings"):
+    """The same meetings for both versions, turn by turn, each as one conversation."""
+    from dialogue import Dialogue
+    from facts import Check, load
+    data, bank = json.loads((HERE / "cards.json").read_text(encoding="utf-8")), load()
+    script = json.loads((HERE / f"{name}.json").read_text(encoding="utf-8"))["meetings"]
+    check, talk, out, lines = Check(bank), Dialogue(bank), {}, []
+    for version in (1, 2):
+        count = {k: 0 for k in ("questions", "right", "only_part", "off_topic", "no_direct_answer", "no_answer_exists", "declined",
+                                "statements", "silent", "unclear_or_repeat", "handled", "unsupported_sentences")}
+        for m in script:
+            talk.start_over()
+            last = []
+            for text, right in m["turns"]:
+                r = talk.reply(text) if version == 2 else suggest(text, data)
+                cards = r["cards"] if version == 2 else r["cards"][:1]
+                answered = r["action"] == "answer"
+                if version == 2 and answered:
+                    count["unsupported_sentences"] += len(check(r["text"])["removed"])
+                if right == "silent":
+                    kind, good = "statements", r["action"] == "silent"
+                    count["silent"] += good
+                elif right == "none":
+                    kind, good = "no_answer_exists", not answered
+                    count["declined"] += good
+                elif right in ("unclear", "repeat"):
+                    kind, good = "unclear_or_repeat", r["action"] == "clarify" if right == "unclear" else answered and cards == last
+                    count["handled"] += good
+                else:
+                    need = right.split("+")
+                    said = {*cards, *r.get("facts", [])}  # "price" is a topic, "price.setup" one fact of it; version 1 has topics only
+                    hit = [any(c in said or version == 1 and c.split(".")[0] in said for c in n.split("|")) for n in need]
+                    kind, good = "questions", answered and all(hit)
+                    count["right" if good else "no_direct_answer" if not answered else "only_part" if any(hit) else "off_topic"] += 1
+                count[kind] += 1
+                last = cards if answered else last
+                lines.append({"version": version, "meeting": m["name"], "said": text, "right": right, "good": good, "action": r["action"], "cards": cards, "text": r["text"]})
+        if version == 1:
+            del count["unsupported_sentences"]
+        out[f"version_{version}"] = count
+    return {**out, "transcript": lines} if transcript else out
+
+
 def run_model(model):
     data = json.loads((HERE / "cards.json").read_text(encoding="utf-8"))
     tests = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))["answerable"]
@@ -137,6 +182,9 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     option = lambda flag: sys.argv[sys.argv.index(flag) + 1] if flag in sys.argv else None  # noqa: E731
     name = option("--model")
+    if "--meetings" in sys.argv:
+        print(json.dumps(meetings("--transcript" in sys.argv, "meetings_2" if "--more" in sys.argv else "meetings"), indent=2, ensure_ascii=False))
+        sys.exit()
     if "--v2" in sys.argv:
         print(json.dumps(version_2(option("--set") or "dev", name), indent=2, ensure_ascii=False))
         sys.exit()
