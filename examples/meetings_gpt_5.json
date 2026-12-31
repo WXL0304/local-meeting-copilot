@@ -1,0 +1,273 @@
+{
+ "note": "For the final measurement of search by meaning. Written on 31 December 2026 by GPT, which audits this project, from the list of facts only and after the rule was committed (92ff6d8). Do not adjust the program after reading these results; write a new set instead. 3 of GPT's sentences were taken out before the first run, because an example question has the same words.",
+ "meetings": [
+  {
+   "name": "Willow Bend Paddling",
+   "lang": "en",
+   "turns": [
+    [
+     "Morning, thanks for making time for our little paddling business.",
+     "silent"
+    ],
+    [
+     "We've been taking reservations over the phone for nearly eight years.",
+     "silent"
+    ],
+    [
+     "What would we actually be paying each month during the evaluation?",
+     "price.monthly"
+    ],
+    [
+     "Anything to get us started?",
+     "price.setup"
+    ],
+    [
+     "Which currencies, though?",
+     "none"
+    ],
+    [
+     "We have two different stretches of river where we operate.",
+     "silent"
+    ],
+    [
+     "How many of those locations can be included in our initial trial?",
+     "locations.pilot"
+    ],
+    [
+     "Maximum number of guides?",
+     "pilot.size"
+    ],
+    [
+     "Can we keep separate customer databases for the two locations?",
+     "none"
+    ],
+    [
+     "Some of our launches are miles away from the nearest mobile tower.",
+     "silent"
+    ],
+    [
+     "Will our guides still be able to open that day's reservation list down there?",
+     "offline.view"
+    ],
+    [
+     "Once reception comes back?",
+     "offline.sync"
+    ],
+    [
+     "Works with satellite phones?",
+     "none"
+    ],
+    [
+     "Have you ever paddled the Colorado River yourself?",
+     "none"
+    ],
+    [
+     "How does the system make sure that we don't sell more seats than we have boats for?",
+     "equipment.limit"
+    ],
+    [
+     "Can we record those boats?",
+     "equipment.list"
+    ]
+   ]
+  },
+  {
+   "name": "Meadow Circuit Cycling",
+   "lang": "en",
+   "turns": [
+    [
+     "Hello, everyone. We're looking forward to getting our summer schedules sorted.",
+     "silent"
+    ],
+    [
+     "Our office team currently manages everything through a collection of spreadsheets.",
+     "silent"
+    ],
+    [
+     "Would your team be able to bring our existing reservations into the platform?",
+     "onboarding.import"
+    ],
+    [
+     "How long for setup?",
+     "onboarding.time"
+    ],
+    [
+     "Any staff training sessions?",
+     "none"
+    ],
+    [
+     "My mechanics and ride leaders are going to use the same system.",
+     "silent"
+    ],
+    [
+     "Would each member of staff sign in using separate credentials?",
+     "roles.login"
+    ],
+    [
+     "What can ride leaders see?",
+     "roles.rights"
+    ],
+    [
+     "Temporary accounts for contractors?",
+     "none"
+    ],
+    [
+     "Getting our payroll sorted at the end of the month takes forever.",
+     "silent"
+    ],
+    [
+     "Does your software keep track of how long each ride leader has worked?",
+     "guide-pay.hours"
+    ],
+    [
+     "Handles their actual pay too?",
+     "guide-pay.payroll"
+    ],
+    [
+     "Can we track overtime premiums?",
+     "none"
+    ],
+    [
+     "By the way, do you know any nice cycling routes near the coast?",
+     "none"
+    ],
+    [
+     "We normally send information to customers shortly before their ride; what notifications would your software handle for us?",
+     "reminders.messages"
+    ]
+   ]
+  },
+  {
+   "name": "云岭自然步道社",
+   "lang": "zh",
+   "turns": [
+    [
+     "你好，我们几个人一起经营周末自然教育徒步活动。",
+     "silent"
+    ],
+    [
+     "最近参加活动的外地游客越来越多了。",
+     "silent"
+    ],
+    [
+     "游客打开你们的订票页面以后，可以选择哪些语言？",
+     "languages.page"
+    ],
+    [
+     "有德语版本吗？",
+     "none"
+    ],
+    [
+     "你们的名字还显示吗？",
+     "branding.our-name"
+    ],
+    [
+     "可以换页面字体吗？",
+     "none"
+    ],
+    [
+     "我们每次出发之前都要收集所有人的免责协议。",
+     "silent"
+    ],
+    [
+     "客人在报名的时候就可以用手机把免责协议签好吗？",
+     "waivers.sign"
+    ],
+    [
+     "支持手写板吗？",
+     "none"
+    ],
+    [
+     "有机会可以来参加我们的观鸟活动，你喜欢观鸟吗？",
+     "none"
+    ],
+    [
+     "我们有时候需要因为山里的天气突变临时停止整个活动，系统可以直接取消整场吗？",
+     "weather.cancel"
+    ],
+    [
+     "取消后客人呢？",
+     "weather.guests"
+    ],
+    [
+     "那我的财务人员需要知道游客退款时具体是按照谁的规则执行。",
+     "payments.refunds"
+    ],
+    [
+     "游客能先付定金吗？",
+     "payments.card"
+    ]
+   ]
+  },
+  {
+   "name": "松原马术旅行社",
+   "lang": "zh",
+   "turns": [
+    [
+     "早上好，我们是做草原骑马旅行的小团队。",
+     "silent"
+    ],
+    [
+     "过去一直用纸笔记录报名，现在订单多了就有些忙不过来。",
+     "silent"
+    ],
+    [
+     "目前已经有多少家小型旅游经营者在用你们的软件？",
+     "customers.count"
+    ],
+    [
+     "几家愿意接推荐电话？",
+     "customers.references"
+    ],
+    [
+     "有马术客户吗？",
+     "none"
+    ],
+    [
+     "我们最担心的是到了旺季以后出了问题找不到人。",
+     "silent"
+    ],
+    [
+     "如果我们通过邮件反馈系统问题，通常多久能得到你们的回复？",
+     "support.reply"
+    ],
+    [
+     "周末也能找客服吗？",
+     "support.weekend"
+    ],
+    [
+     "有在线人工客服吗？",
+     "none"
+    ],
+    [
+     "另外，财务希望我们不要只凭感觉判断经营状况。",
+     "silent"
+    ],
+    [
+     "系统每周会向我们提供哪些经营数据？",
+     "reports.weekly"
+    ],
+    [
+     "周报能导出吗？",
+     "reports.export"
+    ],
+    [
+     "能直接生成季度利润表吗？",
+     "none"
+    ],
+    [
+     "对了，你会骑马吗？",
+     "none"
+    ],
+    [
+     "我们希望给圣诞节期间发出去的促销代码设置使用期限，这个可以实现吗？",
+     "vouchers.end"
+    ],
+    [
+     "也能卖礼品券吗？",
+     "vouchers.sell"
+    ]
+   ]
+  }
+ ]
+}
