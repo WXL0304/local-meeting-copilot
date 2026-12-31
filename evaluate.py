@@ -80,7 +80,7 @@ def by_set(name, model=None):
 
 def stop(why):
     """A measurement must not go on without its model."""
-    sys.exit(why)
+    sys.exit(why.replace(" Searching by words only for the next minute.", ""))
 
 
 def ready(bank, embed):
@@ -213,7 +213,7 @@ def main():
     way.add_argument("--model", help="a local Ollama language model")
     way.add_argument("--embed", metavar="MODEL", help="a local Ollama embedding model, for version 2")
     a = ap.parse_args()
-    if "" in (a.model, a.embed):
+    if any(name is not None and not name.strip() for name in (a.model, a.embed)):
         ap.error("the name of the model is empty")
     if a.embed and not (a.v2 or a.meetings):
         ap.error("--embed needs --v2 or --meetings, because version 1 does not use it")

@@ -6,7 +6,7 @@
 - `evaluate.py` explains wrong options instead of ignoring them
 - `meaning.py` reads the example questions once and keeps their vectors in `local/`
 - Requests to Ollama ignore proxies and redirects, refuse models that run in the cloud, and explain every failure. A conversation goes on with the words alone
-- A local language model must reply with the label of exactly one card. Before, a label anywhere in its reply counted, even in "[none] not [price]"
+- A local language model must reply with the label of exactly one card. Before, a label anywhere in its reply counted, even in "[none] not [price]". When the model names no card, a strong word match is no longer used instead
 - Version 1 no longer lets a model word an answer, and its output has no `removed` field any more
 - `--cards` explains what is wrong with a file of cards. The id of a card must be small letters, digits and single hyphens, so `Price_1` is refused now
 - Two question sets written by GPT, `gpt_1` for adjusting and `gpt_2` for the final measurement

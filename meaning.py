@@ -17,7 +17,7 @@ from array import array
 from operator import mul
 from pathlib import Path
 
-from local_model import ModelError, embed
+from local_model import ModelError, embed, within
 
 FOLDER = Path(__file__).parent / "local"
 CLOSE_ENOUGH, CLEARLY = .6, .04  # chosen for bge-m3 on questions_dev*.json, questions_gpt_1.json and meetings.json; another model needs its own
@@ -78,20 +78,27 @@ class Meaning:
         self.first = examples(bank)[0][0]
 
     def wake(self):
-        """Load the model, which takes longer than a question, and make sure it is still the one that read the examples."""
-        if not self.tried:
-            self.note(f"Loading {self.model}, at most 40 seconds.")
-        wait, self.tried = 10 if self.tried else 30, True  # long only once: later a conversation is waiting
-        probe = embed(self.model, [self.first], self.size, timeout=wait)[0]
-        if sum(map(mul, probe, self.rows[0])) < .99:
+        """Load the model, which takes longer than a question."""
+        self.note(f"Loading {self.model}, at most 40 seconds.")
+        self.tried = True
+        within(40, self.probe)
+
+    def probe(self):
+        """Make sure that it is still the model that read the examples."""
+        if sum(map(mul, embed(self.model, [self.first], self.size)[0], self.rows[0])) < .99:
             raise ModelError(f"{self.model} is not the same model as before. {self.again}")
         self.awake = True
 
     def near(self, question):
-        """The closest example of each fact, and of None: {fact id: similarity}."""
-        if not self.awake:
+        """The closest example of each fact, and of None: {fact id: similarity}. After loading, at most 10 seconds in all."""
+        if not self.tried:
             self.wake()
-        v, best = embed(self.model, [question], self.size, timeout=10)[0], {}
+        return within(10, lambda: self.compare(question))
+
+    def compare(self, question):
+        if not self.awake:
+            self.probe()
+        v, best = embed(self.model, [question], self.size)[0], {}
         for i, row in zip(self.ids, self.rows):
             s = sum(map(mul, v, row))
             if s > best.get(i, -2):

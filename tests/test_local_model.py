@@ -53,7 +53,7 @@ class FakeOllama:
                 reply = ({"details": {"family": "f"}} if about is None else about) if self.path == "/api/show" else {"response": "hello", "embeddings": [[1, 0]] * len(body.get("input", []))}
                 text = {"missing": '{"error": "no such model"}', "no model": '{"error": "model \'m\' not found"}', "not json": "<html>", "a list": "[]", "deep": "[" * 200_000}.get(now) or json.dumps(reply)
                 try:
-                    self.send_response({"missing": 404, "no model": 404, "cut error": 500, "redirect": 307}.get(now, 200))
+                    self.send_response({"missing": 404, "no model": 404, "cut error": 500, "redirect": 302}.get(now, 200))
                     self.send_header("Content-Length", str(len(text) + (9 if now in ("cut short", "cut error") else 0)))
                     self.send_header("Location", fake.location)
                     self.end_headers()
@@ -100,6 +100,12 @@ class LocalModel(unittest.TestCase):
         finally:
             m.OLLAMA = real
 
+    def test_one_limit_covers_several_requests(self):
+        with self.assertRaisesRegex(m.ModelError, "within 0.2 seconds"):
+            m.within(.2, lambda: [time.sleep(.15) for _ in range(3)])
+        with self.assertRaises(KeyError):  # other errors stay what they are
+            m.within(5, lambda: {}["x"])
+
     def test_unusable_vectors_are_refused(self):
         real, check = m.post, m.check_local
         m.check_local = lambda m: None
@@ -127,7 +133,7 @@ class LocalModel(unittest.TestCase):
     def test_a_redirect_is_not_followed(self):
         with FakeOllama() as other, FakeOllama("redirect") as fake:
             fake.location = other.url + "/embed"
-            with self.assertRaisesRegex(m.ModelError, "307"):
+            with self.assertRaisesRegex(m.ModelError, "302"):
                 m.post("embed", {"model": "m", "input": ["hi"]})
         self.assertEqual(other.seen, [])
 

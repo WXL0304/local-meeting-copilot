@@ -92,11 +92,11 @@ def read_cards(path):
     return data
 
 
-def choose_card(model, question, cards, timeout=30):
+def choose_card(model, question, cards):
     """A local language model names the card. Anything but the label of exactly one card means that no card fits."""
     facts = "\n".join(f"[{c['id']}] ({', '.join(c['ask'])}) {c['answer']}" for c in cards)
     said = ollama(model, f"Facts:\n{facts}\n\nQuestion on a call: \"{question}\"\n\nWhich fact answers the question? "
-                         "Reply with the label in brackets only. Reply [none] if no fact is about that topic.", timeout=timeout, num_predict=12)
+                         "Reply with the label in brackets only. Reply [none] if no fact is about that topic.", num_predict=12)
     label = re.fullmatch(r"\[([a-z0-9-]+)\]", said.strip().lower())
     return next((c for c in cards if label and c["id"] == label[1]), None)
 
@@ -131,7 +131,7 @@ def main():
     ap.add_argument("--cards", help="your own cards, version 1 only")
     a = ap.parse_args()
     old = a.v1 or a.cards is not None
-    if "" in (a.embed, a.model):
+    if any(name is not None and not name.strip() for name in (a.embed, a.model)):
         ap.error("the name of the model is empty")
     if a.cards == "":
         ap.error("the name of the file of cards is empty")
@@ -172,4 +172,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        sys.exit("\nStopped.")

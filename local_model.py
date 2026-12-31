@@ -3,7 +3,7 @@ import http.client
 import json
 import math
 import re
-import time
+import threading
 import urllib.error
 import urllib.request
 
@@ -21,25 +21,37 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None  # a redirect becomes an error, so no request goes on to another address
 
 
-def read(reply, end):
-    """The whole reply, or a TimeoutError when it still trickles in after the end."""
-    parts = []
-    while part := reply.read1(65536):
-        parts.append(part)
-        if time.monotonic() > end:
-            raise TimeoutError
-    if reply.length:
-        raise http.client.IncompleteRead(b"".join(parts), reply.length)
-    return b"".join(parts)
+def within(seconds, call):
+    """The result of the call, or a ModelError when it is not there in time. The limit covers everything, also a reply that trickles in."""
+    done = []
+
+    def work():
+        try:
+            done.append((call(), None))
+        except BaseException as e:  # raised again below, where someone can see it
+            done.append((None, e))
+    worker = threading.Thread(target=work, daemon=True)
+    worker.start()
+    worker.join(seconds)
+    if not done:
+        raise ModelError(f"Ollama did not finish within {seconds} seconds.")
+    result, error = done[0]
+    if error:
+        raise error
+    return result
 
 
 def post(path, body, timeout=120):
+    return within(timeout, lambda: request(path, body, timeout))
+
+
+def request(path, body, timeout):
     """One request to Ollama on this computer: no proxy, no redirects. Every failure becomes a ModelError."""
     req = urllib.request.Request(f"{OLLAMA}/{path}", json.dumps(body).encode(), {"Content-Type": "application/json"})
     try:
         try:
             with urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect).open(req, timeout=timeout) as r:
-                reply = json.loads(read(r, time.monotonic() + timeout))
+                reply = json.loads(r.read())
         except urllib.error.HTTPError as e:
             with e:
                 text = e.read().decode(errors="replace")
@@ -74,7 +86,7 @@ def check_local(model):
     LOCAL.add((OLLAMA, model))
 
 
-def ollama(model, prompt, timeout=30, **options):
+def ollama(model, prompt, timeout=120, **options):
     check_local(model)
     body = {"model": model, "stream": False, "keep_alive": KEEP, "options": {"temperature": 0, **options}, "prompt": prompt}
     text = post("generate", body, timeout).get("response")
