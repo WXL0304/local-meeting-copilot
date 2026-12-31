@@ -1,0 +1,285 @@
+{
+ "note": "For the final measurement of search by meaning. Written on 30 December 2026 by GPT, which audits this project, from the list of facts only and after the rule was committed (b48f459). Do not adjust the program after reading these results; write a new set instead.",
+ "meetings": [
+  {
+   "name": "Riverside Rafting — First Product Discussion",
+   "lang": "en",
+   "turns": [
+    [
+     "Morning, thanks for making time for us.",
+     "silent"
+    ],
+    [
+     "We're a family-run rafting business with nine guides.",
+     "silent"
+    ],
+    [
+     "What would it cost us each month to try your platform?",
+     "price.monthly"
+    ],
+    [
+     "Anything extra to get started?",
+     "price.setup"
+    ],
+    [
+     "Okay, that's within the range we were expecting.",
+     "silent"
+    ],
+    [
+     "How long would the trial arrangement last?",
+     "pilot.length"
+    ],
+    [
+     "And how many guides could we include?",
+     "pilot.size"
+    ],
+    [
+     "Most of our reservations are currently in a spreadsheet.",
+     "silent"
+    ],
+    [
+     "Could you transfer those existing records for us?",
+     "onboarding.import"
+    ],
+    [
+     "How quickly could we be up and running?",
+     "onboarding.time"
+    ],
+    [
+     "Do you provide a training video specifically for rafting instructors?",
+     "none"
+    ],
+    [
+     "Sometimes river conditions force us to cancel a whole trip.",
+     "silent"
+    ],
+    [
+     "Can I cancel everyone's reservation for that trip in one operation?",
+     "weather.cancel"
+    ],
+    [
+     "And what happens to the guests afterward?",
+     "weather.guests"
+    ],
+    [
+     "Can the software display live river water levels?",
+     "none"
+    ],
+    [
+     "By the way, have you ever gone rafting yourself?",
+     "none"
+    ]
+   ]
+  },
+  {
+   "name": "Summit Cycling — Operations and Commercial Review",
+   "lang": "en",
+   "turns": [
+    [
+     "Hi there, I've brought our operations manager along today.",
+     "silent"
+    ],
+    [
+     "We run bicycle tours from several different towns.",
+     "silent"
+    ],
+    [
+     "Can all of our sites eventually sit under one account?",
+     "locations.many"
+    ],
+    [
+     "What about during the pilot?",
+     "locations.pilot|pilot.size"
+    ],
+    [
+     "Right, we could start with our biggest branch.",
+     "silent"
+    ],
+    [
+     "Can we keep a record of all the bikes we own?",
+     "equipment.list"
+    ],
+    [
+     "Will that prevent us from selling more places than we have bikes?",
+     "equipment.limit"
+    ],
+    [
+     "Can it recommend a bicycle frame size based on a rider's height?",
+     "none"
+    ],
+    [
+     "Our instructors sometimes lose reception halfway through a ride.",
+     "silent"
+    ],
+    [
+     "Can they still see their scheduled bookings?",
+     "offline.view"
+    ],
+    [
+     "And when they reconnect, what happens to their changes?",
+     "offline.sync"
+    ],
+    [
+     "Can guides see the reservations assigned to other instructors?",
+     "roles.rights"
+    ],
+    [
+     "Is fingerprint authentication supported on employee accounts?",
+     "none"
+    ],
+    [
+     "What's the saving if we pay for a full year upfront?",
+     "discount.annual"
+    ],
+    [
+     "Any other deals available right now?",
+     "discount.others"
+    ],
+    [
+     "Out of curiosity, do you enjoy cycling?",
+     "none"
+    ]
+   ]
+  },
+  {
+   "name": "山野徒步旅行社——游客体验与日常管理",
+   "lang": "zh",
+   "turns": [
+    [
+     "你好，今天主要想了解一下客人使用软件时的体验。",
+     "silent"
+    ],
+    [
+     "我们平时接待的外国游客比较多。",
+     "silent"
+    ],
+    [
+     "你们的预约页面提供哪几种语言？",
+     "languages.page"
+    ],
+    [
+     "游客能直接在预订时用银行卡付订金吗？",
+     "payments.card"
+    ],
+    [
+     "我们希望客人出发之前就把免责协议处理完。",
+     "silent"
+    ],
+    [
+     "他们报名的时候能在手机上签字吗？",
+     "waivers.sign"
+    ],
+    [
+     "签完的那份文件放在哪里？",
+     "waivers.copy"
+    ],
+    [
+     "家长能不能一次替三个孩子签署各自的协议？",
+     "none"
+    ],
+    [
+     "平时人工提醒游客确实挺费时间的。",
+     "silent"
+    ],
+    [
+     "系统会自动发哪些预订和出发提醒？",
+     "reminders.messages"
+    ],
+    [
+     "这些通知的文字能自己改吗？",
+     "reminders.wording"
+    ],
+    [
+     "能按游客所在的时区自动调整通知发送时间吗？",
+     "none"
+    ],
+    [
+     "另外，我每个星期都需要向合伙人汇报经营情况。",
+     "silent"
+    ],
+    [
+     "你们每周提供的报表包含什么？",
+     "reports.weekly"
+    ],
+    [
+     "那个报表能下载成电子表格吗？",
+     "reports.export"
+    ],
+    [
+     "顺便问一下，你比较喜欢爬山还是去海边？",
+     "none"
+    ]
+   ]
+  },
+  {
+   "name": "牧场骑马俱乐部——采购与供应商评估",
+   "lang": "zh",
+   "turns": [
+    [
+     "各位下午好，谢谢你们今天过来介绍。",
+     "silent"
+    ],
+    [
+     "我们正在评估几个不同的预订平台。",
+     "silent"
+    ],
+    [
+     "想先了解一下，你们公司目前一共有多少员工？",
+     "team.size"
+    ],
+    [
+     "其中有多少比例的人有旅游行业的运营经验？",
+     "team.background"
+    ],
+    [
+     "现在有多少家小型运营商真的在使用这个产品？",
+     "customers.count"
+    ],
+    [
+     "有没有用过的同行愿意和我们聊聊？",
+     "customers.references"
+    ],
+    [
+     "方便透露一下这些客户分别来自哪些国家吗？",
+     "none"
+    ],
+    [
+     "明白，我们对供应商的长期稳定性比较关注。",
+     "silent"
+    ],
+    [
+     "你们公司的股权目前由谁持有？",
+     "funding.owners"
+    ],
+    [
+     "有外部投资人吗？",
+     "funding.investors"
+    ],
+    [
+     "那目前的经营成本大概从什么时候开始能够自己承担了？",
+     "funding.costs"
+    ],
+    [
+     "我们还比较重视游客个人信息的安全。",
+     "silent"
+    ],
+    [
+     "你们已经通过独立的第三方安全审计了吗？",
+     "security.audit"
+    ],
+    [
+     "如果发生数据泄露，你们承诺在多少小时内通知商家？",
+     "none"
+    ],
+    [
+     "将来我们不想继续使用了，要提前多少天说一声？",
+     "contract.notice"
+    ],
+    [
+     "对了，你自己以前骑过马吗？",
+     "none"
+    ]
+   ]
+  }
+ ]
+}

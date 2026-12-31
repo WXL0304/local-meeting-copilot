@@ -232,6 +232,7 @@ def main():
     what.add_argument("--v2", action="store_true", help="version 2 on one set")
     ap.add_argument("--set", metavar="NAME", choices=sorted(p.stem[10:] for p in HERE.glob("questions_*.json") if p.stem != "questions_unseen"), help="one of: %(choices)s")
     ap.add_argument("--more", action="store_true", help="with --meetings: the three later ones")
+    ap.add_argument("--final", action="store_true", help="with --meetings: the four that GPT wrote for the final measurement")
     ap.add_argument("--transcript", action="store_true", help="with --meetings: every answer")
     way = ap.add_mutually_exclusive_group()
     way.add_argument("--model", help="a local Ollama language model")
@@ -246,11 +247,13 @@ def main():
         ap.error("--save needs --v2")
     if a.meetings and (a.model or a.set):
         ap.error("--meetings does not use --model or --set")
-    if (a.more or a.transcript) and not a.meetings:
-        ap.error("--more and --transcript need --meetings")
+    if (a.more or a.final or a.transcript) and not a.meetings:
+        ap.error("--more, --final and --transcript need --meetings")
+    if a.more and a.final:
+        ap.error("--more and --final are different meetings")
     try:
         if a.meetings:
-            print(json.dumps(meetings(a.transcript, "meetings_2" if a.more else "meetings", a.embed), indent=2, ensure_ascii=False))
+            print(json.dumps(meetings(a.transcript, "meetings_gpt" if a.final else "meetings_2" if a.more else "meetings", a.embed), indent=2, ensure_ascii=False))
         elif a.v2:
             print(json.dumps(version_2(a.set or "dev", a.model, a.embed, a.save), indent=2, ensure_ascii=False))
         elif a.set:
