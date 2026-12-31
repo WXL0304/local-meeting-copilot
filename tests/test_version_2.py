@@ -167,7 +167,7 @@ class Finding(unittest.TestCase):
     def test_measured_results_have_not_dropped(self):
         for name, floor in (("dev", 57), ("dev2", 40), ("heldout", 69), ("sealed_v2", 80), ("gpt_2", 77)):
             r = evaluate.version_2(name)
-            self.assertGreaterEqual(int(r["right_answer"].split()[0]), floor, name)
+            self.assertGreaterEqual(int(r["right_topic"].split()[0]), floor, name)
 
     def test_simulated_meetings_have_not_dropped(self):
         for name, floor in (("meetings", 96), ("meetings_2", 44)):

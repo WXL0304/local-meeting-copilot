@@ -2,7 +2,7 @@
 
   python copilot.py "How much is the pilot?"     answer from approved facts, in English or Chinese; no language model
   python copilot.py                              a whole conversation: follow-ups, two questions at once, questions back
-  python copilot.py --embed bge-m3                                 also search by meaning when the words leave it unsure
+  python copilot.py --embed bge-m3                                 also search by meaning, and decline more questions without an answer
   python copilot.py "How much is the pilot?" --model qwen2.5:7b    a local Ollama model helps to find the fact, never to word it
   python copilot.py "How much is the pilot?" --v1                  version 1, kept for comparison
 
@@ -104,7 +104,7 @@ def choose_card(model, question, cards):
 def suggest(question, data, model=None, min_score=2.0):
     """Version 1: the text of one approved card, word for word. A model only names the card."""
     if not is_question(question):
-        return {"action": "silent", "text": "", "cards": []}
+        return {"action": "silent", "text": "", "cards": [], "removed": []}
     if model:
         best = choose_card(model, question, data["cards"])
         cards = [best] if best else []
@@ -112,8 +112,8 @@ def suggest(question, data, model=None, min_score=2.0):
         hits = Retriever(data["cards"]).search(question)
         cards = [c for _, c in hits] if hits and hits[0][0] >= min_score else []
     if not cards:
-        return {"action": "fallback", "text": data["fallback"], "cards": []}
-    return {"action": "answer", "text": cards[0]["answer"], "cards": [c["id"] for c in cards]}
+        return {"action": "fallback", "text": data["fallback"], "cards": [], "removed": []}
+    return {"action": "answer", "text": cards[0]["answer"], "cards": [c["id"] for c in cards], "removed": []}  # nothing is removed any more; kept for programs that read it
 
 
 def show(reply):
@@ -125,7 +125,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("question", nargs="?")
     way = ap.add_mutually_exclusive_group()
-    way.add_argument("--embed", metavar="MODEL", help="a local Ollama embedding model, asked only when the finder is not sure; run meaning.py first")
+    way.add_argument("--embed", metavar="MODEL", help="a local Ollama embedding model, asked for each new question; run meaning.py first")
     way.add_argument("--model", help="a local Ollama language model, asked to name the card only when the finder is not sure")
     ap.add_argument("--v1", action="store_true", help="version 1: fixed card answers")
     ap.add_argument("--cards", help="your own cards, version 1 only")

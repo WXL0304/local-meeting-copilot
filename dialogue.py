@@ -1,7 +1,7 @@
 """Version 2: find the approved facts, put them into words from phrase blocks, and remember the conversation.
 
-No language model writes any part of an answer. A local model can be used for one thing only: to find the fact when the
-finder is not sure. An embedding model compares meanings (meaning.py), a language model names the card.
+No language model writes any part of an answer. A local model can be used for one thing only: to find the fact, or to
+notice that there is none. An embedding model compares meanings (meaning.py), a language model names the card.
 """
 import random
 import re
@@ -10,12 +10,11 @@ import time
 import copilot
 from facts import Check, forms, load, sayable
 from finder import Finder
-from local_model import ModelError
+from local_model import ModelError, UnusableModel
 
 SURE, UNSURE, CLOSE = .34, .2, .7
 ALONE, NEAR = .75, 2.5
-SURE_BY_WORDS = .65  # with an embedding model at hand, less than this is checked by meaning
-NOT_OURS = .7  # as sure as this that no fact answers: nothing else is asked
+SURE_BY_WORDS = .65  # as sure as this of the topic, the words also choose the fact in it
 PAUSE = 60  # seconds without the local model after it failed
 WHO = r"(?:is|are|do|does|did|can|could|will|would|should|has|have)"
 ASKED_EN = re.compile(rf"^(?:{WHO} (?!(?:not|what|why|how|that and|this and)\b)\w+ \w+|(?:under|at|in|on|for|by|from|to|with) (?:what|which|whom)\b"
@@ -109,6 +108,10 @@ class Dialogue:
             return False, None
         try:
             return True, call()
+        except UnusableModel as e:
+            self.back_at = float("inf")
+            self.note(f"{e} Searching by words only from now on.")
+            return False, None
         except ModelError as e:
             self.back_at = time.monotonic() + PAUSE
             self.note(f"{e} Searching by words only for the next minute.")
@@ -141,17 +144,21 @@ class Dialogue:
             found = {i: (alone.get(i, 0) + joined.get(i, 0)) * (NEAR if i and self.finder.card[i] == here else 1) / 2 for i in joined}
             ranked = self.finder.cards(found)
             (card, p), (second, p2) = ranked[0], ranked[1]
+            if self.meaning and self.ask_model(lambda: self.meaning.strange(text))[1]:  # "Do you like jazz?"
+                return None, None
             if card and p >= UNSURE + .05:
                 return self.best_fact(alone, card, joined if card == here else None), None
-        elif self.before and card == self.before["card"] and p >= SURE:
+        elif self.before and card == self.before["card"] and p >= SURE and (not self.meaning or points(text)):
             return self.best_fact(alone, card, alone), None
         late = self.before and self.follows(text)  # without the question before it, its meaning is not known
-        if self.meaning and not late and not (card and p >= SURE_BY_WORDS) and found.get(None, 0) < NOT_OURS:
-            asked, fact = self.ask_model(lambda: self.meaning(text, card if p >= SURE else None))
+        if self.meaning and not late:
+            asked, said = self.ask_model(lambda: self.meaning(text, card, p))
             if asked:
+                fact, close = said
                 if fact in self.facts:
-                    return fact, None
-                return None, (card, second) if card and second and p >= UNSURE and p2 >= CLOSE * p else None
+                    sure = card == self.finder.card[fact] and p >= SURE_BY_WORDS
+                    return self.best_fact(found, card) if sure else fact, None
+                return None, (card, second) if {card, second} <= close and p >= UNSURE and p2 >= CLOSE * p else None
         if card and p >= SURE:
             return self.best_fact(found, card), None
         if card and second and p >= UNSURE and p2 >= CLOSE * p:

@@ -7,17 +7,20 @@
   python evaluate.py --meetings            six simulated meetings, version 1 and version 2; add --transcript to read them
   python evaluate.py --meetings --more     three more meetings, where the exact fact counts
   python evaluate.py --v2 --set sealed_v2  version 2, on one set. Sealed sets print totals only, so that nobody tunes on them
-  python evaluate.py --v2 --set gpt_2 --embed bge-m3    the same, with search by meaning where the words leave it unsure
+  python evaluate.py --v2 --set gpt_2 --embed bge-m3    the same, with search by meaning; --save FILE keeps every answer
 """
 import argparse
 import json
+import os
+import platform
+import re
 import statistics
 import sys
 import time
 from pathlib import Path
 
 from copilot import Retriever, choose_card, is_question, suggest
-from local_model import ModelError
+from local_model import ModelError, request, until
 
 HERE = Path(__file__).parent / "examples"
 
@@ -80,7 +83,7 @@ def by_set(name, model=None):
 
 def stop(why):
     """A measurement must not go on without its model."""
-    sys.exit(why.replace(" Searching by words only for the next minute.", ""))
+    sys.exit(re.sub(r" Searching by words only [a-z ]+\.$", "", why))
 
 
 def ready(bank, embed):
@@ -94,50 +97,71 @@ def ready(bank, embed):
     return meaning
 
 
-def version_2(name, model=None, embed=None):
-    """Totals for version 2: the right card first, both cards, follow-ups, questions back, and silence."""
+def version_2(name, model=None, embed=None, save=None):
+    """Totals for version 2. Every outcome is counted by itself; save writes each answer to a file."""
     from dialogue import Dialogue
     from facts import load
     tests = json.loads((HERE / f"questions_{name}.json").read_text(encoding="utf-8"))
     bank, cards = load(), json.loads((HERE / "cards.json").read_text(encoding="utf-8"))["cards"]
-    seconds, misses, d = [], [], Dialogue(bank, model, cards, note=stop)
+    answers, d = [], Dialogue(bank, model, cards, note=stop)
+    asked = []
     if embed:
-        d.meaning = ready(bank, embed)
+        meaning = d.meaning = ready(bank, embed)
+        near = meaning.near
+        meaning.near = lambda q: (asked.append(q), near(q))[1]
 
-    def ask(*turns):
+    def ask(kind, wanted, *turns):
         d.start_over()
         for q in turns[:-1]:
             d.reply(q)
+        asked.clear()
         start = time.perf_counter()
         r = d.reply(turns[-1])
-        seconds.append(time.perf_counter() - start)
-        return r
+        answers.append({"kind": kind, "turns": turns, "wanted": wanted, "action": r["action"], "cards": r["cards"], "facts": r["facts"], "text": r["text"],
+                        "model_asked": bool(asked), "milliseconds": round((time.perf_counter() - start) * 1000, 1)})
+        return answers[-1]
 
-    def share(kind, ok):
-        items = tests.get(kind, [])
-        results = [ok(x) for x in items]
-        misses.extend((kind, x) for x, good in zip(items, results, strict=True) if not good)
-        return f"{sum(results)} of {len(items)}"
+    def count(kind, ok):
+        those = [a for a in answers if a["kind"] == kind]
+        return f"{sum(map(ok, those))} of {len(those)}"
 
-    actions = []
+    def about(kind, action):
+        return count(kind, lambda a: a["action"] == action)
 
-    def right(q):
-        r = ask(q["q"])
-        actions.append((r["action"], r["cards"][:1] == [q["card"]]))
-        return actions[-1] == ("answer", True)
+    for q in tests["answerable"]:
+        ask("answerable", {"cards": [q["card"], *q.get("or", [])], **({"facts": q["facts"]} if "facts" in q else {})}, q["q"])
+    for q in tests.get("two_questions", []):
+        ask("two_questions", {"cards": q["cards"]}, q["q"])
+    for q in tests.get("follow_ups", []):
+        ask("follow_ups", {"cards": [q["card"]]}, q["before"], q["q"])
+    for kind, wanted in (("unclear", "a question back"), ("unanswerable", "no answer"), ("statements", "silence")):
+        for q in tests.get(kind, []):
+            ask(kind, wanted, q)
 
-    out = {"set": name, "version": 2, "finding": f"words, then meaning ({embed})" if embed else model or "no language model", "right_answer": share("answerable", right)}
-    n = len(actions)
-    out |= {"wrong_answer": f"{actions.count(('answer', False))} of {n}",
-            "no_direct_answer": f"{sum(a != 'answer' for a, _ in actions)} of {n}",
-            "two_questions_both_answered": share("two_questions", lambda q: set(ask(q["q"])["cards"]) == set(q["cards"])),
-            "follow_ups": share("follow_ups", lambda q: (r := ask(q["before"], q["q"]))["action"] == "answer" and r["cards"][:1] == [q["card"]]),
-            "asked_back_when_unclear": share("unclear", lambda q: ask(q)["action"] == "clarify"),
-            "declined": share("unanswerable", lambda q: ask(q)["action"] != "answer"),
-            "silent_on_statements": share("statements", lambda q: ask(q)["action"] == "silent")}
-    seconds.sort()
-    out["milliseconds_95_percent"] = round(seconds[int(len(seconds) * .95)] * 1000, 1)
-    return out if name.startswith("sealed") else {**out, "misses": misses}
+    topic = lambda a: a["action"] == "answer" and a["cards"][0] in a["wanted"]["cards"]  # noqa: E731
+    out = {"set": name, "version": 2, "finding": f"words and meaning ({embed})" if embed else model or "no language model",
+           "right_topic": count("answerable", topic)}
+    if any("facts" in q for q in tests["answerable"]):
+        out["right_fact"] = count("answerable", lambda a: a["action"] == "answer" and a["facts"][0] in a["wanted"]["facts"])
+    out |= {"wrong_topic": count("answerable", lambda a: a["action"] == "answer" and not topic(a)),
+            "answerable_but_declined": about("answerable", "fallback"), "answerable_but_asked_back": about("answerable", "clarify"),
+            "answerable_but_silent": about("answerable", "silent"),
+            "no_answer_and_declined": about("unanswerable", "fallback"), "no_answer_but_asked_back": about("unanswerable", "clarify"),
+            "no_answer_and_silent": about("unanswerable", "silent"), "no_answer_but_answered": about("unanswerable", "answer"),
+            "two_questions_both_answered": count("two_questions", lambda a: a["action"] == "answer" and set(a["cards"]) == set(a["wanted"]["cards"])),
+            "follow_ups": count("follow_ups", topic), "asked_back_when_unclear": about("unclear", "clarify"),
+            "silent_on_statements": about("statements", "silent")}
+    for key, those in (("milliseconds", answers), ("milliseconds_when_the_model_was_asked", [a for a in answers if a["model_asked"]])):
+        if times := sorted(a["milliseconds"] for a in those):
+            out[key] = {"questions": len(times), "half_within": times[len(times) // 2], "95_percent_within": times[int(len(times) * .95)], "longest": times[-1]}
+    if save:
+        around = {"python": platform.python_version(), "system": platform.platform(), "processors": os.cpu_count()}
+        if embed:
+            around |= {"model": embed, "digest": meaning.digest, "ollama": request("version", None, until(10)).get("version")}
+        Path(save).write_text(json.dumps({"measured_with": around, "result": out, "answers": answers}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    good = {"answerable": topic, "two_questions": lambda a: set(a["cards"]) == set(a["wanted"]["cards"]), "follow_ups": topic,
+            "unclear": lambda a: a["action"] == "clarify", "unanswerable": lambda a: a["action"] != "answer", "statements": lambda a: a["action"] == "silent"}
+    return out if name.startswith("sealed") else {**out, "misses": [(a["kind"], a["turns"][-1], a["action"], a["cards"]) for a in answers if not good[a["kind"]](a)]}
 
 
 def meetings(transcript=False, name="meetings", embed=None):
@@ -212,11 +236,14 @@ def main():
     way = ap.add_mutually_exclusive_group()
     way.add_argument("--model", help="a local Ollama language model")
     way.add_argument("--embed", metavar="MODEL", help="a local Ollama embedding model, for version 2")
+    ap.add_argument("--save", metavar="FILE", help="with --v2: also write every answer to this file")
     a = ap.parse_args()
     if any(name is not None and not name.strip() for name in (a.model, a.embed)):
         ap.error("the name of the model is empty")
     if a.embed and not (a.v2 or a.meetings):
         ap.error("--embed needs --v2 or --meetings, because version 1 does not use it")
+    if a.save and not a.v2:
+        ap.error("--save needs --v2")
     if a.meetings and (a.model or a.set):
         ap.error("--meetings does not use --model or --set")
     if (a.more or a.transcript) and not a.meetings:
@@ -225,7 +252,7 @@ def main():
         if a.meetings:
             print(json.dumps(meetings(a.transcript, "meetings_2" if a.more else "meetings", a.embed), indent=2, ensure_ascii=False))
         elif a.v2:
-            print(json.dumps(version_2(a.set or "dev", a.model, a.embed), indent=2, ensure_ascii=False))
+            print(json.dumps(version_2(a.set or "dev", a.model, a.embed, a.save), indent=2, ensure_ascii=False))
         elif a.set:
             print(json.dumps(by_set(a.set, a.model), indent=2))
         else:

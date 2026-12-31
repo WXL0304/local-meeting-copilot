@@ -1,6 +1,7 @@
 import json
 import math
 import os
+import re
 import socket
 import subprocess
 import sys
@@ -8,7 +9,8 @@ import tempfile
 import threading
 import time
 import unittest
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from array import array
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from unittest import mock
 
@@ -21,7 +23,8 @@ import local_model as m  # noqa: E402
 import meaning  # noqa: E402
 
 BANK = facts.load()
-COPILOT = "import sys, local_model, copilot; local_model.OLLAMA = '{}'; copilot.main()"
+COPILOT = "import sys, local_model, copilot; local_model.PORT = {}; copilot.main()"
+SOON = lambda: m.until(5)  # noqa: E731
 
 
 def run(script, *options, input=""):
@@ -36,22 +39,30 @@ def unused_port():
 
 
 class FakeOllama:
-    """A server on this computer that answers like Ollama, or fails in one chosen way after some good replies."""
+    """A server on this computer that answers like Ollama, or fails in one chosen way when it is asked for vectors or a text."""
 
-    def __init__(self, problem=None, good=0, about=None):
-        self.seen, self.location, self.plan, fake = [], "", [], self
+    def __init__(self, problem=None, show=None, **entry):
+        self.seen, self.problem, self.location, self.cut_off, fake = [], problem, "", threading.Event(), self
+        self.show = {"details": {"family": "f"}} if show is None else show
+        self.entry = {"name": "m:latest", "digest": "d1", **entry}
 
         class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.answer({})
+
             def do_POST(self):
-                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-                fake.seen.append((self.path, body))
-                now = fake.plan.pop(0) if fake.plan else problem if len(fake.seen) > good else None
+                self.answer(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
+
+            def answer(self, body):
+                path = self.path.removeprefix("/api/")
+                fake.seen.append((path, body))
+                now = fake.problem if path in ("embed", "generate") else None
                 if now == "hangs up":
                     return
                 if now == "slow":
-                    time.sleep(1)
-                reply = ({"details": {"family": "f"}} if about is None else about) if self.path == "/api/show" else {"response": "hello", "embeddings": [[1, 0]] * len(body.get("input", []))}
-                text = {"missing": '{"error": "no such model"}', "no model": '{"error": "model \'m\' not found"}', "not json": "<html>", "a list": "[]", "deep": "[" * 200_000}.get(now) or json.dumps(reply)
+                    time.sleep(.6)
+                reply = {"show": fake.show, "tags": {"models": [fake.entry]}}.get(path) or {"response": "hello", "embeddings": [[1, 0]] * len(body.get("input", []))}
+                text = {"missing": '{"error": "out of memory"}', "no model": "{\"error\": \"model 'm' not found\"}", "not json": "<html>", "a list": "[]", "deep": "[" * 200_000}.get(now) or json.dumps(reply)
                 try:
                     self.send_response({"missing": 404, "no model": 404, "cut error": 500, "redirect": 302}.get(now, 200))
                     self.send_header("Content-Length", str(len(text) + (9 if now in ("cut short", "cut error") else 0)))
@@ -61,90 +72,112 @@ class FakeOllama:
                         self.wfile.write(part.encode())
                         time.sleep(.1 if now == "trickles" else 0)
                 except OSError:
-                    pass  # the client stopped waiting
+                    fake.cut_off.set()  # the client closed the connection
 
             def log_message(self, *a):
                 pass
 
-        self.server = HTTPServer(("127.0.0.1", 0), Handler)
-        self.url = f"http://127.0.0.1:{self.server.server_port}/api"
+        self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
 
     def __enter__(self):
-        threading.Thread(target=self.server.serve_forever, daemon=True).start()
-        self.real, m.OLLAMA = m.OLLAMA, self.url
+        threading.Thread(target=self.server.serve_forever, kwargs={"poll_interval": .01}, daemon=True).start()
+        self.real, m.PORT = m.PORT, self.server.server_port
         return self
 
     def __exit__(self, *a):
-        m.OLLAMA = self.real
+        m.PORT = self.real
         self.server.shutdown()
         self.server.server_close()
+
+    def paths(self):
+        return [path for path, _ in self.seen]
 
 
 class LocalModel(unittest.TestCase):
     def test_requests_to_ollama(self):
         with FakeOllama() as fake:
             self.assertEqual(m.ollama("m", "hi", num_predict=12), "hello")
-            self.assertEqual(m.embed("m", ["hi"]), [[1, 0]])
-        self.assertEqual(fake.seen[1], ("/api/generate", {"model": "m", "stream": False, "keep_alive": "4h", "options": {"temperature": 0, "num_predict": 12}, "prompt": "hi"}))
-        self.assertEqual(fake.seen[2], ("/api/embed", {"model": "m", "input": ["hi"], "keep_alive": "4h"}))
+            self.assertEqual(m.embed("m", ["hi"], SOON()), ([[1, 0]], "d1"))
+        self.assertEqual(fake.paths(), ["show", "tags", "generate", "show", "tags", "embed"])
+        self.assertEqual(fake.seen[2][1], {"model": "m", "stream": False, "keep_alive": "1h", "options": {"temperature": 0, "num_predict": 12}, "prompt": "hi"})
+        self.assertEqual(fake.seen[5][1], {"model": "m", "input": ["hi"], "keep_alive": "1h"})
 
     def test_every_failure_of_ollama_is_explained(self):
-        for problem, expected in (("missing", "no such model"), ("hangs up", "connection to Ollama broke"), ("cut short", "connection to Ollama broke"), ("cut error", "connection to Ollama broke"),
-                                  ("no model", "Run: ollama pull m$"), ("trickles", "did not finish within"), ("not json", "not JSON"), ("deep", "not JSON"), ("a list", "expected fields"), ("slow", "did not finish within")):
+        for problem, expected in (("missing", "out of memory"), ("no model", "Run: ollama pull m$"), ("hangs up", "connection to Ollama broke"), ("cut short", "connection to Ollama broke"),
+                                  ("cut error", "connection to Ollama broke"), ("not json", "not JSON"), ("deep", "not JSON"), ("a list", "expected fields"),
+                                  ("slow", "did not finish within 0.4 seconds"), ("trickles", "did not finish within 0.4 seconds")):
             with self.subTest(problem), FakeOllama(problem), self.assertRaisesRegex(m.ModelError, expected):
-                m.post("embed", {"model": "m", "input": ["hi"]}, timeout=.3 if problem in ("slow", "trickles") else 5)
-        real, m.OLLAMA = m.OLLAMA, f"http://127.0.0.1:{unused_port()}/api"
-        try:
-            with self.assertRaisesRegex(m.ModelError, "not running"):
-                m.embed("m", ["hi"])
-        finally:
-            m.OLLAMA = real
+                m.embed("m", ["hi"], m.until(.4 if problem in ("slow", "trickles") else 5))
+        with mock.patch.object(m, "PORT", unused_port()), self.assertRaisesRegex(m.ModelError, "not running"):
+            m.embed("m", ["hi"], SOON())
 
-    def test_one_limit_covers_several_requests(self):
-        with self.assertRaisesRegex(m.ModelError, "within 0.2 seconds"):
-            m.within(.2, lambda: [time.sleep(.15) for _ in range(3)])
-        with self.assertRaises(KeyError):  # other errors stay what they are
-            m.within(5, lambda: {}["x"])
+    def test_a_time_limit_ends_the_request_and_leaves_nothing_behind(self):
+        with FakeOllama("trickles") as fake:
+            before, start = threading.active_count(), time.monotonic()
+            for _ in range(3):
+                with self.assertRaisesRegex(m.ModelError, "did not finish"):
+                    m.embed("m", ["hi"], m.until(.3))
+            self.assertLess(time.monotonic() - start, 2)
+            self.assertTrue(fake.cut_off.wait(2))  # the server sees it too
+            for _ in range(100):  # the server's own threads need a moment
+                if threading.active_count() <= before:
+                    break
+                time.sleep(.02)
+            self.assertLessEqual(threading.active_count(), before)
+            asked = len(fake.seen)
+            with self.assertRaisesRegex(m.ModelError, "did not finish"):
+                m.embed("m", ["hi"], (time.monotonic() - 1, 5))
+            self.assertEqual(len(fake.seen), asked)  # too late already: no request at all
 
     def test_unusable_vectors_are_refused(self):
-        real, check = m.post, m.check_local
-        m.check_local = lambda m: None
-        try:
+        def reply(vectors):
+            return lambda path, body, end: {"embeddings": vectors}
+        with mock.patch.object(m, "installed", lambda *a: "d1"):
             for name, vectors in {"none": None, "too few": [[1, 0]], "too many": [[1, 0]] * 3, "empty": [[], []], "one empty": [[1, 0], []],
                                   "zero": [[1, 0], [0, 0]], "nan": [[1, 0], [math.nan, 1]], "infinite": [[1, 0], [math.inf, 1]],
                                   "overflow": [[1, 0], [1.7e308, 1.7e308]], "sizes differ": [[1, 0], [1, 0, 0]], "text": [[1, 0], ["1", 0]],
                                   "true": [[1, 0], [True, 0]], "huge": [[1, 0], [10 ** 400, 1]], "tiny": [[1, 0], [5e-324, 5e-324]], "null": [[1, 0], None], "numbers only": [1, 2]}.items():
-                m.post = lambda *a, vectors=vectors, **k: {"embeddings": vectors}
-                with self.subTest(name), self.assertRaisesRegex(m.ModelError, "vector"):
-                    m.embed("m", ["a", "b"])
-            m.post = lambda *a, **k: {"embeddings": [[3, 4]]}
-            self.assertEqual(m.embed("m", ["a"]), [[.6, .8]])
-            with self.assertRaisesRegex(m.ModelError, "vector"):
-                m.embed("m", ["a"], size=3)  # the question must have as many numbers as the cards
-        finally:
-            m.post, m.check_local = real, check
+                with self.subTest(name), mock.patch.object(m, "request", reply(vectors)), self.assertRaisesRegex(m.ModelError, "vector"):
+                    m.embed("m", ["a", "b"], SOON())
+            with mock.patch.object(m, "request", reply([[3, 4]])):
+                self.assertEqual(m.embed("m", ["a"], SOON())[0], [[.6, .8]])
+                with self.assertRaisesRegex(m.ModelError, "vector"):
+                    m.embed("m", ["a"], SOON(), size=3)  # the question must have as many numbers as the examples
 
     def test_a_proxy_setting_does_not_send_anything_away(self):
-        with FakeOllama() as fake, FakeOllama() as proxy, mock.patch.dict(os.environ, {"http_proxy": proxy.url, "HTTP_PROXY": proxy.url, "no_proxy": ""}):
-            m.OLLAMA = fake.url
-            m.embed("m", ["hi"])
-        self.assertEqual((len(fake.seen), proxy.seen), (2, []))
+        with FakeOllama() as proxy, FakeOllama() as fake:
+            url = f"http://127.0.0.1:{proxy.server.server_port}"
+            with mock.patch.dict(os.environ, {"http_proxy": url, "HTTP_PROXY": url, "all_proxy": url, "no_proxy": ""}):
+                m.embed("m", ["hi"], SOON())
+        self.assertEqual((len(fake.seen), proxy.seen), (3, []))
 
     def test_a_redirect_is_not_followed(self):
         with FakeOllama() as other, FakeOllama("redirect") as fake:
-            fake.location = other.url + "/embed"
+            fake.location = f"http://127.0.0.1:{other.server.server_port}/api/embed"
             with self.assertRaisesRegex(m.ModelError, "302"):
-                m.post("embed", {"model": "m", "input": ["hi"]})
+                m.embed("m", ["hi"], SOON())
         self.assertEqual(other.seen, [])
 
-    def test_a_model_in_the_cloud_is_refused_before_it_gets_a_question(self):
-        for about, name, why in (({"remote_host": "https://ollama.com"}, "m", "in the cloud"), ({"remote_model": "big"}, "m", "in the cloud"), ({}, "big:cloud", "in the cloud"),
-                                 ({"details": {"family": "f"}}, "big:120b-cloud", "in the cloud"), ({"details": {"family": "f"}}, "big:120B-Cloud ", "in the cloud"), ({}, "m", "did not say where"), ({"details": []}, "m", "did not say where")):
-            for call in (lambda: m.embed(name, ["hi"]), lambda: m.ollama(name, "hi")):
-                with self.subTest(name), FakeOllama(about=about) as fake:
-                    with self.assertRaisesRegex(m.ModelError, why):
+    def test_a_model_in_the_cloud_never_gets_a_question(self):
+        local, cloud = {"details": {"family": "f"}}, "in the cloud"
+        for show, entry, name, why in (({"remote_host": "https://ollama.com"}, {}, "m", cloud), ({**local, "remote_model": "big"}, {}, "m", cloud), (local, {"remote_host": "x"}, "m", cloud),
+                                       (local, {"remote_model": "x"}, "m", cloud), (local, {}, "big:cloud", cloud), (local, {}, "big:120b-cloud", cloud), (local, {}, "big:120B-Cloud ", cloud),
+                                       ({"x": 1}, {}, "m", "did not say where"), ({"details": []}, {}, "m", "did not say where"), (local, {"digest": ""}, "m", "did not say which version"),
+                                       (local, {"name": "other:latest"}, "m", "ollama pull m")):
+            for call in (lambda: m.embed(name, ["hi"], SOON()), lambda: m.ollama(name, "hi")):
+                with self.subTest((show, entry, name)), FakeOllama(show=show, **entry) as fake:
+                    with self.assertRaisesRegex(m.UnusableModel, why):
                         call()
-                    self.assertEqual([path for path, _ in fake.seen], [] if "loud" in name else ["/api/show"])
+                    self.assertLessEqual(set(fake.paths()), set() if "loud" in name else {"show", "tags"})
+
+    def test_a_model_that_moves_to_the_cloud_later_gets_no_question(self):
+        with FakeOllama() as fake:
+            m.embed("m", ["the first question"], SOON())
+            fake.show = {**fake.show, "remote_host": "https://ollama.com", "remote_model": "m"}
+            for call in (lambda: m.embed("m", ["a private question"], SOON()), lambda: m.ollama("m", "a private question")):
+                with self.assertRaisesRegex(m.UnusableModel, "in the cloud"):
+                    call()
+        self.assertNotIn("private", json.dumps(fake.seen))
 
 
 class Meaning(unittest.TestCase):
@@ -154,37 +187,32 @@ class Meaning(unittest.TestCase):
         self.path = Path(self.folder.name) / "v"
         self.texts = [q for q, _ in meaning.examples(BANK)]
 
-    def small(self, near):
-        """A Meaning without a model, for the rule alone."""
+    def test_a_fact_must_lead_the_questions_that_no_fact_answers(self):
         x = object.__new__(meaning.Meaning)
-        x.card = {f["id"]: f["card"] for f in BANK["facts"]}
-        return x.choose(near)
-
-    def test_one_topic_must_be_close_and_clearly_closer(self):
-        for near, fact in (({"price.monthly": .70, "contract.notice": .66}, "price.monthly"), ({"price.monthly": .70, "contract.notice": .661}, None),
-                           ({"price.monthly": .70, "price.setup": .69, "contract.notice": .5}, "price.monthly"),  # two facts of one topic do not compete
-                           ({"price.monthly": .599, "contract.notice": .1}, None), ({"price.monthly": .60, "contract.notice": .1}, "price.monthly"),
-                           ({"price.monthly": .70, None: .71}, None), ({"price.monthly": .70, None: .70}, "price.monthly"), ({None: .9}, None)):
-            near = {k if k is None or k in {f["id"] for f in BANK["facts"]} else next(f["id"] for f in BANK["facts"] if f["card"] == k.split(".")[0]): v for k, v in near.items()}
-            with self.subTest(near):
-                self.assertEqual(self.small(near), fact)
-
-    def test_the_topic_the_words_point_to_needs_no_lead(self):
-        x = object.__new__(meaning.Meaning)
-        x.card = {"a.1": "a", "b.1": "b"}
-        self.assertEqual(x.choose({"a.1": .7, "b.1": .69}, "a"), "a.1")
-        self.assertIsNone(x.choose({"a.1": .7, "b.1": .69}, "b"))
-        self.assertIsNone(x.choose({"a.1": .59, "b.1": .1}, "a"))
+        x.card = {"a.1": "a", "a.2": "a", "b.1": "b"}
+        for near, words, fact in (({"a.1": .8, "a.2": .7, "b.1": .79, None: .7}, (), "a.1"), ({"a.1": .8, None: .73}, (), "a.1"), ({"a.1": .8, None: .75}, (), None),
+                                  ({"a.1": .8, None: .75}, ("a", .5), "a.1"), ({"a.1": .8, None: .73}, ("b", .5), None), ({"a.1": .8, None: .9}, ("a", 1), None),
+                                  ({"a.1": .8, "b.1": .77, None: .7}, ("b", .5), "b.1"), ({"a.1": .8, "b.1": .7, None: .7}, ("b", .5), "a.1"),
+                                  ({"a.1": .49, None: .1}, ("a", 1), None), ({"a.1": .5, None: .1}, (), "a.1"), ({None: .9}, (), None)):
+            with self.subTest((near, words)):
+                self.assertEqual(x.choose(near, *words), fact)
+        for none, strange in ((.84, False), (.86, True)):
+            x.near = lambda q, none=none: {"a.1": .8, "b.1": .7, None: none}
+            self.assertEqual(x.strange("?"), strange)
+        self.assertEqual(x.topics({"a.1": .8, "b.1": .7, None: .75}), {"a"})
+        self.assertEqual(x.topics({"a.1": .4, "b.1": .45, None: .1}), set())
 
     def test_the_file_of_vectors(self):
         with FakeOllama() as fake:
             meaning.learn(BANK, "m", self.path)
-            self.assertEqual(sum(len(b["input"]) for p, b in fake.seen if p == "/api/embed"), len(self.texts))
+            self.assertEqual(sum(len(b["input"]) for p, b in fake.seen if p == "embed"), len(set(self.texts)))
             self.assertEqual(meaning.Meaning(BANK, "m", self.path).near("hi")[None], 1)
-            for name, data in {"another model": None, "cut short": self.path.read_bytes()[:-4], "not a multiple": self.path.read_bytes()[:-3], "empty": b"", "not JSON": b"x\n", "a list": b"[]\n", "too deep": b"[" * 200_000 + b"\n", "other numbers": self.path.read_bytes()[:-4] + b"\0\0\0@", "no size": b"{}\n"}.items():
+            whole = self.path.read_bytes()
+            for name, data in {"another model": None, "cut short": whole[:-4], "not a multiple": whole[:-3], "empty": b"", "not JSON": b"x\n", "a list": b"[]\n",
+                               "too deep": b"[" * 200_000 + b"\n", "other numbers": whole[:-4] + b"\0\0\0@", "no size": b"{}\n"}.items():
                 other = Path(self.folder.name) / "other"
-                other.write_bytes(self.path.read_bytes() if data is None else data)
-                with self.subTest(name), self.assertRaisesRegex(m.ModelError, "Run: python meaning.py"):
+                other.write_bytes(whole if data is None else data)
+                with self.subTest(name), self.assertRaisesRegex(m.UnusableModel, "Run: python meaning.py"):
                     meaning.Meaning(BANK, "m2" if data is None else "m", other)
             changed = {**BANK, "facts": [{**BANK["facts"][0], "en": {**BANK["facts"][0]["en"], "ask": ["new"]}}, *BANK["facts"][1:]]}
             with self.assertRaisesRegex(m.ModelError, "does not fit"):
@@ -193,11 +221,64 @@ class Meaning(unittest.TestCase):
                 meaning.Meaning(BANK, "m", self.path.with_name("missing"))
         self.assertEqual([p.name for p in self.path.parent.glob("*.part")], [])
 
-    def test_a_model_that_changed_is_noticed(self):
+    def test_numbers_that_are_no_vectors_are_refused_even_with_a_matching_checksum(self):
+        for wrong in ([math.nan, 1], [math.inf, 0], [2, 0], [0, 0]):
+            rows = array("f", [1, 0] * (len(self.texts) - 1) + wrong)
+            if sys.byteorder == "big":
+                rows.byteswap()
+            head = {"made_from": meaning.fingerprint(BANK, "m"), "digest": "d1", "size": 2, "sha256": meaning.hashlib.sha256(rows.tobytes()).hexdigest()}
+            self.path.write_bytes(json.dumps(head).encode() + b"\n" + rows.tobytes())
+            with self.subTest(wrong), self.assertRaisesRegex(m.UnusableModel, "damaged"):
+                meaning.Meaning(BANK, "m", self.path)
+
+    def test_two_runs_at_once_do_not_disturb_each_other(self):
+        errors = []
+
+        def work():
+            try:
+                meaning.learn(BANK, "m", self.path)
+            except Exception as e:
+                errors.append(e)
         with FakeOllama():
+            runs = [threading.Thread(target=work) for _ in range(4)]
+            [r.start() for r in runs]
+            [r.join() for r in runs]
+            if os.name != "nt":  # Windows may refuse to replace a file at the very same moment
+                self.assertEqual(errors, [])
+            self.assertEqual(meaning.Meaning(BANK, "m", self.path).near("hi")[None], 1)
+        self.assertEqual([p.name for p in self.path.parent.iterdir()], ["v"])
+
+    def test_only_new_examples_are_read_again(self):
+        with FakeOllama() as fake:
             meaning.learn(BANK, "m", self.path)
-        with mock.patch.object(meaning, "embed", lambda *a, **k: [[0, 1]]), self.assertRaisesRegex(m.ModelError, "not the same model"):
-            meaning.Meaning(BANK, "m", self.path).near("hi")
+            for change, wanted in (("nothing", []), ("a question", ["new one"]), ("the model", None)):
+                fake.seen = []
+                bank = BANK
+                if change == "a question":
+                    bank = {**BANK, "facts": [{**BANK["facts"][0], "en": {**BANK["facts"][0]["en"], "ask": [*BANK["facts"][0]["en"]["ask"], "new one"]}}, *BANK["facts"][1:]]}
+                if change == "the model":
+                    fake.entry["digest"] = "d2"
+                meaning.learn(bank, "m", self.path)
+                read = [q for p, b in fake.seen if p == "embed" for q in b["input"]]
+                with self.subTest(change):
+                    self.assertEqual(sorted(read), sorted(set(self.texts) if wanted is None else wanted))
+                    meaning.Meaning(bank, "m", self.path)
+
+    def test_a_run_that_fails_keeps_the_old_file(self):
+        self.path.write_text("old")
+        with FakeOllama("missing"), self.assertRaises(m.ModelError):
+            meaning.learn(BANK, "m", self.path)
+        self.assertEqual(([p.name for p in self.path.parent.iterdir()], self.path.read_text()), (["v"], "old"))
+
+    def test_a_model_that_changed_is_noticed_at_any_time(self):
+        with FakeOllama() as fake:
+            meaning.learn(BANK, "m", self.path)
+            x = meaning.Meaning(BANK, "m", self.path)
+            self.assertEqual(x.near("hi")[None], 1)
+            fake.entry["digest"], fake.seen = "d2", []
+            with self.assertRaisesRegex(m.UnusableModel, "not the same model as before. Run: python meaning.py m"):
+                x.near("a question")
+            self.assertNotIn("embed", fake.paths())
 
     def test_the_model_is_loaded_once_and_only_when_needed(self):
         with FakeOllama() as fake:
@@ -205,8 +286,8 @@ class Meaning(unittest.TestCase):
             fake.seen.clear()
             x = meaning.Meaning(BANK, "m", self.path)
             self.assertEqual(fake.seen, [])
-            x.near("hi"), x.near("hello")
-            self.assertEqual([b["input"] for p, b in fake.seen if p == "/api/embed"], [[self.texts[0]], ["hi"], ["hello"]])
+            x.near("hi"), x.near("bye")
+            self.assertEqual([b["input"] for p, b in fake.seen if p == "embed"], [["Hello"], ["hi"], ["bye"]])
 
     def test_a_folder_that_cannot_be_written_is_noticed_before_the_work(self):
         self.path.write_text("a file, not a folder")
@@ -214,58 +295,72 @@ class Meaning(unittest.TestCase):
             meaning.learn(BANK, "m", self.path / "v")
         self.assertEqual(fake.seen, [])
 
+    def test_the_additional_examples(self):
+        more = meaning.more_examples()
+        self.assertEqual(set(more["ask"]), {f["id"] for f in BANK["facts"]})
+        mine = {facts.plain(q).rstrip("?？") for q in [*more["not_ours"], *(q for qs in more["ask"].values() for q in qs)]}
+        for path in (ROOT / "examples").glob("questions*.json"):
+            tests = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(tests, dict):
+                asked = {facts.plain(q).rstrip("?？") for q in [*(x["q"] for x in tests["answerable"]), *tests["unanswerable"]]}
+                self.assertEqual(asked & mine, set(), path.name)
+
 
 class Asking(unittest.TestCase):
-    def talk(self, answer):
+    q = "Which improvement will customers see first in the upcoming version of the software?"
+
+    def talk(self, answer, close=(), strange=False):
         asked, notes = [], []
 
-        def find(text, expected=None):
-            asked.append((text, expected))
+        def find(text, card=None, p=0):
+            asked.append((text, card, p))
             if isinstance(answer, Exception):
                 raise answer
-            return answer
+            return answer, set(close)
+        find.strange = lambda text: asked.append((text, "strange", None)) or strange
         return dialogue.Dialogue(BANK, meaning=find, note=notes.append), asked, notes
 
-    def test_asked_only_when_the_words_are_not_sure(self):
-        d, asked, _ = self.talk(None)
+    def words(self, d, **share):
+        """Make the words point to these topics; the rest of the probability goes to no answer."""
+        first = {f["card"]: f["id"] for f in reversed(BANK["facts"])}
+        found = {first[card]: p for card, p in share.items()}
+        found[None] = 1 - sum(found.values())
+        return mock.patch.object(d, "finder", mock.Mock(return_value=found, cards=d.finder.cards, card=d.finder.card))
+
+    def test_each_new_question_is_asked_and_small_talk_is_not(self):
+        d, asked, _ = self.talk("price.monthly")
         self.assertEqual(d.reply("How much is the pilot?")["cards"], ["price"])
         self.assertEqual(d.reply("Nice to meet you.")["action"], "silent")
-        self.assertEqual(asked, [])
+        self.assertEqual([a[:2] for a in asked], [("How much is the pilot?", "price")])
+        self.assertGreater(asked[0][2], .9)
 
-    def test_an_unsure_question_is_decided_by_meaning(self):
-        q = "Which improvement will customers see first in the upcoming version of the software?"
-        self.assertEqual(dialogue.Dialogue(BANK).reply(q)["action"], "fallback")
-        fact = next(f["id"] for f in BANK["facts"] if f["card"] == "roadmap")
-        d, asked, _ = self.talk(fact)
-        r = d.reply(q)
-        self.assertEqual((r["facts"][0], r["cards"], len(asked)), (fact, ["roadmap"], 1))
+    def test_a_question_is_decided_by_meaning(self):
+        self.assertEqual(dialogue.Dialogue(BANK).reply(self.q)["action"], "fallback")
+        d, asked, _ = self.talk("roadmap.next")
+        r = d.reply(self.q)
+        self.assertEqual((r["facts"][0], r["cards"], len(asked)), ("roadmap.next", ["roadmap"], 1))
         self.assertTrue(facts.Check(BANK)(r["text"])["ok"])
-        self.assertEqual(self.talk(None)[0].reply(q)["action"], "fallback")
 
-    def test_meaning_can_also_decline_what_the_words_would_answer(self):
-        q = "When someone reserves a Thursday outing, at what stages before departure does the system contact them?"
-        self.assertEqual(dialogue.Dialogue(BANK).reply(q)["action"], "answer")
-        d, asked, _ = self.talk(None)
-        self.assertNotEqual(d.reply(q)["action"], "answer")
-        self.assertEqual(asked[0][1], "support")  # it hears which topic the words point to
+    def test_meaning_can_decline_what_the_words_would_answer(self):
+        self.assertEqual(dialogue.Dialogue(BANK).reply("How much is the pilot?")["action"], "answer")
+        self.assertEqual(self.talk(None)[0].reply("How much is the pilot?")["action"], "fallback")
+
+    def test_two_topics_are_offered_only_when_both_are_close(self):
+        for close, action in (((), "fallback"), (("price",), "fallback"), (("price", "contract"), "clarify")):
+            d, _, _ = self.talk(None, close)
+            with self.subTest(close), self.words(d, price=.4, contract=.35):
+                self.assertEqual(d.reply(self.q)["action"], action)
+
+    def test_words_that_are_sure_choose_the_fact_in_the_topic(self):
+        for p, fact in ((.66, "price.monthly"), (.64, "price.setup")):
+            d, _, _ = self.talk("price.setup")
+            with self.subTest(p), self.words(d, price=p):
+                self.assertEqual(d.find(self.q), (fact, None))
 
     def test_a_fact_that_may_not_be_said_is_not_said(self):
         bank = {**BANK, "facts": [{**f, "status": "never"} if f["card"] == "roadmap" else f for f in BANK["facts"]]}
-        hidden = next(f["id"] for f in BANK["facts"] if f["card"] == "roadmap")
-        d = dialogue.Dialogue(bank, meaning=lambda *a: hidden)
-        self.assertEqual(d.reply("Which improvement will customers see first in the upcoming version of the software?")["action"], "fallback")
-
-    def test_the_limits_for_asking(self):
-        price, other = (next(f["id"] for f in BANK["facts"] if f["card"] == c) for c in ("price", "contract"))
-        for sure, not_ours, expected in ((.64, .1, [price]), (.65, .1, []), (.2, .69, [None]), (.2, .70, []), (.33, .1, [None]), (.34, .1, [price])):
-            d, asked, _ = self.talk(None)
-            rest = 1 - sure - not_ours
-            with self.subTest((sure, not_ours)), mock.patch.object(d, "finder", mock.Mock(return_value={price: sure, None: not_ours, other: rest}, cards=d.finder.cards, card=d.finder.card)):
-                if rest > sure:  # keep the price on top: spread the rest over other topics
-                    ids = [f["id"] for f in BANK["facts"] if f["card"] != "price"]
-                    d.finder.return_value = {price: sure, None: not_ours, **{i: rest / len(ids) for i in ids}}
-                d.find("What does a long question about something look like today?")
-                self.assertEqual([None if e is None else price for _, e in asked], expected)
+        d = dialogue.Dialogue(bank, meaning=lambda *a: ("roadmap.next", set()))
+        self.assertEqual(d.reply(self.q)["action"], "fallback")
 
     def test_a_follow_up_is_not_sent_without_its_context(self):
         d, asked, _ = self.talk("contract.notice")
@@ -275,50 +370,62 @@ class Asking(unittest.TestCase):
             self.assertEqual(len(asked), 1)  # nothing came before it
             d.before = {"question": "Is it safe?", "card": "security"}
             d.find("Would they?")
-            self.assertEqual(len(asked), 1)
+            self.assertEqual(asked[1:], [("Would they?", "strange", None)])
+
+    def test_a_strange_follow_up_is_declined(self):
+        for strange, action in ((False, "answer"), (True, "fallback")):
+            d, _, _ = self.talk("price.monthly", strange=strange)
+            d.reply("How much is the pilot?")
+            with self.subTest(strange):
+                self.assertEqual(d.reply("And could we pay less?")["action"], action)
+
+    def test_when_the_model_fails_the_words_decide_and_it_gets_a_pause(self):
+        now = [1000.]
+        for error, waits in ((m.ModelError("Ollama is not running on this computer."), ((0, 1), (30, 1), (31, 2))), (m.UnusableModel("m runs in the cloud."), ((0, 1), (30, 1), (9999, 1)))):
+            d, asked, notes = self.talk(error)
+            with mock.patch.object(dialogue.time, "monotonic", lambda: now[0]):
+                for wait, calls in waits:
+                    now[0] += wait
+                    self.assertEqual(d.reply(self.q)["action"], "fallback")
+                    self.assertEqual((len(asked), len(notes)), (calls, calls))
+            self.assertIn("from now on" if isinstance(error, m.UnusableModel) else "for the next minute", notes[0])
 
     def test_a_model_that_fails_at_the_start_is_tried_again(self):
         with FakeOllama() as fake, tempfile.TemporaryDirectory() as folder:
             path, notes, now = Path(folder) / "v", [], [1000.]
             meaning.learn(BANK, "m", path)
-            fake.plan = ["missing"]
+            fake.problem = "missing"
             d = dialogue.Dialogue(BANK, meaning=meaning.Meaning(BANK, "m", path, notes.append), note=notes.append)
             with mock.patch.object(dialogue.time, "monotonic", lambda: now[0]):
                 d.ask_model(d.meaning.wake)
+                fake.problem = None
                 now[0] += 61
                 self.assertEqual(d.ask_model(lambda: d.meaning.near("hi")[None]), (True, 1))
         self.assertEqual([n.split()[0] for n in notes], ["Loading", "Ollama"])
 
-    def test_when_the_model_fails_the_words_decide_and_it_gets_a_pause(self):
-        q, now = "Which improvement will customers see first in the upcoming version of the software?", [1000.]
-        d, asked, notes = self.talk(m.ModelError("Ollama is not running on this computer."))
-        with mock.patch.object(dialogue.time, "monotonic", lambda: now[0]):
-            for wait, calls in ((0, 1), (30, 1), (31, 2)):
-                now[0] += wait
-                self.assertEqual(d.reply(q)["action"], "fallback")
-                self.assertEqual((len(asked), len(notes)), (calls, calls))
-        self.assertIn("Searching by words", notes[0])
-
     def test_the_program_goes_on_without_the_model(self):
-        r = run(COPILOT.format(f"http://127.0.0.1:{unused_port()}/api"), "How much is the pilot?", "--embed", "never-prepared")
+        nobody = COPILOT.format(unused_port())
+        r = run(nobody, "How much is the pilot?", "--embed", "never-prepared")
         self.assertEqual((r.returncode, json.loads(r.stdout)["cards"]), (0, ["price"]))
-        self.assertRegex(r.stderr, "Run: python meaning.py never-prepared Searching by words only|Run: python meaning.py")
-        r = run(COPILOT.format(f"http://127.0.0.1:{unused_port()}/api"), "Do you own any patents?", "--model", "x")
+        self.assertIn("Run: python meaning.py never-prepared Searching by words only.", r.stderr)
+        r = run(nobody, "Do you own any patents?", "--model", "x")
         self.assertEqual((r.returncode, "Traceback" in r.stderr), (0, False))
 
     def test_wrong_options_are_explained_without_a_traceback(self):
-        for options, expected in ((("Why?", "--embed", ""), "name of the model is empty"), (("Why?", "--embed", "m", "--model", "m"), "not allowed with"),
-                                  (("--v1",), "needs a question"), (("Why?", "--v1", "--embed", "m"), "for version 2")):
-            r = run(str(ROOT / "copilot.py"), *options)
-            self.assertEqual((r.returncode, "Traceback" in r.stderr), (2, False))
-            self.assertIn(expected, r.stderr)
-        for options, expected in ((("--set", "dev", "--embed", "m"), "needs --v2 or --meetings"), (("--v2", "--embed"), "expected one argument"),
-                                  (("--v2", "--set", "nothing"), "invalid choice"), (("--meetings", "--set", "dev"), "does not use")):
-            r = run(str(ROOT / "evaluate.py"), *options)
-            self.assertEqual((r.returncode, "Traceback" in r.stderr), (2, False))
-            self.assertIn(expected, r.stderr)
-        r = run(str(ROOT / "evaluate.py"), "--v2", "--embed", "never-prepared")
-        self.assertEqual((r.returncode, r.stderr.strip()), (1, "The examples have not been read by never-prepared yet. Run: python meaning.py never-prepared"))
+        for program, options, expected in (("copilot", ("Why?", "--embed", ""), "name of the model is empty"), ("copilot", ("Why?", "--embed", "m", "--model", "m"), "not allowed with"),
+                                           ("copilot", ("--v1",), "needs a question"), ("copilot", ("Why?", "--v1", "--embed", "m"), "for version 2"),
+                                           ("evaluate", ("--set", "dev", "--embed", "m"), "needs --v2 or --meetings"), ("evaluate", ("--v2", "--embed"), "expected one argument"),
+                                           ("evaluate", ("--v2", "--set", "nothing"), "invalid choice"), ("evaluate", ("--meetings", "--set", "dev"), "does not use"),
+                                           ("evaluate", ("--save", "x"), "needs --v2")):
+            r = run(str(ROOT / f"{program}.py"), *options)
+            with self.subTest(options):
+                self.assertEqual((r.returncode, "Traceback" in r.stderr), (2, False))
+                self.assertIn(expected, r.stderr)
+        for program, options, expected in (("evaluate", ("--v2", "--embed", "never-prepared"), "Run: python meaning.py never-prepared$"), ("fit", ("never-prepared",), "Run: python meaning.py never-prepared$"),
+                                           ("meaning", (), "^Usage"), ("fit", (" ",), "^Usage")):
+            r = run(str(ROOT / f"{program}.py"), *options)
+            with self.subTest(options):
+                self.assertEqual((r.returncode, bool(re.search(expected, r.stderr.strip()))), (1, True), r.stderr)
 
 
 if __name__ == "__main__":

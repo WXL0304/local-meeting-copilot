@@ -1,36 +1,52 @@
-"""Find a fact by meaning, with a local Ollama embedding model. Used only when finder.py is not sure.
+"""Find a fact by meaning, with a local Ollama embedding model, and notice questions that no fact answers.
 
-Every example question in the fact bank is turned into a vector once, and again after the examples or the model change:
+The example questions in facts.json and in meaning.json are turned into vectors once, and again after the examples or
+the model change:
 
   ollama pull bge-m3
   python meaning.py bge-m3
 
-This takes a few minutes and writes about 14 MB to local/, which is not part of the repository. After that, a question
-needs one request to Ollama on this computer. A question is compared with the examples in both languages, and with
-examples that no fact answers.
+This takes a few minutes the first time and writes about 18 MB to local/, which is not part of the repository. After
+that, a question needs one vector from Ollama on this computer. It is compared with all examples, in both languages.
 """
 import hashlib
 import json
+import math
+import os
 import re
 import sys
+import tempfile
 from array import array
 from operator import mul
 from pathlib import Path
 
-from local_model import ModelError, embed, within
+from local_model import ModelError, UnusableModel, embed, installed, until
 
-FOLDER = Path(__file__).parent / "local"
-CLOSE_ENOUGH, CLEARLY = .6, .04  # chosen for bge-m3 on questions_dev*.json, questions_gpt_1.json and meetings.json; another model needs its own
+HERE = Path(__file__).parent
+FOLDER = HERE / "local"
+CLOSE_ENOUGH = .5  # less than this is not about the same thing
+LEAD, WORDS = .06, .05  # chosen for bge-m3 with fit.py; another model needs its own
+STRANGE = .05  # for follow-ups, chosen on meetings.json and questions_dev2.json
+
+
+def more_examples():
+    return json.loads((HERE / "examples" / "meaning.json").read_text(encoding="utf-8"))
 
 
 def examples(bank):
-    """(question, fact id), or None as the id when the question is not about us."""
-    return [(q, f["id"]) for f in bank["facts"] for lang in ("en", "zh") for q in f[lang]["ask"]] + [
-        (q, None) for lang in ("en", "zh") for q in bank["not_ours"][lang]]
+    """(question, fact id), or None as the id when no fact answers the question."""
+    more, ids = more_examples(), {f["id"] for f in bank["facts"]}
+    out = [(q, f["id"]) for f in bank["facts"] for lang in ("en", "zh") for q in f[lang]["ask"]]
+    out += [(q, i) for i, qs in more["ask"].items() if i in ids for q in qs]
+    return out + [(q, None) for lang in ("en", "zh") for q in bank["not_ours"][lang]] + [(q, None) for q in more["not_ours"]]
 
 
 def fingerprint(bank, model):
     return hashlib.sha256(json.dumps([model, examples(bank)], ensure_ascii=False).encode()).hexdigest()[:16]
+
+
+def mark(text):
+    return hashlib.sha256(text.encode()).hexdigest()[:16]
 
 
 def file_for(model):
@@ -38,87 +54,124 @@ def file_for(model):
 
 
 def learn(bank, model, path=None, batch=64, progress=lambda done, total: None):
-    """The vectors, after one line of JSON that says what they were made from. Written whole or not at all."""
+    """The vectors, after one line of JSON that says what they were made from. Examples that the old file has already are
+    not read again. Written whole or not at all: each run writes its own file and puts it in place at the end, so two
+    runs at once do not disturb each other."""
     path, texts, rows = Path(path or file_for(model)), [q for q, _ in examples(bank)], array("f")
-    path.parent.mkdir(parents=True, exist_ok=True)  # first, because the rest takes minutes
-    size = None
-    for n in range(0, len(texts), batch):
-        for v in embed(model, texts[n:n + batch], size):
-            size = len(v)
-            rows.extend(v)
-        progress(min(n + batch, len(texts)), len(texts))
+    try:
+        head, old = read(path)
+        known = dict(zip(head["texts"], old, strict=True))
+    except (OSError, ValueError, KeyError, TypeError, RecursionError):
+        head, known = {}, {}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    number, half = tempfile.mkstemp(dir=path.parent, prefix=path.name, suffix=".part")  # first, because the rest takes minutes
+    try:
+        digest = installed(model, until(10))
+        if head.get("digest") != digest:
+            known = {}
+        new = [q for q in dict.fromkeys(texts) if mark(q) not in known]
+        for n in range(0, len(new), batch):
+            vectors, _ = embed(model, new[n:n + batch], until(120), digest, len(next(iter(known.values()), [])) or None)
+            known.update((mark(q), v) for q, v in zip(new[n:n + batch], vectors, strict=True))
+            progress(min(n + batch, len(new)), len(new))
+        for q in texts:
+            rows.extend(known[mark(q)])
+        if sys.byteorder == "big":
+            rows.byteswap()
+        body = rows.tobytes()
+        head = {"made_from": fingerprint(bank, model), "digest": digest, "size": len(rows) // len(texts), "sha256": hashlib.sha256(body).hexdigest(), "texts": [mark(q) for q in texts]}
+        with open(number, "wb", closefd=False) as f:
+            f.write(json.dumps(head).encode() + b"\n" + body)
+        os.close(number)
+        number = None
+        os.replace(half, path)
+    except BaseException:
+        if number is not None:
+            os.close(number)
+        os.unlink(half)
+        raise
+    return path
+
+
+def read(path):
+    """(What the vectors were made from, the vectors), or an error if anything in the file is not as it was written."""
+    head, _, body = path.read_bytes().partition(b"\n")
+    head, rows = json.loads(head), array("f")
+    rows.frombytes(body)
+    size = head["size"]
+    if type(size) is not int or size < 1 or len(rows) % size or head["sha256"] != hashlib.sha256(body).hexdigest():
+        raise ValueError
     if sys.byteorder == "big":
         rows.byteswap()
-    body, half = rows.tobytes(), path.with_suffix(".part")
-    half.write_bytes(json.dumps({"made_from": fingerprint(bank, model), "size": size, "sha256": hashlib.sha256(body).hexdigest()}).encode() + b"\n" + body)
-    half.replace(path)
-    return path
+    rows = [rows[n:n + size] for n in range(0, len(rows), size)]
+    if not all(abs(math.hypot(*row) - 1) < .001 for row in rows):  # false for nan too
+        raise ValueError
+    return head, rows
 
 
 class Meaning:
     def __init__(self, bank, model, path=None, note=None):
         path, self.again = Path(path or file_for(model)), f"Run: python meaning.py {model}"
-        self.note, self.tried, self.awake = note or (lambda text: None), False, False
+        self.note, self.loaded, self.last = note or (lambda text: None), False, (None, None)
         self.model, self.ids = model, [i for _, i in examples(bank)]
         self.card = {f["id"]: f["card"] for f in bank["facts"]}
         try:
-            head, _, body = path.read_bytes().partition(b"\n")
-            head, rows = json.loads(head), array("f")
-            rows.frombytes(body)
-            size = head["size"]
-            if head["made_from"] != fingerprint(bank, model) or head["sha256"] != hashlib.sha256(body).hexdigest() or type(size) is not int or size < 1 or len(rows) != size * len(self.ids):
+            head, self.rows = read(path)
+            self.size, self.digest = head["size"], head["digest"]
+            if head["made_from"] != fingerprint(bank, model) or len(self.rows) != len(self.ids):
                 raise ValueError
         except FileNotFoundError:
-            raise ModelError(f"The examples have not been read by {model} yet. {self.again}") from None
+            raise UnusableModel(f"The examples have not been read by {model} yet. {self.again}") from None
         except (OSError, ValueError, KeyError, TypeError, RecursionError):
-            raise ModelError(f"{path.name} is damaged or does not fit the fact bank any more. {self.again}") from None
-        if sys.byteorder == "big":
-            rows.byteswap()
-        self.size, self.rows = size, [rows[n:n + size] for n in range(0, len(rows), size)]
-        self.first = examples(bank)[0][0]
+            raise UnusableModel(f"{path.name} is damaged or does not fit the fact bank any more. {self.again}") from None
+
+    def vector(self, text, seconds):
+        try:
+            return embed(self.model, [text], until(seconds), self.digest, self.size)[0][0]
+        except UnusableModel as e:
+            raise UnusableModel(f"{e} {self.again}" if "not the same" in str(e) else str(e)) from e
 
     def wake(self):
         """Load the model, which takes longer than a question."""
         self.note(f"Loading {self.model}, at most 40 seconds.")
-        self.tried = True
-        within(40, self.probe)
-
-    def probe(self):
-        """Make sure that it is still the model that read the examples."""
-        if sum(map(mul, embed(self.model, [self.first], self.size)[0], self.rows[0])) < .99:
-            raise ModelError(f"{self.model} is not the same model as before. {self.again}")
-        self.awake = True
+        self.loaded = True  # tried once: later, a conversation is waiting
+        self.vector("Hello", 40)
 
     def near(self, question):
-        """The closest example of each fact, and of None: {fact id: similarity}. After loading, at most 10 seconds in all."""
-        if not self.tried:
+        """The closest example of each fact, and of None: {fact id: similarity}. After loading, at most 5 seconds."""
+        if question == self.last[0]:  # a follow-up can be compared twice in one turn
+            return self.last[1]
+        if not self.loaded:
             self.wake()
-        return within(10, lambda: self.compare(question))
-
-    def compare(self, question):
-        if not self.awake:
-            self.probe()
-        v, best = embed(self.model, [question], self.size)[0], {}
+        v, best = self.vector(question, 5), {}
         for i, row in zip(self.ids, self.rows):
             s = sum(map(mul, v, row))
             if s > best.get(i, -2):
                 best[i] = s
+        self.last = question, best
         return best
 
-    def __call__(self, question, expected=None):
-        """A fact id, else None. One topic must be close enough, no farther than the examples that are not about us, and
-        clearly closer than every other topic, or else be the topic that the words point to as well."""
-        return self.choose(self.near(question), expected)
+    def __call__(self, question, card=None, p=0):
+        """(A fact id or None, the topics that are close). The card is the topic that the words point to, with the share p."""
+        near = self.near(question)
+        return self.choose(near, card, p), self.topics(near)
 
-    def choose(self, near, expected=None):
-        near = dict(near)
-        ours_not = near.pop(None, -1)
-        if not near:
-            return None
-        fact = max(near, key=near.get)
-        others = [s for i, s in near.items() if self.card[i] != self.card[fact]]
-        clear = self.card[fact] == expected or not others or round(near[fact] - max(others), 3) >= CLEARLY
-        return fact if near[fact] >= CLOSE_ENOUGH and clear and near[fact] >= ours_not else None
+    def strange(self, question):
+        """Clearly closer to a question that no fact answers than to any fact. Enough to stop a short follow-up, whose
+        meaning depends on the question before it."""
+        near = self.near(question)
+        return near.get(None, -1) - max((s for i, s in near.items() if i), default=-1) >= STRANGE
+
+    def topics(self, near):
+        """The topics closer than every question that no fact answers."""
+        return {self.card[i] for i, s in near.items() if i and s >= CLOSE_ENOUGH and s > near.get(None, -1)}
+
+    def choose(self, near, card=None, p=0):
+        """The closest fact, if it leads the closest question that no fact answers. The words count too: a fact of the topic
+        that they point to gets a little more, every other fact a little less."""
+        scores = {i: s + WORDS * (p if self.card[i] == card else -p) for i, s in near.items() if i and s >= CLOSE_ENOUGH}
+        fact = max(scores, key=scores.get, default=None)
+        return fact if fact and scores[fact] - near.get(None, -1) >= LEAD else None
 
 
 if __name__ == "__main__":
@@ -133,4 +186,4 @@ if __name__ == "__main__":
         sys.exit("\nStopped. Nothing was saved.")
     except OSError as e:
         sys.exit(f"\nThe vectors could not be saved: {e}")
-    print(f"\n{made}, {made.stat().st_size // 1_000_000} MB", file=sys.stderr)
+    print(f"\n{made}, {made.stat().st_size / 1e6:.0f} MB", file=sys.stderr)

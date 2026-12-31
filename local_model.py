@@ -1,104 +1,128 @@
-"""Requests to Ollama on this computer, and nowhere else: no proxy, no redirects, no models that run in the cloud."""
+"""Requests to Ollama on this computer, and nowhere else: no proxy, no redirects, no models that run in the cloud.
+
+Before every request that holds text, Ollama is asked where the model runs and which version of it is installed. That
+check cannot see what Ollama itself does. To rule out the cloud completely, start Ollama with OLLAMA_NO_CLOUD=1.
+"""
 import http.client
 import json
 import math
 import re
+import socket
 import threading
-import urllib.error
-import urllib.request
+import time
 
-OLLAMA = "http://127.0.0.1:11434/api"
-KEEP = "4h"  # Ollama unloads the model after this time without a question, so not within a meeting
-LOCAL = set()  # models that check_local() has found on this computer
+HOST, PORT = "127.0.0.1", 11434
+KEEP = "1h"  # Ollama unloads the model after this time without a question
 
 
 class ModelError(Exception):
     """The local model could not be used. The message says why, for the person at the keyboard."""
 
 
-class NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, *a):
-        return None  # a redirect becomes an error, so no request goes on to another address
+class UnusableModel(ModelError):
+    """The same, but waiting does not help: someone has to change something first."""
 
 
-def within(seconds, call):
-    """The result of the call, or a ModelError when it is not there in time. The limit covers everything, also a reply that trickles in."""
-    done = []
+def until(seconds):
+    """The end of a time limit. Every request below takes such an end, so one limit can cover several requests."""
+    return time.monotonic() + seconds, seconds
 
-    def work():
+
+def request(path, body, end):
+    """One request to Ollama. At the end of the time limit the connection is closed, which also makes Ollama stop.
+
+    http.client knows no proxies and follows no redirects.
+    """
+    late, (end, limit) = threading.Event(), end
+    too_slow = ModelError(f"Ollama did not finish within {limit:g} seconds.")
+    left = end - time.monotonic()
+    if left <= 0:
+        raise too_slow
+    link = http.client.HTTPConnection(HOST, PORT, timeout=left)
+
+    def cut():
+        late.set()
         try:
-            done.append((call(), None))
-        except BaseException as e:  # raised again below, where someone can see it
-            done.append((None, e))
-    worker = threading.Thread(target=work, daemon=True)
-    worker.start()
-    worker.join(seconds)
-    if not done:
-        raise ModelError(f"Ollama did not finish within {seconds} seconds.")
-    result, error = done[0]
-    if error:
-        raise error
-    return result
-
-
-def post(path, body, timeout=120):
-    return within(timeout, lambda: request(path, body, timeout))
-
-
-def request(path, body, timeout):
-    """One request to Ollama on this computer: no proxy, no redirects. Every failure becomes a ModelError."""
-    req = urllib.request.Request(f"{OLLAMA}/{path}", json.dumps(body).encode(), {"Content-Type": "application/json"})
+            plug.shutdown(socket.SHUT_RDWR)  # wakes up a read that waits, also when the reply only trickles in
+        except OSError:
+            pass  # closed already
+    clock = threading.Timer(left, cut)
+    clock.daemon = True
     try:
-        try:
-            with urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect).open(req, timeout=timeout) as r:
-                reply = json.loads(r.read())
-        except urllib.error.HTTPError as e:
-            with e:
-                text = e.read().decode(errors="replace")
-                if e.code == 404 and "not found" in text:
-                    raise ModelError(f"Ollama does not have {body.get('model')} yet. Run: ollama pull {body.get('model')}") from e
-                raise ModelError(f"Ollama refused the request ({e.code}): {text[:300]}") from e
+        link.connect()
+        plug = link.sock  # the link itself forgets it when the reply begins
+        clock.start()
+        link.request("POST" if body else "GET", f"/api/{path}", json.dumps(body).encode() if body else None, {"Content-Type": "application/json"})
+        reply = link.getresponse()
+        text = reply.read()
+    except ConnectionRefusedError as e:
+        raise ModelError("Ollama is not running on this computer.") from e
     except (OSError, http.client.HTTPException) as e:
-        why = getattr(e, "reason", e)
-        if isinstance(why, TimeoutError):
-            raise ModelError(f"Ollama did not finish within {timeout} seconds.") from e
-        if isinstance(why, ConnectionRefusedError):
-            raise ModelError("Ollama is not running on this computer.") from e
-        raise ModelError(f"The connection to Ollama broke ({why or type(e).__name__}).") from e
+        if late.is_set() or isinstance(e, TimeoutError):
+            raise too_slow from e
+        raise ModelError(f"The connection to Ollama broke ({e or type(e).__name__}).") from e
+    finally:
+        clock.cancel()
+        link.close()
+    if late.is_set():
+        raise too_slow
+    if reply.status != 200:
+        said = text.decode(errors="replace")
+        if reply.status == 404 and "not found" in said and body:
+            raise missing(body.get("model"))
+        raise ModelError(f"Ollama refused the request ({reply.status}): {said[:300]}")
+    try:
+        data = json.loads(text)
     except (ValueError, RecursionError) as e:
         raise ModelError("Ollama sent a reply that is not JSON.") from e
-    if not isinstance(reply, dict):
+    if not isinstance(data, dict):
         raise ModelError("Ollama sent a reply without the expected fields.")
-    return reply
+    return data
 
 
-def check_local(model):
-    """Ollama can also pass a request on to a model in the cloud. Such a model is refused before it gets a card or a question."""
-    if (OLLAMA, model) in LOCAL:
-        return
+def missing(model):
+    return UnusableModel(f"Ollama does not have {model} yet. Run: ollama pull {model}")
+
+
+def installed(model, end):
+    """The digest of a model that runs on this computer. Asked again before each question, because the same name can
+    come to stand for another model, or for one in the cloud."""
+    cloud = UnusableModel(f"{model} runs in the cloud, not on this computer, so it is not used.")
     if re.search(r"[:-]cloud\s*$", model, re.I):  # by its name, before Ollama asks its own server about it
-        raise ModelError(f"{model} runs in the cloud, not on this computer, so it is not used.")
-    about = post("show", {"model": model}, timeout=10)
+        raise cloud
+    about = request("show", {"model": model}, end)
     if about.get("remote_host") or about.get("remote_model"):
-        raise ModelError(f"{model} runs in the cloud, not on this computer, so it is not used.")
+        raise cloud
     if not isinstance(about.get("details"), dict) or not about["details"]:
-        raise ModelError(f"Ollama did not say where {model} runs, so it is not used.")
-    LOCAL.add((OLLAMA, model))
+        raise UnusableModel(f"Ollama did not say where {model} runs, so it is not used.")
+    full = (model if ":" in model.rsplit("/", 1)[-1] else f"{model}:latest").lower()
+    models = request("tags", None, end).get("models")
+    entry = next((m for m in models if isinstance(m, dict) and str(m.get("name")).lower() == full), None) if isinstance(models, list) else None
+    if entry is None:
+        raise missing(model)
+    if entry.get("remote_host") or entry.get("remote_model"):
+        raise cloud
+    if not isinstance(entry.get("digest"), str) or not entry["digest"]:
+        raise UnusableModel(f"Ollama did not say which version of {model} is installed, so it is not used.")
+    return entry["digest"]
 
 
-def ollama(model, prompt, timeout=120, **options):
-    check_local(model)
+def ollama(model, prompt, seconds=120, **options):
+    end = until(seconds)
+    installed(model, end)
     body = {"model": model, "stream": False, "keep_alive": KEEP, "options": {"temperature": 0, **options}, "prompt": prompt}
-    text = post("generate", body, timeout).get("response")
+    text = request("generate", body, end).get("response")
     if not isinstance(text, str):
         raise ModelError("Ollama sent a reply without a text.")
     return text
 
 
-def embed(model, texts, size=None, timeout=120):
-    """One vector of length 1 for each text, from a local Ollama embedding model. Unusable vectors are an error, not a result."""
-    check_local(model)
-    vectors = post("embed", {"model": model, "input": texts, "keep_alive": KEEP}, timeout).get("embeddings")
+def embed(model, texts, end, digest=None, size=None):
+    """(One vector of length 1 for each text, the digest of the model). Unusable vectors are an error, not a result."""
+    now = installed(model, end)
+    if digest and now != digest:
+        raise UnusableModel(f"{model} is not the same model as before.")
+    vectors = request("embed", {"model": model, "input": texts, "keep_alive": KEEP}, end).get("embeddings")
     if not isinstance(vectors, list) or len(vectors) != len(texts):
         raise ModelError(f"{model} did not return one vector for each text.")
     out = []
@@ -112,4 +136,4 @@ def embed(model, texts, size=None, timeout=120):
         if not 1e-100 < length < math.inf:  # false for nan too; smaller numbers lose their digits
             raise ModelError(f"{model} returned a vector that is not usable numbers.")
         out.append([x / length for x in v])
-    return out
+    return out, now
