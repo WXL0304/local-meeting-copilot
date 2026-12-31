@@ -190,8 +190,8 @@ class Meaning(unittest.TestCase):
     def test_a_fact_must_lead_the_questions_that_no_fact_answers(self):
         x = object.__new__(meaning.Meaning)
         x.card = {"a.1": "a", "a.2": "a", "b.1": "b"}
-        for near, words, fact in (({"a.1": .8, "a.2": .7, "b.1": .79, None: .7}, (), "a.1"), ({"a.1": .8, None: .73}, (), "a.1"), ({"a.1": .8, None: .75}, (), None),
-                                  ({"a.1": .8, None: .75}, ("a", .5), "a.1"), ({"a.1": .8, None: .73}, ("b", .5), None), ({"a.1": .8, None: .9}, ("a", 1), None),
+        for near, words, fact in (({"a.1": .8, "a.2": .7, "b.1": .79, None: .7}, (), "a.1"), ({"a.1": .8, None: .74}, (), "a.1"), ({"a.1": .8, None: .76}, (), None),
+                                  ({"a.1": .8, None: .75}, ("a", .5), "a.1"), ({"a.1": .8, None: .74}, ("b", .5), None), ({"a.1": .8, None: .9}, ("a", 1), None),
                                   ({"a.1": .8, "b.1": .77, None: .7}, ("b", .5), "b.1"), ({"a.1": .8, "b.1": .7, None: .7}, ("b", .5), "a.1"),
                                   ({"a.1": .49, None: .1}, ("a", 1), None), ({"a.1": .5, None: .1}, (), "a.1"), ({None: .9}, (), None)):
             with self.subTest((near, words)):
@@ -199,8 +199,19 @@ class Meaning(unittest.TestCase):
         for card, none, lead, strange in (("a", .84, (), False), ("a", .86, (), True), ("b", .74, (), False), ("b", .76, (), True), ("a", .79, (0,), False), ("a", .81, (0,), True)):
             x.near = lambda q, none=none: {"a.1": .8, "a.2": .5, "b.1": .7, None: none}
             self.assertEqual(x.strange("?", card, *lead), strange)
+        for near, here, fact in (({"a.1": .8, "b.1": .7, None: .7}, "b", "a.1"), ({"a.1": .8, "b.1": .7, None: .7}, "a", None), ({"a.1": .8, "b.1": .73, None: .7}, "b", None),
+                                 ({"a.1": .8, "b.1": .7, None: .73}, "b", None), ({"a.1": .74, "b.1": .5, None: .5}, "b", None)):
+            x.near = lambda q, near=near: near
+            with self.subTest((near, here)):
+                self.assertEqual(x.alone("?", here), fact)
         self.assertEqual(x.topics({"a.1": .8, "b.1": .7, None: .75}), {"a"})
         self.assertEqual(x.topics({"a.1": .4, "b.1": .45, None: .1}), set())
+
+    def test_three_close_examples_count_more_than_one(self):
+        x = object.__new__(meaning.Meaning)
+        x.last, x.loaded, x.vector = (None, None), True, lambda text, seconds: [1., 0.]
+        x.ids, x.rows = ["a.1"] * 4 + [None] * 4, [[.7, 0], [.7, 0], [.7, 0], [0, 1], [.9, 0], [.3, 0], [.3, 0], [0, 1]]
+        self.assertEqual({i: round(s, 6) for i, s in x.near("?").items()}, {"a.1": .7, None: .5})
 
     def test_the_file_of_vectors(self):
         with FakeOllama() as fake:
@@ -314,7 +325,7 @@ class Meaning(unittest.TestCase):
 class Asking(unittest.TestCase):
     q = "Which improvement will customers see first in the upcoming version of the software?"
 
-    def talk(self, answer, close=(), strange=False):
+    def talk(self, answer, close=(), strange=False, alone=None):
         asked, notes = [], []
 
         def find(text, card=None, p=0):
@@ -323,6 +334,7 @@ class Asking(unittest.TestCase):
                 raise answer
             return answer, set(close)
         find.strange = lambda text, card, *lead: asked.append((text, "strange", card, *lead)) or strange
+        find.alone = lambda text, here: asked.append((text, "alone", here)) or alone
         return dialogue.Dialogue(BANK, meaning=find, note=notes.append), asked, notes
 
     def words(self, d, **share):
@@ -374,7 +386,12 @@ class Asking(unittest.TestCase):
             self.assertEqual(len(asked), 1)  # nothing came before it
             d.before = {"question": "Is it safe?", "card": "security"}
             d.find("Would they?")
-            self.assertEqual(asked[1:], [("Would they?", "strange", "security")])
+            self.assertEqual(asked[1:], [("Would they?", "alone", "security"), ("Would they?", "strange", "security")])
+
+    def test_a_short_question_with_its_own_meaning_does_not_follow_the_topic_before(self):
+        d, _, _ = self.talk("price.monthly", alone="weather.cancel")
+        d.reply("How much is the pilot?")
+        self.assertEqual(d.reply("And could we pay less?")["facts"][0], "weather.cancel")
 
     def test_a_strange_follow_up_is_declined(self):
         for strange, action in ((False, "answer"), (True, "fallback")):
@@ -389,7 +406,7 @@ class Asking(unittest.TestCase):
             d.reply("How much is the pilot?")
             with self.subTest(strange):
                 self.assertEqual(d.reply("What about refunds?")["action"], action)
-                self.assertEqual(asked[1:], [("What about refunds?", "strange", "payments", 0)])
+                self.assertEqual(asked[1:], [("What about refunds?", "strange", "payments", dialogue.CLEAR)])
 
     def test_a_remark_or_a_second_question_does_not_pass_unchecked(self):
         for turns in (("Our canyon has no signal at all.", "Could it run there?"), ("What does it cost, and how do we get out if we don't like it?",)):

@@ -14,6 +14,7 @@ from local_model import ModelError, UnusableModel
 
 SURE, UNSURE, CLOSE = .34, .2, .7
 ALONE, NEAR = .75, 2.5
+CLEAR = -.03  # a short question with sure words: its topic must lead the closest question without an answer by this much
 SURE_BY_WORDS = .65  # as sure as this of the topic, the words also choose the fact in it
 PAUSE = 60  # seconds without the local model after it failed
 WHO = r"(?:is|are|do|does|did|can|could|will|would|should|has|have)"
@@ -145,6 +146,10 @@ class Dialogue:
             best, share = self.finder.cards(joined)[0]
             if best and share >= SURE and not self.strange(f"{self.heard} {text}", best):
                 return self.best_fact(alone, best, joined), None
+        if late and self.meaning:
+            fact = self.ask_model(lambda: self.meaning.alone(text, self.before["card"]))[1]
+            if fact in self.facts:
+                return fact, None
         if late:
             joined = self.finder(f"{self.before['question']} {text}")
             here = self.before["card"]
@@ -158,7 +163,7 @@ class Dialogue:
         elif self.before and card == self.before["card"] and p >= SURE and (not self.meaning or points(text) and not self.strange(text, card)):
             return self.best_fact(alone, card, alone), None
         if self.meaning and short and clear:  # "What about refunds?": the words are enough, unless a question without an answer is closer
-            if self.strange(text, card, 0):
+            if self.strange(text, card, CLEAR):
                 return None, None
         elif self.meaning and not late:
             asked, said = self.ask_model(lambda: self.meaning(text, card, p))

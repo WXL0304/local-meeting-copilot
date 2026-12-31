@@ -243,7 +243,7 @@ def main():
     what.add_argument("--v2", action="store_true", help="version 2 on one set")
     ap.add_argument("--set", metavar="NAME", choices=sorted(p.stem[10:] for p in HERE.glob("questions_*.json") if p.stem != "questions_unseen"), help="one of: %(choices)s")
     ap.add_argument("--more", action="store_true", help="with --meetings: the same as --script meetings_2")
-    ap.add_argument("--script", choices=sorted(p.stem for p in HERE.glob("meetings*.json")), help="with --meetings: one of %(choices)s; the last two are by GPT")
+    ap.add_argument("--script", choices=sorted(p.stem for p in HERE.glob("meetings*.json")), help="with --meetings: one of %(choices)s")
     ap.add_argument("--transcript", action="store_true", help="with --meetings: every answer")
     way = ap.add_mutually_exclusive_group()
     way.add_argument("--model", help="a local Ollama language model")

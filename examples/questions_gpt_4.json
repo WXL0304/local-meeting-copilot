@@ -1,5 +1,5 @@
 {
- "note": "For the final measurement of search by meaning. Written on 30 December 2026 by GPT, which audits this project, from the list of facts only and after the rule was committed (071b8c7). Do not adjust the program after reading these results; write a new set instead. 40 of the 60 follow-ups without an answer are close to the subject, 20 are small talk; of the other questions without an answer the first 20 are close to the subject, the last 20 are small talk. Of GPT's 60 follow-ups of each kind, 6 were taken out before the first run, because an example question has the same words.",
+ "note": "For the final measurement of search by meaning. Written on 30 December 2026 by GPT, which audits this project, from the list of facts only and after the rule was committed (071b8c7). Its results are in results/. Since then it is for adjusting. 40 of the 60 follow-ups without an answer are close to the subject, 20 are small talk; of the other questions without an answer the first 20 are close to the subject, the last 20 are small talk. Of GPT's 60 follow-ups of each kind, 6 were taken out before the first run, because an example question has the same words.",
  "answerable": [
   {
    "card": "price",

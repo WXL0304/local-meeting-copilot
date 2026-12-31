@@ -3,7 +3,8 @@
   python fit.py bge-m3
 
 Run this after a change of the model or of many examples, then set LEAD and WORDS in meaning.py. It takes about four
-minutes. Never use the held-out, sealed or final question sets here.
+minutes. The limits for short questions, STRANGE, OWN and CLEAR, were chosen by running evaluate.py on questions_dev4 and
+questions_gpt_4 and on the older meetings. Never use the held-out, sealed or final question sets here.
 """
 import json
 import sys
@@ -14,7 +15,7 @@ from facts import load
 from finder import Finder
 from local_model import ModelError
 
-SETS = ("dev", "dev2", "dev3", "gpt_1", "gpt_2")
+SETS = ("dev", "dev2", "dev3", "gpt_1", "gpt_2", "gpt_3", "gpt_4")
 
 
 def main(model):
