@@ -142,7 +142,8 @@ def version_2(name, model=None, embed=None, save=None):
     out = {"set": name, "version": 2, "finding": f"words and meaning ({embed})" if embed else model or "no language model",
            "right_topic": count("answerable", topic)}
     if any("facts" in q for q in tests["answerable"]):
-        out["right_fact"] = count("answerable", lambda a: a["action"] == "answer" and a["facts"][0] in a["wanted"]["facts"])
+        out["right_fact_said"] = count("answerable", lambda a: a["action"] == "answer" and not set(a["facts"]).isdisjoint(a["wanted"]["facts"]))
+        out["right_fact_said_first"] = count("answerable", lambda a: a["action"] == "answer" and a["facts"][0] in a["wanted"]["facts"])
     out |= {"wrong_topic": count("answerable", lambda a: a["action"] == "answer" and not topic(a)),
             "answerable_but_declined": about("answerable", "fallback"), "answerable_but_asked_back": about("answerable", "clarify"),
             "answerable_but_silent": about("answerable", "silent"),

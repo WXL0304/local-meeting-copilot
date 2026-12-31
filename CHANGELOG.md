@@ -2,14 +2,15 @@
 
 ## Unreleased
 
-- `--embed bge-m3` searches by meaning when the words leave the finder unsure, with a local embedding model. On 90 new questions written by GPT: 83 right and 2 wrong, against 79 and 6
-- `evaluate.py` explains wrong options instead of ignoring them
-- `meaning.py` reads the example questions once and keeps their vectors in `local/`
-- Requests to Ollama ignore proxies and redirects, refuse models that run in the cloud, and explain every failure. A conversation goes on with the words alone
+- `--embed bge-m3` also searches by meaning, with a local embedding model, and declines most questions without an answer. On 180 new questions and four new meetings written by GPT: 6 of 60 questions without an answer still got one, against 32; right answers stayed at 110 of 120
+- `meaning.py` turns the example questions into vectors once and keeps them in `local/`, bound to the version of the model. `examples/meaning.json` has 1,030 more examples, `fit.py` shows how the limits were chosen
+- Before every request to Ollama, the program checks where the model runs and which version it is. It ignores proxies and redirects, refuses models that run in the cloud, closes the connection at the end of a time limit, and explains every failure. A conversation goes on with the words alone
 - A local language model must reply with the label of exactly one card. Before, a label anywhere in its reply counted, even in "[none] not [price]". When the model names no card, a strong word match is no longer used instead
-- Version 1 no longer lets a model word an answer, and its output has no `removed` field any more
+- Version 1 no longer lets a model word an answer. Its output is the same as before; `removed` is always empty
 - `--cards` explains what is wrong with a file of cards. The id of a card must be small letters, digits and single hyphens, so `Price_1` is refused now
-- Two question sets written by GPT, `gpt_1` for adjusting and `gpt_2` for the final measurement
+- `evaluate.py` counts every outcome by itself, explains wrong options, and keeps every answer with `--save`. "Both answered" now needs an answer; asking back about both topics no longer counts
+- Question sets by GPT: `gpt_1` and `gpt_2` for adjusting, `gpt_3` and `meetings_gpt` for the final measurement
+- The tests also run on Windows and macOS, with Python 3.10 and 3.13
 
 ## 2.0.0 (2026-12-30)
 

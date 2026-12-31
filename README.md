@@ -61,7 +61,7 @@ As I said, we have no weekend support during the pilot.
 
 ### Search by meaning, optional
 
-The finder knows words, not meaning. With [Ollama](https://ollama.com) on the same computer, a small embedding model (1.2 GB) can help when the words leave step 2 unsure:
+The finder knows words, not meaning, and it answers about half of the questions that have no answer. With [Ollama](https://ollama.com) on the same computer, a small embedding model (1.2 GB) stops most of these:
 
 ```
 ollama pull bge-m3
@@ -69,16 +69,19 @@ python meaning.py bge-m3
 python copilot.py --embed bge-m3
 ```
 
-The second command reads the 3,380 example questions once, which took 3 minutes on a four-core computer without a graphics card, and writes 14 MB to `local/`. Run it again after changing the facts. During a conversation:
+The second command reads about 4,400 example questions once, which took 4 minutes on a four-core computer without a graphics card, and writes 18 MB to `local/`. Run it again after changing the facts; it then reads only what is new. During a conversation:
 
-- When the finder gives a topic less than 65%, the question is compared with every example, in both languages. A fact is used only if it is close enough, no farther than the examples that are not about us, and either clearly closer than every other topic or on the topic the words point to as well. Otherwise the program declines or asks back.
-- When the finder is sure, or is at least 70% sure that the question is not about us, the model is not asked. A question on the topic just discussed and a short follow-up also stay with the finder, because only the finder knows the question before it.
+- Each new question is compared with the examples in both languages: about 3,380 that a fact answers and 1,030 that no fact answers. A fact is used only if its closest example is clearly closer than the closest question without an answer. The topic that the words point to gets a small advantage. Otherwise the program says that it will check, or asks back if two topics are both close.
+- The meaning of a short follow-up depends on the question before it, so the finder still decides it. The model only stops one that is clearly about something else.
 - The model only finds a fact. The sentence is still built from phrase blocks and checked, so nothing can be made up. The wrong fact can still be chosen.
-- Most turns of a conversation never reach the model. In the nine test meetings it was asked on 6 of 215 turns, because most are clear, small talk or short follow-ups. It helps mainly with a full question in unusual words.
-- A conversation begins by loading the model, at most 40 seconds. A single question loads it only if it needs it.
-- If Ollama stops, or needs more than 10 seconds for a question, the program says so, uses the words alone, and tries again after a minute.
-- The model stays in memory for 4 hours after the last question. `ollama stop bge-m3` frees it at once.
-- Requests go only to Ollama on this computer. Proxies and redirects are not used, and models that Ollama would run in the cloud are refused.
+- A conversation begins by loading the model, at most 40 seconds. After that a question waits at most 5 seconds. If Ollama fails, the program says so, uses the words alone, and tries again after a minute. If waiting cannot help, as with a missing or changed model, it does not try again.
+- The model stays in memory for an hour after the last question. `ollama stop bge-m3` frees it at once.
+
+What keeps the questions on this computer:
+
+- Requests go only to 127.0.0.1. Proxies are not used and redirects are not followed.
+- Before every question, the program asks Ollama where the model runs and which version is installed. A model that runs in the cloud, or is no longer the one that read the examples, gets no question.
+- That check trusts what Ollama says, and something could still change in the moment after it. Start Ollama with `OLLAMA_NO_CLOUD=1` to turn its cloud functions off altogether.
 
 With `--model qwen2.5:7b` instead, a local language model names the topic when step 2 is not sure. It never words an answer. This combination has not been measured yet.
 
@@ -99,7 +102,7 @@ Measured on 30 December 2026. **The fairest numbers are these**: a sealed set, a
 | Follow-up questions | not possible | 10 of 12 | |
 | Asked back when unclear | not possible | 2 of 6 | |
 
-After that run, asking back and a few wordings were improved, using other questions. The same set now gives 82, 16, 11 and 3 for right answers, declined, follow-ups and asking back. It is no longer unseen, so the next version needs a new one.
+After that run, asking back and a few wordings were improved, using other questions. The same set now gives 82, 16, 11 and 3 for right answers, not answered, follow-ups and asking back. It is no longer unseen, so the next version needs a new one.
 
 Version 1 is measured only on finding the card, and it reads English only.
 
@@ -116,33 +119,41 @@ Version 1 is measured only on finding the card, and it reads English only.
 
 In the first six, version 2 only had to reach the right topic, and reading the answers showed that it sometimes repeated the previous fact instead of the one asked for. That was improved before the three new meetings, where version 2 had to give the exact fact. After the improvement the first six give 100 of 103, but they are no longer unseen. Repeat with `python evaluate.py --meetings`, and add `--more` for the three new ones or `--transcript` to read every answer.
 
-**Search by meaning, measured on 30 December 2026.** GPT wrote `questions_gpt_2.json`, a third of it in Chinese, after the rule and its limits were committed, and the program then ran on it once. One rule was added later, after an audit: a short follow-up is never sent to the model. It changes no result in these tables. Half of the questions with no answer are close to the subject, the other half are small talk.
+**Search by meaning, measured on 30 December 2026.** GPT wrote 180 questions and four meetings from the list of facts, half of the questions and two of the meetings in Chinese, after the rule and its limits were committed. These are the first runs, with the same program before and after.
 
-| New questions, first run | Words only | With `--embed bge-m3` |
-|---|---|---|
-| Right answer | 79 of 90 | 83 of 90 |
-| Wrong answer given | 6 of 90 | 2 of 90 |
-| No direct answer, although a fact has it | 5 of 90 | 5 of 90 |
-| Declined, close to the subject | 11 of 20 | 12 of 20 |
-| Declined, small talk | 11 of 20 | 14 of 20 |
-| Milliseconds, 95 of 100 questions within | 0.5 | about 150 |
-
-Of the 90 questions, 5 more were answered rightly and 1 was lost; of the 40, 7 more were declined and 3 fewer. A set of this size cannot rule out chance.
-
-The gain is not the same everywhere, and some sets were used before:
-
-| Set | Right answer | Wrong answer | Declined |
+| New questions, `gpt_3` | Words only | With `--embed bge-m3` | Goal |
 |---|---|---|---|
-| `gpt_1`, formal wording, used to choose the limits | 40, now 51 of 60 | 7, now 1 | 21, now 29 of 40 |
-| `heldout`, older and harder | 71, now 73 of 90 | 9, now 4 | 16, now 18 of 20 |
-| `sealed_v2` | 82, now **80** of 90 | 3, now **4** | 16, now 17 of 20 |
-| Nine meetings; the first six helped to choose the limits, and the model was asked on 6 of 215 turns | 146, still 146 of 155 | 6, now **7** | 10, now 11 of 12 |
+| Right topic, and the right fact in the answer | 110 of 120 | 110 of 120 | 85% |
+| Right fact said first | 98 of 120 | 97 of 120 | |
+| Wrong topic | 1 of 120 | 0 of 120 | |
+| Declined although a fact has the answer | 8 of 120 | 10 of 120 | |
+| Asked back although a fact has the answer | 1 of 120 | 0 of 120 | |
+| No fact has the answer: declined | 27 of 60 | 54 of 60 | 90% |
+| No fact has the answer: asked back | 1 of 60 | 0 of 60 | |
+| No fact has the answer: **answered all the same** | 32 of 60 | 6 of 60 | |
 
-Repeat with `python evaluate.py --v2 --set gpt_2 --embed bge-m3`, or `--meetings --embed bge-m3`; leave `--embed` out for words only.
+| New meetings | Words only | With `--embed bge-m3` |
+|---|---|---|
+| Right fact | 31 of 34 | 32 of 34 |
+| Something else | 1 of 34 | 0 of 34 |
+| Declined when no fact fits | 10 of 12 | 12 of 12 |
+| Silent on statements | 16 of 18 | 16 of 18 |
+
+Every answer is in [results/](results/), with the version of the model and of Ollama. The older sets are no longer unseen, and `gpt_1` and `gpt_2` were used to choose the limits:
+
+| Set | Right topic | Wrong topic | No fact has the answer, but answered |
+|---|---|---|---|
+| `heldout` | 71, now 74 of 90 | 9, now 4 | 4, now 0 of 20 |
+| `sealed_v2` | 82, now **79** of 90 | 3, now 2 | 4, now 1 of 20 |
+| `gpt_1` | 40, now 50 of 60 | 7, now 1 | 19, now 6 of 40 |
+| `gpt_2` | 79, now 81 of 90 | 6, now 1 | 18, now 1 of 40 |
+| Nine older meetings | 146, now **144** of 155 | 6, now **7** | 2, now 0 of 12 |
+
+It takes time: half of the answers came within 152 milliseconds and 95 of 100 within 180, against 0.4 with words only. Loading the model took 1.3 seconds. Repeat with `python evaluate.py --v2 --set gpt_3 --embed bge-m3` and `python evaluate.py --meetings --final --embed bge-m3`; leave `--embed` out for words only. `python fit.py bge-m3` shows how the limits were chosen.
 
 An older, harder set of 90 English questions gives a lower result: 71 right answers, against 19 for version 1 and 63 for version 1 with a local 7B model. That 63, like the local model results from 22 December below, was measured before a model had to reply with exactly one label. 16 of its 20 questions with no answer were declined, and 16 of 20 statements were ignored. Its totals were checked several times while version 2 was made, but its questions were not read while writing it.
 
-Claude wrote the facts, the example questions and all the sets except `gpt_1` and `gpt_2`, so real calls may be harder. Repeat with `python evaluate.py --v2 --set sealed_v2` or `--set heldout`; without `--v2` the same script measures version 1.
+Claude wrote the facts, the example questions and all the sets except those with `gpt` in their name, so real calls may be harder. Repeat with `python evaluate.py --v2 --set sealed_v2` or `--set heldout`; without `--v2` the same script measures version 1.
 
 The evaluation below is of version 1. Version 2 has not been scored yet.
 
@@ -203,9 +214,9 @@ Where points were lost, and how to win them back:
 ## Limits
 
 - Speech capture and transcription are not included. The private version uses the open-source app Meetingly for that.
-- The finder knows words and phrases, not meaning. An unusual way of asking can still lead to the wrong fact, said with confidence. `--embed` helps only when the finder is unsure.
-- **Questions with no answer are the main risk.** On the newest set 18 of 40 still got an answer that does not fit, and 14 of 40 with `--embed`. Read the suggestion before you say it.
-- The limits of `--embed` fit bge-m3 and these facts. Another model or other facts need their own.
+- The finder knows words and phrases, not meaning. An unusual way of asking can still lead to the wrong fact, said with confidence. `--embed` makes this rarer, but does not rule it out.
+- **Questions with no answer are the main risk.** On the newest set 32 of 60 still got an answer that does not fit, and 6 of 60 with `--embed`. Read the suggestion before you say it.
+- The limits of `--embed` fit bge-m3 and these facts. Another model or other facts need their own; see `fit.py`. `examples/meaning.json` also needs questions that your facts do not answer.
 - The check proves that a sentence comes from the approved facts. It cannot tell whether the facts are true, or whether they answer the question.
 - The wording has not been judged by a person yet, in either language.
 - The sets are synthetic, so these results do not predict accuracy in a real meeting.

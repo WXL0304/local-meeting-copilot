@@ -1,0 +1,1415 @@
+{
+  "version_1": {
+    "questions": 34,
+    "right": 9,
+    "only_part": 0,
+    "off_topic": 7,
+    "no_direct_answer": 18,
+    "no_answer_exists": 12,
+    "declined": 9,
+    "statements": 18,
+    "silent": 18,
+    "unclear_or_repeat": 0,
+    "handled": 0
+  },
+  "version_2": {
+    "questions": 34,
+    "right": 32,
+    "only_part": 0,
+    "off_topic": 0,
+    "no_direct_answer": 2,
+    "no_answer_exists": 12,
+    "declined": 12,
+    "statements": 18,
+    "silent": 16,
+    "unclear_or_repeat": 0,
+    "handled": 0,
+    "unsupported_sentences": 0
+  },
+  "transcript": [
+    {
+      "version": 1,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "Morning, thanks for making time for us.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "We're a family-run rafting business with nine guides.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "What would it cost us each month to try your platform?",
+      "right": "price.monthly",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "price"
+      ],
+      "text": "The pilot costs 450 dollars a month, with no setup fee."
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "Anything extra to get started?",
+      "right": "price.setup",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "Setup takes about one week. We import your existing bookings from a spreadsheet."
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "Okay, that's within the range we were expecting.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "How long would the trial arrangement last?",
+      "right": "pilot.length",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "pilot"
+      ],
+      "text": "The pilot runs for six weeks with one location and up to 10 guides."
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "And how many guides could we include?",
+      "right": "pilot.size",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "double-booking"
+      ],
+      "text": "The system locks a guide and a time slot together, so the same guide cannot be booked twice."
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "Most of our reservations are currently in a spreadsheet.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "Could you transfer those existing records for us?",
+      "right": "onboarding.import",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "Setup takes about one week. We import your existing bookings from a spreadsheet."
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "How quickly could we be up and running?",
+      "right": "onboarding.time",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "pilot"
+      ],
+      "text": "The pilot runs for six weeks with one location and up to 10 guides."
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "Do you provide a training video specifically for rafting instructors?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "Setup takes about one week. We import your existing bookings from a spreadsheet."
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "Sometimes river conditions force us to cancel a whole trip.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "Can I cancel everyone's reservation for that trip in one operation?",
+      "right": "weather.cancel",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "contract"
+      ],
+      "text": "There is no long contract. You can cancel with 30 days of notice."
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "And what happens to the guests afterward?",
+      "right": "weather.guests",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "Can the software display live river water levels?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "By the way, have you ever gone rafting yourself?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "Hi there, I've brought our operations manager along today.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "We run bicycle tours from several different towns.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "Can all of our sites eventually sit under one account?",
+      "right": "locations.many",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "locations"
+      ],
+      "text": "One account can hold several locations. During the pilot we set up only one."
+    },
+    {
+      "version": 1,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "What about during the pilot?",
+      "right": "locations.pilot|pilot.size",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "locations"
+      ],
+      "text": "One account can hold several locations. During the pilot we set up only one."
+    },
+    {
+      "version": 1,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "Right, we could start with our biggest branch.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "Can we keep a record of all the bikes we own?",
+      "right": "equipment.list",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "You can list bikes, boats and other gear. The system stops a tour from selling more places than you have gear for."
+    },
+    {
+      "version": 1,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "Will that prevent us from selling more places than we have bikes?",
+      "right": "equipment.limit",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "You can list bikes, boats and other gear. The system stops a tour from selling more places than you have gear for."
+    },
+    {
+      "version": 1,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "Can it recommend a bicycle frame size based on a rider's height?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "team"
+      ],
+      "text": "We are a team of 12, and half of us have worked for tour operators."
+    },
+    {
+      "version": 1,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "Our instructors sometimes lose reception halfway through a ride.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "Can they still see their scheduled bookings?",
+      "right": "offline.view",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "roles"
+      ],
+      "text": "Each person has their own login. Owners see everything, and guides see only their own tours."
+    },
+    {
+      "version": 1,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "And when they reconnect, what happens to their changes?",
+      "right": "offline.sync",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Guides can open the day's bookings without a signal. Changes sync when they are back online."
+    },
+    {
+      "version": 1,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "Can guides see the reservations assigned to other instructors?",
+      "right": "roles.rights",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "roles"
+      ],
+      "text": "Each person has their own login. Owners see everything, and guides see only their own tours."
+    },
+    {
+      "version": 1,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "Is fingerprint authentication supported on employee accounts?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "roles"
+      ],
+      "text": "Each person has their own login. Owners see everything, and guides see only their own tours."
+    },
+    {
+      "version": 1,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "What's the saving if we pay for a full year upfront?",
+      "right": "discount.annual",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "payments"
+      ],
+      "text": "Guests can pay a deposit or the full price by card. Refunds follow the rules you set."
+    },
+    {
+      "version": 1,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "Any other deals available right now?",
+      "right": "discount.others",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "roles"
+      ],
+      "text": "Each person has their own login. Owners see everything, and guides see only their own tours."
+    },
+    {
+      "version": 1,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "Out of curiosity, do you enjoy cycling?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "你好，今天主要想了解一下客人使用软件时的体验。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "我们平时接待的外国游客比较多。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "你们的预约页面提供哪几种语言？",
+      "right": "languages.page",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "游客能直接在预订时用银行卡付订金吗？",
+      "right": "payments.card",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "我们希望客人出发之前就把免责协议处理完。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "他们报名的时候能在手机上签字吗？",
+      "right": "waivers.sign",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "签完的那份文件放在哪里？",
+      "right": "waivers.copy",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "家长能不能一次替三个孩子签署各自的协议？",
+      "right": "none",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "平时人工提醒游客确实挺费时间的。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "系统会自动发哪些预订和出发提醒？",
+      "right": "reminders.messages",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "这些通知的文字能自己改吗？",
+      "right": "reminders.wording",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "能按游客所在的时区自动调整通知发送时间吗？",
+      "right": "none",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "另外，我每个星期都需要向合伙人汇报经营情况。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "你们每周提供的报表包含什么？",
+      "right": "reports.weekly",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "那个报表能下载成电子表格吗？",
+      "right": "reports.export",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "顺便问一下，你比较喜欢爬山还是去海边？",
+      "right": "none",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "各位下午好，谢谢你们今天过来介绍。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "我们正在评估几个不同的预订平台。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "想先了解一下，你们公司目前一共有多少员工？",
+      "right": "team.size",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "其中有多少比例的人有旅游行业的运营经验？",
+      "right": "team.background",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "现在有多少家小型运营商真的在使用这个产品？",
+      "right": "customers.count",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "有没有用过的同行愿意和我们聊聊？",
+      "right": "customers.references",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "方便透露一下这些客户分别来自哪些国家吗？",
+      "right": "none",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "明白，我们对供应商的长期稳定性比较关注。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "你们公司的股权目前由谁持有？",
+      "right": "funding.owners",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "有外部投资人吗？",
+      "right": "funding.investors",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "那目前的经营成本大概从什么时候开始能够自己承担了？",
+      "right": "funding.costs",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "我们还比较重视游客个人信息的安全。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "你们已经通过独立的第三方安全审计了吗？",
+      "right": "security.audit",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "如果发生数据泄露，你们承诺在多少小时内通知商家？",
+      "right": "none",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "将来我们不想继续使用了，要提前多少天说一声？",
+      "right": "contract.notice",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "对了，你自己以前骑过马吗？",
+      "right": "none",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "Morning, thanks for making time for us.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "We're a family-run rafting business with nine guides.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "What would it cost us each month to try your platform?",
+      "right": "price.monthly",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "price"
+      ],
+      "text": "Sure. The pilot is 450 dollars a month. And there is no setup fee."
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "Anything extra to get started?",
+      "right": "price.setup",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "price"
+      ],
+      "text": "Good question. There's no setup fee."
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "Okay, that's within the range we were expecting.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "How long would the trial arrangement last?",
+      "right": "pilot.length",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "pilot"
+      ],
+      "text": "Happy to explain. The trial takes six weeks. Also, our pilot includes one location and up to 10 guides."
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "And how many guides could we include?",
+      "right": "pilot.size",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "pilot"
+      ],
+      "text": "The trial covers one location and up to 10 guides."
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "Most of our reservations are currently in a spreadsheet.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "Could you transfer those existing records for us?",
+      "right": "onboarding.import",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "We import your existing bookings from a spreadsheet. Setting up takes about one week."
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "How quickly could we be up and running?",
+      "right": "onboarding.time",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "Sure. As for timing, setup takes about one week."
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "Do you provide a training video specifically for rafting instructors?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "Sometimes river conditions force us to cancel a whole trip.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "Can I cancel everyone's reservation for that trip in one operation?",
+      "right": "weather.cancel",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "weather"
+      ],
+      "text": "Good question. You may call off a tour in one step. Every guest gets a message and can choose a new date or a refund."
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "And what happens to the guests afterward?",
+      "right": "weather.guests",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "weather"
+      ],
+      "text": "Happy to explain. If a tour is called off, every guest gets a message and can pick a new date or a refund."
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "Can the software display live river water levels?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside Rafting — First Product Discussion",
+      "said": "By the way, have you ever gone rafting yourself?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "Hi there, I've brought our operations manager along today.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "We run bicycle tours from several different towns.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "Can all of our sites eventually sit under one account?",
+      "right": "locations.many",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "locations"
+      ],
+      "text": "If you open a branch, one account can hold several locations. During the pilot we set up only one location."
+    },
+    {
+      "version": 2,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "What about during the pilot?",
+      "right": "locations.pilot|pilot.size",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "locations"
+      ],
+      "text": "As for the pilot, we set up only one location during the pilot."
+    },
+    {
+      "version": 2,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "Right, we could start with our biggest branch.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "Can we keep a record of all the bikes we own?",
+      "right": "equipment.list",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "Will that prevent us from selling more places than we have bikes?",
+      "right": "equipment.limit",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "Sure. Our system keeps a tour from selling more places than you have gear for. You are able to keep a list of bikes, boats and other gear."
+    },
+    {
+      "version": 2,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "Can it recommend a bicycle frame size based on a rider's height?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "Our instructors sometimes lose reception halfway through a ride.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "Can they still see their scheduled bookings?",
+      "right": "offline.view",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Good question. On the trail, guides can open the day's bookings without a signal. Changes sync once the guides are back online."
+    },
+    {
+      "version": 2,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "And when they reconnect, what happens to their changes?",
+      "right": "offline.sync",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Happy to explain. For the team, changes sync once the guides are back online."
+    },
+    {
+      "version": 2,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "Can guides see the reservations assigned to other instructors?",
+      "right": "roles.rights",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "roles"
+      ],
+      "text": "On permissions, owners see everything, and guides see only their own tours. Each person has their own login."
+    },
+    {
+      "version": 2,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "Is fingerprint authentication supported on employee accounts?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "What's the saving if we pay for a full year upfront?",
+      "right": "discount.annual",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "discount"
+      ],
+      "text": "On discounts, the price drops by 10 percent if you pay for a year in advance. And we have no other discounts at the moment."
+    },
+    {
+      "version": 2,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "Any other deals available right now?",
+      "right": "discount.others",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "discount"
+      ],
+      "text": "Sure. As for special offers, there are no other discounts at the moment."
+    },
+    {
+      "version": 2,
+      "meeting": "Summit Cycling — Operations and Commercial Review",
+      "said": "Out of curiosity, do you enjoy cycling?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "你好，今天主要想了解一下客人使用软件时的体验。",
+      "right": "silent",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "我们平时接待的外国游客比较多。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "你们的预约页面提供哪几种语言？",
+      "right": "languages.page",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "languages"
+      ],
+      "text": "我们的预订页面支持英语、西班牙语和法语。"
+    },
+    {
+      "version": 2,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "游客能直接在预订时用银行卡付订金吗？",
+      "right": "payments.card",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "我们希望客人出发之前就把免责协议处理完。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "他们报名的时候能在手机上签字吗？",
+      "right": "waivers.sign",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "waivers"
+      ],
+      "text": "不用纸，客人可以在预订时用手机签免责声明。另外，签好的文件会和预订保存在一起。"
+    },
+    {
+      "version": 2,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "签完的那份文件放在哪里？",
+      "right": "waivers.copy",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "waivers"
+      ],
+      "text": "这个问题很好。存档方面，签好的文件会跟预订保存在一起。"
+    },
+    {
+      "version": 2,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "家长能不能一次替三个孩子签署各自的协议？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "平时人工提醒游客确实挺费时间的。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "系统会自动发哪些预订和出发提醒？",
+      "right": "reminders.messages",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reminders"
+      ],
+      "text": "我来说明一下。关于提醒，客人在预订时收到邮件，在前一天收到短信。提醒里的大部分内容都可以修改。"
+    },
+    {
+      "version": 2,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "这些通知的文字能自己改吗？",
+      "right": "reminders.wording",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reminders"
+      ],
+      "text": "好的。大部分文字都可以修改。"
+    },
+    {
+      "version": 2,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "能按游客所在的时区自动调整通知发送时间吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "另外，我每个星期都需要向合伙人汇报经营情况。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "你们每周提供的报表包含什么？",
+      "right": "reports.weekly",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reports"
+      ],
+      "text": "您会有一份每周报告，包括预订、收入和空位。还有，需要时可以把报告导出为表格。"
+    },
+    {
+      "version": 2,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "那个报表能下载成电子表格吗？",
+      "right": "reports.export",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reports"
+      ],
+      "text": "您还可以将报告导出为电子表格。"
+    },
+    {
+      "version": 2,
+      "meeting": "山野徒步旅行社——游客体验与日常管理",
+      "said": "顺便问一下，你比较喜欢爬山还是去海边？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "各位下午好，谢谢你们今天过来介绍。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "我们正在评估几个不同的预订平台。",
+      "right": "silent",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "difference"
+      ],
+      "text": "这个问题很好。我们的不同在于，我们只做导游带团的行程，所以导游、装备和人数是一起管理的。另外，通用的预订工具是分开处理这些的。"
+    },
+    {
+      "version": 2,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "想先了解一下，你们公司目前一共有多少员工？",
+      "right": "team.size",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "team"
+      ],
+      "text": "我来说明一下。我们公司是12 个人的团队。我们当中一半的成员在旅行社工作过。"
+    },
+    {
+      "version": 2,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "其中有多少比例的人有旅游行业的运营经验？",
+      "right": "team.background",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "team"
+      ],
+      "text": "好的。我们当中一半的人在旅行社工作过。"
+    },
+    {
+      "version": 2,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "现在有多少家小型运营商真的在使用这个产品？",
+      "right": "customers.count",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "customers"
+      ],
+      "text": "到目前为止，有八家小型旅行社在用这个产品。还有，有两家客户同意接听咨询电话。"
+    },
+    {
+      "version": 2,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "有没有用过的同行愿意和我们聊聊？",
+      "right": "customers.references",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "customers"
+      ],
+      "text": "有两家客户同意接听咨询电话。"
+    },
+    {
+      "version": 2,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "方便透露一下这些客户分别来自哪些国家吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "明白，我们对供应商的长期稳定性比较关注。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "你们公司的股权目前由谁持有？",
+      "right": "funding.owners",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "funding"
+      ],
+      "text": "这个问题很好。我们的公司归两位创始人所有。另外，我们公司没有外部投资者。这家公司从去年起已经能负担自己的成本。"
+    },
+    {
+      "version": 2,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "有外部投资人吗？",
+      "right": "funding.investors",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "funding"
+      ],
+      "text": "我来说明一下。公司没有外部投资人。"
+    },
+    {
+      "version": 2,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "那目前的经营成本大概从什么时候开始能够自己承担了？",
+      "right": "funding.costs",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "funding"
+      ],
+      "text": "好的。我们公司从去年开始已经能负担自己的成本。"
+    },
+    {
+      "version": 2,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "我们还比较重视游客个人信息的安全。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "你们已经通过独立的第三方安全审计了吗？",
+      "right": "security.audit",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "security"
+      ],
+      "text": "公司目前还没有完成外部安全审计。还有，您的数据传输和存储时都会加密。"
+    },
+    {
+      "version": 2,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "如果发生数据泄露，你们承诺在多少小时内通知商家？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "将来我们不想继续使用了，要提前多少天说一声？",
+      "right": "contract.notice",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "contract"
+      ],
+      "text": "提前 30 天通知即可取消。另外，我们没有长期合同。"
+    },
+    {
+      "version": 2,
+      "meeting": "牧场骑马俱乐部——采购与供应商评估",
+      "said": "对了，你自己以前骑过马吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    }
+  ]
+}

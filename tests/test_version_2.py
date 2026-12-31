@@ -160,12 +160,12 @@ class Finding(unittest.TestCase):
 
     def test_questions_for_measuring_are_not_learned(self):
         learned = {facts.plain(q).rstrip("?？") for f in BANK["facts"] for lang in facts.LANGUAGES for q in f[lang]["ask"]}
-        for name in ("heldout", "sealed_v2", "gpt_1", "gpt_2"):
+        for name in ("heldout", "sealed_v2", "gpt_1", "gpt_2", "gpt_3"):
             tests = json.loads((ROOT / "examples" / f"questions_{name}.json").read_text(encoding="utf-8"))
             self.assertEqual(sum(facts.plain(q["q"]).rstrip("?？") in learned for q in tests["answerable"]), 0, name)
 
     def test_measured_results_have_not_dropped(self):
-        for name, floor in (("dev", 57), ("dev2", 40), ("heldout", 69), ("sealed_v2", 80), ("gpt_2", 77)):
+        for name, floor in (("dev", 57), ("dev2", 40), ("heldout", 69), ("sealed_v2", 80), ("gpt_2", 77), ("gpt_3", 108)):
             r = evaluate.version_2(name)
             self.assertGreaterEqual(int(r["right_topic"].split()[0]), floor, name)
 
