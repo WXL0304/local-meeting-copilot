@@ -5,6 +5,7 @@
   python evaluate.py --set dev             one of the larger sets, with or without --model: dev is for adjusting the program,
   python evaluate.py --set heldout         heldout is for the final measurement only
   python evaluate.py --meetings            six simulated meetings, version 1 and version 2; add --transcript to read them
+  python evaluate.py --meetings --more     three more meetings, where the exact fact counts
   python evaluate.py --v2 --set sealed_v2  version 2, on one set. Sealed sets print totals only, so that nobody tunes on them
 """
 import json
@@ -118,12 +119,12 @@ def version_2(name, model=None):
     return out if name.startswith("sealed") else {**out, "misses": misses}
 
 
-def meetings(transcript=False):
-    """The same six meetings for both versions, turn by turn, each as one conversation."""
+def meetings(transcript=False, name="meetings"):
+    """The same meetings for both versions, turn by turn, each as one conversation."""
     from dialogue import Dialogue
     from facts import Check, load
     data, bank = json.loads((HERE / "cards.json").read_text(encoding="utf-8")), load()
-    script = json.loads((HERE / "meetings.json").read_text(encoding="utf-8"))["meetings"]
+    script = json.loads((HERE / f"{name}.json").read_text(encoding="utf-8"))["meetings"]
     check, talk, out, lines = Check(bank), Dialogue(bank), {}, []
     for version in (1, 2):
         count = {k: 0 for k in ("questions", "right", "only_part", "off_topic", "no_direct_answer", "no_answer_exists", "declined",
@@ -148,7 +149,8 @@ def meetings(transcript=False):
                     count["handled"] += good
                 else:
                     need = right.split("+")
-                    hit = [any(c in cards for c in n.split("|")) for n in need]
+                    said = {*cards, *r.get("facts", [])}  # "price" is a topic, "price.setup" one fact of it; version 1 has topics only
+                    hit = [any(c in said or version == 1 and c.split(".")[0] in said for c in n.split("|")) for n in need]
                     kind, good = "questions", answered and all(hit)
                     count["right" if good else "no_direct_answer" if not answered else "only_part" if any(hit) else "off_topic"] += 1
                 count[kind] += 1
@@ -181,7 +183,7 @@ if __name__ == "__main__":
     option = lambda flag: sys.argv[sys.argv.index(flag) + 1] if flag in sys.argv else None  # noqa: E731
     name = option("--model")
     if "--meetings" in sys.argv:
-        print(json.dumps(meetings("--transcript" in sys.argv), indent=2, ensure_ascii=False))
+        print(json.dumps(meetings("--transcript" in sys.argv, "meetings_2" if "--more" in sys.argv else "meetings"), indent=2, ensure_ascii=False))
         sys.exit()
     if "--v2" in sys.argv:
         print(json.dumps(version_2(option("--set") or "dev", name), indent=2, ensure_ascii=False))

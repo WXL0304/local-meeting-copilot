@@ -115,12 +115,24 @@ class Conversation(unittest.TestCase):
         self.assertEqual(again["facts"], ["pilot.length", "pilot.size"])
         self.assertTrue(CHECK(again["text"])["ok"])
 
+    def test_a_remark_gives_the_next_question_its_meaning(self):
+        d = Dialogue(BANK)
+        self.assertEqual(d.reply("We have two bases, one up north and one here.")["action"], "silent")
+        self.assertEqual(d.reply("Would that be one account or two?")["cards"], ["locations"])
+
+    def test_the_answer_to_a_question_back_needs_no_question_mark(self):
+        d = Dialogue(BANK)
+        d.reply("What about that one?")
+        self.assertEqual(d.reply("The price")["cards"], ["price"])
+        d.reply("那个是什么意思")
+        self.assertEqual(d.reply("今天就先这样，谢谢")["action"], "silent")
+
     def test_it_asks_back_instead_of_guessing(self):
         for q in ("What about that one?", "那个呢？", "Is it included?"):
             self.assertEqual(Dialogue(BANK).reply(q)["action"], "clarify", q)
 
     def test_silence_and_refusal(self):
-        for s in ("Nice to meet you.", "I know who to ask about that.", "我们有四十个导游", "谁都不想加班"):
+        for s in ("Nice to meet you.", "Morning, can you see my screen?", "I know who to ask about that.", "我们有四十个导游", "谁都不想加班"):
             self.assertFalse(is_question(s), s)
         for q in ("Do you have an office in Denver we could visit?", "昨晚谁赢了比赛"):
             self.assertEqual(Dialogue(BANK).reply(q)["action"], "fallback", q)

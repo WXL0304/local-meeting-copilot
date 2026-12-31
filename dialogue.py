@@ -20,10 +20,10 @@ ASKED_EN = re.compile(rf"^(?:{WHO} (?!(?:not|what|why|how|that and|this and)\b)\
 OPENS_EN = re.compile(r"^(?:(?:what|who|how|why|where|which)\b(?! (?:an?|we|i|you|they|it|he|she|reminds|means|matters|works|knows|time flies|nice|lovely|funny|great|is (?:what|why|fine|great|good))\b)"
                       r"|any(?:one|body|thing)? (?!day|time|questions|way|more)(?:\w+ ?){1,14}$|even (?:on|at|in|if|for|with)\b)")
 FILLER = re.compile(r"^(?:(?:so|and|but|well|okay|ok|then|or|also|right|sorry|just|hey|hi)[, ]+)+")
-NOT_EN = re.compile(r"\b(?:can you (?:hear|see) (?:me|my|it|us)|let me know (?:when|once|if)|love to see|is it \w+ already|who knows|tell you what)\b")
-ASKED_ZH = re.compile(r"[吗呢么]$|什么|啥|怎么|怎样|如何|咋|多少|多久|多大|多长|多高|多快|(?<![有好])几(?:个|家|天|周|位|条|种|次|点)|哪|谁|是否|为什么|为何|凭什么|请问|想知道|想了解|想问|"
-                      r"介绍一下|说说|讲讲|说一下|讲一下|报个|([\u4e00-\u9fff])不\1|有没有|能否|可否|还是.+[呢吗]?$|行不|好不")
-NOT_ZH = re.compile(r"(?:谁|哪.?|哪里|什么时候|怎么.?)都|多少有[点些]|我(?:也|都)?知道|怎么.{0,4}就怎么|(?:了|着)几|没什么|没有什么|不知道怎么|怎么说呢|不管怎么|无论|什么都")
+NOT_EN = re.compile(r"\b(?:can you (?:hear|see) (?:me|my|it|us)\b.*|let me know (?:when|once|if)|love to see|is it \w+ already|who knows|tell you what)\b")
+ASKED_ZH = re.compile(r"[吗呢么]$|什么|啥|怎么|怎样|如何|咋|多少|多久|多大|多长|多高|多快|(?:现在|你们|一共)有几|(?<![有好])几(?:个|家|天|周|位|条|种|次|点)|哪|谁|是否|为什么|为何|凭什么|请问|想知道|想了解|想问|"
+                      r"介绍一下|说说|讲讲|说一下|讲一下|报个|([\u4e00-\u9fff])不\1|有没有|能否|可否|还是.+[呢吗]?$|行不|好不|便宜点|优惠点|呗$")
+NOT_ZH = re.compile(r"(?:谁|哪.?|哪里|什么时候|怎么.?)都|多少有[点些]|我(?:也|都)?知道|怎么.{0,4}就怎么|(?:了|着)几|(?:听|看)得(?:到|见)(?:我|吗)|先这样|没什么|没有什么|不知道怎么|怎么说呢|不管怎么|无论|什么都")
 LEAD_EN = re.compile(r"^(?:and|but|also|even|what about|how about|or)\b", re.I)
 POINTS = re.compile(r"\b(?:it|that|this|those|these|they|them|one)\b", re.I)
 EMPTY = set("a about again all and any anything be but can could did do does else explain for go how i is it just may me mean more of on one ones or "
@@ -34,9 +34,14 @@ SURPRISE = re.compile(r"^(?:oh )?really\b|^is that (?:so|right|true)\b|真的|�
 AGAIN = re.compile(r"\b(?:again|repeat|say that|didn't catch|pardon)\b|再说|再讲|重复|没听清", re.I)
 
 
+CHECKING = re.compile(r"\bcan (?:you|everyone) (?:hear|see) (?:me|my screen|us)\b|(?:听|看)得(?:到|见)(?:我|吗)|能(?:听|看)(?:到|见)我", re.I)
+
+
 def is_question(text):
     """A question mark, or a clause that asks something. Speech recognition often leaves the mark out."""
     text = text.strip().replace("\u2019", "'")
+    if CHECKING.search(text):
+        return False
     if re.search(r"[?？]", text):
         return True
     if re.search("[\u4e00-\u9fff]", text):
@@ -56,9 +61,17 @@ def split(text):
     parts = [p for p in re.split(r"(?<=[?？])\s*|[；;。]|(?<=[a-z])\.\s+", text) if p and p.strip()]
     out = []
     for p in parts:
+        clauses = [c for c in re.split("[，,]", p) if c.strip()]
+        if re.search("[\u4e00-\u9fff]", p) and len(clauses) == 2 and all(is_question(c) for c in clauses):
+            out += clauses
+            continue
         halves = re.split(rf",?\s+(?:and|plus|also)(?:,? also)?\s+(?=(?:{WHO}|what|how|when|where|who|which|why)\b)|[，,]\s*(?:还有|另外|以及|而且|顺便问一下|同时)[，,]?", p, flags=re.I)
         out += [h.strip(" ,，") for h in halves if h and h.strip(" ,，")]
     return out
+
+
+def points(text):
+    return bool(POINTS.search(text) or re.search("这些|那些|这种|那种|这样|那样|他们|它们", text))
 
 
 class Dialogue:
@@ -72,13 +85,17 @@ class Dialogue:
 
     def start_over(self):
         """A new conversation. The wording used before is still remembered."""
-        self.said, self.before, self.asking = [], None, None
+        self.said, self.before, self.asking, self.heard = [], None, None, ""
 
     # Finding -------------------------------------------------------------------------------------------------------
 
-    def best_fact(self, found, card, fresh=False):
+    def best_fact(self, found, card, joined=None):
+        """Within a topic the question itself decides. In a follow-up, facts already said count for less."""
         own = [i for i, f in self.facts.items() if f["card"] == card]
-        return max(own, key=lambda i: found.get(i, 0) * (.3 if fresh and i in self.said else 1), default=None)
+        share = lambda p, i: p.get(i, 0) / (sum(p.get(x, 0) for x in own) or 1)  # noqa: E731
+        if joined is None:
+            return max(own, key=lambda i: found.get(i, 0), default=None)
+        return max(own, key=lambda i: (share(found, i) + .3 * share(joined, i)) * (.4 if i in self.said else 1), default=None)
 
     def empty(self, text):
         if re.search("[\u4e00-\u9fff]", text):
@@ -93,17 +110,24 @@ class Dialogue:
 
     def find(self, text):
         """(fact id, None) when sure, (None, two cards) when it could be either, (None, None) when nothing fits."""
-        found = self.finder(text)
+        alone = found = self.finder(text)
         ranked = self.finder.cards(found)
         (card, p), (second, p2) = ranked[0], ranked[1] if len(ranked) > 1 else (None, 0)
+        if self.heard and points(text) and not (card and p >= ALONE):  # "How would you stop that?" after a remark
+            joined = self.finder(f"{self.heard} {text}")
+            best, share = self.finder.cards(joined)[0]
+            if best and share >= SURE:
+                return self.best_fact(alone, best, joined), None
         if self.before and self.follows(text) and not (card and p >= ALONE):
             joined = self.finder(f"{self.before['question']} {text}")
             here = self.before["card"]
-            found = {i: (found.get(i, 0) + joined.get(i, 0)) * (NEAR if i and self.finder.card[i] == here else 1) / 2 for i in joined}
+            found = {i: (alone.get(i, 0) + joined.get(i, 0)) * (NEAR if i and self.finder.card[i] == here else 1) / 2 for i in joined}
             ranked = self.finder.cards(found)
             (card, p), (second, p2) = ranked[0], ranked[1]
             if card and p >= UNSURE + .05:
-                return self.best_fact(found, card, fresh=True), None
+                return self.best_fact(alone, card, joined if card == here else None), None
+        elif self.before and card == self.before["card"] and p >= SURE:
+            return self.best_fact(alone, card, alone), None
         if card and p >= SURE:
             return self.best_fact(found, card), None
         if card and second and p >= UNSURE and p2 >= CLOSE * p:
@@ -143,7 +167,7 @@ class Dialogue:
             lead = self.turn(f"{'again' if again else 'open'}/{lang}", frames["again" if again else "open"]) if n == 0 else ""
             if n and re.match(r"(?:The|Our|We|You|It|There|There's) " if lang == "en" else "[^，：]+$", s):
                 lead = self.turn(f"join/{lang}", frames["join"])
-            if lead and not lead.rstrip().endswith((".", "。")) and re.match(r"(?:The|Our|We|You|It|There|There's|A|On|As|In|If|For|To|This|That|Half|Each|Every|Guests|After|During|Most|Two|Eight|Accounting|Changes|General|Refunds|Setup|Setting) ", s):
+            if lead and not lead.rstrip().endswith((".", "。")):
                 s = s[0].lower() + s[1:]
             out.append(lead + s + stop)
         return space.join(out)
@@ -179,8 +203,16 @@ class Dialogue:
     def reply(self, text):
         lang = "zh" if re.search("[\u4e00-\u9fff]", text) else "en"
         asking, self.asking = self.asking, None
-        if asking is None and not is_question(text):
+        named = asking is not None and self.finder.cards(self.finder(text))[0]  # "the price", after a question back
+        if not is_question(text) and not (named and named[0] and named[1] >= SURE):
+            self.heard = text
             return {"action": "silent", "text": "", "facts": [], "cards": []}
+        try:
+            return self.respond(text, lang, asking)
+        finally:
+            self.heard = ""
+
+    def respond(self, text, lang, asking):
         if self.before and AGAIN.search(text) and self.empty(re.sub(AGAIN, "", text)):
             return self.answer_facts(self.before["ids"], lang, self.before["question"], again=True)
         if self.empty(text):
@@ -190,11 +222,17 @@ class Dialogue:
 
         parts = split(text)
         if len(parts) > 1:
-            heard = [(p, self.finder.cards(self.finder(p))[0]) for p in parts if not self.empty(p)]
-            sure = [(p, c) for p, (c, share) in heard if c and share >= SURE + .06 and (is_question(p) or is_question(p + "?") and len(parts) == 2)]
+            found = []
+            for n, p in enumerate(parts):
+                if is_question(p) and not self.empty(p):
+                    shares = self.finder(p)
+                    if n and points(p) and self.finder.cards(shares)[0][1] < ALONE + .15:  # "and what happens if they cancel"
+                        shares = self.finder(f"{parts[n - 1]} {p}")
+                    found.append((p, shares, *self.finder.cards(shares)[0]))
+            sure = [(shares, c) for _, shares, c, share in found if c and share >= SURE + .06]
             if len({c for _, c in sure}) > 1:
-                ids = [self.best_fact(self.finder(p), c) for p, c in {c: (p, c) for p, c in reversed(sure)}.values()][::-1]
-                return self.answer_facts([i for i in ids if i][:3], lang, sure[-1][0])
+                ids = [self.best_fact(shares, c) for shares, c in {c: (shares, c) for shares, c in reversed(sure)}.values()][::-1]
+                return self.answer_facts([i for i in ids if i][:3], lang, found[-1][0])
 
         fact, two = self.find(text)
         if not fact and asking:
