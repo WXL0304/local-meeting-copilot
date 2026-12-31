@@ -6,7 +6,7 @@ the model change:
   ollama pull bge-m3
   python meaning.py bge-m3
 
-This takes about six minutes the first time and writes about 28 MB to local/, which is not part of the repository. After
+This takes about seven minutes the first time and writes about 32 MB to local/, which is not part of the repository. After
 that, a question needs one to three vectors from Ollama on this computer. It is compared with all examples, in both languages.
 """
 import hashlib

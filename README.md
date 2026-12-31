@@ -69,13 +69,13 @@ python meaning.py bge-m3
 python copilot.py --embed bge-m3
 ```
 
-The second command reads about 6,800 example questions once, which takes about 6 minutes on a four-core computer without a graphics card, and writes 28 MB to `local/`. Run it again after changing the facts; it then reads only what is new. During a conversation:
+The second command reads about 7,700 example questions once, which takes about 7 minutes on a four-core computer without a graphics card, and writes 32 MB to `local/`. Run it again after changing the facts; it then reads only what is new. During a conversation:
 
-- Each new question is compared with the examples in both languages: about 4,400 that a fact answers and 2,400 that no fact answers. The three closest examples count. A fact is used only if it is clearly closer than the questions without an answer. The topic that the words point to gets a small advantage. Otherwise the program says that it will check, or asks back if two topics are both close.
-- A short question in the middle of a conversation can depend on the one before it. So the topic that the words point to and the topic of the question before get an advantage. If the question hardly says what it is about, as in "And after that?", both advantages are doubled, and the two questions are also compared together.
+- Each new question is compared with the examples in both languages: about 4,700 that a fact answers and 3,000 that no fact answers. The three closest examples count. A fact is used only if it is clearly closer than the questions without an answer. The topic that the words point to gets a small advantage. Otherwise the program says that it will check, or asks back if two topics are both close.
+- A short question in the middle of a conversation can depend on the one before it. So the topic that the words point to and the topic of the question before get an advantage. If the question hardly says what it is about, as in "And after that?", both advantages are doubled, the two questions are also compared together, and facts of other topics need to be a little closer. If one message asked two things, the last one that got an answer counts as the question before.
 - If only the first of two questions has an answer, the program often answers it and adds "On the rest, let me check and come back to you today." If the first has none, it usually checks both, because the second can be about the first: "Do you sell training, and how much is it?" A polite opening such as "How are you?" does not count, if the program knows the wording.
 - The model only finds a fact. The sentence is still built from phrase blocks and checked, so nothing can be made up. The wrong fact can still be chosen.
-- A conversation begins by loading the model, at most 40 seconds. After that everything the other side says at once waits at most 5 seconds for the model in all. If Ollama fails, the program says so, uses the words alone, and tries again after a minute. If waiting cannot help, as with a missing or changed model, it does not try again.
+- A conversation begins by loading the model, at most 40 seconds. After that everything the other side says at once waits at most 5 seconds for the model in all; reading a reply that has already arrived can take a moment longer, and one over 8 MB is refused. If Ollama fails, the program says so, uses the words alone, and tries again after a minute. If waiting cannot help, as with a missing or changed model, it does not try again.
 - The model stays in memory for an hour after the last question. `ollama stop bge-m3` frees it at once.
 
 What keeps the questions on this computer:
@@ -122,62 +122,67 @@ Version 1 is measured only on finding the card, and it reads English only.
 
 In the first six, version 2 only had to reach the right topic, and reading the answers showed that it sometimes repeated the previous fact instead of the one asked for. That was improved before the three new meetings, where version 2 had to give the exact fact. After the improvement the first six give 100 of 103, but they are no longer unseen. Repeat with `python evaluate.py --meetings`, and add `--more` for the three new ones or `--transcript` to read every answer.
 
-**Search by meaning, measured on 31 December 2026.** GPT wrote 220 questions and four meetings from the list of facts, half of them in Chinese, after the rule and its examples were committed. Six questions and three sentences of the meetings were taken out before the run, because an example has the same words. These are the first runs of `gpt_7` and `meetings_gpt_5`, with the same program before and after. The rule was not changed after them. Five examples on refunds were added later, because "What about refunds?" got the answer on cards; the same set then gives exactly the same answers.
+**Search by meaning, measured on 31 December 2026.** Two sets were written from the list of facts after the rule and its examples were committed: `gpt_8` with four meetings by GPT, and `check_2` by another Claude that audits this project. About half of the questions are in Chinese. The writer of `check_2` did not see any example or older set while writing, but had seen the code and parts of older sets in earlier audits. 14 questions and two sentences of the meetings were taken out before the run, because an example has the same words. The tables show the first runs, and neither the rule nor the examples were changed after them.
 
-| New questions | Words only | With `--embed bge-m3` | Goal |
+| New questions, words only → with `--embed bge-m3` | `gpt_8` | `check_2` | Goal |
 |---|---|---|---|
-| **Asked alone, long:** right topic | 47 of 60 | 53 of 60 | 85% |
-| Right fact said first | 44 of 60 | 51 of 60 | |
-| Wrong topic | 4 of 60 | 1 of 60 | |
-| No fact has the answer, but answered | 19 of 40 | 6 of 40 | 10%, not met |
-| **Short, after another question:** right topic | 52 of 57 | 52 of 57 | 85% |
-| Right fact in the answer | 47 of 57 | 52 of 57 | |
-| Right fact said first | 42 of 57 | 49 of 57 | |
-| Wrong topic | 4 of 57 | 0 of 57 | |
-| No fact has the answer, but answered | 51 of 57 | 1 of 57 | 10% |
+| **Asked alone, long:** right topic | 53 → **57** of 60 | 52 → **54** of 60 | 85% |
+| Right fact said first | 46 → 51 of 60 | 52 → 54 of 60 | |
+| Wrong topic | 2 → 0 of 60 | 4 → 1 of 60 | |
+| No fact has the answer, but answered | 19 → **0** of 40 | 23 → **4** of 60 | 10% |
+| **Short, after another question:** right topic | 49 → **48** of 56 | 57 → **56** of 60 | 85% |
+| Right fact in the answer | 47 → 46 of 56 | 55 → 54 of 60 | |
+| Right fact said first | 45 → 46 of 56 | 53 → 52 of 60 | |
+| Wrong topic | 5 → 0 of 56 | 3 → 1 of 60 | |
+| No fact has the answer, but answered | 52 → **3** of 57 | 58 → **3** of 73 | 10% |
 
-| New meetings | Words only | With `--embed bge-m3` |
+| Four new meetings, `meetings_gpt_6` | Words only | With `--embed bge-m3` |
 |---|---|---|
-| Right fact | 25 of 30 | 27 of 30 |
-| Something else | 2 of 30 | 1 of 30 |
-| Said that it will check when no fact fits | 4 of 16 | 12 of 16 |
-| Silent on statements | 14 of 15 | 14 of 15 |
+| Right fact | 28 of 31 | 27 of 31 |
+| Something else | 2 of 31 | 0 of 31 |
+| Said that it will check when no fact fits | 6 of 19 | 17 of 19 |
+| Silent on statements | 12 of 12 | 12 of 12 |
 
-What still goes wrong: a detail near an approved fact can get that fact. "Does the equipment inventory support individual serial numbers for every bicycle?" is answered with the list of gear, and "有德语版本吗？" with the languages that there are. Two long questions of small talk were answered as well.
+The gain is in fewer wrong answers, not in more right ones: on short questions `--embed` gives one right answer less in each set, because it says more often that it will check. "How many available for calls?" and "Can you bring ours over?" are examples. What still goes wrong is a detail near an approved fact: "能识别加班时数吗？" is answered with the record of hours, and "Can we track tire wear?" with the list of gear.
 
-This was the seventh set by GPT that was new when it was run, counting the one for an earlier attempt with version 1. After each of the first six the rule was changed, so those are for adjusting now. 19 of the 114 short questions have the same words as a question in one of the older sets, though not as an example. Without them the numbers are 38 of 42 and 1 of 53. Each set is small, and GPT always wrote from the same list of facts, so other people's questions can do worse: an independent check by another Claude, with 78 short questions of its own that no fact answers, found 15 answered (words only: 67).
+Some of the new questions are not new in every way. 19 of the 113 short questions of `gpt_8` and 7 of the 133 of `check_2` have the same words as a question in an older set, though not as an example. Without them the right topics are 37 of 45 (82%, below the goal; words only 39) and 55 of 59, and the answers without a fact 3 of 49 and 3 of 67. Each set is small, and both come from the same list of facts, so other people's questions can do worse. `gpt_8` is the eighth set by GPT that was new when it was run, counting the one for an earlier attempt with version 1. After each of the first seven the rule or the examples were changed.
 
-None of these sets has messages in which only one of two questions has an answer. `questions_two` does, but Claude wrote it while making the rule for them, so it shows what the rule does and not how good it is on new messages. With `--embed`, 18 of 19 get the right topic (words only: 9) and 16 also hear that the other question is open (words only: 0). In 14 more, the second question is about a first one without an answer: 0 get an answer that does not fit (words only: 6).
+None of these sets has messages in which only one of two questions has an answer. `questions_two` does, but Claude wrote it while making the rule for them, so it shows what the rule does and not how good it is on new messages. With `--embed`, 17 of 19 get the right topic (words only: 9) and 13 also hear that the other question is open (words only: 0). In two, "Who designed your logo?" gets the fact about the name on the page. In 14 more, the second question is about a first one without an answer: 0 get an answer that does not fit (words only: 6).
 
-Every answer of the first runs since `gpt_3` is in [results/](results/); the files with questions also name the version of the model and of Ollama. The older sets are no longer unseen, and `gpt_1` to `gpt_6` with their meetings were used to choose the examples and limits:
+Every answer of the first runs since `gpt_3` is in [results/](results/); the files with questions also name the version of the model and of Ollama. The older sets are no longer unseen, and `gpt_1` to `gpt_7` with their meetings, `check` and `dev4` were used to choose the examples and limits. Words only, then the version of today with `--embed`:
 
 | Set | Right topic | Wrong topic | No fact has the answer, but answered |
 |---|---|---|---|
-| `heldout` | 71, now 72 of 90 | 9, now 4 | 4, now 0 of 20 |
+| `heldout` | 71, now 71 of 90 | 9, now 3 | 4, now 0 of 20 |
 | `sealed_v2` | 82, now **81** of 90 | 3, now 1 | 4, now 0 of 20 |
-| `gpt_1` | 40, now 49 of 60 | 7, now 0 | 19, now 3 of 40 |
-| `gpt_2` | 79, now 82 of 90 | 6, now 1 | 18, now 2 of 40 |
-| `gpt_3` | 110, now 114 of 120 | 1, now 0 | 32, now 7 of 60 |
-| `gpt_4`, asked alone | 49, now 54 of 60 | 3, now 0 | 15, now 0 of 40 |
-| `gpt_4`, after another question | 48, now 54 of 58 | 10, now 1 | 50, now 3 of 56 |
-| `gpt_5`, asked alone | 40, now 54 of 60 | 3, now 0 | 16, now 3 of 40 |
-| `gpt_5`, after another question | 50, now 54 of 59 | 9, now 2 | 47, now 3 of 60 |
-| `gpt_6`, asked alone | 49, now 53 of 60 | 3, now 1 | 18, now 1 of 40 |
-| `gpt_6`, after another question | 50, now 51 of 56 | 4, now 0 | 47, now 5 of 58 |
-| `dev4`, after another question | 125, now **123** of 127 | 2, now 0 | 134, now 4 of 172 |
-| Nine older meetings | 146, now **140** of 155 | 6, now 3 | 2, now 0 of 12 |
-| `meetings_gpt` | 31, now **30** of 34 | 1, now 1 | 2, now 0 of 12 |
+| `gpt_1` | 40, now 50 of 60 | 7, now 1 | 19, now 1 of 40 |
+| `gpt_2` | 79, now 81 of 90 | 6, now 1 | 18, now 3 of 40 |
+| `gpt_3` | 110, now 117 of 120 | 1, now 0 | 32, now 5 of 60 |
+| `gpt_4`, asked alone | 49, now 52 of 60 | 3, now 0 | 15, now 0 of 40 |
+| `gpt_4`, after another question | 48, now 56 of 58 | 10, now 1 | 50, now 4 of 56 |
+| `gpt_5`, asked alone | 40, now 52 of 60 | 3, now 0 | 16, now 2 of 40 |
+| `gpt_5`, after another question | 50, now 53 of 59 | 9, now 1 | 47, now 3 of 60 |
+| `gpt_6`, asked alone | 49, now 56 of 60 | 3, now 0 | 18, now 2 of 40 |
+| `gpt_6`, after another question | 50, now 51 of 56 | 4, now 0 | 47, now 4 of 58 |
+| `gpt_7`, asked alone | 47, now 52 of 60 | 4, now 1 | 19, now 1 of 40 |
+| `gpt_7`, after another question | 52, now 52 of 57 | 4, now 0 | 51, now 3 of 57 |
+| `check`, asked alone | | | 20, now 1 of 43 |
+| `check`, after another question | 70, now **67** of 74 | 4, now 3 | 62, now 6 of 72 |
+| `dev4`, after another question | 125, now **119** of 127 | 2, now 0 | 134, now 4 of 172 |
+| Nine older meetings | 146, now **139** of 155 | 6, now 4 | 2, now 0 of 12 |
+| `meetings_gpt` | 31, now 32 of 34 | 1, now 1 | 2, now 0 of 12 |
 | `meetings_gpt_2` | 27, now 27 of 31 | 3, now 1 | 13, now 2 of 17 |
-| `meetings_gpt_3` | 24, now 24 of 27 | 2, now 1 | 15, now 3 of 17 |
-| `meetings_gpt_4` | 30, now 34 of 35 | 3, now 1 | 14, now 1 of 16 |
+| `meetings_gpt_3` | 24, now 24 of 27 | 2, now 1 | 15, now 4 of 17 |
+| `meetings_gpt_4` | 30, now 33 of 35 | 3, now 1 | 14, now 1 of 16 |
+| `meetings_gpt_5` | 25, now 27 of 30 | 2, now 1 | 12, now 3 of 16 |
 
 Follow-ups in `sealed_v2` go from 11 to **10** of 12. Where a number gets worse, the program says more often that it will check.
 
-It takes time: half of the answers came within 174 milliseconds and 95 of 100 within 378, against 0.7 with words only. A short question that leans on the one before it is compared twice. Loading the model took 1.3 seconds. Repeat with `python evaluate.py --v2 --set gpt_7 --embed bge-m3` and `python evaluate.py --meetings --script meetings_gpt_5 --embed bge-m3`; leave `--embed` out for words only. `python fit.py bge-m3` shows how the limits for long questions were chosen.
+It takes time: half of the answers came within 0.2 seconds and 95 of 100 within 0.42, the longest in 0.91; with words only 95 of 100 took about a millisecond. A short question that leans on the one before it is compared twice. Loading the model took 1.3 seconds. Repeat with `python evaluate.py --v2 --set gpt_8 --embed bge-m3`, the same with `check_2`, and `python evaluate.py --meetings --script meetings_gpt_6 --embed bge-m3`; leave `--embed` out for words only. `python fit.py bge-m3` shows how the limits for long questions were chosen.
 
 An older, harder set of 90 English questions gives a lower result: 71 right answers, against 19 for version 1 and 63 for version 1 with a local 7B model. That 63, like the local model results from 22 December below, was measured before a model had to reply with exactly one label. 16 of its 20 questions with no answer were declined, and 16 of 20 statements were ignored. Its totals were checked several times while version 2 was made, but its questions were not read while writing it.
 
-Claude wrote the facts, the example questions and all the sets except those with `gpt` in their name, so real calls may be harder. Repeat with `python evaluate.py --v2 --set sealed_v2` or `--set heldout`; without `--v2` the same script measures version 1.
+Claude wrote the facts, the example questions and all the sets except those with `gpt` in their name, also `check` and `check_2`, so real calls may be harder. Repeat with `python evaluate.py --v2 --set sealed_v2` or `--set heldout`; without `--v2` the same script measures version 1.
 
 The evaluation below is of version 1. Version 2 has not been scored yet.
 
@@ -239,7 +244,7 @@ Where points were lost, and how to win them back:
 
 - Speech capture and transcription are not included. The private version uses the open-source app Meetingly for that.
 - The finder knows words and phrases, not meaning. An unusual way of asking can still lead to the wrong fact, said with confidence. `--embed` makes this rarer, but does not rule it out.
-- **Questions with no answer are the main risk.** On the newest set 70 of 97 still got an answer that does not fit, and 7 of 97 with `--embed`; with other people's wordings it can be more, see above. Read the suggestion before you say it.
+- **Questions with no answer are the main risk.** On the two newest sets 152 of 230 still got an answer that does not fit, and 10 of 230 with `--embed`; with other people's wordings it can be more. Read the suggestion before you say it.
 - The limits of `--embed` fit bge-m3 and these facts. Another model or other facts need their own; see `fit.py`. `examples/meaning.json` also needs questions that your facts do not answer.
 - The check proves that a sentence comes from the approved facts. It cannot tell whether the facts are true, or whether they answer the question.
 - The wording has not been judged by a person yet, in either language.
