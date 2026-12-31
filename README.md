@@ -54,10 +54,10 @@ As I said, we have no weekend support during the pilot.
 ## How it works
 
 1. **Gate.** Statements are ignored. Questions continue, also without a question mark, which speech recognition often leaves out.
-2. **Find.** A small table of word weights, learned in advance from about 2,900 example questions, picks one of 60 facts or "not about us". It takes about a millisecond. A follow-up is read together with the question before it, and two questions in one sentence are answered separately.
+2. **Find.** A small table of word weights, learned in advance from about 2,900 example questions, picks one of 60 facts or "not about us". It takes about a millisecond. A follow-up is read together with the question before it, "how would you stop that?" together with the remark before it, and two questions in one sentence are answered separately.
 3. **Ask back.** When a question could mean two things, or nothing clear, it asks which one instead of guessing.
 4. **Compose.** Each fact has a key, such as "450 dollars a month", that is never split or changed. Phrase blocks around it change, and wording used recently is avoided. A fact with a condition always brings the condition along.
-5. **Check.** There are 1,454 sentences that can be built, and tests go through all of them. A sentence that is not one of them is not shown.
+5. **Check.** There are 1,452 sentences that can be built, and tests go through all of them. A sentence that is not one of them is not shown.
 
 With `--model qwen2.5:7b`, a local [Ollama](https://ollama.com) model names the topic when step 2 is not sure. It never words an answer. This combination has not been measured yet.
 
@@ -78,11 +78,24 @@ Measured on 30 December 2026. **The fairest numbers are these**: a sealed set, a
 | Follow-up questions | not possible | 10 of 12 | |
 | Asked back when unclear | not possible | 2 of 6 | |
 
-After that run, asking back and a few wordings were improved, using other questions. The same set then gave 83, 16, 11 and 3 for right answers, declined, follow-ups and asking back. It is no longer unseen, so the next version needs a new one.
+After that run, asking back and a few wordings were improved, using other questions. The same set now gives 82, 16, 11 and 3 for right answers, declined, follow-ups and asking back. It is no longer unseen, so the next version needs a new one.
 
 Version 1 is measured only on finding the card, and it reads English only.
 
-An older, harder set of 90 English questions gives a lower result: 75 right answers, against 19 for version 1 and 63 for version 1 with a local 7B model. 16 of its 20 questions with no answer were declined, and 16 of 20 statements were ignored. Its totals were checked several times while version 2 was made, but its questions were not read while writing it.
+**Simulated meetings.** Nine invented meetings, six in English and three in Chinese, with small talk, follow-ups and questions nobody can answer. Both versions heard the same words, and version 1 reads English only. Each script was committed before its first run, and these are the first runs.
+
+| Check | Version 1, six meetings | Version 2, six meetings | Version 1, three new ones | Version 2, three new ones |
+|---|---|---|---|---|
+| Right answer | 35 of 103 | 91 of 103 | 12 of 52 | 46 of 52 |
+| Answered something else, or only a part | 23 | 9 | 19 | 3 |
+| Gave no direct answer | 45 | 3 | 21 | 3 |
+| Declined when no fact fits | 5 of 9 | 7 of 9 | 2 of 3 | 2 of 3 |
+| Silent on statements | 28 of 29 | 26 of 29 | 16 of 16 | 15 of 16 |
+| Sentences outside the approved facts | not measured | 0 | not measured | 0 |
+
+In the first six, version 2 only had to reach the right topic, and reading the answers showed that it sometimes repeated the previous fact instead of the one asked for. That was improved before the three new meetings, where version 2 had to give the exact fact. After the improvement the first six give 100 of 103, but they are no longer unseen. Repeat with `python evaluate.py --meetings`, and add `--more` for the three new ones or `--transcript` to read every answer.
+
+An older, harder set of 90 English questions gives a lower result: 71 right answers, against 19 for version 1 and 63 for version 1 with a local 7B model. 16 of its 20 questions with no answer were declined, and 16 of 20 statements were ignored. Its totals were checked several times while version 2 was made, but its questions were not read while writing it.
 
 Claude wrote the facts, the example questions and all the sets, so real calls may be harder. Repeat with `python evaluate.py --v2 --set sealed_v2` or `--set heldout`; without `--v2` the same script measures version 1.
 

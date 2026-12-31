@@ -169,6 +169,12 @@ class Finding(unittest.TestCase):
             r = evaluate.version_2(name)
             self.assertGreaterEqual(int(r["right_answer"].split()[0]), floor, name)
 
+    def test_simulated_meetings_have_not_dropped(self):
+        for name, floor in (("meetings", 96), ("meetings_2", 44)):
+            r = evaluate.meetings(name=name)["version_2"]
+            self.assertGreaterEqual(r["right"], floor, name)
+            self.assertEqual(r["unsupported_sentences"], 0, name)
+
 
 if __name__ == "__main__":
     unittest.main()
