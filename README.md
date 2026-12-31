@@ -125,7 +125,7 @@ In the first six, version 2 only had to reach the right topic, and reading the a
 | No direct answer, although a fact has it | 5 of 90 | 5 of 90 |
 | Declined, close to the subject | 11 of 20 | 12 of 20 |
 | Declined, small talk | 11 of 20 | 14 of 20 |
-| Milliseconds, 95 of 100 questions within | 0.5 | 143 |
+| Milliseconds, 95 of 100 questions within | 0.5 | about 150 |
 
 Of the 90 questions, 5 more were answered rightly and 1 was lost; of the 40, 7 more were declined and 3 fewer. A set of this size cannot rule out chance.
 
