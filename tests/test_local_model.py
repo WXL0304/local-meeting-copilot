@@ -211,11 +211,20 @@ class Meaning(unittest.TestCase):
         for card, none, lead, strange in (("a", .84, (), False), ("a", .86, (), True), ("b", .74, (), False), ("b", .76, (), True), ("a", .79, (0,), False), ("a", .81, (0,), True)):
             x.near = lambda q, none=none: {"a.1": .8, "a.2": .5, "b.1": .7, None: none}
             self.assertEqual(x.strange("?", card, *lead), strange)
-        for near, card, here, fact in (({"a.1": .8, "b.1": .7, None: .75}, None, "c", "a.1"), ({"a.1": .8, "b.1": .7, None: .77}, None, "c", None), ({"a.1": .8, "b.1": .7, None: .77}, "a", "c", "a.1"),
-                                       ({"a.1": .8, "b.1": .7, None: .77}, None, "a", "a.1"), ({"a.1": .8, "b.1": .77, None: .7}, "b", "b", "b.1"), ({"a.1": .49, None: .1}, "a", "a", None), ({None: .5}, None, "a", None)):
-            x.near = lambda q, near=near: near
-            with self.subTest((near, card, here)):
+        # a, b: how close the facts are; none: how close the closest question without an answer is
+        for a, b, none, card, here, fact in ((.8, .7, .73, None, "c", "a.1"), (.8, .7, .75, None, "c", None), (.8, .7, .76, "a", "c", "a.1"), (.8, .7, .75, None, "a", "a.1"),
+                                             (.8, .7, .77, None, "a", None), (.8, .77, .7, "b", "b", "b.1"), (.49, .1, .1, "a", "a", None), (.8, .7, .78, "a", "a", "a.1")):
+            x.near = lambda q, near={"a.1": a, "b.1": b, None: none}: near
+            with self.subTest((a, b, none, card, here)):
                 self.assertEqual(x.short("?", card, here), fact)
+        x.near = lambda q: {None: .5}
+        self.assertIsNone(x.short("?", None, "a"))
+        # a question that leans on the one before: the topics count double, and a fifth comes from the two together
+        for alone, both, card, here, fact in ((.7, .7, "a", "a", "a.1"), (.74, .7, "a", "a", "a.1"), (.75, .7, "a", "a", None), (.75, .7, None, "a", None),
+                                              (.66, .7, None, "c", None), (.64, .5, None, "c", "a.1")):
+            x.near = lambda q, alone=alone, both=both: {"a.1": .7, "b.1": .3, None: both if q == "Before? And?" else alone}
+            with self.subTest((alone, both, card, here)):
+                self.assertEqual(x.short("And?", card, here, "Before?"), fact)
         self.assertEqual(x.topics({"a.1": .8, "b.1": .7, None: .75}), {"a"})
         self.assertEqual(x.topics({"a.1": .4, "b.1": .45, None: .1}), set())
 
@@ -383,7 +392,7 @@ class Asking(unittest.TestCase):
             return answer, set(close)
         find.strange = lambda text, card, *lead: asked.append((text, "strange", card, *lead)) or strange
         find.start, find.unanswered = lambda: None, lambda text: False
-        find.short = lambda text, card, here: asked.append((text, "short", card, here)) or short
+        find.short = lambda text, card, here, before: asked.append((text, "short", card, here, *([before] if before else []))) or short
         return dialogue.Dialogue(BANK, meaning=find, note=notes.append), asked, notes
 
     def words(self, d, **share):
@@ -435,7 +444,7 @@ class Asking(unittest.TestCase):
             self.assertEqual(len(asked), 1)  # nothing came before it
             d.before = {"question": "Is it safe?", "card": "security"}
             d.find("Would they?")
-            self.assertEqual(asked[1:], [("Would they?", "short", "security", "security")])
+            self.assertEqual(asked[1:], [("Would they?", "short", "security", "security", "Is it safe?")])
 
     def test_a_short_question_with_its_own_meaning_does_not_follow_the_topic_before(self):
         d, _, _ = self.talk("price.monthly", short="weather.cancel")
@@ -536,7 +545,13 @@ class Asking(unittest.TestCase):
                 d.reply("How much is the pilot?")
                 with self.subTest((q, short)):
                     self.assertEqual(d.reply(q)["action"], action)
-                    self.assertEqual(asked[1:], [(q, "short", card, "price")])
+                    self.assertEqual(asked[1:], [(q, "short", card, "price", *(["How much is the pilot?"] if q.startswith("And") else []))])
+
+    def test_which_short_questions_lean_on_the_one_before(self):
+        for q in ("And for a year?", "Would they?", "So who pays?", "Is that extra?", "那之后呢？", "还有吗？", "具体几天？", "它安全吗？", "多久？", "包含这些吗？"):
+            self.assertTrue(dialogue.leans(q), q)
+        for q in ("Any setup fee?", "Which languages?", "Sort by land?", "有年付折扣吗？", "支持几种语言？"):
+            self.assertFalse(dialogue.leans(q), q)
 
     def test_a_remark_or_a_second_question_does_not_pass_unchecked(self):
         for turns in (("Our canyon has no signal at all.", "Could it run there?"), ("What does it cost, and how do we get out if we don't like it?",)):

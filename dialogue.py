@@ -89,6 +89,13 @@ def points(text):
     return bool(POINTS.search(text) or re.search("这些|那些|这种|那种|这样|那样|他们|它们", text))
 
 
+def leans(text):
+    """A short question that hardly says what it is about: "And after that?", "那之后呢？"."""
+    if re.search("[\u4e00-\u9fff]", text):
+        return bool(re.match("那|还|也|它|这|具体", text) or re.search("这些|那些|它", text)) or len(re.sub("[？?呢吗]", "", text)) <= 4
+    return points(text) or bool(re.match(r"(?:and|but|or|then|so)\b", text, re.I))
+
+
 class Dialogue:
     def __init__(self, bank=None, model=None, cards=None, seed=0, meaning=None, note=None):
         self.bank = bank or load()
@@ -163,7 +170,8 @@ class Dialogue:
             ranked = self.finder.cards(found)
             (card, p), (second, p2) = ranked[0], ranked[1]
         if short and self.meaning:  # the words point to a topic, together with the question before; the meaning decides
-            asked, fact = self.ask_model(lambda: self.meaning.short(text, card if p >= UNSURE + .05 else None, self.before["card"]))
+            pointed, before = card if p >= UNSURE + .05 else None, self.before["question"] if leans(text) else None
+            asked, fact = self.ask_model(lambda: self.meaning.short(text, pointed, self.before["card"], before))
             if asked:
                 return (fact if fact in self.facts else None), None
         if late:

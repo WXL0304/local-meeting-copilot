@@ -6,8 +6,8 @@ the model change:
   ollama pull bge-m3
   python meaning.py bge-m3
 
-This takes about five minutes the first time and writes about 22 MB to local/, which is not part of the repository. After
-that, a question needs one or two vectors from Ollama on this computer. It is compared with all examples, in both languages.
+This takes about six minutes the first time and writes about 28 MB to local/, which is not part of the repository. After
+that, a question needs one to three vectors from Ollama on this computer. It is compared with all examples, in both languages.
 """
 import hashlib
 import heapq
@@ -30,7 +30,7 @@ FOLDER = HERE / "local"
 EXAMPLES = 3  # one example alone can be close by accident
 CLOSE_ENOUGH = .5  # less than this is not about the same thing
 LEAD, WORDS = .05, .05  # chosen for bge-m3 with fit.py; another model needs its own
-NEARBY, SHORT_LEAD = .02, .04  # for a short question after another one, chosen on questions_dev4, _gpt_4 and _gpt_5
+POINTED, SAME, TOGETHER, SHORT_LEAD = .03, .02, .2, .06  # for a short question after another one, chosen on questions_dev4, _gpt_4, _gpt_5 and _gpt_6
 STRANGE = .05  # chosen on meetings.json, questions_dev2.json and questions_dev4.json
 
 times = getattr(math, "sumprod", None) or (lambda a, b: sum(map(mul, a, b)))  # sumprod is faster and needs Python 3.12
@@ -185,11 +185,16 @@ class Meaning:
         near = self.near(question)
         return near.get(None, -1) - max(s for i, s in near.items() if i) >= STRANGE
 
-    def short(self, question, card, here):
+    def short(self, question, card, here, before=None):
         """The fact for a short question after another one, or None. The topic that the words point to and the topic of the
-        question before count a little more, because "And for a year?" does not show its whole meaning."""
+        question before count a little more, because "And for a year?" does not show its whole meaning. For a question
+        that leans on the one before, given as before, both count double, and what the two mean together counts for a part."""
+        both = self.near(f"{before} {question}") if before else {}
         near = self.near(question)
-        scores = {i: s + NEARBY * ((self.card[i] == card) + (self.card[i] == here)) for i, s in near.items() if i and s >= CLOSE_ENOUGH}
+        if before:
+            near = {i: (1 - TOGETHER) * s + TOGETHER * both[i] for i, s in near.items()}
+        extra = 2 if before else 1
+        scores = {i: s + extra * (POINTED * (self.card[i] == card) + SAME * (self.card[i] == here)) for i, s in near.items() if i and s >= CLOSE_ENOUGH}
         fact = max(scores, key=scores.get, default=None)
         return fact if fact and scores[fact] - near.get(None, -1) >= SHORT_LEAD else None
 

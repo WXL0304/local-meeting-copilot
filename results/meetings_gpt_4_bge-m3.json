@@ -1,0 +1,1429 @@
+{
+  "version_1": {
+    "questions": 35,
+    "right": 7,
+    "only_part": 0,
+    "off_topic": 7,
+    "no_direct_answer": 21,
+    "no_answer_exists": 16,
+    "declined": 2,
+    "asked_back_instead": 0,
+    "silent_instead": 8,
+    "statements": 13,
+    "silent": 13,
+    "unclear_or_repeat": 0,
+    "handled": 0
+  },
+  "version_2": {
+    "questions": 35,
+    "right": 33,
+    "only_part": 0,
+    "off_topic": 1,
+    "no_direct_answer": 1,
+    "no_answer_exists": 16,
+    "declined": 13,
+    "asked_back_instead": 0,
+    "silent_instead": 0,
+    "statements": 13,
+    "silent": 13,
+    "unclear_or_repeat": 0,
+    "handled": 0,
+    "unsupported_sentences": 0
+  },
+  "transcript": [
+    {
+      "version": 1,
+      "meeting": "Cedar Current Rafting",
+      "said": "Thanks for meeting with us this morning.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Current Rafting",
+      "said": "We're a seasonal rafting outfit with a fairly small crew.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Current Rafting",
+      "said": "What would we be paying each month to participate in your trial?",
+      "right": "price.monthly",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "pilot"
+      ],
+      "text": "The pilot runs for six weeks with one location and up to 10 guides."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Current Rafting",
+      "said": "Anything upfront?",
+      "right": "price.setup",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Current Rafting",
+      "said": "How many weeks would we have to try it?",
+      "right": "pilot.length",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "pilot"
+      ],
+      "text": "The pilot runs for six weeks with one location and up to 10 guides."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Current Rafting",
+      "said": "And the staffing limit?",
+      "right": "pilot.size",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Current Rafting",
+      "said": "Our guides spend most of the afternoon somewhere without cell service.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Current Rafting",
+      "said": "Can they still pull up that day's reservation list?",
+      "right": "offline.view",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Guides can open the day's bookings without a signal. Changes sync when they are back online."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Current Rafting",
+      "said": "What about their edits afterward?",
+      "right": "offline.sync",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "Setup takes about one week. We import your existing bookings from a spreadsheet."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Current Rafting",
+      "said": "Offline GPS too?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Guides can open the day's bookings without a signal. Changes sync when they are back online."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Current Rafting",
+      "said": "Sometimes river conditions change overnight. Can I cancel the entire departure without going through every reservation?",
+      "right": "weather.cancel",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Guides can open the day's bookings without a signal. Changes sync when they are back online."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Current Rafting",
+      "said": "What happens to the guests?",
+      "right": "weather.guests",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Current Rafting",
+      "said": "Who sets the refund terms?",
+      "right": "payments.refunds",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "payments"
+      ],
+      "text": "Guests can pay a deposit or the full price by card. Refunds follow the rules you set."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Current Rafting",
+      "said": "How quickly do refunds arrive?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "payments"
+      ],
+      "text": "Guests can pay a deposit or the full price by card. Refunds follow the rules you set."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Current Rafting",
+      "said": "Could the system automatically check the river's water level before allowing a trip to depart?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Guides can open the day's bookings without a signal. Changes sync when they are back online."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Current Rafting",
+      "said": "Do you enjoy rafting yourself?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "Hello, everyone. I've got about twenty minutes before my next appointment.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "We run neighborhood history walks for international visitors.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "Which languages can visitors choose when they reserve a walking tour?",
+      "right": "languages.page",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "languages"
+      ],
+      "text": "The booking page is available in English, Spanish and French."
+    },
+    {
+      "version": 1,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "Arabic coming soon?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "roadmap"
+      ],
+      "text": "The next release adds waiting lists. After that we plan accounting links."
+    },
+    {
+      "version": 1,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "Can we put our own visual identity on the reservation page?",
+      "right": "branding.logo",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "funding"
+      ],
+      "text": "The company is owned by its two founders and has no outside investors. It has covered its own costs since last year."
+    },
+    {
+      "version": 1,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "Does your name remain visible?",
+      "right": "branding.our-name",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "branding"
+      ],
+      "text": "You can add your logo and colors to the booking page. Our name stays in small print at the bottom."
+    },
+    {
+      "version": 1,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "Custom fonts?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "We're also hoping to spend less time maintaining our calendar.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "What website and calendar connections do you already offer?",
+      "right": "integrations.now",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "integrations"
+      ],
+      "text": "It connects to Google Calendar and to any site that can embed a booking form. Accounting links are planned."
+    },
+    {
+      "version": 1,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "Anything for bookkeeping?",
+      "right": "integrations.accounting",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "What's being released before that?",
+      "right": "roadmap.next",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Guides can open the day's bookings without a signal. Changes sync when they are back online."
+    },
+    {
+      "version": 1,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "Do you know when your waiting-list feature will become available?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "roadmap"
+      ],
+      "text": "The next release adds waiting lists. After that we plan accounting links."
+    },
+    {
+      "version": 1,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "We have an office manager who occasionally needs technical help. What's your normal email response time?",
+      "right": "support.reply",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "support"
+      ],
+      "text": "Support replies within one working day by email. There is no weekend support during the pilot."
+    },
+    {
+      "version": 1,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "Saturdays during the trial?",
+      "right": "support.weekend",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "pilot"
+      ],
+      "text": "The pilot runs for six weeks with one location and up to 10 guides."
+    },
+    {
+      "version": 1,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "Have you visited Edinburgh before?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "reminders"
+      ],
+      "text": "Guests get an email when they book and a text message the day before. Most of the wording can be changed."
+    },
+    {
+      "version": 1,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "Could I speak to some of your current customers before making a decision?",
+      "right": "customers.references",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "data"
+      ],
+      "text": "Customer data stays in the region you choose, and you can export or delete it at any time."
+    },
+    {
+      "version": 1,
+      "meeting": "松溪山地骑行",
+      "said": "你好，我是负责我们骑行店日常运营的。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松溪山地骑行",
+      "said": "现在每次组织活动都需要人工核对车辆和教练安排。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松溪山地骑行",
+      "said": "你们这个软件可以登记我们店里不同类型的自行车和其他装备吗？",
+      "right": "equipment.list",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松溪山地骑行",
+      "said": "不够了会限售吗？",
+      "right": "equipment.limit",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松溪山地骑行",
+      "said": "能记录车架号吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松溪山地骑行",
+      "said": "我们另外有个问题，就是同一名教练偶尔会被两个人安排到重复的时段。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松溪山地骑行",
+      "said": "你们具体用什么方式处理这种教练和时间之间的冲突？",
+      "right": "double-booking.lock",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松溪山地骑行",
+      "said": "还会被重复预订吗？",
+      "right": "double-booking.result",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松溪山地骑行",
+      "said": "能让教练互换班吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松溪山地骑行",
+      "said": "我们打算下半年再增加一家门店，一个账户能同时管理这两个地方吗？",
+      "right": "locations.many",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松溪山地骑行",
+      "said": "体验期间呢？",
+      "right": "locations.pilot",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松溪山地骑行",
+      "said": "第二家怎么收费？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松溪山地骑行",
+      "said": "我平时需要检查一下每周的营收和活动空位，你们会提供这方面的数据吗？",
+      "right": "reports.weekly",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松溪山地骑行",
+      "said": "能下载成表格吗？",
+      "right": "reports.export",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松溪山地骑行",
+      "said": "你平时骑山地车吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松溪山地骑行",
+      "said": "今天先了解到这里，回头我和另外一位合伙人商量一下。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "晴谷马术体验中心",
+      "said": "早上好，不好意思，刚才有一批客人到店。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "晴谷马术体验中心",
+      "said": "我们这里的游客报名之后都必须签一份免责协议。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "晴谷马术体验中心",
+      "said": "他们能不能在预约活动的时候直接用手机签署这份文件？",
+      "right": "waivers.sign",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "晴谷马术体验中心",
+      "said": "签完的存在哪？",
+      "right": "waivers.copy",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "晴谷马术体验中心",
+      "said": "小孩能让家长代签吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "晴谷马术体验中心",
+      "said": "我们也希望不同的员工不要再共用一个密码。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "晴谷马术体验中心",
+      "said": "系统能给每位员工提供独立的登录账号吗？",
+      "right": "roles.login",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "晴谷马术体验中心",
+      "said": "老板和教练权限呢？",
+      "right": "roles.rights",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "晴谷马术体验中心",
+      "said": "能开双重验证吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "晴谷马术体验中心",
+      "said": "我们常常遇到客人忘记自己预约时间的情况，你们有没有自动发消息提醒的机制？",
+      "right": "reminders.messages",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "晴谷马术体验中心",
+      "said": "提醒文案能修改吗？",
+      "right": "reminders.wording",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "晴谷马术体验中心",
+      "said": "能选短信发送时刻吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "晴谷马术体验中心",
+      "said": "还有一个实际问题，你们能不能根据我们设置的税率给游客提供收据？",
+      "right": "tax.receipt",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "晴谷马术体验中心",
+      "said": "也能替我们报税吗？",
+      "right": "tax.filing",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "晴谷马术体验中心",
+      "said": "你以前学过马术吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "晴谷马术体验中心",
+      "said": "如果我们现有的预订都在电子表格里面，你们上线时能帮忙转进去吗？",
+      "right": "onboarding.import",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Current Rafting",
+      "said": "Thanks for meeting with us this morning.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Current Rafting",
+      "said": "We're a seasonal rafting outfit with a fairly small crew.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Current Rafting",
+      "said": "What would we be paying each month to participate in your trial?",
+      "right": "price.monthly",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "price"
+      ],
+      "text": "Sure. The pilot is 450 dollars a month. And there is no setup fee."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Current Rafting",
+      "said": "Anything upfront?",
+      "right": "price.setup",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Current Rafting",
+      "said": "How many weeks would we have to try it?",
+      "right": "pilot.length",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "pilot"
+      ],
+      "text": "Good question. The trial takes six weeks. Also, our pilot includes one location and up to 10 guides."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Current Rafting",
+      "said": "And the staffing limit?",
+      "right": "pilot.size",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "pilot"
+      ],
+      "text": "Happy to explain. The trial covers one location and up to 10 guides."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Current Rafting",
+      "said": "Our guides spend most of the afternoon somewhere without cell service.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Current Rafting",
+      "said": "Can they still pull up that day's reservation list?",
+      "right": "offline.view",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "On the trail, guides can open the day's bookings without a signal. Changes sync once the guides are back online."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Current Rafting",
+      "said": "What about their edits afterward?",
+      "right": "offline.sync",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "For the team, changes sync once the guides are back online."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Current Rafting",
+      "said": "Offline GPS too?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Current Rafting",
+      "said": "Sometimes river conditions change overnight. Can I cancel the entire departure without going through every reservation?",
+      "right": "weather.cancel",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "weather"
+      ],
+      "text": "Sure. You may call off a tour in one step. Every guest gets a message and can choose a new date or a refund."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Current Rafting",
+      "said": "What happens to the guests?",
+      "right": "weather.guests",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "weather"
+      ],
+      "text": "Good question. If a tour is called off, every guest gets a message and can pick a new date or a refund."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Current Rafting",
+      "said": "Who sets the refund terms?",
+      "right": "payments.refunds",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "payments"
+      ],
+      "text": "Happy to explain. When a guest cancels, refunds go by the rules you set. Guests can pay a deposit or the full price by card."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Current Rafting",
+      "said": "How quickly do refunds arrive?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Current Rafting",
+      "said": "Could the system automatically check the river's water level before allowing a trip to depart?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Current Rafting",
+      "said": "Do you enjoy rafting yourself?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "Hello, everyone. I've got about twenty minutes before my next appointment.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "We run neighborhood history walks for international visitors.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "Which languages can visitors choose when they reserve a walking tour?",
+      "right": "languages.page",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "languages"
+      ],
+      "text": "The page is offered in English, Spanish and French."
+    },
+    {
+      "version": 2,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "Arabic coming soon?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "Can we put our own visual identity on the reservation page?",
+      "right": "branding.logo",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "branding"
+      ],
+      "text": "On the design side, you can put your logo and colors on the booking page. Our name stays in small print at the bottom."
+    },
+    {
+      "version": 2,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "Does your name remain visible?",
+      "right": "branding.our-name",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "branding"
+      ],
+      "text": "Sure. On the booking page, our name stays in small print at the bottom."
+    },
+    {
+      "version": 2,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "Custom fonts?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "We're also hoping to spend less time maintaining our calendar.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "What website and calendar connections do you already offer?",
+      "right": "integrations.now",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "integrations"
+      ],
+      "text": "Good question. The system works with Google Calendar and with any site that can embed a booking form. Accounting links are planned."
+    },
+    {
+      "version": 2,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "Anything for bookkeeping?",
+      "right": "integrations.accounting",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "integrations"
+      ],
+      "text": "Happy to explain. As for bookkeeping, accounting links are planned."
+    },
+    {
+      "version": 2,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "What's being released before that?",
+      "right": "roadmap.next",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "roadmap"
+      ],
+      "text": "The next version adds waiting lists. After the waiting lists we plan accounting links."
+    },
+    {
+      "version": 2,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "Do you know when your waiting-list feature will become available?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "roadmap"
+      ],
+      "text": "As I said, as for what's next, the next release adds waiting lists."
+    },
+    {
+      "version": 2,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "We have an office manager who occasionally needs technical help. What's your normal email response time?",
+      "right": "support.reply",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "support"
+      ],
+      "text": "Our support team answers within one working day by email. For now there is no weekend support during the pilot."
+    },
+    {
+      "version": 2,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "Saturdays during the trial?",
+      "right": "support.weekend",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "support"
+      ],
+      "text": "Sure. We have no weekend support during the pilot."
+    },
+    {
+      "version": 2,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "Have you visited Edinburgh before?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Northbridge Heritage Walks",
+      "said": "Could I speak to some of your current customers before making a decision?",
+      "right": "customers.references",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "customers"
+      ],
+      "text": "Good question. As for references, two customers have agreed to take reference calls. Eight small operators use the product today."
+    },
+    {
+      "version": 2,
+      "meeting": "松溪山地骑行",
+      "said": "你好，我是负责我们骑行店日常运营的。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "松溪山地骑行",
+      "said": "现在每次组织活动都需要人工核对车辆和教练安排。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "松溪山地骑行",
+      "said": "你们这个软件可以登记我们店里不同类型的自行车和其他装备吗？",
+      "right": "equipment.list",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "可以登记自行车、船只和其他装备。另外，这个系统会防止行程卖出超过装备数量的名额。"
+    },
+    {
+      "version": 2,
+      "meeting": "松溪山地骑行",
+      "said": "不够了会限售吗？",
+      "right": "equipment.limit",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "预订系统不会让行程卖出超过装备数量的名额。"
+    },
+    {
+      "version": 2,
+      "meeting": "松溪山地骑行",
+      "said": "能记录车架号吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "这个问题很好。您可以登记自行车、船只和其他装备。"
+    },
+    {
+      "version": 2,
+      "meeting": "松溪山地骑行",
+      "said": "我们另外有个问题，就是同一名教练偶尔会被两个人安排到重复的时段。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "松溪山地骑行",
+      "said": "你们具体用什么方式处理这种教练和时间之间的冲突？",
+      "right": "double-booking.lock",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "double-booking"
+      ],
+      "text": "我来说明一下。产品把导游和时间段绑在一起锁定。同一位导游不会被重复预订。"
+    },
+    {
+      "version": 2,
+      "meeting": "松溪山地骑行",
+      "said": "还会被重复预订吗？",
+      "right": "double-booking.result",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "double-booking"
+      ],
+      "text": "好的。在系统里，同一位导游不会被重复预订。"
+    },
+    {
+      "version": 2,
+      "meeting": "松溪山地骑行",
+      "said": "能让教练互换班吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "松溪山地骑行",
+      "said": "我们打算下半年再增加一家门店，一个账户能同时管理这两个地方吗？",
+      "right": "locations.many",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "locations"
+      ],
+      "text": "如果有分店，一个账号能管理多个地点。还有，试用期间只设置一个地点。"
+    },
+    {
+      "version": 2,
+      "meeting": "松溪山地骑行",
+      "said": "体验期间呢？",
+      "right": "locations.pilot",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "pilot"
+      ],
+      "text": "试用期是六周。另外，我们的试用包含一个地点、最多 10 位导游。"
+    },
+    {
+      "version": 2,
+      "meeting": "松溪山地骑行",
+      "said": "第二家怎么收费？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "price"
+      ],
+      "text": "这个问题很好。不另收安装费。试用的收费是一个月 450 美元。"
+    },
+    {
+      "version": 2,
+      "meeting": "松溪山地骑行",
+      "said": "我平时需要检查一下每周的营收和活动空位，你们会提供这方面的数据吗？",
+      "right": "reports.weekly",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reports"
+      ],
+      "text": "我来说明一下。您会有一份每周报告，包括预订、收入和空位。还有，需要时可以把报告导出为表格。"
+    },
+    {
+      "version": 2,
+      "meeting": "松溪山地骑行",
+      "said": "能下载成表格吗？",
+      "right": "reports.export",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reports"
+      ],
+      "text": "好的。您还可以将报告导出为电子表格。"
+    },
+    {
+      "version": 2,
+      "meeting": "松溪山地骑行",
+      "said": "你平时骑山地车吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "松溪山地骑行",
+      "said": "今天先了解到这里，回头我和另外一位合伙人商量一下。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "晴谷马术体验中心",
+      "said": "早上好，不好意思，刚才有一批客人到店。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "晴谷马术体验中心",
+      "said": "我们这里的游客报名之后都必须签一份免责协议。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "晴谷马术体验中心",
+      "said": "他们能不能在预约活动的时候直接用手机签署这份文件？",
+      "right": "waivers.sign",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "waivers"
+      ],
+      "text": "不用纸，客人可以在预订时用手机签免责声明。另外，签好的文件会和预订保存在一起。"
+    },
+    {
+      "version": 2,
+      "meeting": "晴谷马术体验中心",
+      "said": "签完的存在哪？",
+      "right": "waivers.copy",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "waivers"
+      ],
+      "text": "存档方面，签好的文件会跟预订保存在一起。"
+    },
+    {
+      "version": 2,
+      "meeting": "晴谷马术体验中心",
+      "said": "小孩能让家长代签吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "晴谷马术体验中心",
+      "said": "我们也希望不同的员工不要再共用一个密码。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "晴谷马术体验中心",
+      "said": "系统能给每位员工提供独立的登录账号吗？",
+      "right": "roles.login",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "roles"
+      ],
+      "text": "这个问题很好。在系统里，每个人都有各自的登录账号。按照权限，老板可以看到全部内容，导游只能看到自己的行程。"
+    },
+    {
+      "version": 2,
+      "meeting": "晴谷马术体验中心",
+      "said": "老板和教练权限呢？",
+      "right": "roles.rights",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "roles"
+      ],
+      "text": "我来说明一下。权限是这样分的：老板能看到全部内容，导游只能看到自己的行程。"
+    },
+    {
+      "version": 2,
+      "meeting": "晴谷马术体验中心",
+      "said": "能开双重验证吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "晴谷马术体验中心",
+      "said": "我们常常遇到客人忘记自己预约时间的情况，你们有没有自动发消息提醒的机制？",
+      "right": "reminders.messages",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reminders"
+      ],
+      "text": "好的。关于提醒，客人在预订时收到邮件，在前一天收到短信。提醒里的大部分内容都可以修改。"
+    },
+    {
+      "version": 2,
+      "meeting": "晴谷马术体验中心",
+      "said": "提醒文案能修改吗？",
+      "right": "reminders.wording",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reminders"
+      ],
+      "text": "大部分文字都可以修改。"
+    },
+    {
+      "version": 2,
+      "meeting": "晴谷马术体验中心",
+      "said": "能选短信发送时刻吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "晴谷马术体验中心",
+      "said": "还有一个实际问题，你们能不能根据我们设置的税率给游客提供收据？",
+      "right": "tax.receipt",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "tax"
+      ],
+      "text": "每位客人都会收到收据，上面有您填写的税率。还有，我们不负责替您报税。"
+    },
+    {
+      "version": 2,
+      "meeting": "晴谷马术体验中心",
+      "said": "也能替我们报税吗？",
+      "right": "tax.filing",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "tax"
+      ],
+      "text": "这个问题很好。我们不替您报税。"
+    },
+    {
+      "version": 2,
+      "meeting": "晴谷马术体验中心",
+      "said": "你以前学过马术吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "晴谷马术体验中心",
+      "said": "如果我们现有的预订都在电子表格里面，你们上线时能帮忙转进去吗？",
+      "right": "onboarding.import",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "我来说明一下。我们能从电子表格导入您现有的预订。另外，上线设置大约需要一周。"
+    }
+  ]
+}

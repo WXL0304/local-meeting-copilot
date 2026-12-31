@@ -53,7 +53,10 @@
    "Installation charge?",
    "Zero cost to begin?",
    "初装费呢？",
-   "启动要交钱吗？"
+   "启动要交钱吗？",
+   "Anything to pay at the beginning?",
+   "Up-front costs?",
+   "开头要付什么钱吗？"
   ],
   "pilot.length": [
    "What is the duration of the evaluation period?",
@@ -107,7 +110,10 @@
    "Guide limit for the pilot?",
    "Is ten guides the maximum?",
    "试点最多带多少人？",
-   "试点规模多大？"
+   "试点规模多大？",
+   "Guide and site limits?",
+   "How many guides can we bring?",
+   "人数和地点有限制吗？"
   ],
   "contract.none": [
    "Would we be tied in for a year or more?",
@@ -156,7 +162,9 @@
    "Cancellation notice period?",
    "Leave with a month's warning?",
    "停用前多少天告诉你们？",
-   "随时能走吗？"
+   "随时能走吗？",
+   "How far ahead?",
+   "提前几天说？"
   ],
   "data.region": [
    "In which jurisdiction would our guests' records be held?",
@@ -363,7 +371,9 @@
    "Saturday assistance during the trial?",
    "Weekend cover?",
    "周末出问题找谁？",
-   "礼拜天有人回吗？"
+   "礼拜天有人回吗？",
+   "And at the weekend?",
+   "那周末呢？"
   ],
   "team.size": [
    "What is your headcount?",
@@ -464,7 +474,10 @@
    "Customers willing to talk?",
    "Reference calls possible?",
    "能找老客户聊聊吗？",
-   "有人能给我们讲讲体验吗？"
+   "有人能给我们讲讲体验吗？",
+   "Can we call one of them?",
+   "Anyone we could phone?",
+   "能给他们打个电话吗？"
   ],
   "double-booking.lock": [
    "What mechanism stops a guide being assigned to overlapping tours?",
@@ -490,7 +503,9 @@
    "Guide and time reserved together?",
    "How are overlaps prevented?",
    "导游和时段一起占住吗？",
-   "靠什么避免冲突？"
+   "靠什么避免冲突？",
+   "What is locked?",
+   "到底锁住了什么？"
   ],
   "double-booking.result": [
    "Might a guide end up with two groups at ten o'clock?",
@@ -516,7 +531,10 @@
    "Same guide on two trips?",
    "Double bookings possible?",
    "会重复预订吗？",
-   "导游会不会被排两次？"
+   "导游会不会被排两次？",
+   "Could it still happen twice?",
+   "Still any double booking?",
+   "还会撞期吗？"
   ],
   "offline.view": [
    "Our canyon has no coverage, can staff still see who is coming?",
@@ -542,7 +560,10 @@
    "Access in places without coverage?",
    "Reading bookings offline?",
    "断网还能看吗？",
-   "没网时看得到名单吗？"
+   "没网时看得到名单吗？",
+   "Can they still see the list?",
+   "Today's bookings without signal?",
+   "他们还能看到名单吗？"
   ],
   "offline.sync": [
    "If a guide edits something without coverage, is it lost?",
@@ -568,7 +589,10 @@
    "Updates after reconnecting?",
    "Automatic sync later?",
    "恢复信号后自动更新吗？",
-   "断网时改的内容呢？"
+   "断网时改的内容呢？",
+   "What about edits made offline?",
+   "And their changes later?",
+   "他们改的东西呢？"
   ],
   "languages.page": [
    "Will a guest from Lyon understand the reservation form?",
@@ -624,7 +648,9 @@
    "Time needed for setup?",
    "Ready within a week?",
    "一周能用上吗？",
-   "开始使用要等几天？"
+   "开始使用要等几天？",
+   "How long does the setup take?",
+   "弄好要多长时间？"
   ],
   "onboarding.import": [
    "We keep everything in Excel, must it be typed in again?",
@@ -655,7 +681,10 @@
    "Bringing in existing reservations?",
    "Spreadsheet import included?",
    "现有订单能导入吗？",
-   "手上的表格能用吗？"
+   "手上的表格能用吗？",
+   "Can you move them over?",
+   "Will you bring in the old ones?",
+   "能帮我们搬吗？"
   ],
   "roadmap.next": [
    "What improvement arrives first?",
@@ -681,7 +710,10 @@
    "Upcoming feature?",
    "Waiting lists coming soon?",
    "候补名单快有了吗？",
-   "新版本加什么？"
+   "新版本加什么？",
+   "What is first?",
+   "在那之前做什么？",
+   "先出哪个功能？"
   ],
   "roadmap.later": [
    "What follows once that release is out?",
@@ -707,7 +739,10 @@
    "Plans beyond the next release?",
    "What after that one?",
    "下下个版本呢？",
-   "候补上线以后呢？"
+   "候补上线以后呢？",
+   "What is after that?",
+   "And then?",
+   "那之后呢？"
   ],
   "payments.card": [
    "By what means do guests pay us?",
@@ -739,7 +774,10 @@
    "Full payment by card?",
    "Card deposits supported?",
    "全款能刷卡吗？",
-   "客人在线付款行吗？"
+   "客人在线付款行吗？",
+   "Deposit or full price?",
+   "All at once or a deposit?",
+   "付定金还是全款？"
   ],
   "payments.refunds": [
    "Who sets the terms for returning money?",
@@ -762,7 +800,10 @@
    "Refund policy set by us?",
    "Control over refund conditions?",
    "退款条件自己设吗？",
-   "退钱按谁的规矩？"
+   "退钱按谁的规矩？",
+   "Whose refund rules apply?",
+   "Do we set the terms?",
+   "按谁的规则退？"
   ],
   "waivers.sign": [
    "Can participants accept the risk form before arriving?",
@@ -816,7 +857,9 @@
    "Storage of signed waivers?",
    "Signed copy with the booking?",
    "签好的协议留底吗？",
-   "签过的表放哪里？"
+   "签过的表放哪里？",
+   "And where is it kept?",
+   "那签完放哪？"
   ],
   "weather.cancel": [
    "A storm is coming, how do we call the excursion off?",
@@ -870,7 +913,11 @@
    "New date or money back for guests?",
    "Notice to guests when cancelled?",
    "客人能选退款吗？",
-   "会给每位客人发消息吗？"
+   "会给每位客人发消息吗？",
+   "What do the guests get then?",
+   "What are they offered?",
+   "客人有什么选择？",
+   "他们会知道吗？"
   ],
   "reports.weekly": [
    "What figures do you send us regularly?",
@@ -922,7 +969,9 @@
    "Spreadsheet version of the report?",
    "Exporting the numbers?",
    "数据能导成表格吗？",
-   "报告能拿出来用吗？"
+   "报告能拿出来用吗？",
+   "Can we download it?",
+   "能下载下来吗？"
   ],
   "roles.login": [
    "Do colleagues share one password?",
@@ -971,7 +1020,10 @@
    "Guides limited to their own trips?",
    "Owner access to everything?",
    "导游权限有多大？",
-   "导游能看到收入吗？"
+   "导游能看到收入吗？",
+   "Who sees what?",
+   "Owner and guide permissions?",
+   "权限怎么分？"
   ],
   "branding.logo": [
    "Can the reservation page look like our own website?",
@@ -1024,7 +1076,9 @@
    "Your brand still visible?",
    "Small print with your name?",
    "会露出你们的牌子吗？",
-   "你们的名字在页面哪里？"
+   "你们的名字在页面哪里？",
+   "Is your name still there?",
+   "还能看到你们的名字吗？"
   ],
   "locations.many": [
    "We operate in three towns, do we need three accounts?",
@@ -1076,7 +1130,9 @@
    "One site only for now?",
    "Second location during the pilot?",
    "试用时只能一个地点吗？",
-   "试点能加第二个地点吗？"
+   "试点能加第二个地点吗？",
+   "试用期间呢？",
+   "试点的时候也行吗？"
   ],
   "uptime.quarter": [
    "How dependable has the service been lately?",
@@ -1178,7 +1234,9 @@
    "Sales capped by available gear?",
    "More guests than bikes possible?",
    "器材不足还能卖吗？",
-   "会按库存限名额吗？"
+   "会按库存限名额吗？",
+   "What if there aren't enough?",
+   "不够的话还能卖吗？"
   ],
   "vouchers.sell": [
    "Can a tour be given as a present?",
@@ -1202,7 +1260,9 @@
    "Selling gift vouchers?",
    "Promo codes for guests?",
    "礼券能在系统里卖吗？",
-   "可以发优惠码吗？"
+   "可以发优惠码吗？",
+   "Vouchers and codes?",
+   "礼券和优惠码都行吗？"
   ],
   "vouchers.end": [
    "Can a promotion stop by itself on a certain day?",
@@ -1255,7 +1315,9 @@
    "Saving for a year upfront?",
    "Yearly payment deal?",
    "预付一年打几折？",
-   "按年付省多少？"
+   "按年付省多少？",
+   "And for a full year?",
+   "那付一整年呢？"
   ],
   "discount.others": [
    "Is there room for negotiation on the price?",
@@ -1278,7 +1340,10 @@
    "Further price reductions?",
    "Special rate for small firms?",
    "小公司有优惠吗？",
-   "没有别的折扣了？"
+   "没有别的折扣了？",
+   "Anything else off?",
+   "Other ways to save?",
+   "还有其他省钱办法吗？"
   ],
   "guide-pay.hours": [
    "How do we know how long each guide was on duty?",
@@ -1304,7 +1369,9 @@
    "Working hours recorded?",
    "Hour totals per guide?",
    "每位导游的工时有统计吗？",
-   "工作多久系统知道吗？"
+   "工作多久系统知道吗？",
+   "Who counts the hours then?",
+   "那谁来记工时？"
   ],
   "guide-pay.payroll": [
    "Are wages transferred to the staff by the program?",
@@ -1329,7 +1396,9 @@
    "Payroll handled inside?",
    "Paying wages through it?",
    "工资能直接在里面发吗？",
-   "发薪要另外弄吗？"
+   "发薪要另外弄吗？",
+   "Do you pay them as well?",
+   "也能发工资吗？"
   ],
   "reminders.messages": [
    "How do participants avoid forgetting their tour?",
@@ -1354,7 +1423,11 @@
    "Day-before text to guests?",
    "Confirmation email after booking?",
    "客人会收到什么通知？",
-   "前一天有提醒吗？"
+   "前一天有提醒吗？",
+   "When do they go out?",
+   "What do guests receive?",
+   "什么时候发给客人？",
+   "客人几时收到？"
   ],
   "reminders.wording": [
    "Are the texts of the notifications editable?",
@@ -1433,7 +1506,9 @@
    "Tax returns included?",
    "Filing left to us?",
    "税还得我们自己报吗？",
-   "代报税吗？"
+   "代报税吗？",
+   "Do you file them too?",
+   "也帮忙申报吗？"
   ],
   "difference.focus": [
    "Why should a tour company pick you?",
@@ -1457,7 +1532,11 @@
    "Main difference from the others?",
    "Built for which business?",
    "跟同类产品比强在哪？",
-   "产品定位是什么？"
+   "产品定位是什么？",
+   "How do you handle it?",
+   "And yours?",
+   "你们是怎么管的？",
+   "那你们的软件呢？"
   ],
   "difference.others": [
    "We already have an appointment tool, why change?",
@@ -1483,7 +1562,9 @@
    "Weakness of general tools?",
    "Standard booking software, how is it?",
    "一般软件不行吗？",
-   "通用工具有什么问题？"
+   "通用工具有什么问题？",
+   "And the ordinary ones?",
+   "那普通软件呢？"
   ],
   "funding.owners": [
    "Who holds the shares?",
@@ -1550,7 +1631,10 @@
    "Self-sustaining already?",
    "Covering your own expenses?",
    "收入够开销吗？",
-   "能撑得下去吗？"
+   "能撑得下去吗？",
+   "Since when?",
+   "从什么时候开始不亏的？",
+   "哪一年开始能自己负担的？"
   ]
  },
  "not_ours": [
@@ -3135,7 +3219,6 @@
   "临时账号能开吗？",
   "能查登录记录吗？",
   "Own domain?",
-  "Custom fonts?",
   "Removing your name altogether?",
   "Dark mode?",
   "能完全去掉你们的名字吗？",
@@ -3212,6 +3295,225 @@
   "创始人叫什么？",
   "打算上市吗？",
   "有贷款吗？",
-  "去年赚了多少？"
+  "去年赚了多少？",
+  "Are you ISO certified?",
+  "Do you have SOC 2?",
+  "Any security certificates?",
+  "Are you GDPR certified?",
+  "PCI compliant?",
+  "有ISO证书吗？",
+  "通过等保了吗？",
+  "有哪些安全认证？",
+  "有合规证明吗？",
+  "Which card processor is behind it?",
+  "Do you use Stripe?",
+  "Is it Visa only?",
+  "Do you accept American Express?",
+  "通过哪家支付公司？",
+  "能刷运通卡吗？",
+  "Is there a chart for the whole year?",
+  "Can we see last year's numbers?",
+  "Monthly summary too?",
+  "Can we print the report?",
+  "Compare this week with last week?",
+  "Does it show where guests come from?",
+  "Can it send the report to my accountant?",
+  "有年度报表吗？",
+  "有月报吗？",
+  "能和上周对比吗？",
+  "有图表吗？",
+  "能看客人来源吗？",
+  "What if we go over ten guides?",
+  "Extra charge for more guides?",
+  "Fee for exceeding the limit?",
+  "超过十个人怎么算钱？",
+  "多出来的导游另收费吗？",
+  "能临时加人吗？",
+  "Is Chinese supported?",
+  "Portuguese version?",
+  "When will Italian be ready?",
+  "Can guests switch the language themselves?",
+  "有繁体版吗？",
+  "支持德语吗？",
+  "什么时候有中文页面？",
+  "能做粤语版吗？",
+  "俄语呢？",
+  "Can the invoice go to our head office?",
+  "Do you accept checks?",
+  "Is there a payment plan for the fee?",
+  "能对公转账吗？",
+  "付款期限几天？",
+  "Do you charge per user?",
+  "Is there a cheaper plan?",
+  "What does the full version cost?",
+  "有便宜一点的版本吗？",
+  "正式版多少钱？",
+  "按人头收费吗？",
+  "Can we freeze our account?",
+  "Can we come back later?",
+  "What if you raise the price?",
+  "账号能冻结吗？",
+  "以后还能回来吗？",
+  "Is there a processing fee when we leave?",
+  "Do we have to give a reason?",
+  "解约手续费多少？",
+  "Where are backups kept?",
+  "Can we restore deleted data?",
+  "备份放在哪里？",
+  "误删能恢复吗？",
+  "会把数据给别人吗？",
+  "Do you log every access?",
+  "Do you run penetration tests?",
+  "Do you use a firewall?",
+  "做过渗透测试吗？",
+  "有防火墙吗？",
+  "What about Slack?",
+  "What about Salesforce?",
+  "Does it work with Airbnb?",
+  "能接小红书吗？",
+  "能接抖音吗？",
+  "那飞书呢？",
+  "Is there a help center?",
+  "Can we text you?",
+  "Which hours are you open?",
+  "Is support free?",
+  "客服收费吗？",
+  "有帮助文档吗？",
+  "Where are your developers?",
+  "Do you have a designer?",
+  "Do you work remotely?",
+  "Who will be our contact?",
+  "有设计师吗？",
+  "在家办公吗？",
+  "谁负责我们这边？",
+  "Any customers in Canada?",
+  "Any kayak companies among them?",
+  "Which one is the biggest?",
+  "What do they say about you?",
+  "有欧洲客户吗？",
+  "有做潜水的客户吗？",
+  "他们评价怎么样？",
+  "Can guides trade tours?",
+  "Can a guide cancel a shift?",
+  "What if a guide is ill?",
+  "Does it plan the breaks?",
+  "导游能互相换班吗？",
+  "导游病了怎么办？",
+  "能安排替补吗？",
+  "Can they upload pictures offline?",
+  "Do they need a new phone?",
+  "Does GPS work without signal?",
+  "Can they add bookings offline?",
+  "离线能用导航吗？",
+  "离线能加新订单吗？",
+  "需要什么手机？",
+  "Do you offer webinars?",
+  "How big can the spreadsheet be?",
+  "Which columns do you need?",
+  "表格最多多少行？",
+  "表格要什么格式？",
+  "有培训视频吗？",
+  "Do you have a date for it?",
+  "Will it cost extra?",
+  "Can we see a preview?",
+  "Is an app coming?",
+  "具体几号？",
+  "新功能要加钱吗？",
+  "能先看看样子吗？",
+  "Can they transfer the ticket to a friend?",
+  "Is there a late cancellation fee?",
+  "Can they get a credit instead?",
+  "能把票转给朋友吗？",
+  "临时取消扣多少？",
+  "能换成代金券吗？",
+  "Is there a time stamp on it?",
+  "Can they sign twice?",
+  "Does it check their age?",
+  "Can a parent sign?",
+  "签名带时间吗？",
+  "会核对年龄吗？",
+  "监护人能代签吗？",
+  "Does it read the weather by itself?",
+  "Does it know the tide?",
+  "Who pays for the bus then?",
+  "会自动查天气吗？",
+  "能看潮汐吗？",
+  "Can I force two-step login?",
+  "Can we add our own roles?",
+  "Can we lock someone out?",
+  "Can a guide be a manager too?",
+  "岗位能自己设吗？",
+  "能强制双重验证吗？",
+  "能停用某个人的账号吗？",
+  "Can we use a different font?",
+  "Can we change the layout?",
+  "Can we embed a map?",
+  "Can we have two designs?",
+  "版式能调整吗？",
+  "能换背景图片吗？",
+  "能嵌入地图吗？",
+  "What does the second site cost?",
+  "Price for each extra branch?",
+  "Does each site need its own contract?",
+  "加一家店多少钱？",
+  "新店要重新签约吗？",
+  "第二个地点收费吗？",
+  "How long was the last outage?",
+  "Who tells us when it's down?",
+  "Is there a guarantee?",
+  "有赔付承诺吗？",
+  "坏了会通知我们吗？",
+  "Can we note the frame number?",
+  "Can it tell us when to service them?",
+  "Does it track who used which bike?",
+  "Is there a photo of each item?",
+  "能记车架号吗？",
+  "能提醒换轮胎吗？",
+  "谁用了哪辆车能查吗？",
+  "Once per customer?",
+  "Can we limit a code to one tour?",
+  "Can we see who used it?",
+  "What if they lose it?",
+  "每人限用一次行吗？",
+  "能限定某个团用吗？",
+  "丢了能补吗？",
+  "谁用过能看到吗？",
+  "Do we get money back if we stop halfway?",
+  "Is it cheaper for three years?",
+  "付三年更便宜吗？",
+  "中途不用了退钱吗？",
+  "Can we choose the hour?",
+  "Can we send it two days before?",
+  "Does it cost per message?",
+  "Can they switch it off?",
+  "几点发出去？",
+  "能选发送时间吗？",
+  "客人能关掉提醒吗？",
+  "Can we send a survey afterwards?",
+  "活动后能发问卷吗？",
+  "Can we print the receipt?",
+  "Can we correct a receipt?",
+  "Is it valid for companies?",
+  "收据能打印吗？",
+  "开错了能改吗？",
+  "Do you do school trips?",
+  "Is it good for big companies?",
+  "大公司适合用吗？",
+  "学校能用吗？",
+  "What is the company worth?",
+  "How old is the firm?",
+  "公司值多少钱？",
+  "创始人是什么背景？",
+  "Can you ride a horse?",
+  "Do you like rain?",
+  "What did you have for breakfast?",
+  "What day is today?",
+  "How far is the moon?",
+  "Do you have a dog?",
+  "Tea or water?",
+  "你养猫吗？",
+  "你爱喝什么？",
+  "月亮有多远？",
+  "早饭吃了什么？"
  ]
 }
