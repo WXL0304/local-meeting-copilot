@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0 (unreleased)
+## 2.0.0 (2026-12-30)
 
 - Answers are composed from approved facts and phrase blocks, in English and Chinese. No language model writes any part of them
 - `facts.json`: 60 facts from the 30 cards, each with a key that is never split, sentence patterns and example questions
