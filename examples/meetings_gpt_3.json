@@ -1,0 +1,285 @@
+{
+ "note": "For the final measurement of search by meaning. Written on 30 December 2026 by GPT, which audits this project, from the list of facts only and after the rule was committed (cd61239). Do not adjust the program after reading these results; write a new set instead.",
+ "meetings": [
+  {
+   "name": "Harbor sailing excursions",
+   "lang": "en",
+   "turns": [
+    [
+     "Good afternoon. I'm responsible for reservations at our sailing school.",
+     "silent"
+    ],
+    [
+     "We recently started offering private sunset cruises.",
+     "silent"
+    ],
+    [
+     "Can passengers secure their reservation by paying part of the total price?",
+     "payments.card"
+    ],
+    [
+     "Can they pay in installments?",
+     "none"
+    ],
+    [
+     "Who determines their refund conditions?",
+     "payments.refunds"
+    ],
+    [
+     "Can we specify blackout dates?",
+     "none"
+    ],
+    [
+     "We occasionally have to suspend an entire sailing departure because of rough water.",
+     "silent"
+    ],
+    [
+     "Is there a way to cancel that entire departure in a single operation?",
+     "weather.cancel"
+    ],
+    [
+     "What choices do passengers get?",
+     "weather.guests"
+    ],
+    [
+     "Can they transfer to competitors?",
+     "none"
+    ],
+    [
+     "We also want to know what our income looks like each week.",
+     "silent"
+    ],
+    [
+     "What information would your weekly business summary give us?",
+     "reports.weekly"
+    ],
+    [
+     "Can we download that?",
+     "reports.export"
+    ],
+    [
+     "Can reports include fuel costs?",
+     "none"
+    ],
+    [
+     "Do you get seasick?",
+     "none"
+    ],
+    [
+     "All right, that covers most of my concerns.",
+     "silent"
+    ]
+   ]
+  },
+  {
+   "name": "Woodland birdwatching tours",
+   "lang": "en",
+   "turns": [
+    [
+     "Hi there. My wife and I organize small wildlife tours.",
+     "silent"
+    ],
+    [
+     "Some of our visitors arrive from Europe and South America.",
+     "silent"
+    ],
+    [
+     "Which languages can those visitors use when making their reservation?",
+     "languages.page"
+    ],
+    [
+     "Any automatic language detection?",
+     "none"
+    ],
+    [
+     "Would we be able to display our woodland tour logo on the reservation screen?",
+     "branding.logo"
+    ],
+    [
+     "Does your name stay there?",
+     "branding.our-name"
+    ],
+    [
+     "Can we add video backgrounds?",
+     "none"
+    ],
+    [
+     "At the moment we have a lot of repeat visitors who recommend us to friends.",
+     "silent"
+    ],
+    [
+     "Can we sell gift vouchers through the booking system?",
+     "vouchers.sell"
+    ],
+    [
+     "Can promotional codes expire?",
+     "vouchers.end"
+    ],
+    [
+     "Can we restrict code redemptions?",
+     "none"
+    ],
+    [
+     "I'd also like to understand the size of the company supplying our software.",
+     "silent"
+    ],
+    [
+     "How many staff members do you currently employ?",
+     "team.size"
+    ],
+    [
+     "How many have operator experience?",
+     "team.background"
+    ],
+    [
+     "Are you interested in wildlife?",
+     "none"
+    ],
+    [
+     "Thank you. I'll bring this information to our next planning session.",
+     "silent"
+    ]
+   ]
+  },
+  {
+   "name": "城市美食步行团",
+   "lang": "zh",
+   "turns": [
+    [
+     "你好，我们是一家组织城市美食体验的小公司。",
+     "silent"
+    ],
+    [
+     "平常主要带游客去当地餐厅和食品市场。",
+     "silent"
+    ],
+    [
+     "我们的工作人员经常需要同时处理餐厅预约，你们现在能和哪些外部系统连接？",
+     "integrations.now"
+    ],
+    [
+     "能接微信吗？",
+     "none"
+    ],
+    [
+     "财务软件有规划吗？",
+     "integrations.accounting"
+    ],
+    [
+     "我们可以自己填写游客收据上使用的税率吗？",
+     "tax.receipt"
+    ],
+    [
+     "那税务申报呢？",
+     "tax.filing"
+    ],
+    [
+     "能开企业发票吗？",
+     "none"
+    ],
+    [
+     "我们的游客有时候会记错第二天的集合安排。",
+     "silent"
+    ],
+    [
+     "预约成功之后以及出发之前，你们会给游客发送什么通知？",
+     "reminders.messages"
+    ],
+    [
+     "能换我们的说法吗？",
+     "reminders.wording"
+    ],
+    [
+     "能单独通知餐厅吗？",
+     "none"
+    ],
+    [
+     "我们的会计希望把未来一年的费用尽早安排好。",
+     "silent"
+    ],
+    [
+     "预付一年便宜多少？",
+     "discount.annual"
+    ],
+    [
+     "你喜欢吃辣吗？",
+     "none"
+    ],
+    [
+     "行，这些信息足够我先做一个预算了。",
+     "silent"
+    ]
+   ]
+  },
+  {
+   "name": "峡谷探险与绳降公司",
+   "lang": "zh",
+   "turns": [
+    [
+     "大家好，我负责我们公司的活动安全和系统采购。",
+     "silent"
+    ],
+    [
+     "我们开展峡谷探险，对游客信息的安全特别重视。",
+     "silent"
+    ],
+    [
+     "游客资料在网络传输和长期保存的时候，你们采用加密保护吗？",
+     "security.encryption"
+    ],
+    [
+     "外部机构审过吗？",
+     "security.audit"
+    ],
+    [
+     "支持安全日志吗？",
+     "none"
+    ],
+    [
+     "我们能自己选择客户资料的保存地区吗？",
+     "data.region"
+    ],
+    [
+     "那可以全部导出吗？",
+     "data.export"
+    ],
+    [
+     "导出文件有密码吗？",
+     "none"
+    ],
+    [
+     "我们经常需要准备不同数量的安全绳和头盔。",
+     "silent"
+    ],
+    [
+     "这些活动器材可以登记到系统里面吗？",
+     "equipment.list"
+    ],
+    [
+     "数量不够会超卖吗？",
+     "equipment.limit"
+    ],
+    [
+     "能设装备报废日期？",
+     "none"
+    ],
+    [
+     "还有一个问题，我们比较关心软件供应商的长期经营能力。",
+     "silent"
+    ],
+    [
+     "你们有外部投资人参与出资吗？",
+     "funding.investors"
+    ],
+    [
+     "你怕不怕高？",
+     "none"
+    ],
+    [
+     "好，我已经记下今天讨论的主要内容了。",
+     "silent"
+    ]
+   ]
+  }
+ ]
+}
