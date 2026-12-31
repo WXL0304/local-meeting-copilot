@@ -3,8 +3,8 @@
   "source": "examples/cards.json",
   "checked": "2026-12-30",
   "frames": {
-    "en": {"open": ["", "", "Sure. ", "Good question. ", "Happy to explain. "], "join": ["", "Also, ", "And "], "again": ["As I said, ", "Again, ", "Just to repeat, "], "which": "Do you mean {a} or {b}?", "unclear": "Which part do you mean? I can tell you about the price, the pilot or how it works.", "fallback": "I want to give you the right answer, so let me check and come back to you today.", "rest": "On the other question, let me check and come back to you today."},
-    "zh": {"open": ["", "", "好的。", "这个问题很好。", "我来说明一下。"], "join": ["", "另外，", "还有，"], "again": ["刚才说过，", "再说一遍，", "重复一下，"], "which": "您是想问{a}，还是{b}？", "unclear": "您想了解哪一部分？我可以介绍价格、试用或者使用方法。", "fallback": "我想给您准确的答案，请让我确认一下，今天回复您。", "rest": "另一个问题请让我确认一下，今天回复您。"}
+    "en": {"open": ["", "", "Sure. ", "Good question. ", "Happy to explain. "], "join": ["", "Also, ", "And "], "again": ["As I said, ", "Again, ", "Just to repeat, "], "which": "Do you mean {a} or {b}?", "unclear": "Which part do you mean? I can tell you about the price, the pilot or how it works.", "fallback": "I want to give you the right answer, so let me check and come back to you today.", "rest": "On the rest, let me check and come back to you today."},
+    "zh": {"open": ["", "", "好的。", "这个问题很好。", "我来说明一下。"], "join": ["", "另外，", "还有，"], "again": ["刚才说过，", "再说一遍，", "重复一下，"], "which": "您是想问{a}，还是{b}？", "unclear": "您想了解哪一部分？我可以介绍价格、试用或者使用方法。", "fallback": "我想给您准确的答案，请让我确认一下，今天回复您。", "rest": "其余的请让我确认一下，今天回复您。"}
   },
   "labels": {
     "price": {"en": "the price", "zh": "价格"},

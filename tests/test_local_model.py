@@ -154,6 +154,15 @@ class LocalModel(unittest.TestCase):
                 m.embed("m", ["hi"], SOON())
         self.assertEqual((len(fake.seen), proxy.seen), (3, []))
 
+    def test_a_reply_that_is_far_too_long_is_not_read_to_the_end(self):
+        with FakeOllama(), mock.patch.object(m, "LARGEST", 20), self.assertRaisesRegex(m.ModelError, "far too long"):
+            m.request("show", {"model": "m" * 30}, SOON())
+
+    def test_reading_the_reply_counts_too(self):
+        real = json.loads
+        with FakeOllama(), mock.patch.object(m.json, "loads", lambda text: (time.sleep(.3), real(text))[1]), self.assertRaisesRegex(m.ModelError, "did not finish"):
+            m.request("show", {"model": "m"}, m.until(.2))
+
     def test_a_redirect_is_not_followed(self):
         with FakeOllama() as other, FakeOllama("redirect") as fake:
             fake.location = f"http://127.0.0.1:{other.server.server_port}/api/embed"
@@ -235,12 +244,42 @@ class Meaning(unittest.TestCase):
                 meaning.Meaning(BANK, "m", self.path.with_name("missing"))
         self.assertEqual([p.name for p in self.path.parent.glob("*.part")], [])
 
+    def test_a_changed_head_is_noticed_and_nothing_is_taken_from_it(self):
+        with FakeOllama() as fake:
+            meaning.learn(BANK, "m", self.path)
+            whole = self.path.read_bytes()
+            head, _, body = whole.partition(b"\n")
+            head = json.loads(head)
+            head["texts"][:2] = head["texts"][1::-1]  # two examples trade their vectors
+            self.path.write_bytes(json.dumps(head).encode() + b"\n" + body)
+            with self.assertRaisesRegex(m.UnusableModel, "damaged"):
+                meaning.Meaning(BANK, "m", self.path)
+            fake.seen = []
+            meaning.learn(BANK, "m", self.path)
+            self.assertEqual(sum(len(b["input"]) for p, b in fake.seen if p == "embed"), len(set(self.texts)))
+            self.assertEqual(self.path.read_bytes(), whole)
+
+    def test_the_same_question_in_a_new_message_checks_the_model_again(self):
+        with FakeOllama() as fake:
+            meaning.learn(BANK, "m", self.path)
+            x = meaning.Meaning(BANK, "m", self.path)
+            x.start()
+            x.near("hi")
+            fake.seen = []
+            x.near("hi")
+            self.assertEqual(fake.seen, [])  # within one message once is enough
+            fake.entry["digest"] = "d2"
+            x.start()
+            with self.assertRaisesRegex(m.UnusableModel, "not the same model"):
+                x.near("hi")
+
     def test_numbers_that_are_no_vectors_are_refused_even_with_a_matching_checksum(self):
         for wrong in ([math.nan, 1], [math.inf, 0], [2, 0], [0, 0]):
             rows = array("f", [1, 0] * (len(self.texts) - 1) + wrong)
             if sys.byteorder == "big":
                 rows.byteswap()
-            head = {"made_from": meaning.fingerprint(BANK, "m"), "digest": "d1", "size": 2, "sha256": meaning.hashlib.sha256(rows.tobytes()).hexdigest()}
+            head = {"made_from": meaning.fingerprint(BANK, "m"), "digest": "d1", "size": 2, "texts": []}
+            head["sha256"] = meaning.checksum(head, rows.tobytes())
             self.path.write_bytes(json.dumps(head).encode() + b"\n" + rows.tobytes())
             with self.subTest(wrong), self.assertRaisesRegex(m.UnusableModel, "damaged"):
                 meaning.Meaning(BANK, "m", self.path)
@@ -262,7 +301,9 @@ class Meaning(unittest.TestCase):
             runs = [threading.Thread(target=work) for _ in range(4)]
             [r.start() for r in runs]
             [r.join() for r in runs]
-            if os.name != "nt":  # Windows may refuse to replace a file at the very same moment
+            if os.name == "nt":  # Windows may refuse to replace a file at the very same moment, but one run always gets through
+                self.assertTrue(len(errors) < 4 and all(isinstance(e, PermissionError) for e in errors), errors)
+            else:
                 self.assertEqual(errors, [])
             self.assertEqual(meaning.Meaning(BANK, "m", self.path).near("hi")[None], 1)
         self.assertEqual([p.name for p in self.path.parent.iterdir()], ["v"])
@@ -456,6 +497,18 @@ class Asking(unittest.TestCase):
         d.reply("How much is the pilot?")
         r = d.reply("How much is the pilot, and do you sell insurance?")
         self.assertTrue(r["text"].startswith("As I said") and r["text"].endswith(BANK["frames"]["en"]["rest"]), r["text"])
+
+    def test_no_question_is_dropped_without_a_word(self):
+        d, _, _ = self.talk("price.monthly")
+        q = "How much is the pilot? Can we cancel the contract? How many people are on your team?"
+        r = d.reply(q)
+        self.assertEqual((len(r["cards"]), r["text"].endswith(BANK["frames"]["en"]["rest"])), (3, False))
+        d.start_over()
+        r = d.reply(q + " Do you offer weekend support?")
+        self.assertEqual((len(r["cards"]), r["text"].endswith(BANK["frames"]["en"]["rest"])), (3, True))
+        d.start_over()
+        r = d.reply("How much is the pilot? Can we cancel the contract? Is there a setup fee?")
+        self.assertEqual({f.split(".")[1] for f in r["facts"]} >= {"monthly", "setup"}, True, r)
 
     def test_the_tool_for_the_limits_has_time_for_every_question(self):
         started = []

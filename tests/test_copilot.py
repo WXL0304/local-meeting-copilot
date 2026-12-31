@@ -34,6 +34,20 @@ class Copilot(unittest.TestCase):
             self.assertEqual({q["card"] for q in s["answerable"]}, ids)
         self.assertEqual(len(texts), len(set(texts)))
 
+    def test_a_set_may_name_the_right_fact_only_here_and_there(self):
+        import evaluate
+        with tempfile.TemporaryDirectory() as folder:
+            tests = {"answerable": [{"q": "How much is the pilot?", "card": "price", "facts": ["price.monthly"]}, {"q": "Can we cancel?", "card": "contract"}], "unanswerable": [], "statements": []}
+            (Path(folder) / "questions_mixed.json").write_text(json.dumps(tests), encoding="utf-8")
+            for name in ("facts.json", "cards.json"):
+                (Path(folder) / name).write_bytes((ROOT / "examples" / name).read_bytes())
+            real, evaluate.HERE = evaluate.HERE, Path(folder)
+            try:
+                r = evaluate.version_2("mixed")
+            finally:
+                evaluate.HERE = real
+        self.assertEqual((r["right_topic"], r["right_fact_said"]), ("2 of 2", "1 of 1"))
+
     def test_answer_comes_from_the_card(self):
         r = c.suggest("How much is the pilot per month?", DATA)
         self.assertIn("450 dollars", r["text"])

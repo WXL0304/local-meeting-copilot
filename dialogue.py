@@ -94,7 +94,7 @@ class Dialogue:
         self.bank = bank or load()
         self.finder, self.check = Finder(self.bank), Check(self.bank)
         self.facts = {f["id"]: f for f in self.bank["facts"] if sayable(f)}
-        self.model, self.cards, self.seed = model, cards, seed
+        self.model, self.cards, self.seed, self.warm = model, cards, seed, False  # the first question also loads the model
         self.meaning, self.note, self.back_at = meaning, note or (lambda text: None), 0
         self.queues = {}
         self.start_over()
@@ -188,7 +188,8 @@ class Dialogue:
         if card and second and p >= UNSURE and p2 >= CLOSE * p:
             return None, (card, second)
         if self.model and self.cards:
-            _, chosen = self.ask_model(lambda: copilot.choose_card(self.model, text, self.cards))
+            worked, chosen = self.ask_model(lambda: copilot.choose_card(self.model, text, self.cards, 10 if self.warm else 60))
+            self.warm = self.warm or worked
             if chosen:
                 return self.best_fact(found, chosen["id"]), None
         if card and p >= UNSURE and p >= 1.5 * p2:
@@ -294,8 +295,13 @@ class Dialogue:
                     found.append((p, shares, *self.finder.cards(shares)[0]))
             sure = [(shares, c, p) for p, shares, c, share in found if c and share >= SURE + .06 and not self.strange(p, c)]
             if len({c for _, c, _ in sure}) > 1:
-                ids = [self.best_fact(shares, c) for shares, c in {c: (shares, c) for shares, c, _ in reversed(sure)}.values()][::-1]
-                return self.and_the_rest(self.answer_facts([i for i in ids if i][:3], lang, found[-1][0]), lang, [p for p, *_ in found if p not in {p for _, _, p in sure}])
+                if self.meaning:  # each question gets its own fact, also when two are on one topic
+                    ids = list(dict.fromkeys(filter(None, (self.best_fact(shares, c) for shares, c, _ in sure))))
+                else:
+                    ids = [self.best_fact(shares, c) for shares, c in {c: (shares, c) for shares, c, _ in reversed(sure)}.values()][::-1]
+                r = self.answer_facts([i for i in ids if i][:3], lang, found[-1][0])
+                left = any(i not in r["facts"] for i in ids)  # three facts are enough at once
+                return self.and_the_rest(r, lang, None if self.meaning and left else [p for p, *_ in found if p not in {p for _, _, p in sure}])
 
         fact, two = self.find(text)
         if not fact and asking:

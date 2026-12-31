@@ -1,6 +1,7 @@
 import json
 import re
 import sys
+import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
@@ -137,10 +138,21 @@ class Conversation(unittest.TestCase):
         for q in ("Do you have an office in Denver we could visit?", "昨晚谁赢了比赛"):
             self.assertEqual(Dialogue(BANK).reply(q)["action"], "fallback", q)
 
+    def test_a_file_of_facts_from_version_2_0_still_works(self):
+        old = json.loads((ROOT / "examples" / "facts.json").read_text(encoding="utf-8"))
+        for lang in old["frames"]:
+            del old["frames"][lang]["rest"]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "facts.json"
+            path.write_text(json.dumps(old), encoding="utf-8")
+            bank = facts.load(path)
+        self.assertEqual(bank, facts.load())
+        self.assertEqual(Dialogue(bank).reply("How much is the pilot?")["cards"], ["price"])
+
     def test_a_local_model_only_names_the_card(self):
-        prompts, real = [], copilot.ollama
+        prompts, seconds, real = [], [], copilot.ollama
         try:
-            copilot.ollama = lambda model, prompt, **k: prompts.append(prompt) or "[weather]"
+            copilot.ollama = lambda model, prompt, **k: seconds.append(k["seconds"]) or prompts.append(prompt) or "[weather]"
             d = Dialogue(BANK, "m", CARDS)
             r = d.reply("Do you own any patents?")
             self.assertEqual(r["cards"], ["weather"])
@@ -148,6 +160,8 @@ class Conversation(unittest.TestCase):
             self.assertEqual(len(prompts), 1)
             d.reply("How much is the pilot?")
             self.assertEqual(len(prompts), 1)  # sure without help
+            d.reply("Do you own any patents?")
+            self.assertEqual(seconds, [60, 10])  # the first question also loads the model
         finally:
             copilot.ollama = real
 

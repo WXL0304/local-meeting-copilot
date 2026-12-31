@@ -12,6 +12,7 @@ import threading
 import time
 
 HOST, PORT = "127.0.0.1", 11434
+LARGEST = 32 * 1024 * 1024  # bytes in one reply; 64 vectors need about 1.5 million
 KEEP = "1h"  # Ollama unloads the model after this time without a question
 
 
@@ -46,15 +47,18 @@ def request(path, body, end):
             plug.shutdown(socket.SHUT_RDWR)  # wakes up a read that waits, also when the reply only trickles in
         except OSError:
             pass  # closed already
-    clock = threading.Timer(left, cut)
-    clock.daemon = True
+    clock = None
     try:
         link.connect()
         plug = link.sock  # the link itself forgets it when the reply begins
+        clock = threading.Timer(max(0, end - time.monotonic()), cut)  # what is left after connecting
+        clock.daemon = True
         clock.start()
         link.request("POST" if body else "GET", f"/api/{path}", json.dumps(body).encode() if body else None, {"Content-Type": "application/json"})
         reply = link.getresponse()
-        text = reply.read()
+        text = reply.read(LARGEST + 1)
+        if len(text) <= LARGEST and reply.length:  # a read with a size does not complain about a reply that was cut short
+            raise http.client.IncompleteRead(text, reply.length)
     except ConnectionRefusedError as e:
         raise ModelError("Ollama is not running on this computer.") from e
     except (OSError, http.client.HTTPException) as e:
@@ -62,10 +66,13 @@ def request(path, body, end):
             raise too_slow from e
         raise ModelError(f"The connection to Ollama broke ({e or type(e).__name__}).") from e
     finally:
-        clock.cancel()
+        if clock:
+            clock.cancel()
         link.close()
     if late.is_set():
         raise too_slow
+    if len(text) > LARGEST:
+        raise ModelError("Ollama sent a reply that is far too long.")
     if reply.status != 200:
         said = text.decode(errors="replace")
         if reply.status == 404 and "not found" in said and body:
@@ -77,6 +84,8 @@ def request(path, body, end):
         raise ModelError("Ollama sent a reply that is not JSON.") from e
     if not isinstance(data, dict):
         raise ModelError("Ollama sent a reply without the expected fields.")
+    if time.monotonic() > end:  # reading it took too long
+        raise too_slow
     return data
 
 

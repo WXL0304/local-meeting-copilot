@@ -13,10 +13,13 @@ from pathlib import Path
 FACTS = Path(__file__).parent / "examples" / "facts.json"
 SAYABLE = ("approved", "if_asked")
 LANGUAGES = ("en", "zh")
+REST = {"en": "On the rest, let me check and come back to you today.", "zh": "其余的请让我确认一下，今天回复您。"}
 
 
 def load(path=FACTS):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
+    for lang, text in REST.items():  # a file made for version 2.0 does not have it
+        data["frames"][lang].setdefault("rest", text)
     return {**data, "facts": [{"checked": data["checked"], "needs": [], **f} for f in data["facts"]]}
 
 

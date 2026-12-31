@@ -86,7 +86,8 @@ def learn(bank, model, path=None, batch=64, progress=lambda done, total: None):
         if sys.byteorder == "big":
             rows.byteswap()
         body = rows.tobytes()
-        head = {"made_from": fingerprint(bank, model), "digest": digest, "size": len(rows) // len(texts), "sha256": hashlib.sha256(body).hexdigest(), "texts": [mark(q) for q in texts]}
+        head = {"made_from": fingerprint(bank, model), "digest": digest, "size": len(rows) // len(texts), "texts": [mark(q) for q in texts]}
+        head["sha256"] = checksum(head, body)
         with open(number, "wb", closefd=False) as f:
             f.write(json.dumps(head).encode() + b"\n" + body)
         os.close(number)
@@ -100,13 +101,18 @@ def learn(bank, model, path=None, batch=64, progress=lambda done, total: None):
     return path
 
 
+def checksum(head, body):
+    """Covers the vectors and everything that is said about them: model, size, and which vector belongs to which example."""
+    return hashlib.sha256(json.dumps({k: v for k, v in head.items() if k != "sha256"}, sort_keys=True).encode() + b"\n" + body).hexdigest()
+
+
 def read(path):
     """(What the vectors were made from, the vectors), or an error if anything in the file is not as it was written."""
     head, _, body = path.read_bytes().partition(b"\n")
     head, rows = json.loads(head), array("f")
     rows.frombytes(body)
     size = head["size"]
-    if type(size) is not int or size < 1 or len(rows) % size or head["sha256"] != hashlib.sha256(body).hexdigest():
+    if type(size) is not int or size < 1 or len(rows) % size or head["sha256"] != checksum(head, body):
         raise ValueError
     if sys.byteorder == "big":
         rows.byteswap()
@@ -135,7 +141,7 @@ class Meaning:
 
     def start(self):
         """What the other side says now has 5 seconds in all, however many questions are in it."""
-        self.end = until(5)
+        self.end, self.last = until(5), (None, None)  # nothing is kept from the message before, so the model is checked again
 
     def vector(self, text, end):
         try:

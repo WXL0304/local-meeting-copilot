@@ -126,8 +126,9 @@ def version_2(name, model=None, embed=None, save=None):
                         "model_asked": bool(asked), "milliseconds": round((time.perf_counter() - start) * 1000, 1)})
         return answers[-1]
 
-    def count(kind, ok):
-        those = [a for a in answers if a["kind"] == kind]
+    def count(kind, ok, need="cards"):
+        """Of the questions of this kind; with need="facts" only of those that name the right fact."""
+        those = [a for a in answers if a["kind"] == kind and (need != "facts" or "facts" in a["wanted"])]
         return f"{sum(map(ok, those))} of {len(those)}"
 
     def about(kind, action):
@@ -151,8 +152,8 @@ def version_2(name, model=None, embed=None, save=None):
     out = {"set": name, "version": 2, "finding": f"words and meaning ({embed})" if embed else model or "no language model",
            "right_topic": count("answerable", topic)}
     if any("facts" in q for q in tests["answerable"]):
-        out["right_fact_said"] = count("answerable", lambda a: a["action"] == "answer" and not set(a["facts"]).isdisjoint(a["wanted"]["facts"]))
-        out["right_fact_said_first"] = count("answerable", lambda a: a["action"] == "answer" and a["facts"][0] in a["wanted"]["facts"])
+        out["right_fact_said"] = count("answerable", lambda a: a["action"] == "answer" and not set(a["facts"]).isdisjoint(a["wanted"]["facts"]), "facts")
+        out["right_fact_said_first"] = count("answerable", lambda a: a["action"] == "answer" and a["facts"][0] in a["wanted"]["facts"], "facts")
     out |= {"wrong_topic": count("answerable", lambda a: a["action"] == "answer" and not topic(a)),
             "answerable_but_declined": about("answerable", "fallback"), "answerable_but_asked_back": about("answerable", "clarify"),
             "answerable_but_silent": about("answerable", "silent"),
@@ -163,7 +164,7 @@ def version_2(name, model=None, embed=None, save=None):
                 "one_of_two_and_the_other_stays_open": count("one_of_two", lambda a: topic(a) and a["text"].endswith(tuple(f["rest"] for f in bank["frames"].values())))}
                if "one_of_two" in tests else {}),
             "follow_ups": count("follow_ups", topic),
-            **({"follow_ups_right_fact_said_first": count("follow_ups", lambda a: a["action"] == "answer" and a["facts"][0] in a["wanted"]["facts"])}
+            **({"follow_ups_right_fact_said_first": count("follow_ups", lambda a: a["action"] == "answer" and a["facts"][0] in a["wanted"]["facts"], "facts")}
                if any("facts" in q for q in tests.get("follow_ups", [])) else {}),
             "follow_ups_wrong_topic": count("follow_ups", lambda a: a["action"] == "answer" and not topic(a)),
             "follow_ups_no_answer_but_answered": about("follow_ups_unanswerable", "answer"),
@@ -177,7 +178,7 @@ def version_2(name, model=None, embed=None, save=None):
         if embed:
             around |= {"model": embed, "digest": meaning.digest, "ollama": request("version", None, until(10)).get("version")}
         Path(save).write_text(json.dumps({"measured_with": around, "result": out, "answers": answers}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    good = {"answerable": topic, "two_questions": lambda a: set(a["cards"]) == set(a["wanted"]["cards"]), "one_of_two": topic, "follow_ups": topic,
+    good = {"answerable": topic, "two_questions": lambda a: a["action"] == "answer" and set(a["cards"]) == set(a["wanted"]["cards"]), "one_of_two": topic, "follow_ups": topic,
             "unclear": lambda a: a["action"] == "clarify", "unanswerable": lambda a: a["action"] != "answer", "follow_ups_unanswerable": lambda a: a["action"] != "answer",
             "statements": lambda a: a["action"] == "silent"}
     return out if name.startswith("sealed") else {**out, "misses": [(a["kind"], a["turns"][-1], a["action"], a["cards"]) for a in answers if not good[a["kind"]](a)]}
@@ -193,7 +194,7 @@ def meetings(transcript=False, name="meetings", embed=None):
     if embed:
         talk.meaning = ready(bank, embed)
     for version in (1, 2):
-        count = {k: 0 for k in ("questions", "right", "only_part", "off_topic", "no_direct_answer", "no_answer_exists", "declined",
+        count = {k: 0 for k in ("questions", "right", "only_part", "off_topic", "no_direct_answer", "no_answer_exists", "declined", "asked_back_instead", "silent_instead",
                                 "statements", "silent", "unclear_or_repeat", "handled", "unsupported_sentences")}
         for m in script:
             talk.start_over()
@@ -208,8 +209,10 @@ def meetings(transcript=False, name="meetings", embed=None):
                     kind, good = "statements", r["action"] == "silent"
                     count["silent"] += good
                 elif right == "none":
-                    kind, good = "no_answer_exists", not answered
+                    kind, good = "no_answer_exists", r["action"] == "fallback"
                     count["declined"] += good
+                    count["asked_back_instead"] += r["action"] == "clarify"
+                    count["silent_instead"] += r["action"] == "silent"
                 elif right in ("unclear", "repeat"):
                     kind, good = "unclear_or_repeat", r["action"] == "clarify" if right == "unclear" else answered and cards == last
                     count["handled"] += good
