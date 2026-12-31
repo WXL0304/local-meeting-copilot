@@ -1,0 +1,285 @@
+{
+ "note": "For the final measurement of search by meaning. Written on 31 December 2026 by GPT, which audits this project, from the list of facts only and after the rule was committed (aa54b46). Do not adjust the program after reading these results; write a new set instead.",
+ "meetings": [
+  {
+   "name": "Cedar Current Rafting",
+   "lang": "en",
+   "turns": [
+    [
+     "Thanks for meeting with us this morning.",
+     "silent"
+    ],
+    [
+     "We're a seasonal rafting outfit with a fairly small crew.",
+     "silent"
+    ],
+    [
+     "What would we be paying each month to participate in your trial?",
+     "price.monthly"
+    ],
+    [
+     "Anything upfront?",
+     "price.setup"
+    ],
+    [
+     "How many weeks would we have to try it?",
+     "pilot.length"
+    ],
+    [
+     "And the staffing limit?",
+     "pilot.size"
+    ],
+    [
+     "Our guides spend most of the afternoon somewhere without cell service.",
+     "silent"
+    ],
+    [
+     "Can they still pull up that day's reservation list?",
+     "offline.view"
+    ],
+    [
+     "What about their edits afterward?",
+     "offline.sync"
+    ],
+    [
+     "Offline GPS too?",
+     "none"
+    ],
+    [
+     "Sometimes river conditions change overnight. Can I cancel the entire departure without going through every reservation?",
+     "weather.cancel"
+    ],
+    [
+     "What happens to the guests?",
+     "weather.guests"
+    ],
+    [
+     "Who sets the refund terms?",
+     "payments.refunds"
+    ],
+    [
+     "How quickly do refunds arrive?",
+     "none"
+    ],
+    [
+     "Could the system automatically check the river's water level before allowing a trip to depart?",
+     "none"
+    ],
+    [
+     "Do you enjoy rafting yourself?",
+     "none"
+    ]
+   ]
+  },
+  {
+   "name": "Northbridge Heritage Walks",
+   "lang": "en",
+   "turns": [
+    [
+     "Hello, everyone. I've got about twenty minutes before my next appointment.",
+     "silent"
+    ],
+    [
+     "We run neighborhood history walks for international visitors.",
+     "silent"
+    ],
+    [
+     "Which languages can visitors choose when they reserve a walking tour?",
+     "languages.page"
+    ],
+    [
+     "Arabic coming soon?",
+     "none"
+    ],
+    [
+     "Can we put our own visual identity on the reservation page?",
+     "branding.logo"
+    ],
+    [
+     "Does your name remain visible?",
+     "branding.our-name"
+    ],
+    [
+     "Custom fonts?",
+     "none"
+    ],
+    [
+     "We're also hoping to spend less time maintaining our calendar.",
+     "silent"
+    ],
+    [
+     "What website and calendar connections do you already offer?",
+     "integrations.now"
+    ],
+    [
+     "Anything for bookkeeping?",
+     "integrations.accounting"
+    ],
+    [
+     "What's being released before that?",
+     "roadmap.next"
+    ],
+    [
+     "Do you know when your waiting-list feature will become available?",
+     "none"
+    ],
+    [
+     "We have an office manager who occasionally needs technical help. What's your normal email response time?",
+     "support.reply"
+    ],
+    [
+     "Saturdays during the trial?",
+     "support.weekend"
+    ],
+    [
+     "Have you visited Edinburgh before?",
+     "none"
+    ],
+    [
+     "Could I speak to some of your current customers before making a decision?",
+     "customers.references"
+    ]
+   ]
+  },
+  {
+   "name": "松溪山地骑行",
+   "lang": "zh",
+   "turns": [
+    [
+     "你好，我是负责我们骑行店日常运营的。",
+     "silent"
+    ],
+    [
+     "现在每次组织活动都需要人工核对车辆和教练安排。",
+     "silent"
+    ],
+    [
+     "你们这个软件可以登记我们店里不同类型的自行车和其他装备吗？",
+     "equipment.list"
+    ],
+    [
+     "不够了会限售吗？",
+     "equipment.limit"
+    ],
+    [
+     "能记录车架号吗？",
+     "none"
+    ],
+    [
+     "我们另外有个问题，就是同一名教练偶尔会被两个人安排到重复的时段。",
+     "silent"
+    ],
+    [
+     "你们具体用什么方式处理这种教练和时间之间的冲突？",
+     "double-booking.lock"
+    ],
+    [
+     "还会被重复预订吗？",
+     "double-booking.result"
+    ],
+    [
+     "能让教练互换班吗？",
+     "none"
+    ],
+    [
+     "我们打算下半年再增加一家门店，一个账户能同时管理这两个地方吗？",
+     "locations.many"
+    ],
+    [
+     "体验期间呢？",
+     "locations.pilot"
+    ],
+    [
+     "第二家怎么收费？",
+     "none"
+    ],
+    [
+     "我平时需要检查一下每周的营收和活动空位，你们会提供这方面的数据吗？",
+     "reports.weekly"
+    ],
+    [
+     "能下载成表格吗？",
+     "reports.export"
+    ],
+    [
+     "你平时骑山地车吗？",
+     "none"
+    ],
+    [
+     "今天先了解到这里，回头我和另外一位合伙人商量一下。",
+     "silent"
+    ]
+   ]
+  },
+  {
+   "name": "晴谷马术体验中心",
+   "lang": "zh",
+   "turns": [
+    [
+     "早上好，不好意思，刚才有一批客人到店。",
+     "silent"
+    ],
+    [
+     "我们这里的游客报名之后都必须签一份免责协议。",
+     "silent"
+    ],
+    [
+     "他们能不能在预约活动的时候直接用手机签署这份文件？",
+     "waivers.sign"
+    ],
+    [
+     "签完的存在哪？",
+     "waivers.copy"
+    ],
+    [
+     "小孩能让家长代签吗？",
+     "none"
+    ],
+    [
+     "我们也希望不同的员工不要再共用一个密码。",
+     "silent"
+    ],
+    [
+     "系统能给每位员工提供独立的登录账号吗？",
+     "roles.login"
+    ],
+    [
+     "老板和教练权限呢？",
+     "roles.rights"
+    ],
+    [
+     "能开双重验证吗？",
+     "none"
+    ],
+    [
+     "我们常常遇到客人忘记自己预约时间的情况，你们有没有自动发消息提醒的机制？",
+     "reminders.messages"
+    ],
+    [
+     "提醒文案能修改吗？",
+     "reminders.wording"
+    ],
+    [
+     "能选短信发送时刻吗？",
+     "none"
+    ],
+    [
+     "还有一个实际问题，你们能不能根据我们设置的税率给游客提供收据？",
+     "tax.receipt"
+    ],
+    [
+     "也能替我们报税吗？",
+     "tax.filing"
+    ],
+    [
+     "你以前学过马术吗？",
+     "none"
+    ],
+    [
+     "如果我们现有的预订都在电子表格里面，你们上线时能帮忙转进去吗？",
+     "onboarding.import"
+    ]
+   ]
+  }
+ ]
+}
