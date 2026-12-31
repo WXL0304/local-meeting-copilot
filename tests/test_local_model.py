@@ -211,11 +211,11 @@ class Meaning(unittest.TestCase):
         for card, none, lead, strange in (("a", .84, (), False), ("a", .86, (), True), ("b", .74, (), False), ("b", .76, (), True), ("a", .79, (0,), False), ("a", .81, (0,), True)):
             x.near = lambda q, none=none: {"a.1": .8, "a.2": .5, "b.1": .7, None: none}
             self.assertEqual(x.strange("?", card, *lead), strange)
-        for near, here, fact in (({"a.1": .8, "b.1": .7, None: .7}, "b", "a.1"), ({"a.1": .8, "b.1": .7, None: .7}, "a", None), ({"a.1": .8, "b.1": .73, None: .7}, "b", None),
-                                 ({"a.1": .8, "b.1": .7, None: .73}, "b", None), ({"a.1": .74, "b.1": .5, None: .5}, "b", None)):
+        for near, card, here, fact in (({"a.1": .8, "b.1": .7, None: .75}, None, "c", "a.1"), ({"a.1": .8, "b.1": .7, None: .77}, None, "c", None), ({"a.1": .8, "b.1": .7, None: .77}, "a", "c", "a.1"),
+                                       ({"a.1": .8, "b.1": .7, None: .77}, None, "a", "a.1"), ({"a.1": .8, "b.1": .77, None: .7}, "b", "b", "b.1"), ({"a.1": .49, None: .1}, "a", "a", None), ({None: .5}, None, "a", None)):
             x.near = lambda q, near=near: near
-            with self.subTest((near, here)):
-                self.assertEqual(x.alone("?", here), fact)
+            with self.subTest((near, card, here)):
+                self.assertEqual(x.short("?", card, here), fact)
         self.assertEqual(x.topics({"a.1": .8, "b.1": .7, None: .75}), {"a"})
         self.assertEqual(x.topics({"a.1": .4, "b.1": .45, None: .1}), set())
 
@@ -373,7 +373,7 @@ class Asking(unittest.TestCase):
     q = "Which improvement will customers see first in the upcoming version of the software?"
     two = "How much is the pilot, and do you sponsor local events?"
 
-    def talk(self, answer, close=(), strange=False, alone=None):
+    def talk(self, answer, close=(), strange=False, short=None):
         asked, notes = [], []
 
         def find(text, card=None, p=0):
@@ -383,7 +383,7 @@ class Asking(unittest.TestCase):
             return answer, set(close)
         find.strange = lambda text, card, *lead: asked.append((text, "strange", card, *lead)) or strange
         find.start, find.unanswered = lambda: None, lambda text: False
-        find.alone = lambda text, here: asked.append((text, "alone", here)) or alone
+        find.short = lambda text, card, here: asked.append((text, "short", card, here)) or short
         return dialogue.Dialogue(BANK, meaning=find, note=notes.append), asked, notes
 
     def words(self, d, **share):
@@ -435,10 +435,10 @@ class Asking(unittest.TestCase):
             self.assertEqual(len(asked), 1)  # nothing came before it
             d.before = {"question": "Is it safe?", "card": "security"}
             d.find("Would they?")
-            self.assertEqual(asked[1:], [("Would they?", "alone", "security"), ("Would they?", "strange", "security")])
+            self.assertEqual(asked[1:], [("Would they?", "short", "security", "security")])
 
     def test_a_short_question_with_its_own_meaning_does_not_follow_the_topic_before(self):
-        d, _, _ = self.talk("price.monthly", alone="weather.cancel")
+        d, _, _ = self.talk("price.monthly", short="weather.cancel")
         d.reply("How much is the pilot?")
         self.assertEqual(d.reply("And could we pay less?")["facts"][0], "weather.cancel")
 
@@ -529,20 +529,14 @@ class Asking(unittest.TestCase):
                 d.reply("Is there a setup fee? Do you have refunds? Is there weekend support? How big is the team? Can we add a logo?")
             self.assertLess(time.monotonic() - start, 1.6)
 
-    def test_a_strange_follow_up_is_declined(self):
-        for strange, action in ((False, "answer"), (True, "fallback")):
-            d, _, _ = self.talk("price.monthly", strange=strange)
-            d.reply("How much is the pilot?")
-            with self.subTest(strange):
-                self.assertEqual(d.reply("And could we pay less?")["action"], action)
-
-    def test_a_short_question_on_a_new_topic_needs_the_topic_to_be_closest(self):
-        for strange, action in ((False, "answer"), (True, "fallback")):
-            d, asked, _ = self.talk("price.monthly", strange=strange)
-            d.reply("How much is the pilot?")
-            with self.subTest(strange):
-                self.assertEqual(d.reply("What about refunds?")["action"], action)
-                self.assertEqual(asked[1:], [("What about refunds?", "strange", "payments", dialogue.CLEAR)])
+    def test_a_short_question_is_decided_by_meaning_too(self):
+        for q, card in (("And could we pay less?", "price"), ("What about refunds?", "payments")):
+            for short, action in (("price.setup", "answer"), (None, "fallback")):
+                d, asked, _ = self.talk("price.monthly", short=short)
+                d.reply("How much is the pilot?")
+                with self.subTest((q, short)):
+                    self.assertEqual(d.reply(q)["action"], action)
+                    self.assertEqual(asked[1:], [(q, "short", card, "price")])
 
     def test_a_remark_or_a_second_question_does_not_pass_unchecked(self):
         for turns in (("Our canyon has no signal at all.", "Could it run there?"), ("What does it cost, and how do we get out if we don't like it?",)):

@@ -30,8 +30,8 @@ FOLDER = HERE / "local"
 EXAMPLES = 3  # one example alone can be close by accident
 CLOSE_ENOUGH = .5  # less than this is not about the same thing
 LEAD, WORDS = .05, .05  # chosen for bge-m3 with fit.py; another model needs its own
-OWN, OWN_LEAD = .75, .08  # for a short question on another topic than the one before it
-STRANGE = .05  # for short follow-ups, chosen on meetings.json, questions_dev2.json and questions_dev4.json
+NEARBY, SHORT_LEAD = .02, .04  # for a short question after another one, chosen on questions_dev4, _gpt_4 and _gpt_5
+STRANGE = .05  # chosen on meetings.json, questions_dev2.json and questions_dev4.json
 
 times = getattr(math, "sumprod", None) or (lambda a, b: sum(map(mul, a, b)))  # sumprod is faster and needs Python 3.12
 
@@ -185,12 +185,13 @@ class Meaning:
         near = self.near(question)
         return near.get(None, -1) - max(s for i, s in near.items() if i) >= STRANGE
 
-    def alone(self, question, here):
-        """The fact of a short question that clearly has its own meaning, on another topic than the question before it."""
+    def short(self, question, card, here):
+        """The fact for a short question after another one, or None. The topic that the words point to and the topic of the
+        question before count a little more, because "And for a year?" does not show its whole meaning."""
         near = self.near(question)
-        fact = max((i for i in near if i), key=near.get)
-        rest = max(s for i, s in near.items() if i is None or self.card[i] == here)
-        return fact if self.card[fact] != here and near[fact] >= OWN and near[fact] - rest >= OWN_LEAD else None
+        scores = {i: s + NEARBY * ((self.card[i] == card) + (self.card[i] == here)) for i, s in near.items() if i and s >= CLOSE_ENOUGH}
+        fact = max(scores, key=scores.get, default=None)
+        return fact if fact and scores[fact] - near.get(None, -1) >= SHORT_LEAD else None
 
     def topics(self, near):
         """The topics closer than every question that no fact answers."""

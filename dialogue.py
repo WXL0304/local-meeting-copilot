@@ -156,26 +156,22 @@ class Dialogue:
             best, share = self.finder.cards(joined)[0]
             if best and share >= SURE and not self.strange(f"{self.heard} {text}", best):
                 return self.best_fact(alone, best, joined), None
-        if late and self.meaning:
-            fact = self.ask_model(lambda: self.meaning.alone(text, self.before["card"]))[1]
-            if fact in self.facts:
-                return fact, None
         if late:
             joined = self.finder(f"{self.before['question']} {text}")
             here = self.before["card"]
             found = {i: (alone.get(i, 0) + joined.get(i, 0)) * (NEAR if i and self.finder.card[i] == here else 1) / 2 for i in joined}
             ranked = self.finder.cards(found)
             (card, p), (second, p2) = ranked[0], ranked[1]
-            if self.strange(text, card):
-                return None, None
+        if short and self.meaning:  # the words point to a topic, together with the question before; the meaning decides
+            asked, fact = self.ask_model(lambda: self.meaning.short(text, card if p >= UNSURE + .05 else None, self.before["card"]))
+            if asked:
+                return (fact if fact in self.facts else None), None
+        if late:
             if card and p >= UNSURE + .05:
                 return self.best_fact(alone, card, joined if card == here else None), None
         elif self.before and card == self.before["card"] and p >= SURE and (not self.meaning or points(text) and not self.strange(text, card)):
             return self.best_fact(alone, card, alone), None
-        if self.meaning and short and clear:  # "What about refunds?": the words are enough, unless a question without an answer is closer
-            if self.strange(text, card, CLEAR):
-                return None, None
-        elif self.meaning and not late:
+        if self.meaning and not short:
             asked, said = self.ask_model(lambda: self.meaning(text, card, p))
             if asked:
                 fact, close = said
