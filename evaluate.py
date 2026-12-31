@@ -7,7 +7,7 @@
   python evaluate.py --meetings            six simulated meetings, version 1 and version 2; add --transcript to read them
   python evaluate.py --meetings --more     three more meetings, where the exact fact counts
   python evaluate.py --v2 --set sealed_v2  version 2, on one set. Sealed sets print totals only, so that nobody tunes on them
-  python evaluate.py --v2 --set gpt_2 --embed bge-m3    the same, with search by meaning; --save FILE keeps every answer
+  python evaluate.py --v2 --set gpt_5 --embed bge-m3    the same, with search by meaning; --save FILE keeps every answer
 """
 import argparse
 import json

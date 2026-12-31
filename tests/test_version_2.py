@@ -165,7 +165,7 @@ class Finding(unittest.TestCase):
             self.assertEqual(sum(facts.plain(q["q"]).rstrip("?？") in learned for q in tests["answerable"]), 0, name)
 
     def test_measured_results_have_not_dropped(self):
-        for name, floor in (("dev", 57), ("dev2", 40), ("heldout", 69), ("sealed_v2", 80), ("gpt_2", 77), ("gpt_3", 108)):
+        for name, floor in (("dev", 57), ("dev2", 40), ("heldout", 69), ("sealed_v2", 80), ("gpt_2", 77), ("gpt_3", 108), ("gpt_4", 47), ("gpt_5", 38)):
             r = evaluate.version_2(name)
             self.assertGreaterEqual(int(r["right_topic"].split()[0]), floor, name)
 
