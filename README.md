@@ -122,7 +122,7 @@ Version 1 is measured only on finding the card, and it reads English only.
 
 In the first six, version 2 only had to reach the right topic, and reading the answers showed that it sometimes repeated the previous fact instead of the one asked for. That was improved before the three new meetings, where version 2 had to give the exact fact. After the improvement the first six give 100 of 103, but they are no longer unseen. Repeat with `python evaluate.py --meetings`, and add `--more` for the three new ones or `--transcript` to read every answer.
 
-**Search by meaning, measured on 31 December 2026.** GPT wrote 220 questions and four meetings from the list of facts, half of them in Chinese, after the rule and its examples were committed. Six questions and three sentences of the meetings were taken out before the run, because an example has the same words. These are the first runs of `gpt_7` and `meetings_gpt_5`, with the same program before and after. The rule was not changed after them.
+**Search by meaning, measured on 31 December 2026.** GPT wrote 220 questions and four meetings from the list of facts, half of them in Chinese, after the rule and its examples were committed. Six questions and three sentences of the meetings were taken out before the run, because an example has the same words. These are the first runs of `gpt_7` and `meetings_gpt_5`, with the same program before and after. The rule was not changed after them. Six examples on refunds were added later, because "What about refunds?" got the answer on cards; the same set then gives exactly the same answers.
 
 | New questions | Words only | With `--embed bge-m3` | Goal |
 |---|---|---|---|
@@ -145,11 +145,11 @@ In the first six, version 2 only had to reach the right topic, and reading the a
 
 What still goes wrong: a detail near an approved fact can get that fact. "Does the equipment inventory support individual serial numbers for every bicycle?" is answered with the list of gear, and "有德语版本吗？" with the languages that there are. Two long questions of small talk were answered as well.
 
-This was the fourth set by GPT that was new for the rule. After each of the first three the rule was changed, so those are for adjusting now. 19 of the 114 short questions have the same words as a question in one of the older sets, though not as an example. Without them the numbers are 38 of 42 and 1 of 53. Each set is small, so a new one can come out several points lower or higher.
+This was the fifth set by GPT that was new when it was run. After each of the first four the rule was changed, so those are for adjusting now. 19 of the 114 short questions have the same words as a question in one of the older sets, though not as an example. Without them the numbers are 38 of 42 and 1 of 53. Each set is small, and GPT always wrote from the same list of facts, so other people's questions can do worse: an independent check by another Claude, with 78 short questions of its own that no fact answers, found 15 answered (words only: 67).
 
-None of these sets has messages in which only one of two questions has an answer. `questions_two` does, but Claude wrote it while making the rule for them, so it shows what the rule does and not how good it is on new messages. With `--embed`, 16 of 19 get the right topic (words only: 9) and 14 also hear that the other question is open (words only: 0). In 14 more, the second question is about a first one without an answer: 0 get an answer that does not fit (words only: 6).
+None of these sets has messages in which only one of two questions has an answer. `questions_two` does, but Claude wrote it while making the rule for them, so it shows what the rule does and not how good it is on new messages. With `--embed`, 18 of 19 get the right topic (words only: 9) and 16 also hear that the other question is open (words only: 0). In 14 more, the second question is about a first one without an answer: 0 get an answer that does not fit (words only: 6).
 
-Every answer of the first runs is in [results/](results/), with the version of the model and of Ollama. The older sets are no longer unseen, and `gpt_1` to `gpt_6` with their meetings were used to choose the examples and limits:
+Every answer of the first runs is in [results/](results/); the files with questions also name the version of the model and of Ollama. The older sets are no longer unseen, and `gpt_1` to `gpt_6` with their meetings were used to choose the examples and limits:
 
 | Set | Right topic | Wrong topic | No fact has the answer, but answered |
 |---|---|---|---|
@@ -164,7 +164,7 @@ Every answer of the first runs is in [results/](results/), with the version of t
 | `gpt_5`, after another question | 50, now 54 of 59 | 9, now 2 | 47, now 3 of 60 |
 | `gpt_6`, asked alone | 49, now 53 of 60 | 3, now 1 | 18, now 1 of 40 |
 | `gpt_6`, after another question | 50, now 51 of 56 | 4, now 0 | 47, now 5 of 58 |
-| `dev4`, after another question | 125, now **122** of 127 | 2, now 0 | 134, now 4 of 172 |
+| `dev4`, after another question | 125, now **123** of 127 | 2, now 0 | 134, now 4 of 172 |
 | Nine older meetings | 146, now **140** of 155 | 6, now 3 | 2, now 0 of 12 |
 | `meetings_gpt` | 31, now **30** of 34 | 1, now 1 | 2, now 0 of 12 |
 | `meetings_gpt_2` | 27, now 27 of 31 | 3, now 1 | 13, now 2 of 17 |
@@ -239,7 +239,7 @@ Where points were lost, and how to win them back:
 
 - Speech capture and transcription are not included. The private version uses the open-source app Meetingly for that.
 - The finder knows words and phrases, not meaning. An unusual way of asking can still lead to the wrong fact, said with confidence. `--embed` makes this rarer, but does not rule it out.
-- **Questions with no answer are the main risk.** On the newest set 63 of 100 still got an answer that does not fit, and 19 of 100 with `--embed`. Read the suggestion before you say it.
+- **Questions with no answer are the main risk.** On the newest set 70 of 97 still got an answer that does not fit, and 7 of 97 with `--embed`; with other people's wordings it can be more, see above. Read the suggestion before you say it.
 - The limits of `--embed` fit bge-m3 and these facts. Another model or other facts need their own; see `fit.py`. `examples/meaning.json` also needs questions that your facts do not answer.
 - The check proves that a sentence comes from the approved facts. It cannot tell whether the facts are true, or whether they answer the question.
 - The wording has not been judged by a person yet, in either language.
