@@ -544,6 +544,14 @@ class Asking(unittest.TestCase):
                     self.assertEqual((d.before["question"], d.before["card"]), (last, card), again)
                 self.assertEqual(r["cards"], [card])
 
+    def test_really_repeats_the_last_answer(self):
+        for q, last in (("Is the data encrypted? Have you had an outside audit?", "security.audit"), ("Is there a setup fee? How big is your team?", "team.size"), ("Is there a setup fee?", "price.setup")):
+            d, _, _ = self.talk("price.setup")
+            d.reply(q)
+            with self.subTest(q):
+                self.assertEqual(d.reply("Really?")["facts"], [last])
+                self.assertEqual(d.reply("Really?")["facts"], [last])
+
     def test_the_tool_for_the_limits_has_time_for_every_question(self):
         started = []
         with mock.patch.object(fit, "SETS", ("two",)), mock.patch.object(meaning, "WORDS", 0), mock.patch.object(meaning, "LEAD", 0), \

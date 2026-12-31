@@ -69,10 +69,10 @@ python meaning.py bge-m3
 python copilot.py --embed bge-m3
 ```
 
-The second command reads about 7,700 example questions once, which takes about 7 minutes on a four-core computer without a graphics card, and writes 32 MB to `local/`. Run it again after changing the facts; it then reads only what is new. During a conversation:
+The second command reads about 7,700 example questions once, which takes 7 to 10 minutes on a four-core computer without a graphics card, and writes 32 MB to `local/`. Run it again after changing the facts; it then reads only what is new. During a conversation:
 
 - Each new question is compared with the examples in both languages: about 4,700 that a fact answers and 3,000 that no fact answers. The three closest examples count. A fact is used only if it is clearly closer than the questions without an answer. The topic that the words point to gets a small advantage. Otherwise the program says that it will check, or asks back if two topics are both close.
-- A short question in the middle of a conversation can depend on the one before it. So the topic that the words point to and the topic of the question before get an advantage. If the question hardly says what it is about, as in "And after that?", both advantages are doubled, the two questions are also compared together, and facts of other topics need to be a little closer. If one message asked two things, the last one that got an answer counts as the question before.
+- A short question in the middle of a conversation can depend on the one before it. So the topic that the words point to and the topic of the question before get an advantage. If the question hardly says what it is about, as in "And how long is it?", both advantages are doubled, the two questions are also compared together, and facts of other topics need to be a little closer. If one message asked two things, the last one that got an answer counts as the question before.
 - If only the first of two questions has an answer, the program often answers it and adds "On the rest, let me check and come back to you today." If the first has none, it usually checks both, because the second can be about the first: "Do you sell training, and how much is it?" A polite opening such as "How are you?" does not count, if the program knows the wording.
 - The model only finds a fact. The sentence is still built from phrase blocks and checked, so nothing can be made up. The wrong fact can still be chosen.
 - A conversation begins by loading the model, at most 40 seconds. After that everything the other side says at once waits at most 5 seconds for the model in all; reading a reply that has already arrived can take a moment longer, and one over 8 MB is refused. If Ollama fails, the program says so, uses the words alone, and tries again after a minute. If waiting cannot help, as with a missing or changed model, it does not try again.
@@ -82,7 +82,7 @@ What keeps the questions on this computer:
 
 - Requests go only to 127.0.0.1. Proxies are not used and redirects are not followed.
 - Before every question, the program asks Ollama where the model runs and which version is installed. A model that runs in the cloud, or is no longer the one that read the examples, gets no question.
-- That check trusts what Ollama says, and something could still change in the moment after it. Start Ollama with `OLLAMA_NO_CLOUD=1` to turn its cloud functions off altogether.
+- That check trusts what Ollama says, and something could still change in the moment after it. Ollama itself also asks ollama.com for suggestions of models when it starts; this has nothing to do with the questions. Start it with `OLLAMA_NO_CLOUD=1` to turn its cloud functions off altogether.
 
 With `--model qwen2.5:7b` instead, a local language model names the topic when step 2 is not sure. It never words an answer. This combination has not been measured yet.
 
@@ -122,7 +122,7 @@ Version 1 is measured only on finding the card, and it reads English only.
 
 In the first six, version 2 only had to reach the right topic, and reading the answers showed that it sometimes repeated the previous fact instead of the one asked for. That was improved before the three new meetings, where version 2 had to give the exact fact. After the improvement the first six give 100 of 103, but they are no longer unseen. Repeat with `python evaluate.py --meetings`, and add `--more` for the three new ones or `--transcript` to read every answer.
 
-**Search by meaning, measured on 31 December 2026.** Two sets were written from the list of facts after the rule and its examples were committed: `gpt_8` with four meetings by GPT, and `check_2` by another Claude that audits this project. About half of the questions are in Chinese. The writer of `check_2` did not see any example or older set while writing, but had seen the code and parts of older sets in earlier audits. 14 questions and two sentences of the meetings were taken out before the run, because an example has the same words. The tables show the first runs, and neither the rule nor the examples were changed after them.
+**Search by meaning, measured on 31 December 2026.** Two sets were written from the list of facts after the rule and its examples were committed: `gpt_8` with four meetings by GPT, and `check_2` by another Claude that audits this project. About half of the questions are in Chinese. The writer of `check_2` did not see any example or older set while writing, but had seen the code and parts of older sets in earlier audits. 14 questions and two sentences of the meetings were taken out before the run, because an example has the same words. One was overlooked, "Have you won any awards?" in `check_2`; it was declined, also with words only. The tables show the first runs, and neither the rule nor the examples were changed after them. One later correction, that "Really?" repeats the last of two answers and not the first, changes none of these answers.
 
 | New questions, words only → with `--embed bge-m3` | `gpt_8` | `check_2` | Goal |
 |---|---|---|---|
@@ -143,7 +143,7 @@ In the first six, version 2 only had to reach the right topic, and reading the a
 | Said that it will check when no fact fits | 6 of 19 | 17 of 19 |
 | Silent on statements | 12 of 12 | 12 of 12 |
 
-The gain is in fewer wrong answers, not in more right ones: on short questions `--embed` gives one right answer less in each set, because it says more often that it will check. "How many available for calls?" and "Can you bring ours over?" are examples. What still goes wrong is a detail near an approved fact: "能识别加班时数吗？" is answered with the record of hours, and "Can we track tire wear?" with the list of gear.
+The gain is in fewer wrong answers, not in more right ones: on short questions `--embed` gives one right answer less in each set, because it says more often that it will check. "How many available for calls?" and "Can you bring ours over?" are examples. What still goes wrong is a detail near an approved fact: "能识别加班时数吗？" is answered with the record of hours, and "Can we track tire wear?" with the list of gear. A few answers do not fit at all: "一开始就能全开吗？", asked about locations, is answered with card payments.
 
 Some of the new questions are not new in every way. 19 of the 113 short questions of `gpt_8` and 7 of the 133 of `check_2` have the same words as a question in an older set, though not as an example. Without them the right topics are 37 of 45 (82%, below the goal; words only 39) and 55 of 59, and the answers without a fact 3 of 49 and 3 of 67. Each set is small, and both come from the same list of facts, so other people's questions can do worse. `gpt_8` is the eighth set by GPT that was new when it was run, counting the one for an earlier attempt with version 1. After each of the first seven the rule or the examples were changed.
 
@@ -246,6 +246,8 @@ Where points were lost, and how to win them back:
 - The finder knows words and phrases, not meaning. An unusual way of asking can still lead to the wrong fact, said with confidence. `--embed` makes this rarer, but does not rule it out.
 - **Questions with no answer are the main risk.** On the two newest sets 152 of 230 still got an answer that does not fit, and 10 of 230 with `--embed`; with other people's wordings it can be more. Read the suggestion before you say it.
 - The limits of `--embed` fit bge-m3 and these facts. Another model or other facts need their own; see `fit.py`. `examples/meaning.json` also needs questions that your facts do not answer.
+- Three questions in one message are less reliable, with and without `--embed`: in 12 such messages of the independent check, three got a fact that does not fit and two lost a question without a word about it.
+- "And after that?" always gets the plans for the next releases, whatever came before.
 - The check proves that a sentence comes from the approved facts. It cannot tell whether the facts are true, or whether they answer the question.
 - The wording has not been judged by a person yet, in either language.
 - The sets are synthetic, so these results do not predict accuracy in a real meeting.

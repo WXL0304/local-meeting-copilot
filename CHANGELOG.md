@@ -6,7 +6,7 @@
 - `meaning.py` turns the example questions into vectors once and keeps them in `local/`, bound to the version of the model. `examples/meaning.json` has about 4,300 more examples, `fit.py` shows how the limits were chosen
 - Before every request to Ollama, the program checks where the model runs and which version it is. It ignores proxies and redirects, refuses models that run in the cloud, closes the connection at the end of a time limit, refuses replies over 8 MB, and explains every failure. A conversation goes on with the words alone
 - With `--embed`, when only the first of two questions has an answer, the program often gives it and adds "On the rest, let me check and come back to you today." The sentence can be changed in `facts.json` as `rest`; files without it still work. A polite opening such as "How are you?" does not count as a question
-- With `--embed`, two questions about one topic are both answered. A short question after two answers is taken to follow the last one
+- With `--embed`, two questions about one topic are both answered. A short question or "Really?" after two answers is about the last one
 - `--model` has 60 seconds for the first try and 10 for each later one, also after a failure
 - A local language model must reply with the label of exactly one card and nothing else but punctuation. Before, a label anywhere in its reply counted, even in "[none] not [price]". When the model names no card, a strong word match is no longer used instead
 - Version 1 no longer lets a model word an answer. Its output is the same as before; `removed` is always empty

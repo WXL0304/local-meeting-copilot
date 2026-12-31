@@ -235,7 +235,7 @@ class Dialogue:
             out.append(lead + s + stop)
         return space.join(out)
 
-    def answer_facts(self, ids, lang, question, again=False, card=None):
+    def answer_facts(self, ids, lang, question, again=False, card=None, last=None):
         full = []
         for i in ids:
             full += [i, *self.facts[i]["needs"]]
@@ -247,7 +247,7 @@ class Dialogue:
         if not checked["ok"]:
             return {**self.fallback(lang), "removed": checked["removed"]}
         self.said += [i for i in ids if i not in self.said]
-        self.before = {"question": question, "card": card or self.facts[ids[0]]["card"], "ids": ids}
+        self.before = {"question": question, "card": card or self.facts[ids[0]]["card"], "ids": ids, "last": last or ids[0]}
         return {"action": "answer", "text": text, "facts": ids, "cards": list(dict.fromkeys(self.facts[i]["card"] for i in ids))}
 
     def fallback(self, lang):
@@ -283,10 +283,10 @@ class Dialogue:
         if self.meaning and self.declined and self.empty(re.sub(AGAIN, "", text)) and (AGAIN.search(text) or SURPRISE.search(text)):
             return self.fallback(lang)  # "Really?" is about "let me check", not about the answer before that
         if self.before and AGAIN.search(text) and self.empty(re.sub(AGAIN, "", text)):
-            return self.answer_facts(self.before["ids"], lang, self.before["question"], again=True, card=self.before["card"])
+            return self.answer_facts(self.before["ids"], lang, self.before["question"], again=True, card=self.before["card"], last=self.before["last"])
         if self.empty(text):
             if self.before and SURPRISE.search(text):
-                return self.answer_facts([i for i in self.before["ids"] if self.facts[i]["card"] == self.before["card"]][:1], lang, self.before["question"], again=True)
+                return self.answer_facts([self.before["last"]], lang, self.before["question"], again=True)
             return self.more(lang) if self.before else self.clarify(lang)
 
         parts, found, sure = split(text), [], []
@@ -311,7 +311,7 @@ class Dialogue:
                 r = self.answer_facts([i for i in ids if i][:3], lang, found[-1][0])
                 left = any(i not in r["facts"] for i in ids)  # three facts are enough at once
                 if said := [(i, p) for i, p in own if i in r["facts"]]:  # a follow-up is about the last question that got an answer
-                    self.before.update(question=said[-1][1], card=self.facts[said[-1][0]]["card"])
+                    self.before.update(question=said[-1][1], card=self.facts[said[-1][0]]["card"], last=said[-1][0])
                 return self.and_the_rest(r, lang, None if self.meaning and left else [p for p, *_ in found if p not in {p for _, _, p in sure}])
 
         fact, two = self.find(text)
