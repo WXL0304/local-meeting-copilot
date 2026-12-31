@@ -145,7 +145,8 @@ class Dialogue:
                 return self.best_fact(alone, card, joined if card == here else None), None
         elif self.before and card == self.before["card"] and p >= SURE:
             return self.best_fact(alone, card, alone), None
-        if self.meaning and not (card and p >= SURE_BY_WORDS) and found.get(None, 0) < NOT_OURS:
+        late = self.before and self.follows(text)  # without the question before it, its meaning is not known
+        if self.meaning and not late and not (card and p >= SURE_BY_WORDS) and found.get(None, 0) < NOT_OURS:
             asked, fact = self.ask_model(lambda: self.meaning(text, card if p >= SURE else None))
             if asked:
                 if fact in self.facts:

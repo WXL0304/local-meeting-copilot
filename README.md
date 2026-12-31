@@ -72,11 +72,12 @@ python copilot.py --embed bge-m3
 The second command reads the 3,380 example questions once, which took 3 minutes on a four-core computer without a graphics card, and writes 14 MB to `local/`. Run it again after changing the facts. During a conversation:
 
 - When the finder gives a topic less than 65%, the question is compared with every example, in both languages. A fact is used only if it is close enough, no farther than the examples that are not about us, and either clearly closer than every other topic or on the topic the words point to as well. Otherwise the program declines or asks back.
-- When the finder is sure, or is at least 70% sure that the question is not about us, the model is not asked. A question on the topic just discussed, and one joined with the sentence before it, also stay with the finder.
+- When the finder is sure, or is at least 70% sure that the question is not about us, the model is not asked. A question on the topic just discussed and a short follow-up also stay with the finder, because only the finder knows the question before it.
 - The model only finds a fact. The sentence is still built from phrase blocks and checked, so nothing can be made up. The wrong fact can still be chosen.
-- Most turns of a conversation never reach the model. In the nine test meetings it was asked on 7 of 215 turns, because short follow-up questions also stay with the finder. It helps mainly with a full question in unusual words.
-- A conversation begins by loading the model, at most 40 seconds. A single question loads it only if it needs it. If that fails, the program says so and uses the words alone.
-- If Ollama stops later, or does not react for 10 seconds, the program says so, uses the words alone, and tries again after a minute.
+- Most turns of a conversation never reach the model. In the nine test meetings it was asked on 6 of 215 turns, because most are clear, small talk or short follow-ups. It helps mainly with a full question in unusual words.
+- A conversation begins by loading the model, at most 40 seconds. A single question loads it only if it needs it.
+- If Ollama stops, or needs more than 10 seconds for a question, the program says so, uses the words alone, and tries again after a minute.
+- The model stays in memory for 4 hours after the last question. `ollama stop bge-m3` frees it at once.
 - Requests go only to Ollama on this computer. Proxies and redirects are not used, and models that Ollama would run in the cloud are refused.
 
 With `--model qwen2.5:7b` instead, a local language model names the topic when step 2 is not sure. It never words an answer. This combination has not been measured yet.
@@ -115,7 +116,7 @@ Version 1 is measured only on finding the card, and it reads English only.
 
 In the first six, version 2 only had to reach the right topic, and reading the answers showed that it sometimes repeated the previous fact instead of the one asked for. That was improved before the three new meetings, where version 2 had to give the exact fact. After the improvement the first six give 100 of 103, but they are no longer unseen. Repeat with `python evaluate.py --meetings`, and add `--more` for the three new ones or `--transcript` to read every answer.
 
-**Search by meaning, measured on 30 December 2026.** GPT wrote `questions_gpt_2.json`, a third of it in Chinese, after the rule and its limits were committed, and the program then ran on it once. Half of the questions with no answer are close to the subject, the other half are small talk.
+**Search by meaning, measured on 30 December 2026.** GPT wrote `questions_gpt_2.json`, a third of it in Chinese, after the rule and its limits were committed, and the program then ran on it once. One rule was added later, after an audit: a short follow-up is never sent to the model. It changes no result in these tables. Half of the questions with no answer are close to the subject, the other half are small talk.
 
 | New questions, first run | Words only | With `--embed bge-m3` |
 |---|---|---|
@@ -135,11 +136,11 @@ The gain is not the same everywhere, and some sets were used before:
 | `gpt_1`, formal wording, used to choose the limits | 40, now 51 of 60 | 7, now 1 | 21, now 29 of 40 |
 | `heldout`, older and harder | 71, now 73 of 90 | 9, now 4 | 16, now 18 of 20 |
 | `sealed_v2` | 82, now **80** of 90 | 3, now **4** | 16, now 17 of 20 |
-| Nine meetings; the first six helped to choose the limits, and the model was asked on 7 of 215 turns | 146, still 146 of 155 | 6, now **7** | 10, now 11 of 12 |
+| Nine meetings; the first six helped to choose the limits, and the model was asked on 6 of 215 turns | 146, still 146 of 155 | 6, now **7** | 10, now 11 of 12 |
 
 Repeat with `python evaluate.py --v2 --set gpt_2 --embed bge-m3`, or `--meetings --embed bge-m3`; leave `--embed` out for words only.
 
-An older, harder set of 90 English questions gives a lower result: 71 right answers, against 19 for version 1 and 63 for version 1 with a local 7B model. 16 of its 20 questions with no answer were declined, and 16 of 20 statements were ignored. Its totals were checked several times while version 2 was made, but its questions were not read while writing it.
+An older, harder set of 90 English questions gives a lower result: 71 right answers, against 19 for version 1 and 63 for version 1 with a local 7B model. That 63, like the local model results from 22 December below, was measured before a model had to reply with exactly one label. 16 of its 20 questions with no answer were declined, and 16 of 20 statements were ignored. Its totals were checked several times while version 2 was made, but its questions were not read while writing it.
 
 Claude wrote the facts, the example questions and all the sets except `gpt_1` and `gpt_2`, so real calls may be harder. Repeat with `python evaluate.py --v2 --set sealed_v2` or `--set heldout`; without `--v2` the same script measures version 1.
 

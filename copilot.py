@@ -130,9 +130,11 @@ def main():
     ap.add_argument("--v1", action="store_true", help="version 1: fixed card answers")
     ap.add_argument("--cards", help="your own cards, version 1 only")
     a = ap.parse_args()
-    old = a.v1 or a.cards
+    old = a.v1 or a.cards is not None
     if "" in (a.embed, a.model):
         ap.error("the name of the model is empty")
+    if a.cards == "":
+        ap.error("the name of the file of cards is empty")
     if old and not a.question:
         ap.error("version 1 needs a question")
     if old and a.embed:
@@ -153,13 +155,11 @@ def main():
     if a.embed:
         from meaning import Meaning
         try:
-            meaning = Meaning(talk.bank, a.embed)
-            if not a.question:  # a single question loads the model only if it needs it
-                note(f"Loading {a.embed}, at most 40 seconds.")
-                meaning.wake()
-            talk.meaning = meaning
+            talk.meaning = Meaning(talk.bank, a.embed, note=note)
         except ModelError as e:
             note(f"{e} Searching by words only.")
+        if talk.meaning and not a.question:  # a single question loads the model only if it needs it
+            talk.ask_model(talk.meaning.wake)
     if a.question:
         print(show(talk.reply(a.question)))
         return

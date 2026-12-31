@@ -51,13 +51,15 @@ class FakeOllama:
                 if now == "slow":
                     time.sleep(1)
                 reply = ({"details": {"family": "f"}} if about is None else about) if self.path == "/api/show" else {"response": "hello", "embeddings": [[1, 0]] * len(body.get("input", []))}
-                text = {"missing": '{"error": "no such model"}', "not json": "<html>", "a list": "[]", "deep": "[" * 200_000}.get(now) or json.dumps(reply)
+                text = {"missing": '{"error": "no such model"}', "no model": '{"error": "model \'m\' not found"}', "not json": "<html>", "a list": "[]", "deep": "[" * 200_000}.get(now) or json.dumps(reply)
                 try:
-                    self.send_response({"missing": 404, "cut error": 500, "redirect": 307}.get(now, 200))
+                    self.send_response({"missing": 404, "no model": 404, "cut error": 500, "redirect": 307}.get(now, 200))
                     self.send_header("Content-Length", str(len(text) + (9 if now in ("cut short", "cut error") else 0)))
                     self.send_header("Location", fake.location)
                     self.end_headers()
-                    self.wfile.write(text.encode())
+                    for part in text if now == "trickles" else [text]:
+                        self.wfile.write(part.encode())
+                        time.sleep(.1 if now == "trickles" else 0)
                 except OSError:
                     pass  # the client stopped waiting
 
@@ -83,14 +85,14 @@ class LocalModel(unittest.TestCase):
         with FakeOllama() as fake:
             self.assertEqual(m.ollama("m", "hi", num_predict=12), "hello")
             self.assertEqual(m.embed("m", ["hi"]), [[1, 0]])
-        self.assertEqual(fake.seen[1], ("/api/generate", {"model": "m", "stream": False, "keep_alive": "1h", "options": {"temperature": 0, "num_predict": 12}, "prompt": "hi"}))
-        self.assertEqual(fake.seen[2], ("/api/embed", {"model": "m", "input": ["hi"], "keep_alive": "1h"}))
+        self.assertEqual(fake.seen[1], ("/api/generate", {"model": "m", "stream": False, "keep_alive": "4h", "options": {"temperature": 0, "num_predict": 12}, "prompt": "hi"}))
+        self.assertEqual(fake.seen[2], ("/api/embed", {"model": "m", "input": ["hi"], "keep_alive": "4h"}))
 
     def test_every_failure_of_ollama_is_explained(self):
         for problem, expected in (("missing", "no such model"), ("hangs up", "connection to Ollama broke"), ("cut short", "connection to Ollama broke"), ("cut error", "connection to Ollama broke"),
-                                  ("not json", "not JSON"), ("deep", "not JSON"), ("a list", "expected fields"), ("slow", "did not finish within")):
+                                  ("no model", "Run: ollama pull m$"), ("trickles", "did not finish within"), ("not json", "not JSON"), ("deep", "not JSON"), ("a list", "expected fields"), ("slow", "did not finish within")):
             with self.subTest(problem), FakeOllama(problem), self.assertRaisesRegex(m.ModelError, expected):
-                m.post("embed", {"model": "m", "input": ["hi"]}, timeout=.3 if problem == "slow" else 5)
+                m.post("embed", {"model": "m", "input": ["hi"]}, timeout=.3 if problem in ("slow", "trickles") else 5)
         real, m.OLLAMA = m.OLLAMA, f"http://127.0.0.1:{unused_port()}/api"
         try:
             with self.assertRaisesRegex(m.ModelError, "not running"):
@@ -131,12 +133,12 @@ class LocalModel(unittest.TestCase):
 
     def test_a_model_in_the_cloud_is_refused_before_it_gets_a_question(self):
         for about, name, why in (({"remote_host": "https://ollama.com"}, "m", "in the cloud"), ({"remote_model": "big"}, "m", "in the cloud"), ({}, "big:cloud", "in the cloud"),
-                                 ({"details": {"family": "f"}}, "big:120b-cloud", "in the cloud"), ({}, "m", "did not say where"), ({"details": []}, "m", "did not say where")):
+                                 ({"details": {"family": "f"}}, "big:120b-cloud", "in the cloud"), ({"details": {"family": "f"}}, "big:120B-Cloud ", "in the cloud"), ({}, "m", "did not say where"), ({"details": []}, "m", "did not say where")):
             for call in (lambda: m.embed(name, ["hi"]), lambda: m.ollama(name, "hi")):
                 with self.subTest(name), FakeOllama(about=about) as fake:
                     with self.assertRaisesRegex(m.ModelError, why):
                         call()
-                    self.assertEqual({path for path, _ in fake.seen}, {"/api/show"})
+                    self.assertEqual([path for path, _ in fake.seen], [] if "loud" in name else ["/api/show"])
 
 
 class Meaning(unittest.TestCase):
@@ -246,6 +248,40 @@ class Asking(unittest.TestCase):
         hidden = next(f["id"] for f in BANK["facts"] if f["card"] == "roadmap")
         d = dialogue.Dialogue(bank, meaning=lambda *a: hidden)
         self.assertEqual(d.reply("Which improvement will customers see first in the upcoming version of the software?")["action"], "fallback")
+
+    def test_the_limits_for_asking(self):
+        price, other = (next(f["id"] for f in BANK["facts"] if f["card"] == c) for c in ("price", "contract"))
+        for sure, not_ours, expected in ((.64, .1, [price]), (.65, .1, []), (.2, .69, [None]), (.2, .70, []), (.33, .1, [None]), (.34, .1, [price])):
+            d, asked, _ = self.talk(None)
+            rest = 1 - sure - not_ours
+            with self.subTest((sure, not_ours)), mock.patch.object(d, "finder", mock.Mock(return_value={price: sure, None: not_ours, other: rest}, cards=d.finder.cards, card=d.finder.card)):
+                if rest > sure:  # keep the price on top: spread the rest over other topics
+                    ids = [f["id"] for f in BANK["facts"] if f["card"] != "price"]
+                    d.finder.return_value = {price: sure, None: not_ours, **{i: rest / len(ids) for i in ids}}
+                d.find("What does a long question about something look like today?")
+                self.assertEqual([None if e is None else price for _, e in asked], expected)
+
+    def test_a_follow_up_is_not_sent_without_its_context(self):
+        d, asked, _ = self.talk("contract.notice")
+        ids = [f["id"] for f in BANK["facts"]]
+        with mock.patch.object(d, "finder", mock.Mock(return_value={None: .1, **{i: .9 / len(ids) for i in ids}}, cards=d.finder.cards, card=d.finder.card)):
+            d.find("Would they?")
+            self.assertEqual(len(asked), 1)  # nothing came before it
+            d.before = {"question": "Is it safe?", "card": "security"}
+            d.find("Would they?")
+            self.assertEqual(len(asked), 1)
+
+    def test_a_model_that_fails_at_the_start_is_tried_again(self):
+        with FakeOllama() as fake, tempfile.TemporaryDirectory() as folder:
+            path, notes, now = Path(folder) / "v", [], [1000.]
+            meaning.learn(BANK, "m", path)
+            fake.plan = ["missing"]
+            d = dialogue.Dialogue(BANK, meaning=meaning.Meaning(BANK, "m", path, notes.append), note=notes.append)
+            with mock.patch.object(dialogue.time, "monotonic", lambda: now[0]):
+                d.ask_model(d.meaning.wake)
+                now[0] += 61
+                self.assertEqual(d.ask_model(lambda: d.meaning.near("hi")[None]), (True, 1))
+        self.assertEqual([n.split()[0] for n in notes], ["Loading", "Ollama"])
 
     def test_when_the_model_fails_the_words_decide_and_it_gets_a_pause(self):
         q, now = "Which improvement will customers see first in the upcoming version of the software?", [1000.]

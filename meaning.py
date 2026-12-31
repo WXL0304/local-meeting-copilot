@@ -56,8 +56,9 @@ def learn(bank, model, path=None, batch=64, progress=lambda done, total: None):
 
 
 class Meaning:
-    def __init__(self, bank, model, path=None):
-        path, self.again, self.awake = Path(path or file_for(model)), f"Run: python meaning.py {model}", False
+    def __init__(self, bank, model, path=None, note=None):
+        path, self.again = Path(path or file_for(model)), f"Run: python meaning.py {model}"
+        self.note, self.tried, self.awake = note or (lambda text: None), False, False
         self.model, self.ids = model, [i for _, i in examples(bank)]
         self.card = {f["id"]: f["card"] for f in bank["facts"]}
         try:
@@ -78,7 +79,10 @@ class Meaning:
 
     def wake(self):
         """Load the model, which takes longer than a question, and make sure it is still the one that read the examples."""
-        probe = embed(self.model, [self.first], self.size, timeout=30)[0]
+        if not self.tried:
+            self.note(f"Loading {self.model}, at most 40 seconds.")
+        wait, self.tried = 10 if self.tried else 30, True  # long only once: later a conversation is waiting
+        probe = embed(self.model, [self.first], self.size, timeout=wait)[0]
         if sum(map(mul, probe, self.rows[0])) < .99:
             raise ModelError(f"{self.model} is not the same model as before. {self.again}")
         self.awake = True
@@ -112,12 +116,14 @@ class Meaning:
 
 if __name__ == "__main__":
     from facts import load
-    if len(sys.argv) != 2 or sys.argv[1].startswith("-"):
+    if len(sys.argv) != 2 or not sys.argv[1].strip() or sys.argv[1].startswith("-"):
         sys.exit("Usage: python meaning.py bge-m3")
     try:
         made = learn(load(), sys.argv[1], progress=lambda done, total: print(f"\r{done} of {total}", end="", file=sys.stderr, flush=True))
     except ModelError as e:
         sys.exit(f"\n{e}")
+    except KeyboardInterrupt:
+        sys.exit("\nStopped. Nothing was saved.")
     except OSError as e:
         sys.exit(f"\nThe vectors could not be saved: {e}")
     print(f"\n{made}, {made.stat().st_size // 1_000_000} MB", file=sys.stderr)
