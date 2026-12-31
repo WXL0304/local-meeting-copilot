@@ -1,0 +1,408 @@
+{
+ "note": "For the final measurement of search by meaning. Written on 30 December 2026 by GPT, which audits this project, after the rule and its limits were committed. Do not adjust the program after reading these results; write a new set instead.",
+ "answerable": [
+  {
+   "card": "price",
+   "q": "What would we be spending each month to try this out?"
+  },
+  {
+   "card": "price",
+   "q": "Is there an upfront charge just to get started?"
+  },
+  {
+   "card": "price",
+   "q": "我们试用期间每个月要付多少钱？"
+  },
+  {
+   "card": "pilot",
+   "q": "How much time would my crew have to test the system?"
+  },
+  {
+   "card": "pilot",
+   "q": "How many members of our guiding crew could join the trial?"
+  },
+  {
+   "card": "pilot",
+   "q": "你们给我们安排的测试周期有多长？"
+  },
+  {
+   "card": "contract",
+   "q": "Are we committing ourselves to a lengthy agreement?"
+  },
+  {
+   "card": "contract",
+   "q": "How far in advance would I need to tell you we're leaving?"
+  },
+  {
+   "card": "contract",
+   "q": "如果我们决定不用了，需要提前多久告诉你们？"
+  },
+  {
+   "card": "data",
+   "q": "Do we get to decide where our customer records are stored geographically?"
+  },
+  {
+   "card": "data",
+   "q": "Could I take all our customer records with me if we walked away?"
+  },
+  {
+   "card": "data",
+   "q": "我们能不能随时把客户资料从系统里彻底删除？"
+  },
+  {
+   "card": "security",
+   "q": "Has an independent organization reviewed your security practices yet?"
+  },
+  {
+   "card": "security",
+   "q": "Are our records protected while they're sitting on your servers?"
+  },
+  {
+   "card": "security",
+   "q": "信息在网络上传输的时候有加密保护吗？"
+  },
+  {
+   "card": "integrations",
+   "q": "Could we put your reservation widget on our existing website?"
+  },
+  {
+   "card": "integrations",
+   "q": "Will my reservations show up in Google Calendar?"
+  },
+  {
+   "card": "integrations",
+   "q": "这个工具能嵌到我们现在的官网里吗？"
+  },
+  {
+   "card": "support",
+   "q": "If I send your help desk a message on Tuesday, how quickly should I expect a reply?"
+  },
+  {
+   "card": "support",
+   "q": "Would someone be available to help us on a Sunday during the trial?"
+  },
+  {
+   "card": "support",
+   "q": "遇到操作问题的话，我应该通过什么渠道找你们？"
+  },
+  {
+   "card": "team",
+   "q": "How many people are behind this business right now?"
+  },
+  {
+   "card": "team",
+   "q": "How much firsthand experience does your staff have in the tour industry?"
+  },
+  {
+   "card": "team",
+   "q": "你们公司的员工里面，有多少人真正做过旅游运营相关的工作？"
+  },
+  {
+   "card": "customers",
+   "q": "How many tour businesses are actually running on this software at the moment?"
+  },
+  {
+   "card": "customers",
+   "q": "Are there any existing clients willing to speak with us about their experience?"
+  },
+  {
+   "card": "customers",
+   "q": "目前有几家同行愿意接受潜在客户的电话咨询？"
+  },
+  {
+   "card": "double-booking",
+   "q": "What prevents Sarah from being assigned to two trips that depart at the same time?"
+  },
+  {
+   "card": "double-booking",
+   "q": "Could two reservations accidentally take up the same guide's availability?"
+  },
+  {
+   "card": "double-booking",
+   "q": "两个客人同时预订同一位导游的相同时段会发生什么？"
+  },
+  {
+   "card": "offline",
+   "q": "Can my staff check their itinerary halfway up a mountain without reception?"
+  },
+  {
+   "card": "offline",
+   "q": "What happens to edits made while a guide's phone has no internet connection?"
+  },
+  {
+   "card": "offline",
+   "q": "导游进了没有网络的山区，还能看到当天的客人预订吗？"
+  },
+  {
+   "card": "languages",
+   "q": "Would French-speaking travelers be able to make a reservation in their own language?"
+  },
+  {
+   "card": "languages",
+   "q": "What language options can visitors choose when making a reservation?"
+  },
+  {
+   "card": "languages",
+   "q": "西班牙语游客可以直接用自己的语言订行程吗？"
+  },
+  {
+   "card": "onboarding",
+   "q": "How soon could we realistically be ready to take reservations after getting started?"
+  },
+  {
+   "card": "onboarding",
+   "q": "Do I have to manually reenter all the reservations that are currently in Excel?"
+  },
+  {
+   "card": "onboarding",
+   "q": "从开始配置到基本能用，大概需要多少天？"
+  },
+  {
+   "card": "roadmap",
+   "q": "What's the main feature you're introducing in your upcoming update?"
+  },
+  {
+   "card": "roadmap",
+   "q": "What are you planning to build once the feature for fully booked trips is released?"
+  },
+  {
+   "card": "roadmap",
+   "q": "下一次产品更新主要会增加什么功能？"
+  },
+  {
+   "card": "payments",
+   "q": "Could travelers reserve their spot by putting down only part of the money?"
+  },
+  {
+   "card": "payments",
+   "q": "Who determines the conditions under which guests get their money back?"
+  },
+  {
+   "card": "payments",
+   "q": "客人能直接刷卡一次性付清旅游费用吗？"
+  },
+  {
+   "card": "waivers",
+   "q": "Can travelers complete the liability paperwork before they arrive using their smartphones?"
+  },
+  {
+   "card": "waivers",
+   "q": "Where would I find the document a guest signed to acknowledge the risks of a trip?"
+  },
+  {
+   "card": "waivers",
+   "q": "游客预订行程时能顺便在手机上签免责协议吗？"
+  },
+  {
+   "card": "weather",
+   "q": "If a storm forces us to scrap tomorrow's excursion, will the travelers be informed automatically?"
+  },
+  {
+   "card": "weather",
+   "q": "Can travelers move their reservation to another day when we cancel an outing?"
+  },
+  {
+   "card": "weather",
+   "q": "碰到恶劣天气需要取消整场活动，有没有办法一次性处理？"
+  },
+  {
+   "card": "reports",
+   "q": "Can I get a breakdown of how many places on our trips went unsold?"
+  },
+  {
+   "card": "reports",
+   "q": "Could I download the operating figures into Excel for my own analysis?"
+  },
+  {
+   "card": "reports",
+   "q": "系统多久会给我们汇总一次经营情况？"
+  },
+  {
+   "card": "roles",
+   "q": "Would a freelance guide be able to look through another guide's reservations?"
+  },
+  {
+   "card": "roles",
+   "q": "Does everyone on our staff get separate credentials?"
+  },
+  {
+   "card": "roles",
+   "q": "公司的老板可以查看所有导游的行程吗？"
+  },
+  {
+   "card": "branding",
+   "q": "Can the customer-facing reservation screen match our company's visual identity?"
+  },
+  {
+   "card": "branding",
+   "q": "Would your company's name still be visible to our travelers?"
+  },
+  {
+   "card": "branding",
+   "q": "预订界面能换成我们旅行社自己的品牌色吗？"
+  },
+  {
+   "card": "locations",
+   "q": "Could I manage branches in different towns under the same account?"
+  },
+  {
+   "card": "locations",
+   "q": "Would you configure both of our offices as part of the initial trial?"
+  },
+  {
+   "card": "locations",
+   "q": "正式使用时，几个不同的营业点能放在一个账户里管理吗？"
+  },
+  {
+   "card": "uptime",
+   "q": "How reliable was access to the platform over the previous quarter?"
+  },
+  {
+   "card": "uptime",
+   "q": "Is there somewhere public I could check your history of service interruptions?"
+  },
+  {
+   "card": "uptime",
+   "q": "如果你们的服务发生故障，会公开记录吗？"
+  },
+  {
+   "card": "equipment",
+   "q": "Suppose we have seven kayaks left for an activity; can the software keep us from accepting an eighth participant?"
+  },
+  {
+   "card": "equipment",
+   "q": "Can we register our rental bicycles as resources in the system?"
+  },
+  {
+   "card": "equipment",
+   "q": "系统能按照我们实际拥有的潜水装备数量限制报名人数吗？"
+  },
+  {
+   "card": "vouchers",
+   "q": "Could someone purchase a tour as a birthday present for a friend?"
+  },
+  {
+   "card": "vouchers",
+   "q": "Can I make a promotional coupon stop working after Christmas?"
+  },
+  {
+   "card": "vouchers",
+   "q": "我们能自己生成营销优惠码吗？"
+  },
+  {
+   "card": "discount",
+   "q": "Would we save anything by covering twelve months in one payment?"
+  },
+  {
+   "card": "discount",
+   "q": "Do you currently offer any special pricing apart from the annual prepayment deal?"
+  },
+  {
+   "card": "discount",
+   "q": "如果直接预付一整年的费用，可以便宜多少？"
+  },
+  {
+   "card": "guide-pay",
+   "q": "Can I find out how much time each guide actually spent working?"
+  },
+  {
+   "card": "guide-pay",
+   "q": "Will your platform handle paying wages to my guides?"
+  },
+  {
+   "card": "guide-pay",
+   "q": "统计出来的导游工时能导入我们自己的薪资工具吗？"
+  },
+  {
+   "card": "reminders",
+   "q": "Will travelers receive a phone message shortly before their excursion?"
+  },
+  {
+   "card": "reminders",
+   "q": "Can we rewrite the automated messages so they sound more like our business?"
+  },
+  {
+   "card": "reminders",
+   "q": "游客下单成功之后会立即收到确认邮件吗？"
+  },
+  {
+   "card": "tax",
+   "q": "Does your platform submit our business's tax returns on our behalf?"
+  },
+  {
+   "card": "tax",
+   "q": "Can customers receive proof of purchase showing the tax percentage we've configured?"
+  },
+  {
+   "card": "tax",
+   "q": "客人收到的收据会按照我们自己设定的税率计算吗？"
+  },
+  {
+   "card": "difference",
+   "q": "What makes your software a better fit for an excursion business than an ordinary reservation platform?"
+  },
+  {
+   "card": "difference",
+   "q": "Are you developing this specifically for businesses that run guided experiences?"
+  },
+  {
+   "card": "difference",
+   "q": "跟普通的预约系统相比，你们在旅游资源管理上有什么不同？"
+  },
+  {
+   "card": "funding",
+   "q": "Have you raised capital from anyone outside the founding team?"
+  },
+  {
+   "card": "funding",
+   "q": "Since when has the business been able to sustain itself financially?"
+  },
+  {
+   "card": "funding",
+   "q": "目前这家公司的所有权掌握在谁手里？"
+  }
+ ],
+ "unanswerable": [
+  "What percentage does your payment processor take from each transaction?",
+  "Can a traveler reserve a tour without providing an email address?",
+  "What's the largest number of participants supported in a single excursion?",
+  "Is there an Android app specifically for tour guides?",
+  "Can I connect the platform directly to Viator?",
+  "How frequently do you create backups of reservation records?",
+  "Do you carry cyber liability insurance?",
+  "Can a guest download their ticket as a QR code?",
+  "Would the reservation form comply with WCAG 2.2 AA?",
+  "Can I charge different rates for adults and children?",
+  "How much advance notice does your system require for a new reservation?",
+  "Can a guide receive a cash tip through the platform?",
+  "Do your servers run on AWS?",
+  "Is there a developer sandbox where we can experiment with your API?",
+  "Can customers split a single reservation payment across multiple credit cards?",
+  "你们能不能根据游客的年龄自动判断他是否符合参加活动的要求？",
+  "系统支持给酒店前台设置专属的代理佣金吗？",
+  "如果导游临时请假，软件会自动推荐其他合适的人选吗？",
+  "你们提供符合欧盟 GDPR 要求的数据处理协议吗？",
+  "游客预订时能不能选择以日元结算？",
+  "What's the best way to keep basil fresh in the refrigerator?",
+  "Do you know why flamingos are pink?",
+  "Have you ever tried making sourdough bread?",
+  "What kind of music helps you concentrate?",
+  "Which planet has the shortest day?",
+  "Would you rather live near a lake or in the mountains?",
+  "How do you get coffee stains out of a white shirt?",
+  "What's your favorite board game?",
+  "Why do cats knead blankets?",
+  "How long does sunlight take to reach Earth?",
+  "Have you watched any good documentaries lately?",
+  "What is the difference between a violin and a viola?",
+  "What's a good name for a golden retriever?",
+  "Do you prefer reading paperbacks or listening to audiobooks?",
+  "Why does popcorn pop?",
+  "你平时喜欢喝什么茶？",
+  "为什么有些树到了秋天会变红？",
+  "你觉得下雨天适合看什么电影？",
+  "企鹅会不会觉得冷？",
+  "如果能学会一种乐器，你会选什么？"
+ ],
+ "statements": []
+}
