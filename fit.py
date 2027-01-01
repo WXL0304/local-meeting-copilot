@@ -4,7 +4,7 @@
 
 Run this after a change of the model or of many examples, then set LEAD and WORDS in meaning.py. It takes about five
 minutes. The limits for short questions, POINTED, SAME, SHORT_LEAD, TOGETHER and ELSEWHERE, were chosen on the follow-ups of
-questions_dev4, _check, _check_2 and _gpt_4 to _gpt_8, STRANGE also on the older meetings, and OF_LOST in dialogue.py on 39
+questions_dev4, _check, _check_2, _check_3 and _gpt_4 to _gpt_8, STRANGE also on the older meetings, and OF_LOST in dialogue.py on 76
 messages with two questions. Never use the held-out, sealed or final question sets here.
 """
 import json
@@ -16,7 +16,7 @@ from facts import load
 from finder import Finder
 from local_model import ModelError
 
-SETS = ("dev", "dev2", "dev3", "gpt_1", "gpt_2", "gpt_3", "gpt_4", "gpt_5", "gpt_6", "gpt_7", "gpt_8", "check", "check_2")
+SETS = ("dev", "dev2", "dev3", "gpt_1", "gpt_2", "gpt_3", "gpt_4", "gpt_5", "gpt_6", "gpt_7", "gpt_8", "check", "check_2", "check_3")
 
 
 def main(model):

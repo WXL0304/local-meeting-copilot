@@ -15,7 +15,7 @@ from local_model import ModelError, UnusableModel
 SURE, UNSURE, CLOSE = .34, .2, .7
 ALONE, NEAR = .75, 2.5
 SURE_BY_WORDS = .65  # as sure as this of the topic, the words also choose the fact in it
-OF_LOST = .03  # a short question after one without an answer: how far the two together may be from its topic
+OF_LOST = .06  # a short question after one without an answer: how far the two together may be from its topic
 PAUSE = 60  # seconds without the local model after it failed
 WHO = r"(?:is|are|do|does|did|can|could|will|would|should|has|have)"
 ASKED_EN = re.compile(rf"^(?:{WHO} (?!(?:not|what|why|how|that and|this and)\b)\w+ \w+|(?:under|at|in|on|for|by|from|to|with) (?:what|which|whom)\b"
@@ -30,6 +30,7 @@ ASKED_ZH = re.compile(r"[吗呢么]$|什么|啥|怎么|怎样|如何|咋|多少|
                       r"介绍一下|说说|讲讲|说一下|讲一下|报个|([\u4e00-\u9fff])不\1|有没有|能否|可否|还是.+[呢吗]?$|行不|好不|便宜点|优惠点|呗$")
 NOT_ZH = re.compile(r"(?:谁|哪.?|哪里|什么时候|怎么.?)都|多少有[点些]|我(?:也|都)?知道|怎么.{0,4}就怎么|(?:了|着)几|(?:听|看)得(?:到|见)(?:我|吗)|先这样|没什么|没有什么|不知道怎么|怎么说呢|不管怎么|无论|什么都")
 LEAD_EN = re.compile(r"^(?:and|but|also|even|what about|how about|or)\b", re.I)
+AND = re.compile(r"^(?:(?:and|but|so|also|then)[, ]+|(?:对了|还有|另外|顺便问一下|顺便问下|那)[，, ]*)+", re.I)
 POINTS = re.compile(r"\b(?:it|that|this|those|these|they|them|one)\b", re.I)
 EMPTY = set("a about again all and any anything be but can could did do does else explain for go how i is it just may me mean more of on one ones or "
             "bit catch didn exactly help included little now possible really somehow think two "
@@ -42,9 +43,11 @@ POLITE = re.compile(
     r"(?:(?:so|and|hi|hello|hey|thanks|thank you|good (?:morning|afternoon|evening)|nice to (?:meet|see) you(?: all| both| again)?|everyone|there)[ ,.!]+)*"
     r"(?:how (?:are|have) (?:you|things)(?: all| both)?(?: been| doing| going)?|how(?:'s| is) (?:it going|everything|everything going|your (?:day|week|morning|afternoon)(?: going| so far)?)"
     r"|how was your (?:\w+ )?(?:trip|weekend|flight|journey|day|week|morning|holiday|drive)|how(?:'s| is) the weather(?: over there| there| where you are)?"
+    r"|does (?:that|this) (?:all )?make sense(?: so far)?|(?:is that|are we) (?:ok|okay|all right|alright)|(?:quick |one )?question,? (?:ok|okay|if i may)"
     r"|(?:is (?:this|now|it)|did i catch you at) (?:still )?a (?:good|bad) (?:time|moment)(?: to (?:talk|chat|call|speak)| for you)?"
     r"|are you (?:busy|well|okay|free|there)|(?:do you have|have you got) a (?:minute|moment|second|few minutes)|did you have a (?:good|nice) (?:weekend|day|week|holiday|lunch)"
     r"|(?:can|could|may) i (?:just )?ask (?:you )?(?:something|a (?:quick )?question|a few (?:quick )?questions))(?: today| now| right now| this (?:morning|afternoon|week))?[ ?.!]*"
+    r"|(?:请问|想问一下|问一下|问个问题)(?:一下)?[，, ]*"
     r"|(?:(?:[你您]们?好|大家好|早上好|上午好|下午好|晚上好|嗨|谢谢)[，,。！! ]*)*(?:[你您]们?)?(?:最近|今天|现在|这会儿)?(?:[你您]们?)?(?:(?:周末)?过得|身体|工作)?"
     r"(?:吃(?:过)?饭?了[吗没]|还?好吗|好不好|怎么样|还?忙吗|忙不忙|方便吗|方便(?:说话|聊|聊聊|通话)吗|有空吗|有时间吗|(?:我)?(?:可以|能)(?:先)?(?:问|请教)(?:你|您)?(?:一个|个|几个)?(?:小)?(?:问题)?吗)[ ？?。！!]*", re.I)
 
@@ -83,6 +86,25 @@ def split(text):
         halves = re.split(rf",?\s+(?:and|plus|also)(?:,? also)?\s+(?=(?:{WHO}|what|how|when|where|who|which|why)\b)|[，,]\s*(?:还有|另外|以及|而且|顺便问一下|同时)[，,]?", p, flags=re.I)
         out += [h.strip(" ,，") for h in halves if h and h.strip(" ,，")]
     return out
+
+
+def listed(text):
+    """split(), and also at every comma between questions: "How much is it, is there a setup fee, can we cancel?"."""
+    out = []
+    for p in split(text):
+        clauses = [c.strip() for c in re.split("[，,]", p) if c.strip()]
+        out += clauses if len(clauses) > 1 and all(map(stands, clauses)) else [p]
+    return out
+
+
+def stands(clause):
+    """A question of its own, not "when it rains" or "can you tell me"."""
+    clause = clause.strip(" ?？.。!！")  # the mark belongs to the whole sentence
+    if re.search("[\u4e00-\u9fff]", clause):
+        return is_question(clause) and not EMPTY_ZH.fullmatch(clause.replace("问", ""))
+    low = FILLER.sub("", clause.lower().replace("\u2019", "'"))
+    words = re.findall(r"[a-z]+", low)
+    return len(words) > 2 and is_question(low) and not set(words) <= EMPTY | {"know", "ask"} and not re.match(rf"(?:when|where|while|what|how) (?!{WHO}\b|much|many|long|fast|big|soon|often|far|languages?|kinds?|sort)", low)
 
 
 def points(text):
@@ -296,7 +318,7 @@ class Dialogue:
                 return self.answer_facts([self.before["last"]], lang, self.before["question"], again=True)
             return self.more(lang) if self.before else self.clarify(lang)
 
-        parts, found, sure = split(text), [], []
+        parts, found, sure = listed(text) if self.meaning else split(text), [], []
         if self.meaning:  # "How are you? Is there a setup fee?" is one question, and "Is this a good time?" at the end is none
             asks = [p for p in parts if not POLITE.fullmatch(p.replace("\u2019", "'"))]
             if len(asks) < len(parts) and any(is_question(p) and not self.empty(p) for p in asks):
@@ -313,7 +335,9 @@ class Dialogue:
             sure = [(shares, c) for _, shares, c, share in found if c and share >= SURE + .06]
             if len({c for _, c in sure}) > 1:
                 ids = [self.best_fact(shares, c) for shares, c in {c: (shares, c) for shares, c in reversed(sure)}.values()][::-1]
-                return self.answer_facts([i for i in ids if i][:3], lang, found[-1][0])
+                ids = [i for i in ids if i][:3]
+                last = {"card": self.facts[ids[-1]]["card"], "last": ids[-1]} if self.meaning and ids else {}  # the model failed
+                return self.answer_facts(ids, lang, found[-1][0], **last)
 
         fact, two = self.find(text)
         if not fact and asking:
@@ -340,8 +364,10 @@ class Dialogue:
         before, heard, out, lost = self.before, self.heard, [], None  # lost: the question before, when no fact answers it
         try:
             for q in questions:
-                fact = None if lost and self.follows(q) and leans(q) else self.find(q)[0]  # "Do you sell training, and how much is it?"
-                if fact and lost and self.follows(q) and self.strange(f"{lost} {q}", self.facts[fact]["card"], OF_LOST):
+                bare = AND.sub("", q) if len(q.split()) > 4 or not q.isascii() else q  # "And how long is the pilot?" says what it is about
+                short = lost and self.follows(bare)
+                fact = None if short and leans(bare) else self.find(q)[0]  # "Do you sell training, and how much is it?"
+                if fact and short and self.strange(f"{lost} {q}", self.facts[fact]["card"], OF_LOST):
                     fact = None  # "Do you sell boats? What is the price?" is not about our price, "Are you married? Can I cancel?" is about ours
                 out.append((q, fact))
                 self.heard, lost = "", None if fact else q

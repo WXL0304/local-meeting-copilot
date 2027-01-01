@@ -30,7 +30,7 @@ FOLDER = HERE / "local"
 EXAMPLES = 3  # one example alone can be close by accident
 CLOSE_ENOUGH = .5  # less than this is not about the same thing
 LEAD, WORDS = .04, .05  # chosen for bge-m3 with fit.py; another model needs its own
-POINTED, SAME, SHORT_LEAD = .03, .01, .04  # for a short question after another one, chosen on questions_dev4, _check, _check_2 and _gpt_4 to _gpt_8
+POINTED, SAME, SHORT_LEAD = .03, .01, .04  # for a short question after another one, chosen on questions_dev4, _check, _check_2, _check_3 and _gpt_4 to _gpt_8
 TOGETHER, ELSEWHERE = .2, .04  # the same, for one that leans on the question before
 STRANGE = .05  # chosen on meetings.json, questions_dev2.json and questions_dev4.json
 

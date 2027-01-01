@@ -509,6 +509,26 @@ class Asking(unittest.TestCase):
         d.reply("Do you sell boats? Is there a setup fee?")
         self.assertEqual(asked[-1], ("Do you sell boats? Is there a setup fee?", "strange", "price", dialogue.OF_LOST))
 
+    def test_and_at_the_start_does_not_keep_a_clear_question_open(self):
+        d, _, _ = self.talk(self.each(setup="price.setup", contract="contract.none", 合同="contract.none"))
+        for q, ids in (("Do you sell boats? And is there a setup fee?", ["price.setup"]), ("你们卖船吗？对了，要签长合同吗？", ["contract.none"]), ("Do you sell boats? And that contract?", [])):
+            with self.subTest(q):
+                d.start_over()
+                self.assertEqual(d.reply(q)["facts"][:1], ids)
+
+    def test_commas_between_questions(self):
+        for text, parts in (("How much is the pilot, is there a setup fee, can we cancel?", 3), ("试用多久，多少钱，能取消吗？", 3), ("When it rains, can we cancel?", 1), ("If it rains, can we cancel?", 1),
+                            ("Can you tell me, is there a setup fee?", 1), ("How do guides, guests and owners log in?", 1), ("What we need to know is, who owns the company?", 1)):
+            with self.subTest(text):
+                self.assertEqual(len(dialogue.listed(text)), parts)
+        d, _, _ = self.talk(self.each(pilot="price.monthly", setup="price.setup", cancel="contract.notice"))
+        self.assertEqual(d.reply("How much is the pilot, is there a setup fee, can we cancel?")["facts"], ["price.monthly", "price.setup", "contract.notice"])
+
+    def test_really_is_about_the_last_answer_also_when_the_model_failed(self):
+        d, _, _ = self.talk(m.ModelError("Ollama is gone."))
+        d.reply("How much is the pilot? Can we cancel the contract?")
+        self.assertEqual(d.reply("Really?")["cards"], ["contract"])
+
     def test_the_words_decide_when_the_model_fails_between_two_questions(self):
         def gone(text):
             if "contract" in text:
@@ -529,7 +549,8 @@ class Asking(unittest.TestCase):
         d, asked, _ = self.talk(self.each(setup="price.setup", 设置="price.setup"))
         for q, rest in (("Good morning, how are you? Is there a setup fee?", "Is there a setup fee?"), ("Is this a good time? Is there a setup fee?", "Is there a setup fee?"), ("今天忙吗？有设置费吗？", "有设置费吗？"),
                         ("How's the weather over there? Is there a setup fee?", "Is there a setup fee?"), ("你们好，最近忙不忙？有设置费吗？", "有设置费吗？"),
-                        ("Is there a setup fee? Is this a good time?", "Is there a setup fee?")):
+                        ("Is there a setup fee? Is this a good time?", "Is there a setup fee?"),
+                        ("Does that make sense? Is there a setup fee?", "Is there a setup fee?"), ("Quick question, okay? Is there a setup fee?", "Is there a setup fee?"), ("请问，有设置费吗？", "有设置费吗？")):
             asked.clear()
             d.start_over()
             r = d.reply(q)
