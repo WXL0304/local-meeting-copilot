@@ -12,6 +12,9 @@ Each file is the first run of a set written after the rule was committed: `gpt_*
 | `gpt_8_*`, `meetings_gpt_6_*` | c34d18b | for adjusting |
 | `check_2_*` | c34d18b | for adjusting |
 | `check_3_*` | 4a8545a | for adjusting |
-| `check_4_*` | 88ec812 | not used for adjusting |
+| `check_4_*` | 88ec812 | for adjusting |
+| `gpt_9_*`, `meetings_gpt_7_*` | 88ec812 | for adjusting; missed the goals |
+| `gpt_10_*`, `meetings_gpt_8_*` | 04facaf | not used for adjusting |
+| `check_5_*` | 04facaf | not used for adjusting |
 
 The two oldest runs of meetings were only saved with `--embed`. `*_words` is without a model, `*_bge-m3` with `--embed bge-m3`.
