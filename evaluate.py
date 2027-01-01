@@ -140,6 +140,8 @@ def version_2(name, model=None, embed=None, save=None):
         ask("two_questions", {"cards": q["cards"]}, q["q"])
     for q in tests.get("one_of_two", []):
         ask("one_of_two", {"cards": [q["card"]]}, q["q"])
+    for q in tests.get("messages", []):  # two or three questions: facts has the right ones for each that has an answer, open is true when another has none
+        ask("messages", {"each": q["facts"], "open": q["open"]}, q["q"])
     for q in tests.get("follow_ups", []):
         ask("follow_ups", {"cards": [q["card"], *q.get("or", [])], **({"facts": q["facts"]} if "facts" in q else {})}, q["before"], q["q"])
     for q in tests.get("follow_ups_unanswerable", []):
@@ -149,6 +151,8 @@ def version_2(name, model=None, embed=None, save=None):
             ask(kind, wanted, q)
 
     topic = lambda a: a["action"] == "answer" and a["cards"][0] in a["wanted"]["cards"]  # noqa: E731
+    card, rest = {f["id"]: f["card"] for f in bank["facts"]}, tuple(f["rest"] for f in bank["frames"].values())
+    every = lambda a: all(not set(a["facts"]).isdisjoint(ids) for ids in a["wanted"]["each"])  # noqa: E731
     out = {"set": name, "version": 2, "finding": f"words and meaning ({embed})" if embed else model or "no language model",
            "right_topic": count("answerable", topic)}
     if any("facts" in q for q in tests["answerable"]):
@@ -161,8 +165,12 @@ def version_2(name, model=None, embed=None, save=None):
             "no_answer_and_silent": about("unanswerable", "silent"), "no_answer_but_answered": about("unanswerable", "answer"),
             "two_questions_both_answered": count("two_questions", lambda a: a["action"] == "answer" and set(a["cards"]) == set(a["wanted"]["cards"])),
             **({"one_of_two_right_topic": count("one_of_two", topic),
-                "one_of_two_and_the_other_stays_open": count("one_of_two", lambda a: topic(a) and a["text"].endswith(tuple(f["rest"] for f in bank["frames"].values())))}
+                "one_of_two_and_the_other_stays_open": count("one_of_two", lambda a: topic(a) and a["text"].endswith(rest))}
                if "one_of_two" in tests else {}),
+            **({"messages_every_right_fact_said": count("messages", every),
+                "messages_another_topic_said": count("messages", lambda a: not set(a["cards"]) <= {card[i] for ids in a["wanted"]["each"] for i in ids}),
+                "messages_something_left_out_without_a_word": count("messages", lambda a: (a["wanted"]["open"] or not every(a)) and a["action"] == "answer" and not a["text"].endswith(rest))}
+               if "messages" in tests else {}),
             "follow_ups": count("follow_ups", topic),
             **({"follow_ups_right_fact_said_first": count("follow_ups", lambda a: a["action"] == "answer" and a["facts"][0] in a["wanted"]["facts"], "facts")}
                if any("facts" in q for q in tests.get("follow_ups", [])) else {}),
@@ -178,7 +186,7 @@ def version_2(name, model=None, embed=None, save=None):
         if embed:
             around |= {"model": embed, "digest": meaning.digest, "ollama": request("version", None, until(10)).get("version")}
         Path(save).write_text(json.dumps({"measured_with": around, "result": out, "answers": answers}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    good = {"answerable": topic, "two_questions": lambda a: a["action"] == "answer" and set(a["cards"]) == set(a["wanted"]["cards"]), "one_of_two": topic, "follow_ups": topic,
+    good = {"answerable": topic, "two_questions": lambda a: a["action"] == "answer" and set(a["cards"]) == set(a["wanted"]["cards"]), "one_of_two": topic, "follow_ups": topic, "messages": every,
             "unclear": lambda a: a["action"] == "clarify", "unanswerable": lambda a: a["action"] != "answer", "follow_ups_unanswerable": lambda a: a["action"] != "answer",
             "statements": lambda a: a["action"] == "silent"}
     return out if name.startswith("sealed") else {**out, "misses": [(a["kind"], a["turns"][-1], a["action"], a["cards"]) for a in answers if not good[a["kind"]](a)]}

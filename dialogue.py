@@ -14,8 +14,8 @@ from local_model import ModelError, UnusableModel
 
 SURE, UNSURE, CLOSE = .34, .2, .7
 ALONE, NEAR = .75, 2.5
-CLEAR = -.02  # a short question with sure words: its topic must lead the closest question without an answer by this much
 SURE_BY_WORDS = .65  # as sure as this of the topic, the words also choose the fact in it
+OF_LOST = .03  # a short question after one without an answer: how far the two together may be from its topic
 PAUSE = 60  # seconds without the local model after it failed
 WHO = r"(?:is|are|do|does|did|can|could|will|would|should|has|have)"
 ASKED_EN = re.compile(rf"^(?:{WHO} (?!(?:not|what|why|how|that and|this and)\b)\w+ \w+|(?:under|at|in|on|for|by|from|to|with) (?:what|which|whom)\b"
@@ -107,6 +107,7 @@ class Dialogue:
         self.facts = {f["id"]: f for f in self.bank["facts"] if sayable(f)}
         self.model, self.cards, self.seed, self.warm = model, cards, seed, False  # the first question also loads the model
         self.meaning, self.note, self.back_at = meaning, note or (lambda text: None), 0
+        self.by_meaning = meaning is not None  # asked for, even if it does not work now: every reply then says how it was found
         self.queues = {}
         self.start_over()
 
@@ -269,15 +270,21 @@ class Dialogue:
         named = asking is not None and self.finder.cards(self.finder(text))[0]  # "the price", after a question back
         if not is_question(text) and not (named and named[0] and named[1] >= SURE):
             self.heard = text
-            return {"action": "silent", "text": "", "facts": [], "cards": []}
+            return self.how_found({"action": "silent", "text": "", "facts": [], "cards": []})
         if self.meaning:
             self.meaning.start()
         try:
             r = self.respond(text, lang, asking)
             self.declined = r["action"] == "fallback"
-            return r
+            return self.how_found(r)
         finally:
             self.heard = ""
+
+    def how_found(self, r):
+        """With search by meaning, a program that reads the reply can see whether it worked: without it, far more questions
+        that no fact answers get an answer."""
+        works = self.meaning and time.monotonic() >= self.back_at
+        return {**r, "search": "words and meaning" if works else "words only"} if self.by_meaning else r
 
     def respond(self, text, lang, asking):
         if self.meaning and self.declined and self.empty(re.sub(AGAIN, "", text)) and (AGAIN.search(text) or SURPRISE.search(text)):
@@ -290,8 +297,8 @@ class Dialogue:
             return self.more(lang) if self.before else self.clarify(lang)
 
         parts, found, sure = split(text), [], []
-        if self.meaning:  # "How are you? Is there a setup fee?" is one question
-            asks = parts[next((n for n, p in enumerate(parts) if not POLITE.fullmatch(p.replace("\u2019", "'"))), len(parts)):]
+        if self.meaning:  # "How are you? Is there a setup fee?" is one question, and "Is this a good time?" at the end is none
+            asks = [p for p in parts if not POLITE.fullmatch(p.replace("\u2019", "'"))]
             if len(asks) < len(parts) and any(is_question(p) and not self.empty(p) for p in asks):
                 parts, text = asks, " ".join(asks)
         if len(parts) > 1:
@@ -301,47 +308,62 @@ class Dialogue:
                     if n and points(p) and self.finder.cards(shares)[0][1] < ALONE + .15:  # "and what happens if they cancel"
                         shares = self.finder(f"{parts[n - 1]} {p}")
                     found.append((p, shares, *self.finder.cards(shares)[0]))
-            sure = [(shares, c, p) for p, shares, c, share in found if c and share >= SURE + .06 and not self.strange(p, c)]
-            own = [(self.best_fact(shares, c), p) for shares, c, p in sure] if self.meaning else []
-            if len({c for _, c, _ in sure}) > 1 or len({i for i, _ in own}) > 1:
-                if self.meaning:  # each question gets its own fact, also when two are on one topic
-                    ids = list(dict.fromkeys(i for i, _ in own if i))
-                else:
-                    ids = [self.best_fact(shares, c) for shares, c in {c: (shares, c) for shares, c, _ in reversed(sure)}.values()][::-1]
-                r = self.answer_facts([i for i in ids if i][:3], lang, found[-1][0])
-                left = any(i not in r["facts"] for i in ids)  # three facts are enough at once
-                if said := [(i, p) for i, p in own if i in r["facts"]]:  # a follow-up is about the last question that got an answer
-                    self.before.update(question=said[-1][1], card=self.facts[said[-1][0]]["card"], last=said[-1][0])
-                return self.and_the_rest(r, lang, None if self.meaning and left else [p for p, *_ in found if p not in {p for _, _, p in sure}])
+            if self.meaning and len(found) > 1 and (own := self.each([p for p, *_ in found])):
+                return self.answer_each(own, lang)
+            sure = [(shares, c) for _, shares, c, share in found if c and share >= SURE + .06]
+            if len({c for _, c in sure}) > 1:
+                ids = [self.best_fact(shares, c) for shares, c in {c: (shares, c) for shares, c in reversed(sure)}.values()][::-1]
+                return self.answer_facts([i for i in ids if i][:3], lang, found[-1][0])
 
         fact, two = self.find(text)
         if not fact and asking:
             fact, two = self.find(f"{asking} {text}")
-        # The first question has an answer and the next one does not. The other way round, the second may be about the first:
-        # "Do you sell training, and how much is it?" does not ask for the price of the pilot.
-        if not fact and self.meaning and len(sure) == 1 < len(found) and found[0][0] == sure[0][2] and not self.strange(sure[0][2], sure[0][1], CLEAR):
-            return self.and_the_rest(self.answer_facts([self.best_fact(*sure[0][:2])], lang, sure[0][2]), lang)
         if two:
             return self.clarify(lang, two, text)
         if not fact:
             return self.fallback(lang)
-        if fact in self.said and self.before and fact == self.before["ids"][0]:  # asked twice in a row: only the point itself
-            return self.and_the_rest(self.answer_facts([fact], lang, text, again=True), lang, [p for p, *_ in found] if len(found) > 1 else [])
+        return self.answer_one(fact, lang, text)
+
+    def answer_one(self, fact, lang, question):
+        """The fact, then the others of its topic. Asked twice in a row: only the point itself."""
+        if fact in self.said and self.before and fact == self.before["ids"][0]:
+            return self.answer_facts([fact], lang, question, again=True)
         card = self.facts[fact]["card"]
         rest = [i for i, f in self.facts.items() if f["card"] == card and i != fact and i not in self.facts[fact]["needs"]]
         if self.before and self.before["card"] == card:  # still the same topic: do not say the other facts again
             rest = [i for i in rest if i not in self.said]
-        return self.and_the_rest(self.answer_facts([fact, *rest], lang, text), lang, [p for p, *_ in found] if len(found) > 1 else [])
+        return self.answer_facts([fact, *rest], lang, question)
 
-    def open(self, parts):
-        """True when search by meaning sees that one of these questions has no answer."""
-        return bool(self.meaning and parts and self.ask_model(lambda: any(self.meaning.unanswered(p) for p in parts))[1])
+    def each(self, questions):
+        """[(question, its fact or None)]: each question of one message is searched like a message of its own, after the one
+        before it. None when the local model failed: the words then decide about the whole message."""
+        before, heard, out, lost = self.before, self.heard, [], None  # lost: the question before, when no fact answers it
+        try:
+            for q in questions:
+                fact = None if lost and self.follows(q) and leans(q) else self.find(q)[0]  # "Do you sell training, and how much is it?"
+                if fact and lost and self.follows(q) and self.strange(f"{lost} {q}", self.facts[fact]["card"], OF_LOST):
+                    fact = None  # "Do you sell boats? What is the price?" is not about our price, "Are you married? Can I cancel?" is about ours
+                out.append((q, fact))
+                self.heard, lost = "", None if fact else q
+                if fact:
+                    self.before = {"question": q, "card": self.facts[fact]["card"], "ids": [fact], "last": fact}
+        finally:
+            self.before, self.heard = before, heard
+        return None if time.monotonic() < self.back_at else out
 
-    def and_the_rest(self, r, lang, parts=None):
-        """One of the questions stays open, so say so. With parts, only if one of them has no answer."""
-        if r["action"] != "answer" or parts is not None and not self.open(parts):
+    def answer_each(self, own, lang):
+        """One fact for each question, at most three. When a question stays open, the answer says so."""
+        ids = list(dict.fromkeys(i for _, i in own if i))
+        if not ids:
+            return self.fallback(lang)
+        r = self.answer_facts(ids[:3], lang, own[0][0]) if len(ids) > 1 else self.answer_one(ids[0], lang, own[0][0])
+        if r["action"] != "answer":
             return r
-        return {**r, "text": r["text"] + (" " if lang == "en" else "") + self.bank["frames"][lang]["rest"]}
+        question, last = [(q, i) for q, i in own if i in r["facts"]][-1]  # a follow-up is about the last question that got an answer
+        self.before.update(question=question, card=self.facts[last]["card"], last=last)
+        if any(i not in r["facts"] for _, i in own):
+            r["text"] += (" " if lang == "en" else "") + self.bank["frames"][lang]["rest"]
+        return r
 
     def more(self, lang):
         rest = [i for i, f in self.facts.items() if f["card"] == self.before["card"] and i not in self.said]

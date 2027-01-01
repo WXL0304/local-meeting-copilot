@@ -3,9 +3,9 @@
   python fit.py bge-m3
 
 Run this after a change of the model or of many examples, then set LEAD and WORDS in meaning.py. It takes about five
-minutes. The limits for short questions, POINTED, SAME, TOGETHER and SHORT_LEAD, were chosen on the follow-ups of
-questions_dev4, _gpt_4, _gpt_5 and _gpt_6, and STRANGE and CLEAR also on the older meetings. Never use the held-out, sealed
-or final question sets here.
+minutes. The limits for short questions, POINTED, SAME, SHORT_LEAD, TOGETHER and ELSEWHERE, were chosen on the follow-ups of
+questions_dev4, _check, _check_2 and _gpt_4 to _gpt_8, STRANGE also on the older meetings, and OF_LOST in dialogue.py on 39
+messages with two questions. Never use the held-out, sealed or final question sets here.
 """
 import json
 import sys
@@ -16,7 +16,7 @@ from facts import load
 from finder import Finder
 from local_model import ModelError
 
-SETS = ("dev", "dev2", "dev3", "gpt_1", "gpt_2", "gpt_3", "gpt_4", "gpt_5", "gpt_6")
+SETS = ("dev", "dev2", "dev3", "gpt_1", "gpt_2", "gpt_3", "gpt_4", "gpt_5", "gpt_6", "gpt_7", "gpt_8", "check", "check_2")
 
 
 def main(model):

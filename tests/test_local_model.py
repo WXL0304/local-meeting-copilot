@@ -202,7 +202,7 @@ class Meaning(unittest.TestCase):
     def test_a_fact_must_lead_the_questions_that_no_fact_answers(self):
         x = object.__new__(meaning.Meaning)
         x.card = {"a.1": "a", "a.2": "a", "b.1": "b"}
-        for near, words, fact in (({"a.1": .8, "a.2": .7, "b.1": .79, None: .7}, (), "a.1"), ({"a.1": .8, None: .74}, (), "a.1"), ({"a.1": .8, None: .76}, (), None),
+        for near, words, fact in (({"a.1": .8, "a.2": .7, "b.1": .79, None: .7}, (), "a.1"), ({"a.1": .8, None: .74}, (), "a.1"), ({"a.1": .8, None: .765}, (), None),
                                   ({"a.1": .8, None: .75}, ("a", .5), "a.1"), ({"a.1": .8, None: .74}, ("b", .5), None), ({"a.1": .8, None: .9}, ("a", 1), None),
                                   ({"a.1": .8, "b.1": .77, None: .7}, ("b", .5), "b.1"), ({"a.1": .8, "b.1": .7, None: .7}, ("b", .5), "a.1"),
                                   ({"a.1": .49, None: .1}, ("a", 1), None), ({"a.1": .5, None: .1}, (), "a.1"), ({None: .9}, (), None)):
@@ -212,14 +212,14 @@ class Meaning(unittest.TestCase):
             x.near = lambda q, none=none: {"a.1": .8, "a.2": .5, "b.1": .7, None: none}
             self.assertEqual(x.strange("?", card, *lead), strange)
         # a, b: how close the facts are; none: how close the closest question without an answer is
-        for a, b, none, card, here, fact in ((.8, .7, .74, None, "c", "a.1"), (.8, .7, .76, None, "c", None), (.8, .7, .77, "a", "c", "a.1"), (.8, .7, .755, None, "a", "a.1"),
-                                             (.8, .7, .77, None, "a", None), (.8, .77, .7, "b", "b", "b.1"), (.49, .1, .1, "a", "a", None), (.8, .7, .785, "a", "a", "a.1")):
+        for a, b, none, card, here, fact in ((.8, .7, .74, None, "c", "a.1"), (.8, .7, .765, None, "c", None), (.8, .7, .77, "a", "c", "a.1"), (.8, .7, .755, None, "a", "a.1"),
+                                             (.8, .7, .775, None, "a", None), (.8, .77, .7, "b", "b", "b.1"), (.49, .1, .1, "a", "a", None), (.8, .7, .785, "a", "a", "a.1")):
             x.near = lambda q, near={"a.1": a, "b.1": b, None: none}: near
             with self.subTest((a, b, none, card, here)):
                 self.assertEqual(x.short("?", card, here), fact)
         x.near = lambda q: {None: .5}
         self.assertIsNone(x.short("?", None, "a"))
-        # a question that leans on the one before: the topics count double, 30% comes from the two together, and another topic counts less
+        # a question that leans on the one before: the topics count double, 20% comes from the two together, and another topic counts less
         for alone, both, card, here, fact in ((.7, .7, "a", "a", "a.1"), (.74, .7, "a", "a", "a.1"), (.76, .7, "a", "a", None), (.68, .7, None, "a", None),
                                               (.65, .7, None, "a", "a.1"), (.65, .7, None, "c", None), (.62, .6, None, "c", "a.1")):
             x.near = lambda q, alone=alone, both=both: {"a.1": .7, "b.1": .3, None: both if q == "Before? And?" else alone}
@@ -367,6 +367,12 @@ class Meaning(unittest.TestCase):
     def test_the_additional_examples(self):
         more = meaning.more_examples()
         self.assertEqual(set(more["ask"]), {f["id"] for f in BANK["facts"]})
+        by_words = {}  # an example must not be there twice, least of all with two answers; facts.json alone is from version 2.0
+        bare = lambda q: re.sub(r"[\W_]+", "", q.lower())  # noqa: E731
+        for q, fact in meaning.examples(BANK):
+            by_words.setdefault(bare(q), []).append(fact)
+        self.assertEqual({q: ids for q, ids in by_words.items() if len(set(ids)) > 1}, {})
+        self.assertEqual([q for qs in [*more["ask"].values(), more["not_ours"]] for q in qs if len(by_words[bare(q)]) > 1], [])
         mine = {facts.plain(q).rstrip("?？") for q in [*more["not_ours"], *(q for qs in more["ask"].values() for q in qs)]}
         for path in (ROOT / "examples").glob("meetings*.json"):
             said = {facts.plain(text).rstrip("?？") for x in json.loads(path.read_text(encoding="utf-8"))["meetings"] for text, _ in x["turns"]}
@@ -389,11 +395,16 @@ class Asking(unittest.TestCase):
             asked.append((text, card, p))
             if isinstance(answer, Exception):
                 raise answer
-            return answer, set(close)
+            return answer(text) if callable(answer) else answer, set(close)
         find.strange = lambda text, card, *lead: asked.append((text, "strange", card, *lead)) or strange
-        find.start, find.unanswered = lambda: None, lambda text: False
-        find.short = lambda text, card, here, before: asked.append((text, "short", card, here, *([before] if before else []))) or short
+        find.start = lambda: None
+        find.short = lambda text, card, here, before: asked.append((text, "short", card, here, *([before] if before else []))) or (answer(text) if callable(answer) else short)
         return dialogue.Dialogue(BANK, meaning=find, note=notes.append), asked, notes
+
+    @staticmethod
+    def each(**facts_of):
+        """Meaning that knows each question by a word in it: each(setup="price.setup")."""
+        return lambda text: next((fact.replace("_", "-") for word, fact in facts_of.items() if word in text), None)
 
     def words(self, d, **share):
         """Make the words point to these topics; the rest of the probability goes to no answer."""
@@ -460,35 +471,65 @@ class Asking(unittest.TestCase):
             self.assertEqual(d.reply(text)["action"], "fallback", text)
 
     def test_one_question_of_two_is_answered_and_the_other_is_not_forgotten(self):
-        d, _, _ = self.talk(None)
-        d.meaning.strange = lambda text, card, *lead: "insurance" in text
-        r = d.reply("Can we cancel whenever we like, and do you also sell insurance?")
-        self.assertEqual((r["action"], r["cards"]), ("answer", ["contract"]))
-        self.assertTrue(r["text"].endswith(BANK["frames"]["en"]["rest"]))
-        self.assertEqual(facts.Check(BANK)(r["text"])["removed"], [])
+        for q in ("Can we cancel whenever we like, and do you also sell insurance?", "Do you sell insurance to guests, and can we cancel the contract whenever we like?"):
+            d, _, _ = self.talk(self.each(cancel="contract.notice"))
+            r = d.reply(q)
+            self.assertEqual((r["action"], r["cards"]), ("answer", ["contract"]))
+            self.assertTrue(r["text"].endswith(BANK["frames"]["en"]["rest"]))
+            self.assertEqual(facts.Check(BANK)(r["text"])["removed"], [])
 
     def test_a_second_question_about_an_unanswered_first_one_is_declined(self):
-        d, _, _ = self.talk(None)
-        d.meaning.strange = lambda text, card, *lead: text.startswith(("Do you sell", "Could you", "有"))
+        d, _, _ = self.talk(self.each(much="price.monthly", 多少="price.monthly", long="onboarding.time"))
         for q in ("Do you sell training sessions, and how much do they cost?", "Could you build a custom report, and how long would it take?", "有上门培训吗？多少钱？"):
             d.start_over()
             self.assertEqual(d.reply(q)["action"], "fallback", q)
 
-    def test_an_answer_for_the_whole_message_also_says_that_one_question_is_open(self):
+    def test_meaning_corrects_the_words_in_each_question_of_a_message(self):
+        q = "How hefty is the recurring bill? Does getting started incur a one-time charge?"  # the words alone take the second one for the time of the setup
+        for text in (q, q.replace("? D", ", and d")):
+            d, _, _ = self.talk(self.each(hefty="price.monthly", getting="price.setup"))
+            for _ in range(2):
+                self.assertEqual(d.reply(text)["facts"], ["price.monthly", "price.setup"])
+
+    def test_each_question_of_a_message_follows_the_one_before_it(self):
+        d, asked, _ = self.talk(self.each(pilot="price.monthly", setup="price.setup"))
+        d.reply("How much is the pilot? And for the setup?")
+        self.assertEqual(asked[1], ("And for the setup?", "short", "onboarding", "price", "How much is the pilot?"))
+
+    def test_a_short_question_after_one_without_an_answer(self):
+        known = self.each(price="price.monthly", much="price.monthly", setup="price.setup")
+        for strange, q, ids in ((False, "Do you sell boats? How much is it?", []), (False, "Do you sell boats? Is there a setup fee?", ["price.setup"]),
+                                (True, "Do you sell boats? Is there a setup fee?", []), (True, "Do you sell boats? Could you tell me whether there is a setup fee for new customers?", ["price.setup"])):
+            d, asked, _ = self.talk(known, strange=strange)
+            with self.subTest((strange, q)):
+                r = d.reply(q)
+                self.assertEqual(r["facts"][:1], ids)
+                self.assertTrue(r["text"].endswith("let me check and come back to you today."))
+        d, asked, _ = self.talk(known)
+        d.reply("Do you sell boats? Is there a setup fee?")
+        self.assertEqual(asked[-1], ("Do you sell boats? Is there a setup fee?", "strange", "price", dialogue.OF_LOST))
+
+    def test_the_words_decide_when_the_model_fails_between_two_questions(self):
+        def gone(text):
+            if "contract" in text:
+                raise m.ModelError("Ollama is gone.")
+            return "price.monthly"
+        d, _, notes = self.talk(gone)
+        r = d.reply("How much is the pilot? Can we cancel the contract?")
+        self.assertEqual((r["cards"], r["search"], len(notes)), (["price", "contract"], "words only", 1))
+
+    def test_a_reply_says_whether_search_by_meaning_worked(self):
         d, _, _ = self.talk("price.monthly")
-        self.assertFalse(d.reply(self.two)["text"].endswith(BANK["frames"]["en"]["rest"]))
-        d.start_over()
-        d.meaning.unanswered = lambda text: "sponsor" in text
-        self.assertTrue(d.reply(self.two)["text"].endswith(BANK["frames"]["en"]["rest"]))
-        d.start_over()
-        d.meaning.unanswered = mock.Mock(side_effect=m.ModelError("Ollama is gone."))
-        self.assertEqual(d.reply(self.two)["cards"], ["price"])
+        self.assertEqual([d.reply(t)["search"] for t in ("How much is the pilot?", "Nice to meet you.")], ["words and meaning"] * 2)
+        d, _, _ = self.talk(m.ModelError("Ollama is gone."))
+        self.assertEqual(d.reply("How much is the pilot?")["search"], "words only")
+        self.assertNotIn("search", dialogue.Dialogue(BANK).reply("How much is the pilot?"))
 
     def test_a_polite_opening_is_not_a_question_that_stays_open(self):
-        d, asked, _ = self.talk("price.setup")
-        d.meaning.unanswered = lambda text: "setup" not in text and "设置" not in text
+        d, asked, _ = self.talk(self.each(setup="price.setup", 设置="price.setup"))
         for q, rest in (("Good morning, how are you? Is there a setup fee?", "Is there a setup fee?"), ("Is this a good time? Is there a setup fee?", "Is there a setup fee?"), ("今天忙吗？有设置费吗？", "有设置费吗？"),
-                        ("How's the weather over there? Is there a setup fee?", "Is there a setup fee?"), ("你们好，最近忙不忙？有设置费吗？", "有设置费吗？")):
+                        ("How's the weather over there? Is there a setup fee?", "Is there a setup fee?"), ("你们好，最近忙不忙？有设置费吗？", "有设置费吗？"),
+                        ("Is there a setup fee? Is this a good time?", "Is there a setup fee?")):
             asked.clear()
             d.start_over()
             r = d.reply(q)
@@ -497,19 +538,21 @@ class Asking(unittest.TestCase):
         for q in ("How are things going with the integrations?", "你们的客服怎么样？", "Is this a good time to cancel?", "你们周末有空吗？", "你们周末方便吗？", "How is the weather handled?"):
             self.assertIsNone(dialogue.POLITE.fullmatch(q), q)
 
+    many = staticmethod(lambda text: Asking.each(pilot="price.monthly", setup="price.setup", contract="contract.notice", people="team.size", weekend="support.weekend", encrypted="security.encryption",
+                                                 audit="security.audit", big="team.size", 试用="price.monthly", 设置="price.setup")(text))
+
     def test_an_open_question_is_named_beside_two_answers_and_a_repeat(self):
-        d, _, _ = self.talk("price.monthly")
-        d.meaning.unanswered = lambda text: "insurance" in text
-        r = d.reply("How much is the pilot? Can we cancel? Do you sell insurance?")
-        self.assertEqual((set(r["cards"]), r["text"].endswith(BANK["frames"]["en"]["rest"])), ({"price", "contract"}, True))
+        d, _, _ = self.talk(self.many)
+        r = d.reply("How much is the pilot? Can we cancel the contract? Do you sell insurance?")
+        self.assertEqual((r["cards"], r["text"].endswith(BANK["frames"]["en"]["rest"])), (["price", "contract"], True))
         d.start_over()
         d.reply("How much is the pilot?")
         r = d.reply("How much is the pilot, and do you sell insurance?")
         self.assertTrue(r["text"].startswith("As I said") and r["text"].endswith(BANK["frames"]["en"]["rest"]), r["text"])
 
     def test_no_question_is_dropped_without_a_word(self):
-        d, _, _ = self.talk("price.monthly")
-        q = "How much is the pilot? Can we cancel the contract? How many people are on your team?"
+        d, _, _ = self.talk(self.many)
+        q = "How much is the pilot? Can we cancel the contract? How many people are there?"
         r = d.reply(q)
         self.assertEqual((len(r["cards"]), r["text"].endswith(BANK["frames"]["en"]["rest"])), (3, False))
         d.start_over()
@@ -517,12 +560,12 @@ class Asking(unittest.TestCase):
         self.assertEqual((len(r["cards"]), r["text"].endswith(BANK["frames"]["en"]["rest"])), (3, True))
         d.start_over()
         r = d.reply("How much is the pilot? Can we cancel the contract? Is there a setup fee?")
-        self.assertEqual({f.split(".")[1] for f in r["facts"]} >= {"monthly", "setup"}, True, r)
+        self.assertEqual(r["facts"], ["price.monthly", "contract.notice", "price.setup"])
 
     def test_two_questions_on_one_topic_are_both_answered_also_the_second_time(self):
         for q, both in (("How much is the pilot? Is there a setup fee?", ["price.monthly", "price.setup"]), ("试用多少钱？有设置费吗？", ["price.monthly", "price.setup"]),
                         ("Is there a setup fee, and how much is the pilot?", ["price.setup", "price.monthly"])):
-            d, _, _ = self.talk("price.monthly")
+            d, _, _ = self.talk(self.many)
             for before in ("", "How much is the pilot?", q):
                 if before:
                     d.reply(before)
@@ -532,7 +575,7 @@ class Asking(unittest.TestCase):
     def test_a_follow_up_is_about_the_last_question_that_got_an_answer(self):
         for q, last, card in (("How much is the pilot? Can we cancel the contract?", "Can we cancel the contract?", "contract"), ("Can we cancel the contract? How much is the pilot?", "How much is the pilot?", "price"),
                               ("How much is the pilot? Can we cancel the contract? Do you sell insurance?", "Can we cancel the contract?", "contract")):
-            d, asked, _ = self.talk("price.monthly")
+            d, asked, _ = self.talk(self.many)
             d.reply(q)
             asked.clear()
             with self.subTest(q):
@@ -546,7 +589,7 @@ class Asking(unittest.TestCase):
 
     def test_really_repeats_the_last_answer(self):
         for q, last in (("Is the data encrypted? Have you had an outside audit?", "security.audit"), ("Is there a setup fee? How big is your team?", "team.size"), ("Is there a setup fee?", "price.setup")):
-            d, _, _ = self.talk("price.setup")
+            d, _, _ = self.talk(self.many)
             d.reply(q)
             with self.subTest(q):
                 self.assertEqual(d.reply("Really?")["facts"], [last])
@@ -587,11 +630,11 @@ class Asking(unittest.TestCase):
             self.assertFalse(dialogue.leans(q), q)
 
     def test_a_remark_or_a_second_question_does_not_pass_unchecked(self):
-        for turns in (("Our canyon has no signal at all.", "Could it run there?"), ("What does it cost, and how do we get out if we don't like it?",)):
-            for strange, action in ((False, "answer"), (True, "fallback")):
-                d, _, _ = self.talk(None, strange=strange)
-                with self.subTest((turns, strange)):
-                    self.assertEqual([d.reply(t) for t in turns][-1]["action"], action)
+        for strange, action in ((False, "answer"), (True, "fallback")):
+            d, _, _ = self.talk(None, strange=strange)
+            d.reply("Our canyon has no signal at all.")
+            self.assertEqual(d.reply("Could it run there?")["action"], action)
+        self.assertEqual(self.talk(None)[0].reply("What does it cost, and how do we get out if we don't like it?")["action"], "fallback")
 
     def test_when_the_model_fails_the_words_decide_and_it_gets_a_pause(self):
         now = [1000.]
@@ -620,7 +663,8 @@ class Asking(unittest.TestCase):
     def test_the_program_goes_on_without_the_model(self):
         nobody = COPILOT.format(unused_port())
         r = run(nobody, "How much is the pilot?", "--embed", "never-prepared")
-        self.assertEqual((r.returncode, json.loads(r.stdout)["cards"]), (0, ["price"]))
+        said = json.loads(r.stdout)
+        self.assertEqual((r.returncode, said["cards"], said["search"]), (0, ["price"], "words only"))
         self.assertIn("Run: python meaning.py never-prepared Searching by words only.", r.stderr)
         r = run(nobody, "Do you own any patents?", "--model", "x")
         self.assertEqual((r.returncode, "Traceback" in r.stderr), (0, False))

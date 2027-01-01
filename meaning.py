@@ -29,9 +29,9 @@ HERE = Path(__file__).parent
 FOLDER = HERE / "local"
 EXAMPLES = 3  # one example alone can be close by accident
 CLOSE_ENOUGH = .5  # less than this is not about the same thing
-LEAD, WORDS = .045, .05  # chosen for bge-m3 with fit.py; another model needs its own
-POINTED, SAME, SHORT_LEAD = .03, .01, .05  # for a short question after another one, chosen on questions_dev4, _check, _gpt_4, _gpt_5 and _gpt_6
-TOGETHER, ELSEWHERE = .3, .02  # the same, for one that leans on the question before
+LEAD, WORDS = .04, .05  # chosen for bge-m3 with fit.py; another model needs its own
+POINTED, SAME, SHORT_LEAD = .03, .01, .04  # for a short question after another one, chosen on questions_dev4, _check, _check_2 and _gpt_4 to _gpt_8
+TOGETHER, ELSEWHERE = .2, .04  # the same, for one that leans on the question before
 STRANGE = .05  # chosen on meetings.json, questions_dev2.json and questions_dev4.json
 
 times = getattr(math, "sumprod", None) or (lambda a, b: sum(map(mul, a, b)))  # sumprod is faster and needs Python 3.12
@@ -180,11 +180,6 @@ class Meaning:
         with the help of what was said before, where the question alone does not show the whole meaning."""
         near = self.near(question)
         return near.get(None, -1) - max((s for i, s in near.items() if i and self.card[i] == card), default=-1) >= lead
-
-    def unanswered(self, question):
-        """Closer to a question that no fact answers than to every fact."""
-        near = self.near(question)
-        return near.get(None, -1) >= max(s for i, s in near.items() if i)
 
     def short(self, question, card, here, before=None):
         """The fact for a short question after another one, or None. The topic that the words point to and the topic of the

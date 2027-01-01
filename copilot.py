@@ -153,6 +153,7 @@ def main():
     from dialogue import Dialogue
     talk = Dialogue(model=a.model, cards=data["cards"], note=note)
     if a.embed:
+        talk.by_meaning = True
         from meaning import Meaning
         try:
             talk.meaning = Meaning(talk.bank, a.embed, note=note)
