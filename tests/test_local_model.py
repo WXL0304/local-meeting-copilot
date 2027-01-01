@@ -199,7 +199,8 @@ class Meaning(unittest.TestCase):
         self.path = Path(self.folder.name) / "v"
         self.texts = [q for q, _ in meaning.examples(BANK)]
 
-    def test_a_fact_must_lead_the_questions_that_no_fact_answers(self):
+    @mock.patch.multiple(meaning, CLOSE_ENOUGH=.5, LEAD=.04, WORDS=.05, POINTED=.03, SAME=.01, SHORT_LEAD=.04, TOGETHER=.2, ELSEWHERE=.04)
+    def test_a_fact_must_lead_the_questions_that_no_fact_answers(self):  # the rule, with round numbers; the chosen ones are in meaning.py
         x = object.__new__(meaning.Meaning)
         x.card = {"a.1": "a", "a.2": "a", "b.1": "b"}
         for near, words, fact in (({"a.1": .8, "a.2": .7, "b.1": .79, None: .7}, (), "a.1"), ({"a.1": .8, None: .74}, (), "a.1"), ({"a.1": .8, None: .765}, (), None),
@@ -231,14 +232,30 @@ class Meaning(unittest.TestCase):
     def test_three_close_examples_count_more_than_one(self):
         x = object.__new__(meaning.Meaning)
         x.end, x.last, x.loaded, x.vector = None, (None, None), True, lambda text, seconds: [1., 0.]
+        x.middle, x.doubt, x.middle_doubt, x.last_doubt = [0., 0.], [0., 0.], 0, 0
         x.ids, x.rows = ["a.1"] * 4 + [None] * 4, [[.7, 0], [.7, 0], [.7, 0], [0, 1], [.9, 0], [.3, 0], [.3, 0], [0, 1]]
-        self.assertEqual({i: round(s, 6) for i, s in x.near("?").items()}, {"a.1": .7, None: .5})
+        x.place = [(0, 1)] * 8  # measured from zero, and taken as they are
+        with mock.patch.object(meaning, "ALL", 0):
+            self.assertEqual({i: round(s, 6) for i, s in x.near("?").items()}, {"a.1": .7, None: .5})
+        x.last, x.last_doubt = (None, None), 99  # what was learned about questions without an answer counts, up to a limit
+        with mock.patch.multiple(meaning, ALL=.4, DOUBT=.02, MOST=4):
+            self.assertEqual({i: round(s, 6) for i, s in x.near("?").items()}, {"a.1": .91, None: .73})
+
+    def test_questions_without_an_answer_are_learned(self):
+        rows = [[math.cos(a), math.sin(a)] for a in (.1, .2, .3, 1.2, 1.3, 1.4)]
+        ids, center = ["a.1", "a.1", "b.1", None, None, None], meaning.middle(rows)
+        self.assertEqual([round(c, 3) for c in center], [round(sum(r[n] for r in rows) / 6, 3) for n in (0, 1)])
+        *weights, last = meaning.doubt(rows, ids, center)
+        for row, i in zip(rows, ids):
+            far = math.dist(row, center)
+            self.assertEqual(sum(w * (a - c) / far for w, a, c in zip(weights, row, center)) + last > 0, i is None)
+        self.assertEqual(meaning.doubt(rows, ids, center), [*weights, last])  # the same every time
 
     def test_the_file_of_vectors(self):
         with FakeOllama() as fake:
             meaning.learn(BANK, "m", self.path)
             self.assertEqual(sum(len(b["input"]) for p, b in fake.seen if p == "embed"), len(set(self.texts)))
-            self.assertEqual(meaning.Meaning(BANK, "m", self.path).near("hi")[None], 1)
+            self.assertEqual(meaning.Meaning(BANK, "m", self.path).near("hi").keys(), {None, *(f["id"] for f in BANK["facts"])})
             whole = self.path.read_bytes()
             for name, data in {"another model": None, "cut short": whole[:-4], "not a multiple": whole[:-3], "empty": b"", "not JSON": b"x\n", "a list": b"[]\n",
                                "too deep": b"[" * 200_000 + b"\n", "other numbers": whole[:-4] + b"\0\0\0@", "no size": b"{}\n", "no digest": whole.replace(b'"digest": "d1"', b'"digest": null')}.items():
@@ -314,7 +331,7 @@ class Meaning(unittest.TestCase):
                 self.assertTrue(len(errors) < 4 and all(isinstance(e, PermissionError) for e in errors), errors)
             else:
                 self.assertEqual(errors, [])
-            self.assertEqual(meaning.Meaning(BANK, "m", self.path).near("hi")[None], 1)
+            self.assertEqual(meaning.Meaning(BANK, "m", self.path).near("hi").keys(), {None, *(f["id"] for f in BANK["facts"])})
         self.assertEqual([p.name for p in self.path.parent.iterdir()], ["v"])
 
     def test_only_new_examples_are_read_again(self):
@@ -343,7 +360,7 @@ class Meaning(unittest.TestCase):
         with FakeOllama() as fake:
             meaning.learn(BANK, "m", self.path)
             x = meaning.Meaning(BANK, "m", self.path)
-            self.assertEqual(x.near("hi")[None], 1)
+            self.assertEqual(x.near("hi").keys(), {None, *(f["id"] for f in BANK["facts"])})
             fake.entry["digest"], fake.seen = "d2", []
             with self.assertRaisesRegex(m.UnusableModel, "not the same model as before. Run: python meaning.py m"):
                 x.near("a question")
@@ -678,7 +695,7 @@ class Asking(unittest.TestCase):
                 d.ask_model(d.meaning.wake)
                 fake.problem = None
                 now[0] += 61
-                self.assertEqual(d.ask_model(lambda: d.meaning.near("hi")[None]), (True, 1))
+                self.assertEqual(d.ask_model(lambda: None in d.meaning.near("hi")), (True, True))
         self.assertEqual([n.split()[0] for n in notes], ["Loading", "Ollama"])
 
     def test_the_program_goes_on_without_the_model(self):

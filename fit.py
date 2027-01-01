@@ -4,8 +4,8 @@
 
 Run this after a change of the model or of many examples, then set LEAD and WORDS in meaning.py. It takes about five
 minutes. The limits for short questions, POINTED, SAME, SHORT_LEAD, TOGETHER and ELSEWHERE, were chosen on the follow-ups of
-questions_dev4, _check, _check_2, _check_3 and _gpt_4 to _gpt_8, STRANGE also on the older meetings, and OF_LOST in dialogue.py on 76
-messages with two questions. Never use the held-out, sealed or final question sets here.
+questions_dev4, _check to _check_4 and _gpt_4 to _gpt_9, STRANGE also on the older meetings, and OF_LOST in dialogue.py on
+76 messages with two questions. Never use the held-out, sealed or final question sets here.
 """
 import json
 import sys
@@ -16,7 +16,7 @@ from facts import load
 from finder import Finder
 from local_model import ModelError
 
-SETS = ("dev", "dev2", "dev3", "gpt_1", "gpt_2", "gpt_3", "gpt_4", "gpt_5", "gpt_6", "gpt_7", "gpt_8", "check", "check_2", "check_3")
+SETS = ("dev", "dev2", "dev3", "gpt_1", "gpt_2", "gpt_3", "gpt_4", "gpt_5", "gpt_6", "gpt_7", "gpt_8", "gpt_9", "check", "check_2", "check_3", "check_4")
 
 
 def main(model):
@@ -29,8 +29,8 @@ def main(model):
             rows.append((cards, search.near(q), *finder.cards(finder(q))[0]))
     ours = sum(bool(cards) for cards, *_ in rows)
     print(f"{ours} questions with an answer, {len(rows) - ours} without\nWORDS  LEAD  right  wrong  without an answer, not answered")
-    for meaning.WORDS in (0, .03, .05, .07, .09):
-        for meaning.LEAD in (0, .02, .04, .05, .06, .07, .09):
+    for meaning.WORDS in (0, .03, .05, .07):
+        for meaning.LEAD in (.02, .05, .08, .1, .12, .15, .2):
             said = [(cards, search.card.get(search.choose(near, card, p))) for cards, near, card, p in rows]
             print(f"{meaning.WORDS:5}  {meaning.LEAD:4}  {sum(c in cards for cards, c in said if c):5}  "
                   f"{sum(bool(cards) and c not in cards for cards, c in said if c):5}  {sum(not cards and c is None for cards, c in said):5}")

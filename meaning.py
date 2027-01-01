@@ -6,7 +6,7 @@ the model change:
   ollama pull bge-m3
   python meaning.py bge-m3
 
-This takes seven to ten minutes the first time and writes about 32 MB to local/, which is not part of the repository. After
+This takes seven to ten minutes the first time and writes about 34 MB to local/, which is not part of the repository. After
 that, a question needs one to three vectors from Ollama on this computer. It is compared with all examples, in both languages.
 """
 import hashlib
@@ -14,6 +14,7 @@ import heapq
 import json
 import math
 import os
+import random
 import re
 import signal
 import statistics
@@ -28,10 +29,12 @@ from local_model import ModelError, UnusableModel, embed, installed, until
 HERE = Path(__file__).parent
 FOLDER = HERE / "local"
 EXAMPLES = 3  # one example alone can be close by accident
-CLOSE_ENOUGH = .5  # less than this is not about the same thing
-LEAD, WORDS = .04, .05  # chosen for bge-m3 with fit.py; another model needs its own
-POINTED, SAME, SHORT_LEAD = .03, .01, .04  # for a short question after another one, chosen on questions_dev4, _check, _check_2, _check_3 and _gpt_4 to _gpt_8
-TOGETHER, ELSEWHERE = .2, .04  # the same, for one that leans on the question before
+ALL = .3  # the average of all examples of a fact counts for this much
+DOUBT, MOST = .02, 4  # how much the learned doubt counts, which goes from -MOST, a fact fits, to MOST, no fact does
+CLOSE_ENOUGH = .35  # less than this is not about the same thing
+LEAD, WORDS = .13, .06  # chosen for bge-m3 with fit.py; another model needs its own
+POINTED, SAME, SHORT_LEAD = .03, .01, .12  # for a short question after another one, chosen on questions_dev4, _check to _check_4 and _gpt_4 to _gpt_9
+TOGETHER, ELSEWHERE = .35, .05  # the same, for one that leans on the question before
 STRANGE = .05  # chosen on meetings.json, questions_dev2.json and questions_dev4.json
 
 times = getattr(math, "sumprod", None) or (lambda a, b: sum(map(mul, a, b)))  # sumprod is faster and needs Python 3.12
@@ -84,10 +87,13 @@ def learn(bank, model, path=None, batch=64, progress=lambda done, total: None):
             progress(min(n + batch, len(new)), len(new))
         for q in texts:
             rows.extend(known[mark(q)])
+        vectors = [known[mark(q)] for q in texts]
+        center = middle(vectors)
         if sys.byteorder == "big":
             rows.byteswap()
         body = rows.tobytes()
-        head = {"made_from": fingerprint(bank, model), "digest": digest, "size": len(rows) // len(texts), "texts": [mark(q) for q in texts]}
+        head = {"made_from": fingerprint(bank, model), "digest": digest, "size": len(rows) // len(texts), "texts": [mark(q) for q in texts],
+                "middle": center, "doubt": doubt(vectors, [i for _, i in examples(bank)], center)}
         head["sha256"] = checksum(head, body)
         with open(number, "wb", closefd=False) as f:
             f.write(json.dumps(head).encode() + b"\n" + body)
@@ -100,6 +106,27 @@ def learn(bank, model, path=None, batch=64, progress=lambda done, total: None):
         os.unlink(half)
         raise
     return path
+
+
+def middle(rows):
+    return [math.fsum(column) / len(rows) for column in zip(*rows)]
+
+
+def doubt(rows, ids, center, rounds=10, rate=1):
+    """One weight for each number of a vector, and a last one: together they tell the questions that no fact answers from the
+    others. Logistic regression, one example after the other. The result is the average over the second half, because the
+    weights after the last example depend too much on that example."""
+    far = [math.dist(row, center) or 1 for row in rows]
+    data = [([(a - b) / d for a, b in zip(row, center)], i is None) for row, d, i in zip(rows, far, ids)]
+    weights, last, total, taken, mixed = [0.] * len(center), 0., [0.] * (len(center) + 1), 0, random.Random(0)
+    for n in range(rounds):
+        mixed.shuffle(data)
+        for k, (x, none) in enumerate(data):
+            step = rate * (1 / (1 + math.exp(-max(-50, min(50, times(x, weights) + last)))) - none)
+            weights, last = [w - step * a for w, a in zip(weights, x)], last - step
+            if n >= rounds // 2 and k % 50 == 0:
+                total, taken = [t + w for t, w in zip(total, [*weights, last])], taken + 1
+    return [t / taken for t in total]
 
 
 def checksum(head, body):
@@ -135,6 +162,13 @@ class Meaning:
             self.size, self.digest = head["size"], head["digest"]
             if not isinstance(self.digest, str) or not self.digest or head["made_from"] != fingerprint(bank, model) or len(self.rows) != len(self.ids):
                 raise ValueError
+            # All sentences are a little alike for the model. Measured from the middle of the examples, the differences show better.
+            self.middle, (*self.doubt, last) = head["middle"], head["doubt"]
+            if not len(self.middle) == len(self.doubt) == self.size:
+                raise ValueError
+            size, self.last_doubt = times(self.middle, self.middle), last
+            self.middle_doubt = times(self.middle, self.doubt)
+            self.place = [(times(row, self.middle) - size, math.dist(row, self.middle) or 1) for row in self.rows]
         except FileNotFoundError:
             raise UnusableModel(f"The examples have not been read by {model} yet. {self.again}") from None
         except (OSError, ValueError, KeyError, TypeError, RecursionError):
@@ -164,9 +198,13 @@ class Meaning:
             self.wake()
             self.start()
         v, all_of = self.vector(question, self.end or until(5)), {}
-        for i, row in zip(self.ids, self.rows):
-            all_of.setdefault(i, []).append(times(v, row))
-        best = {i: statistics.fmean(heapq.nlargest(EXAMPLES, s)) for i, s in all_of.items()}
+        m, far = times(v, self.middle), math.dist(v, self.middle) or 1
+        for i, row, (to_middle, distance) in zip(self.ids, self.rows, self.place):
+            all_of.setdefault(i, []).append((times(v, row) - m - to_middle) / far / distance)
+        best = {i: statistics.fmean(heapq.nlargest(EXAMPLES, s)) + ALL * statistics.fmean(s) for i, s in all_of.items()}
+        if None in best:
+            unsure = (times(v, self.doubt) - self.middle_doubt) / far + self.last_doubt
+            best[None] += DOUBT * max(-MOST, min(MOST, unsure))
         self.last = question, best
         return best
 

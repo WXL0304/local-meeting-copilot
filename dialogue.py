@@ -15,7 +15,7 @@ from local_model import ModelError, UnusableModel
 SURE, UNSURE, CLOSE = .34, .2, .7
 ALONE, NEAR = .75, 2.5
 SURE_BY_WORDS = .65  # as sure as this of the topic, the words also choose the fact in it
-OF_LOST = .06  # a short question after one without an answer: how far the two together may be from its topic
+OF_LOST = .1  # a short question after one without an answer: how far the two together may be from its topic
 PAUSE = 60  # seconds without the local model after it failed
 WHO = r"(?:is|are|do|does|did|can|could|will|would|should|has|have)"
 ASKED_EN = re.compile(rf"^(?:{WHO} (?!(?:not|what|why|how|that and|this and)\b)\w+ \w+|(?:under|at|in|on|for|by|from|to|with) (?:what|which|whom)\b"
@@ -30,6 +30,7 @@ ASKED_ZH = re.compile(r"[吗呢么]$|什么|啥|怎么|怎样|如何|咋|多少|
                       r"介绍一下|说说|讲讲|说一下|讲一下|报个|([\u4e00-\u9fff])不\1|有没有|能否|可否|还是.+[呢吗]?$|行不|好不|便宜点|优惠点|呗$")
 NOT_ZH = re.compile(r"(?:谁|哪.?|哪里|什么时候|怎么.?)都|多少有[点些]|我(?:也|都)?知道|怎么.{0,4}就怎么|(?:了|着)几|(?:听|看)得(?:到|见)(?:我|吗)|先这样|没什么|没有什么|不知道怎么|怎么说呢|不管怎么|无论|什么都")
 LEAD_EN = re.compile(r"^(?:and|but|also|even|what about|how about|or)\b", re.I)
+NO_QUESTION = re.compile(rf"(?:when|where|while) (?!{WHO}\b)|(?:what|how|why) (?:i|we|you|he|she|it|they|the|our|my|your|this|that|guests|people)\b", re.I)
 AND = re.compile(r"^(?:(?:and|but|so|also|then)[, ]+|(?:对了|还有|另外|顺便问一下|顺便问下|那)[，, ]*)+", re.I)
 POINTS = re.compile(r"\b(?:it|that|this|those|these|they|them|one)\b", re.I)
 EMPTY = set("a about again all and any anything be but can could did do does else explain for go how i is it just may me mean more of on one ones or "
@@ -89,11 +90,13 @@ def split(text):
 
 
 def listed(text):
-    """split(), and also at every comma between questions: "How much is it, is there a setup fee, can we cancel?"."""
+    """split(), and also at every comma between questions, as in "How much is it, is there a setup fee, can we cancel?", and
+    before "and whether"."""
     out = []
     for p in split(text):
-        clauses = [c.strip() for c in re.split("[，,]", p) if c.strip()]
-        out += clauses if len(clauses) > 1 and all(map(stands, clauses)) else [p]
+        for half in re.split(r",?\s+and (?=(?:whether|whose)\b)", p, flags=re.I):
+            clauses = [c.strip() for c in re.split("[，,、]", half) if c.strip()]
+            out += clauses if len(clauses) > 1 and all(map(stands, clauses)) else [half]
     return out
 
 
@@ -101,10 +104,13 @@ def stands(clause):
     """A question of its own, not "when it rains" or "can you tell me"."""
     clause = clause.strip(" ?？.。!！")  # the mark belongs to the whole sentence
     if re.search("[\u4e00-\u9fff]", clause):
-        return is_question(clause) and not EMPTY_ZH.fullmatch(clause.replace("问", ""))
+        rest = re.sub("我?想(?:了解|知道|问)|请问|问", "", clause)
+        return is_question(clause) and not EMPTY_ZH.fullmatch(rest) and not re.search("(?:之前|以前|之后|以后|时候|的话|的|[^小]时)$", clause) and not clause.startswith("还是")
     low = FILLER.sub("", clause.lower().replace("\u2019", "'"))
     words = re.findall(r"[a-z]+", low)
-    return len(words) > 2 and is_question(low) and not set(words) <= EMPTY | {"know", "ask"} and not re.match(rf"(?:when|where|while|what|how) (?!{WHO}\b|much|many|long|fast|big|soon|often|far|languages?|kinds?|sort)", low)
+    if len(words) < 3 or set(words) <= EMPTY | {"know", "ask"} or NO_QUESTION.match(low) or clause.lower().startswith("or "):
+        return False
+    return is_question(low) or low.startswith(("whose ", "whether "))
 
 
 def points(text):

@@ -1,0 +1,1358 @@
+{
+  "version_1": {
+    "questions": 33,
+    "right": 11,
+    "only_part": 0,
+    "off_topic": 5,
+    "no_direct_answer": 17,
+    "no_answer_exists": 15,
+    "declined": 3,
+    "asked_back_instead": 0,
+    "silent_instead": 8,
+    "statements": 12,
+    "silent": 12,
+    "unclear_or_repeat": 0,
+    "handled": 0
+  },
+  "version_2": {
+    "questions": 33,
+    "right": 30,
+    "only_part": 0,
+    "off_topic": 2,
+    "no_direct_answer": 1,
+    "no_answer_exists": 15,
+    "declined": 7,
+    "asked_back_instead": 0,
+    "silent_instead": 0,
+    "statements": 12,
+    "silent": 12,
+    "unclear_or_repeat": 0,
+    "handled": 0,
+    "unsupported_sentences": 0
+  },
+  "transcript": [
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "Morning! We're a small canoe outfitter operating along a fairly remote stretch of river.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "During an evaluation, how many members of our guiding crew could participate?",
+      "right": "pilot.size",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "locations"
+      ],
+      "text": "One account can hold several locations. During the pilot we set up only one."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "Our guides often arrive before the office opens. Can they retrieve today's reservations in areas without reception?",
+      "right": "offline.view",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Guides can open the day's bookings without a signal. Changes sync when they are back online."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "Will their edits sync later?",
+      "right": "offline.sync",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "roadmap"
+      ],
+      "text": "The next release adds waiting lists. After that we plan accounting links."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "That's useful. The river valley has terrible mobile coverage.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "We also rent paddles and canoes. Can those items be registered in the system?",
+      "right": "equipment.list",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "You can list bikes, boats and other gear. The system stops a tour from selling more places than you have gear for."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "What if gear runs out?",
+      "right": "equipment.limit",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "You can list bikes, boats and other gear. The system stops a tour from selling more places than you have gear for."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "Ever paddled a canoe?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "Can we automatically reserve a replacement paddle whenever a guest reports that theirs is damaged?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "reports"
+      ],
+      "text": "There is a weekly report of bookings, income and empty seats. You can export it as a spreadsheet."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "When dangerous river conditions force us to cancel a departure, how complicated is the cancellation process?",
+      "right": "weather.cancel",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "contract"
+      ],
+      "text": "There is no long contract. You can cancel with 30 days of notice."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "That would certainly save us a few phone calls.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "Could your software retrieve live water-level readings from our local monitoring station?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "A separate question before we finish: when is a departing guest sent a text reminder?",
+      "right": "reminders.messages",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reminders"
+      ],
+      "text": "Guests get an email when they book and a text message the day before. Most of the wording can be changed."
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "Hello there. We organize evening history walks for visitors around the old harbor.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "We're redesigning our reservation website. Can it display our own brand colors and logo?",
+      "right": "branding.logo",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "branding"
+      ],
+      "text": "You can add your logo and colors to the booking page. Our name stays in small print at the bottom."
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "Does your name remain?",
+      "right": "branding.our-name",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "branding"
+      ],
+      "text": "You can add your logo and colors to the booking page. Our name stays in small print at the bottom."
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "Custom background videos too?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "We get a considerable number of international visitors. Which languages can the reservation page display?",
+      "right": "languages.page",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "languages"
+      ],
+      "text": "The booking page is available in English, Spanish and French."
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "And your booking-page website integrations?",
+      "right": "integrations.now",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "integrations"
+      ],
+      "text": "It connects to Google Calendar and to any site that can embed a booking form. Accounting links are planned."
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "Our current site already supports embedded forms, so that sounds promising.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "If we offer customers a chance to buy a tour for someone else, is there a feature for that?",
+      "right": "vouchers.sell",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "roadmap"
+      ],
+      "text": "The next release adds waiting lists. After that we plan accounting links."
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "Can promo codes expire?",
+      "right": "vouchers.end",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "vouchers"
+      ],
+      "text": "You can sell gift vouchers and create promo codes. Each code can have an end date."
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "Your favorite historical period?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "pilot"
+      ],
+      "text": "The pilot runs for six weeks with one location and up to 10 guides."
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "Could a customer redeem several different gift vouchers on a single reservation?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "vouchers"
+      ],
+      "text": "You can sell gift vouchers and create promo codes. Each code can have an end date."
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "We're interested in what we're paying guides for. Does your system keep a record of their working hours?",
+      "right": "guide-pay.hours",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "guide-pay"
+      ],
+      "text": "The system counts the hours each guide worked. It does not run payroll, so you export the hours to your payroll tool."
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "Can it handle payroll too?",
+      "right": "guide-pay.payroll",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "guide-pay"
+      ],
+      "text": "The system counts the hours each guide worked. It does not run payroll, so you export the hours to your payroll tool."
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "Our accountant normally processes wages on Friday.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "Would you be able to produce automatic commission statements for the hotels that refer customers to us?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "data"
+      ],
+      "text": "Customer data stays in the region you choose, and you can export or delete it at any time."
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "While we're discussing expenses, what's the saving if we pay for twelve months upfront?",
+      "right": "discount.annual",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "guide-pay"
+      ],
+      "text": "The system counts the hours each guide worked. It does not run payroll, so you export the hours to your payroll tool."
+    },
+    {
+      "version": 1,
+      "meeting": "松谷亲子骑行营",
+      "said": "你好，我们主要在郊外做亲子自行车体验活动，周末特别忙。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松谷亲子骑行营",
+      "said": "如果有家长替孩子报名，客人能不能在预约时用手机签署免责协议？",
+      "right": "waivers.sign",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松谷亲子骑行营",
+      "said": "能代签多份吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松谷亲子骑行营",
+      "said": "自行车数量有时候会限制我们能够接待的客人，系统能不能防止名额卖得超过装备数量？",
+      "right": "equipment.limit",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松谷亲子骑行营",
+      "said": "哪些装备能录？",
+      "right": "equipment.list",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松谷亲子骑行营",
+      "said": "我们还有头盔和一些备用自行车，平常都是人工整理。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松谷亲子骑行营",
+      "said": "如果两位客人同时预订有同一名领队负责的活动，领队分配会不会重复？",
+      "right": "double-booking.result",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松谷亲子骑行营",
+      "said": "具体锁定什么？",
+      "right": "double-booking.lock",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松谷亲子骑行营",
+      "said": "你常骑车吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松谷亲子骑行营",
+      "said": "如果游客身高不符合某款自行车的使用要求，系统能否主动阻止他报名？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松谷亲子骑行营",
+      "said": "结束一天的工作以后，老板和普通领队在后台能够看到相同范围的数据吗？",
+      "right": "roles.rights",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松谷亲子骑行营",
+      "said": "他们各自登录吗？",
+      "right": "roles.login",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松谷亲子骑行营",
+      "said": "这个安排比较符合我们目前的人员管理方式。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松谷亲子骑行营",
+      "said": "如果周末有领队忘带钥匙，你能推荐一种方便管理钥匙的设备吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松谷亲子骑行营",
+      "said": "对了，试用期间的周末有没有客服？",
+      "right": "support.weekend",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭观星徒步社",
+      "said": "下午好，我们这边组织夜间观星徒步，最近准备开设第二个集合点。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭观星徒步社",
+      "said": "以后我们开通正式版，一个账号能不能同时管理不同营业地点？",
+      "right": "locations.many",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭观星徒步社",
+      "said": "那试用阶段呢？",
+      "right": "locations.pilot",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭观星徒步社",
+      "said": "能跨店调装备吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭观星徒步社",
+      "said": "我们的老板很关注投入，请问试用期间每个月的固定费用是多少？",
+      "right": "price.monthly",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭观星徒步社",
+      "said": "首次安装另收费？",
+      "right": "price.setup",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭观星徒步社",
+      "said": "明白了，我会把这些费用写进我们的采购申请。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭观星徒步社",
+      "said": "如果试用结束后发现不适合我们的经营方式，取消服务需要提前多久通知你们？",
+      "right": "contract.notice",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭观星徒步社",
+      "said": "有长期合约吗？",
+      "right": "contract.none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭观星徒步社",
+      "said": "你喜欢看星星吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭观星徒步社",
+      "said": "我们希望按照不同日期的月相来自动安排路线，你们能接入相关的天文数据吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭观星徒步社",
+      "said": "因为晚上有时会临时遇到恶劣天气，取消一个团后，已经报名的人会收到怎样的处理安排？",
+      "right": "weather.guests",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭观星徒步社",
+      "said": "撤团要几步？",
+      "right": "weather.cancel",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭观星徒步社",
+      "said": "减少逐个联系游客的时间，对我们来说挺重要的。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭观星徒步社",
+      "said": "有没有办法按照客人以前走过的路线自动推荐新的徒步线路？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭观星徒步社",
+      "said": "最后想问一下，你们会在哪里公布系统中断的情况？",
+      "right": "uptime.status",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "Morning! We're a small canoe outfitter operating along a fairly remote stretch of river.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "During an evaluation, how many members of our guiding crew could participate?",
+      "right": "pilot.size",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "pilot"
+      ],
+      "text": "Sure. The trial covers one location and up to 10 guides. And the trial lasts six weeks."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "Our guides often arrive before the office opens. Can they retrieve today's reservations in areas without reception?",
+      "right": "offline.view",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Good question. On the trail, guides can open the day's bookings without a signal. Changes sync once the guides are back online."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "Will their edits sync later?",
+      "right": "offline.sync",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Happy to explain. For the team, changes sync once the guides are back online."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "That's useful. The river valley has terrible mobile coverage.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "We also rent paddles and canoes. Can those items be registered in the system?",
+      "right": "equipment.list",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "As for equipment, you can keep a list of bikes, boats and other gear. Also, the system stops a tour from selling more places than you have gear for."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "What if gear runs out?",
+      "right": "equipment.limit",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "Our system keeps a tour from selling more places than you have gear for."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "Ever paddled a canoe?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "Sure. You can keep a list of bikes, boats and other gear."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "Can we automatically reserve a replacement paddle whenever a guest reports that theirs is damaged?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "As I said, you may list bikes, boats and other gear."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "When dangerous river conditions force us to cancel a departure, how complicated is the cancellation process?",
+      "right": "weather.cancel",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "weather"
+      ],
+      "text": "Good question. You may call off a tour in one step. Every guest gets a message and can choose a new date or a refund."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "That would certainly save us a few phone calls.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "Could your software retrieve live water-level readings from our local monitoring station?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Canoe Trips",
+      "said": "A separate question before we finish: when is a departing guest sent a text reminder?",
+      "right": "reminders.messages",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reminders"
+      ],
+      "text": "Happy to explain. Guests receive an email when they book and a text message the day before. Most of the text can be changed."
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "Hello there. We organize evening history walks for visitors around the old harbor.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "We're redesigning our reservation website. Can it display our own brand colors and logo?",
+      "right": "branding.logo",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "branding"
+      ],
+      "text": "On the design side, you can put your logo and colors on the booking page. Our name stays in small print at the bottom."
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "Does your name remain?",
+      "right": "branding.our-name",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "branding"
+      ],
+      "text": "On the booking page, our name stays in small print at the bottom."
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "Custom background videos too?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "team"
+      ],
+      "text": "Sure. On experience, half of the team has worked for tour operators. Today we are a team of 12 people."
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "We get a considerable number of international visitors. Which languages can the reservation page display?",
+      "right": "languages.page",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "languages"
+      ],
+      "text": "Good question. The page is offered in English, Spanish and French."
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "And your booking-page website integrations?",
+      "right": "integrations.now",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "integrations"
+      ],
+      "text": "Happy to explain. The system works with Google Calendar and with any site that can embed a booking form. Accounting links are planned."
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "Our current site already supports embedded forms, so that sounds promising.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "If we offer customers a chance to buy a tour for someone else, is there a feature for that?",
+      "right": "vouchers.sell",
+      "good": false,
+      "action": "clarify",
+      "cards": [
+        "discount",
+        "roadmap"
+      ],
+      "text": "Do you mean discounts or what comes next?"
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "Can promo codes expire?",
+      "right": "vouchers.end",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "vouchers"
+      ],
+      "text": "In a promotion, each code can have its own end date. And you can sell gift vouchers and make promo codes."
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "Your favorite historical period?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "vouchers"
+      ],
+      "text": "Again, each code can have its own end date."
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "Could a customer redeem several different gift vouchers on a single reservation?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "vouchers"
+      ],
+      "text": "For gifts and offers, you can sell gift vouchers and create promo codes."
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "We're interested in what we're paying guides for. Does your system keep a record of their working hours?",
+      "right": "guide-pay.hours",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "guide-pay"
+      ],
+      "text": "Sure. The tool counts the hours each guide worked. Also, the software doesn't run payroll, so you export the hours to your payroll tool."
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "Can it handle payroll too?",
+      "right": "guide-pay.payroll",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "guide-pay"
+      ],
+      "text": "Good question. The tool does not run payroll, so you export the hours to your payroll tool."
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "Our accountant normally processes wages on Friday.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "Would you be able to produce automatic commission statements for the hotels that refer customers to us?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor Lantern Walking Tours",
+      "said": "While we're discussing expenses, what's the saving if we pay for twelve months upfront?",
+      "right": "discount.annual",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "discount"
+      ],
+      "text": "Happy to explain. On discounts, the price drops by 10 percent if you pay for a year in advance. We have no other discounts at the moment."
+    },
+    {
+      "version": 2,
+      "meeting": "松谷亲子骑行营",
+      "said": "你好，我们主要在郊外做亲子自行车体验活动，周末特别忙。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "松谷亲子骑行营",
+      "said": "如果有家长替孩子报名，客人能不能在预约时用手机签署免责协议？",
+      "right": "waivers.sign",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "waivers"
+      ],
+      "text": "不用纸，客人可以在预订时用手机签免责声明。另外，签好的文件会和预订保存在一起。"
+    },
+    {
+      "version": 2,
+      "meeting": "松谷亲子骑行营",
+      "said": "能代签多份吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "waivers"
+      ],
+      "text": "再说一遍，客人可以在预订时用手机签免责声明。"
+    },
+    {
+      "version": 2,
+      "meeting": "松谷亲子骑行营",
+      "said": "自行车数量有时候会限制我们能够接待的客人，系统能不能防止名额卖得超过装备数量？",
+      "right": "equipment.limit",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "预订系统不会让行程卖出超过装备数量的名额。您可以登记自行车、船和其他装备。"
+    },
+    {
+      "version": 2,
+      "meeting": "松谷亲子骑行营",
+      "said": "哪些装备能录？",
+      "right": "equipment.list",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "这个问题很好。可以登记自行车、船只和其他装备。"
+    },
+    {
+      "version": 2,
+      "meeting": "松谷亲子骑行营",
+      "said": "我们还有头盔和一些备用自行车，平常都是人工整理。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "松谷亲子骑行营",
+      "said": "如果两位客人同时预订有同一名领队负责的活动，领队分配会不会重复？",
+      "right": "double-booking.result",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "double-booking"
+      ],
+      "text": "我来说明一下。产品把导游和时间段绑在一起锁定。还有，同一位导游不会被重复预订。"
+    },
+    {
+      "version": 2,
+      "meeting": "松谷亲子骑行营",
+      "said": "具体锁定什么？",
+      "right": "double-booking.lock",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "double-booking"
+      ],
+      "text": "刚才说过，系统会把导游和时间段一起锁定。"
+    },
+    {
+      "version": 2,
+      "meeting": "松谷亲子骑行营",
+      "said": "你常骑车吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "松谷亲子骑行营",
+      "said": "如果游客身高不符合某款自行车的使用要求，系统能否主动阻止他报名？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "松谷亲子骑行营",
+      "said": "结束一天的工作以后，老板和普通领队在后台能够看到相同范围的数据吗？",
+      "right": "roles.rights",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "roles"
+      ],
+      "text": "好的。权限是这样分的：老板能看到全部内容，导游只能看到自己的行程。另外，每个人都有各自的登录账号。"
+    },
+    {
+      "version": 2,
+      "meeting": "松谷亲子骑行营",
+      "said": "他们各自登录吗？",
+      "right": "roles.login",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "roles"
+      ],
+      "text": "在系统里，每个人都有各自的登录账号。"
+    },
+    {
+      "version": 2,
+      "meeting": "松谷亲子骑行营",
+      "said": "这个安排比较符合我们目前的人员管理方式。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "松谷亲子骑行营",
+      "said": "如果周末有领队忘带钥匙，你能推荐一种方便管理钥匙的设备吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "松谷亲子骑行营",
+      "said": "对了，试用期间的周末有没有客服？",
+      "right": "support.weekend",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "support"
+      ],
+      "text": "我们在试用期间没有周末支持。我们的客服会在一个工作日内通过邮件回复。"
+    },
+    {
+      "version": 2,
+      "meeting": "云岭观星徒步社",
+      "said": "下午好，我们这边组织夜间观星徒步，最近准备开设第二个集合点。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "云岭观星徒步社",
+      "said": "以后我们开通正式版，一个账号能不能同时管理不同营业地点？",
+      "right": "locations.many",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "locations"
+      ],
+      "text": "这个问题很好。如果有分店，一个账号能管理多个地点。还有，试用期间只设置一个地点。"
+    },
+    {
+      "version": 2,
+      "meeting": "云岭观星徒步社",
+      "said": "那试用阶段呢？",
+      "right": "locations.pilot",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "pilot"
+      ],
+      "text": "我来说明一下。试用期是六周。另外，我们的试用包含一个地点、最多 10 位导游。"
+    },
+    {
+      "version": 2,
+      "meeting": "云岭观星徒步社",
+      "said": "能跨店调装备吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "好的。您可以登记自行车、船只和其他装备。这个系统会防止行程卖出超过装备数量的名额。"
+    },
+    {
+      "version": 2,
+      "meeting": "云岭观星徒步社",
+      "said": "我们的老板很关注投入，请问试用期间每个月的固定费用是多少？",
+      "right": "price.monthly",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "price"
+      ],
+      "text": "试用阶段的收费是每月 450 美元。还有，试用不另收安装费。"
+    },
+    {
+      "version": 2,
+      "meeting": "云岭观星徒步社",
+      "said": "首次安装另收费？",
+      "right": "price.setup",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "price"
+      ],
+      "text": "不另收安装费。"
+    },
+    {
+      "version": 2,
+      "meeting": "云岭观星徒步社",
+      "said": "明白了，我会把这些费用写进我们的采购申请。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "云岭观星徒步社",
+      "said": "如果试用结束后发现不适合我们的经营方式，取消服务需要提前多久通知你们？",
+      "right": "contract.notice",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "contract"
+      ],
+      "text": "这个问题很好。提前 30 天通知即可取消。另外，我们没有长期合同。"
+    },
+    {
+      "version": 2,
+      "meeting": "云岭观星徒步社",
+      "said": "有长期合约吗？",
+      "right": "contract.none",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "contract"
+      ],
+      "text": "我来说明一下。我们这边没有长期合同。"
+    },
+    {
+      "version": 2,
+      "meeting": "云岭观星徒步社",
+      "said": "你喜欢看星星吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "contract"
+      ],
+      "text": "重复一下，不需要签长期合同。"
+    },
+    {
+      "version": 2,
+      "meeting": "云岭观星徒步社",
+      "said": "我们希望按照不同日期的月相来自动安排路线，你们能接入相关的天文数据吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "云岭观星徒步社",
+      "said": "因为晚上有时会临时遇到恶劣天气，取消一个团后，已经报名的人会收到怎样的处理安排？",
+      "right": "weather.guests",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "weather"
+      ],
+      "text": "好的。遇到坏天气，一步就可以取消行程。行程取消时，每位客人都会收到消息，可以改期或退款。"
+    },
+    {
+      "version": 2,
+      "meeting": "云岭观星徒步社",
+      "said": "撤团要几步？",
+      "right": "weather.cancel",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "weather"
+      ],
+      "text": "再说一遍，天气不好时，一步就可以取消行程。"
+    },
+    {
+      "version": 2,
+      "meeting": "云岭观星徒步社",
+      "said": "减少逐个联系游客的时间，对我们来说挺重要的。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "云岭观星徒步社",
+      "said": "有没有办法按照客人以前走过的路线自动推荐新的徒步线路？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "云岭观星徒步社",
+      "said": "最后想问一下，你们会在哪里公布系统中断的情况？",
+      "right": "uptime.status",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "difference"
+      ],
+      "text": "我们的不同在于，我们只做导游带团的行程，所以导游、装备和人数是一起管理的。通用的预订工具是分开处理这些的。"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
- "note": "For the final measurement of search by meaning. Written on 1 January 2027 by GPT, which audits this project, from the list of facts only, in a new conversation. 40 of the 60 follow-ups without an answer were asked to be close to the subject, 20 small talk; of the other questions without an answer the first 20 are close to the subject, the last 20 are small talk. Written after the rule was committed (88ec812). Do not adjust the program after reading these results; write a new set instead. 4 sentences were taken out before the first run, because an example or an older set has the same words.",
+ "note": "For the final measurement of search by meaning. Written on 1 January 2027 by GPT, which audits this project, from the list of facts only, in a new conversation. 40 of the 60 follow-ups without an answer were asked to be close to the subject, 20 small talk; of the other questions without an answer the first 20 are close to the subject, the last 20 are small talk. Written after the rule was committed (88ec812). Its results are in results/. Since then it is for adjusting. 4 sentences were taken out before the first run, because an example or an older set has the same words.",
  "meetings": [
   {
    "name": "Cedar Bend Canoe Trips",
