@@ -1,0 +1,1399 @@
+{
+  "version_1": {
+    "questions": 31,
+    "right": 13,
+    "only_part": 0,
+    "off_topic": 2,
+    "no_direct_answer": 16,
+    "no_answer_exists": 19,
+    "declined": 5,
+    "asked_back_instead": 0,
+    "silent_instead": 10,
+    "statements": 12,
+    "silent": 12,
+    "unclear_or_repeat": 0,
+    "handled": 0
+  },
+  "version_2": {
+    "questions": 31,
+    "right": 28,
+    "only_part": 0,
+    "off_topic": 2,
+    "no_direct_answer": 1,
+    "no_answer_exists": 19,
+    "declined": 6,
+    "asked_back_instead": 0,
+    "silent_instead": 0,
+    "statements": 12,
+    "silent": 12,
+    "unclear_or_repeat": 0,
+    "handled": 0,
+    "unsupported_sentences": 0
+  },
+  "transcript": [
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "Morning, thanks for making time for us.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "We're a family business running departures on two stretches of the river.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "Our guides sometimes disappear from mobile coverage for hours. Can they still look at the day's reservations?",
+      "right": "offline.view",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Guides can open the day's bookings without a signal. Changes sync when they are back online."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "And changes after reconnecting?",
+      "right": "offline.sync",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Guides can open the day's bookings without a signal. Changes sync when they are back online."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "Can they attach river inspection photos?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "We also get into trouble when somebody assigns the same guide to different groups at the same time. Does the platform block that?",
+      "right": "double-booking.result",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "double-booking"
+      ],
+      "text": "The system locks a guide and a time slot together, so the same guide cannot be booked twice."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "What does it lock together?",
+      "right": "double-booking.lock",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "double-booking"
+      ],
+      "text": "The system locks a guide and a time slot together, so the same guide cannot be booked twice."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "That would save my brother a fair amount of work.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "How many locations will you actually configure during the pilot?",
+      "right": "locations.pilot",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "locations"
+      ],
+      "text": "One account can hold several locations. During the pilot we set up only one."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "Any installation charge?",
+      "right": "price.setup",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "integrations"
+      ],
+      "text": "It connects to Google Calendar and to any site that can embed a booking form. Accounting links are planned."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "Can we pay by invoice?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "tax"
+      ],
+      "text": "Each guest gets a receipt with the tax rate you enter. We do not file taxes for you."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "We might need to call off an entire departure if the river becomes unsafe. Can we do that without handling every reservation individually?",
+      "right": "weather.cancel",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "weather"
+      ],
+      "text": "You can call off a tour in one step. Every guest gets a message and can pick a new date or a refund."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "What happens to those guests?",
+      "right": "weather.guests",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "Do you automatically check river levels against local monitoring stations?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "By the way, ever gone rafting yourself?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Hello! I hope I haven't kept you waiting.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Most of our guests rent bikes directly from us when they book a ride.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Could we keep our inventory of bicycles and other equipment inside your platform?",
+      "right": "equipment.list",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "You can list bikes, boats and other gear. The system stops a tour from selling more places than you have gear for."
+    },
+    {
+      "version": 1,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Does that prevent equipment overbooking?",
+      "right": "equipment.limit",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "You can list bikes, boats and other gear. The system stops a tour from selling more places than you have gear for."
+    },
+    {
+      "version": 1,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Can we track tire wear?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "I'd like our guests to see something that looks like our own website. Can we use our branding?",
+      "right": "branding.logo",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "roles"
+      ],
+      "text": "Each person has their own login. Owners see everything, and guides see only their own tours."
+    },
+    {
+      "version": 1,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Will your name still appear?",
+      "right": "branding.our-name",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "branding"
+      ],
+      "text": "You can add your logo and colors to the booking page. Our name stays in small print at the bottom."
+    },
+    {
+      "version": 1,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Can we choose different fonts?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "difference"
+      ],
+      "text": "We build only for guided tours, so guides, gear and group sizes are handled together. General booking tools treat them separately."
+    },
+    {
+      "version": 1,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Our accountant is quite particular about the records she receives.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "What kind of information is included in the weekly report?",
+      "right": "reports.weekly",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reports"
+      ],
+      "text": "There is a weekly report of bookings, income and empty seats. You can export it as a spreadsheet."
+    },
+    {
+      "version": 1,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Downloadable as a spreadsheet?",
+      "right": "reports.export",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reports"
+      ],
+      "text": "There is a weekly report of bookings, income and empty seats. You can export it as a spreadsheet."
+    },
+    {
+      "version": 1,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Can she receive it automatically?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Can customers reserve a place by paying only a portion of the price with their card?",
+      "right": "payments.card",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "payments"
+      ],
+      "text": "Guests can pay a deposit or the full price by card. Refunds follow the rules you set."
+    },
+    {
+      "version": 1,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Who sets the refund rules?",
+      "right": "payments.refunds",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "payments"
+      ],
+      "text": "Guests can pay a deposit or the full price by card. Refunds follow the rules you set."
+    },
+    {
+      "version": 1,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Which card processor do you use?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "customers"
+      ],
+      "text": "Eight small operators use the product today. Two have agreed to take reference calls."
+    },
+    {
+      "version": 1,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Do you ride much yourself?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "price"
+      ],
+      "text": "The pilot costs 450 dollars a month, with no setup fee."
+    },
+    {
+      "version": 1,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "你好，我们同事还在路上，我先跟你聊一下。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "我们主要做自然教育徒步，客人里有不少带孩子的家庭。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "客人在提交预约的时候，可以直接通过手机签我们自己的免责协议吗？",
+      "right": "waivers.sign",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "签完的文件存哪？",
+      "right": "waivers.copy",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "能同时签两份吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "我们希望减少客人记错出发时间的情况，你们会自动发哪些预约提醒？",
+      "right": "reminders.messages",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "提醒文案能调整吗？",
+      "right": "reminders.wording",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "能附上地图文件吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "这样的话，我们前台应该能轻松不少。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "我们的客人有来自不同国家的，你们的预约页面目前能够提供哪些语言？",
+      "right": "languages.page",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "有日语计划吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "如果我们决定正式开始使用，现有电子表格里的预约记录能一起迁移过去吗？",
+      "right": "onboarding.import",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "大概多久能上线？",
+      "right": "onboarding.time",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "你们能保证导入时不会产生重复的历史客户记录吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "周末试用有客服吗？",
+      "right": "support.weekend",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "你平时也去徒步吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "枫石马术体验中心",
+      "said": "上午好，今天主要是想把商务方面的事情谈清楚。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "枫石马术体验中心",
+      "said": "我们准备从小规模试用开始，满意的话再考虑长期使用。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "枫石马术体验中心",
+      "said": "想先确认一下，你们这个试用方案有多长时间？",
+      "right": "pilot.length",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "枫石马术体验中心",
+      "said": "能安排多少向导？",
+      "right": "pilot.size",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "枫石马术体验中心",
+      "said": "试用能提前延长吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "枫石马术体验中心",
+      "said": "我们不希望在了解产品之前就签订期限很长的合作协议，你们有这方面的要求吗？",
+      "right": "contract.none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "枫石马术体验中心",
+      "said": "取消要提前多久？",
+      "right": "contract.notice",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "枫石马术体验中心",
+      "said": "有书面取消表格吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "枫石马术体验中心",
+      "said": "好的，这个条件我可以回去跟合伙人商量。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "枫石马术体验中心",
+      "said": "除了每月付款，我们也在考虑直接预付全年的软件费用，这样能节省多少？",
+      "right": "discount.annual",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "枫石马术体验中心",
+      "said": "能用港币付款吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "枫石马术体验中心",
+      "said": "我们也需要核实一下供应商的背景，这家公司目前由谁持有？",
+      "right": "funding.owners",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "枫石马术体验中心",
+      "said": "有外部投资人吗？",
+      "right": "funding.investors",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "枫石马术体验中心",
+      "said": "公司现在的营收规模是多少？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "枫石马术体验中心",
+      "said": "对了，你会骑马吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "Morning, thanks for making time for us.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "We're a family business running departures on two stretches of the river.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "Our guides sometimes disappear from mobile coverage for hours. Can they still look at the day's reservations?",
+      "right": "offline.view",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Sure. On the trail, guides can open the day's bookings without a signal. Changes sync once the guides are back online."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "And changes after reconnecting?",
+      "right": "offline.sync",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Good question. For the team, changes sync once the guides are back online."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "Can they attach river inspection photos?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Happy to explain. Out there, guides can see the day's bookings without a signal."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "We also get into trouble when somebody assigns the same guide to different groups at the same time. Does the platform block that?",
+      "right": "double-booking.result",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "double-booking"
+      ],
+      "text": "The product locks a guide and a time slot together. And the same guide can't be booked twice."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "What does it lock together?",
+      "right": "double-booking.lock",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "double-booking"
+      ],
+      "text": "As I said, our system locks a guide and a time slot together."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "That would save my brother a fair amount of work.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "How many locations will you actually configure during the pilot?",
+      "right": "locations.pilot",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "pilot"
+      ],
+      "text": "The trial covers one location and up to 10 guides. Also, the trial lasts six weeks."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "Any installation charge?",
+      "right": "price.setup",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "price"
+      ],
+      "text": "Sure. There's no setup fee. The pilot comes to 450 dollars per month."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "Can we pay by invoice?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "price"
+      ],
+      "text": "Again, we have no setup fee."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "We might need to call off an entire departure if the river becomes unsafe. Can we do that without handling every reservation individually?",
+      "right": "weather.cancel",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "weather"
+      ],
+      "text": "Good question. You may call off a tour in one step. Every guest gets a message and can choose a new date or a refund."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "What happens to those guests?",
+      "right": "weather.guests",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "weather"
+      ],
+      "text": "Happy to explain. If a tour is called off, every guest gets a message and can pick a new date or a refund."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "Do you automatically check river levels against local monitoring stations?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Cedar Bend Family Rafting",
+      "said": "By the way, ever gone rafting yourself?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "Our system keeps a tour from selling more places than you have gear for. And you are able to keep a list of bikes, boats and other gear."
+    },
+    {
+      "version": 2,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Hello! I hope I haven't kept you waiting.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Most of our guests rent bikes directly from us when they book a ride.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Could we keep our inventory of bicycles and other equipment inside your platform?",
+      "right": "equipment.list",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "As for equipment, you can keep a list of bikes, boats and other gear. Also, the system stops a tour from selling more places than you have gear for."
+    },
+    {
+      "version": 2,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Does that prevent equipment overbooking?",
+      "right": "equipment.limit",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "Sure. Our system stops a tour from selling more places than you have gear for."
+    },
+    {
+      "version": 2,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Can we track tire wear?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "Good question. You can keep a list of bikes, boats and other gear."
+    },
+    {
+      "version": 2,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "I'd like our guests to see something that looks like our own website. Can we use our branding?",
+      "right": "branding.logo",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "branding"
+      ],
+      "text": "Happy to explain. On the design side, you can put your logo and colors on the booking page. Our name stays in small print at the bottom."
+    },
+    {
+      "version": 2,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Will your name still appear?",
+      "right": "branding.our-name",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "branding"
+      ],
+      "text": "On the booking page, our name stays in small print at the bottom."
+    },
+    {
+      "version": 2,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Can we choose different fonts?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "difference"
+      ],
+      "text": "What sets us apart: we build only for guided tours, so guides, gear and group sizes are handled together. General booking tools handle them separately."
+    },
+    {
+      "version": 2,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Our accountant is quite particular about the records she receives.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "What kind of information is included in the weekly report?",
+      "right": "reports.weekly",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reports"
+      ],
+      "text": "Sure. You have a weekly report of bookings, income and empty seats. And you are able to export the report as a spreadsheet."
+    },
+    {
+      "version": 2,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Downloadable as a spreadsheet?",
+      "right": "reports.export",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reports"
+      ],
+      "text": "Good question. You are able to export it as a spreadsheet."
+    },
+    {
+      "version": 2,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Can she receive it automatically?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Can customers reserve a place by paying only a portion of the price with their card?",
+      "right": "payments.card",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "payments"
+      ],
+      "text": "Happy to explain. When they book, guests can pay by card, either a deposit or the full price. Refunds follow the rules you set."
+    },
+    {
+      "version": 2,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Who sets the refund rules?",
+      "right": "payments.refunds",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "payments"
+      ],
+      "text": "When a guest cancels, refunds go by the rules you set."
+    },
+    {
+      "version": 2,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Which card processor do you use?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Pebble Lane Cycling Holidays",
+      "said": "Do you ride much yourself?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "payments"
+      ],
+      "text": "Just to repeat, refunds follow the rules you set."
+    },
+    {
+      "version": 2,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "你好，我们同事还在路上，我先跟你聊一下。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "我们主要做自然教育徒步，客人里有不少带孩子的家庭。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "客人在提交预约的时候，可以直接通过手机签我们自己的免责协议吗？",
+      "right": "waivers.sign",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "waivers"
+      ],
+      "text": "不用纸，客人可以在预订时用手机签免责声明。另外，签好的文件会和预订保存在一起。"
+    },
+    {
+      "version": 2,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "签完的文件存哪？",
+      "right": "waivers.copy",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "waivers"
+      ],
+      "text": "存档方面，签好的文件会跟预订保存在一起。"
+    },
+    {
+      "version": 2,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "能同时签两份吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "waivers"
+      ],
+      "text": "再说一遍，签完后，签好的文件会和预订保存在一起。"
+    },
+    {
+      "version": 2,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "我们希望减少客人记错出发时间的情况，你们会自动发哪些预约提醒？",
+      "right": "reminders.messages",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reminders"
+      ],
+      "text": "这个问题很好。关于提醒，客人在预订时收到邮件，在前一天收到短信。提醒里的大部分内容都可以修改。"
+    },
+    {
+      "version": 2,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "提醒文案能调整吗？",
+      "right": "reminders.wording",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reminders"
+      ],
+      "text": "我来说明一下。大部分文字都可以修改。"
+    },
+    {
+      "version": 2,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "能附上地图文件吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "reminders"
+      ],
+      "text": "刚才说过，关于消息，大部分内容都可以修改。"
+    },
+    {
+      "version": 2,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "这样的话，我们前台应该能轻松不少。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "我们的客人有来自不同国家的，你们的预约页面目前能够提供哪些语言？",
+      "right": "languages.page",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "有日语计划吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "languages"
+      ],
+      "text": "好的。我们的预订页面支持英语、西班牙语和法语。"
+    },
+    {
+      "version": 2,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "如果我们决定正式开始使用，现有电子表格里的预约记录能一起迁移过去吗？",
+      "right": "onboarding.import",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "我们能从电子表格导入您现有的预订。还有，上线设置大约需要一周。"
+    },
+    {
+      "version": 2,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "大概多久能上线？",
+      "right": "onboarding.time",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "准备工作大约需要一周。"
+    },
+    {
+      "version": 2,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "你们能保证导入时不会产生重复的历史客户记录吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "周末试用有客服吗？",
+      "right": "support.weekend",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "support"
+      ],
+      "text": "这个问题很好。我们在试用期间没有周末支持。另外，我们的客服会在一个工作日内通过邮件回复。"
+    },
+    {
+      "version": 2,
+      "meeting": "青桐山谷自然徒步社",
+      "said": "你平时也去徒步吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "support"
+      ],
+      "text": "重复一下，现在，试用期间没有周末支持。"
+    },
+    {
+      "version": 2,
+      "meeting": "枫石马术体验中心",
+      "said": "上午好，今天主要是想把商务方面的事情谈清楚。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "枫石马术体验中心",
+      "said": "我们准备从小规模试用开始，满意的话再考虑长期使用。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "枫石马术体验中心",
+      "said": "想先确认一下，你们这个试用方案有多长时间？",
+      "right": "pilot.length",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "pilot"
+      ],
+      "text": "我来说明一下。试用期是六周。我们的试用包含一个地点、最多 10 位导游。"
+    },
+    {
+      "version": 2,
+      "meeting": "枫石马术体验中心",
+      "said": "能安排多少向导？",
+      "right": "pilot.size",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "pilot"
+      ],
+      "text": "好的。试用覆盖一个地点、最多 10 位导游。"
+    },
+    {
+      "version": 2,
+      "meeting": "枫石马术体验中心",
+      "said": "试用能提前延长吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "pilot"
+      ],
+      "text": "再说一遍，我们的试用包含一个地点和最多 10 位导游。"
+    },
+    {
+      "version": 2,
+      "meeting": "枫石马术体验中心",
+      "said": "我们不希望在了解产品之前就签订期限很长的合作协议，你们有这方面的要求吗？",
+      "right": "contract.none",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "contract"
+      ],
+      "text": "我们这边没有长期合同。还有，你们取消需要提前 30 天通知。"
+    },
+    {
+      "version": 2,
+      "meeting": "枫石马术体验中心",
+      "said": "取消要提前多久？",
+      "right": "contract.notice",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "contract"
+      ],
+      "text": "提前 30 天通知即可取消。"
+    },
+    {
+      "version": 2,
+      "meeting": "枫石马术体验中心",
+      "said": "有书面取消表格吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "contract"
+      ],
+      "text": "刚才说过，你们提前 30 天通知即可取消。"
+    },
+    {
+      "version": 2,
+      "meeting": "枫石马术体验中心",
+      "said": "好的，这个条件我可以回去跟合伙人商量。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "枫石马术体验中心",
+      "said": "除了每月付款，我们也在考虑直接预付全年的软件费用，这样能节省多少？",
+      "right": "discount.annual",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "payments"
+      ],
+      "text": "这个问题很好。关于付款，客人可以刷卡支付定金或全款。另外，退款会按您设定的规则处理。"
+    },
+    {
+      "version": 2,
+      "meeting": "枫石马术体验中心",
+      "said": "能用港币付款吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "枫石马术体验中心",
+      "said": "我们也需要核实一下供应商的背景，这家公司目前由谁持有？",
+      "right": "funding.owners",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "funding"
+      ],
+      "text": "我来说明一下。我们的公司归两位创始人所有。我们公司没有外部投资者。还有，这家公司从去年起已经能负担自己的成本。"
+    },
+    {
+      "version": 2,
+      "meeting": "枫石马术体验中心",
+      "said": "有外部投资人吗？",
+      "right": "funding.investors",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "funding"
+      ],
+      "text": "好的。公司没有外部投资人。"
+    },
+    {
+      "version": 2,
+      "meeting": "枫石马术体验中心",
+      "said": "公司现在的营收规模是多少？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "枫石马术体验中心",
+      "said": "对了，你会骑马吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "funding"
+      ],
+      "text": "重复一下，公司目前没有外部投资者。"
+    }
+  ]
+}

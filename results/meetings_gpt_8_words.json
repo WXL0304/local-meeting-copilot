@@ -1,0 +1,1421 @@
+{
+  "version_1": {
+    "questions": 38,
+    "right": 13,
+    "only_part": 0,
+    "off_topic": 6,
+    "no_direct_answer": 19,
+    "no_answer_exists": 16,
+    "declined": 3,
+    "asked_back_instead": 0,
+    "silent_instead": 8,
+    "statements": 8,
+    "silent": 8,
+    "unclear_or_repeat": 0,
+    "handled": 0
+  },
+  "version_2": {
+    "questions": 38,
+    "right": 33,
+    "only_part": 0,
+    "off_topic": 2,
+    "no_direct_answer": 3,
+    "no_answer_exists": 16,
+    "declined": 5,
+    "asked_back_instead": 0,
+    "silent_instead": 0,
+    "statements": 8,
+    "silent": 7,
+    "unclear_or_repeat": 0,
+    "handled": 0,
+    "unsupported_sentences": 0
+  },
+  "transcript": [
+    {
+      "version": 1,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "Thanks for making time. We're a small river outfitter getting ready for spring.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "For budgeting purposes, what would the monthly subscription be during our pilot?",
+      "right": "price.monthly",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "locations"
+      ],
+      "text": "One account can hold several locations. During the pilot we set up only one."
+    },
+    {
+      "version": 1,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "Any initial configuration charge?",
+      "right": "price.setup",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "integrations"
+      ],
+      "text": "It connects to Google Calendar and to any site that can embed a booking form. Accounting links are planned."
+    },
+    {
+      "version": 1,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "And how many weeks?",
+      "right": "pilot.length",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "Setup takes about one week. We import your existing bookings from a spreadsheet."
+    },
+    {
+      "version": 1,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "Could all seven of our guides participate at one river location?",
+      "right": "pilot.size",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "locations"
+      ],
+      "text": "One account can hold several locations. During the pilot we set up only one."
+    },
+    {
+      "version": 1,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "Can we pause mid-pilot?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "pilot"
+      ],
+      "text": "The pilot runs for six weeks with one location and up to 10 guides."
+    },
+    {
+      "version": 1,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "Notice period to cancel?",
+      "right": "contract.notice",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "contract"
+      ],
+      "text": "There is no long contract. You can cancel with 30 days of notice."
+    },
+    {
+      "version": 1,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "Okay, that's useful. Our office manager will appreciate the flexibility.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "Sometimes a storm forces us to shut down a departure. Is there a way to cancel it all at once?",
+      "right": "weather.cancel",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "contract"
+      ],
+      "text": "There is no long contract. You can cancel with 30 days of notice."
+    },
+    {
+      "version": 1,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "Automatic weather detection?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "After that cancellation, what options are available to our guests?",
+      "right": "weather.guests",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "roadmap"
+      ],
+      "text": "The next release adds waiting lists. After that we plan accounting links."
+    },
+    {
+      "version": 1,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "Does your system let a customer transfer the value of a canceled reservation to a gift voucher?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "vouchers"
+      ],
+      "text": "You can sell gift vouchers and create promo codes. Each code can have an end date."
+    },
+    {
+      "version": 1,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "Can guests sign waivers online?",
+      "right": "waivers.sign",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "waivers"
+      ],
+      "text": "Guests can sign your waiver on their phone when they book. The signed copy is kept with the booking."
+    },
+    {
+      "version": 1,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "By the way, have you ever gone whitewater rafting yourself?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "One final detail: where would our staff find a guest's signed waiver afterward?",
+      "right": "waivers.copy",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "waivers"
+      ],
+      "text": "Guests can sign your waiver on their phone when they book. The signed copy is kept with the booking."
+    },
+    {
+      "version": 1,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "Good morning. We currently organize guided rides across private ranch trails.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "Our customers often speak languages other than English. Which languages can they use on your reservation page?",
+      "right": "languages.page",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "languages"
+      ],
+      "text": "The booking page is available in English, Spanish and French."
+    },
+    {
+      "version": 1,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "Our ranch logo too?",
+      "right": "branding.logo",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "branding"
+      ],
+      "text": "You can add your logo and colors to the booking page. Our name stays in small print at the bottom."
+    },
+    {
+      "version": 1,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "Will your name remain?",
+      "right": "branding.our-name",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "branding"
+      ],
+      "text": "You can add your logo and colors to the booking page. Our name stays in small print at the bottom."
+    },
+    {
+      "version": 1,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "When riders book, can they use their card to make an advance deposit?",
+      "right": "payments.card",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "payments"
+      ],
+      "text": "Guests can pay a deposit or the full price by card. Refunds follow the rules you set."
+    },
+    {
+      "version": 1,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "Is Apple Pay accepted?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "guide-pay"
+      ],
+      "text": "The system counts the hours each guide worked. It does not run payroll, so you export the hours to your payroll tool."
+    },
+    {
+      "version": 1,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "Can we sell gift vouchers?",
+      "right": "vouchers.sell",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "vouchers"
+      ],
+      "text": "You can sell gift vouchers and create promo codes. Each code can have an end date."
+    },
+    {
+      "version": 1,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "Great. We're hoping those vouchers will bring in more winter business.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "There are parts of our property without mobile coverage. Can our guides still open that day's booking list?",
+      "right": "offline.view",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Guides can open the day's bookings without a signal. Changes sync when they are back online."
+    },
+    {
+      "version": 1,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "Offline trail maps?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Guides can open the day's bookings without a signal. Changes sync when they are back online."
+    },
+    {
+      "version": 1,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "When a guide returns to an area with mobile reception, what happens to any booking changes?",
+      "right": "offline.sync",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Guides can open the day's bookings without a signal. Changes sync when they are back online."
+    },
+    {
+      "version": 1,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "Separate guide logins?",
+      "right": "roles.login",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "roles"
+      ],
+      "text": "Each person has their own login. Owners see everything, and guides see only their own tours."
+    },
+    {
+      "version": 1,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "Would the system be able to record a horse's veterinary inspection history?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Guides can open the day's bookings without a signal. Changes sync when they are back online."
+    },
+    {
+      "version": 1,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "What can guides actually see?",
+      "right": "roles.rights",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "roles"
+      ],
+      "text": "Each person has their own login. Owners see everything, and guides see only their own tours."
+    },
+    {
+      "version": 1,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "Completely unrelated question: do you prefer horses or dogs?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "If we send a support email during the pilot, what response time should we expect?",
+      "right": "support.reply",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "support"
+      ],
+      "text": "Support replies within one working day by email. There is no weekend support during the pilot."
+    },
+    {
+      "version": 1,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "你好，我们是做山地骑行体验的，主要客户是当地周末出游的家庭。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "我们有不同型号和数量的自行车，这些实物装备可以录入你们的系统吗？",
+      "right": "equipment.list",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "车不够会超卖吗？",
+      "right": "equipment.limit",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "能登记维修日期吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "有时候两个团会选中同一位领队，系统会允许出现这种重复安排吗？",
+      "right": "double-booking.result",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "具体怎么防止？",
+      "right": "double-booking.lock",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "领队能互换班次吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "明白了，我们目前还在使用一个比较复杂的手工排班表。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "以后每周检查经营情况时，系统可以提供哪些固定的报告指标？",
+      "right": "reports.weekly",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "能生成现金流预测吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "兼职领队每天工作的时间不同，系统可以统计他们实际完成的工时吗？",
+      "right": "guide-pay.hours",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "能直接结工资吗？",
+      "right": "guide-pay.payroll",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "顺便问个题外话，你平常喜欢骑自行车还是跑步？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "客户预约以后，你们会在什么时候给他们发送什么形式的通知？",
+      "right": "reminders.messages",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "通知文案能改吗？",
+      "right": "reminders.wording",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "海岬生态徒步工作室",
+      "said": "您好，我们刚刚开始做几个海岸徒步线路，想看看今年能不能把预约流程数字化。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "海岬生态徒步工作室",
+      "said": "我们目前所有预约都存在电子表格里面，接入你们系统的时候可以帮忙迁移吗？",
+      "right": "onboarding.import",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "海岬生态徒步工作室",
+      "said": "大概多久能配好？",
+      "right": "onboarding.time",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "海岬生态徒步工作室",
+      "said": "有专人培训吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "海岬生态徒步工作室",
+      "said": "我们未来可能会增加一些新的运营点，常规账户能够同时管理多个地点吗？",
+      "right": "locations.many",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "海岬生态徒步工作室",
+      "said": "试用只能开一个吗？",
+      "right": "locations.pilot",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "海岬生态徒步工作室",
+      "said": "门店能独立收款吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "海岬生态徒步工作室",
+      "said": "这样也可以，我们先选最成熟的线路来做测试。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "海岬生态徒步工作室",
+      "said": "客人提交预约后，他们的个人资料会保留在哪个地区？",
+      "right": "data.region",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "海岬生态徒步工作室",
+      "said": "能随时删吗？",
+      "right": "data.export",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "海岬生态徒步工作室",
+      "said": "有数据备份吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "海岬生态徒步工作室",
+      "said": "客户资料在传输和保存的过程中，你们会采取加密保护吗？",
+      "right": "security.encryption",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "海岬生态徒步工作室",
+      "said": "外部审计做完了吗？",
+      "right": "security.audit",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "海岬生态徒步工作室",
+      "said": "说到海岸徒步，你有没有特别喜欢的海边城市？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "海岬生态徒步工作室",
+      "said": "我们也想了解你们公司的发展情况，目前是否有外部投资者参与？",
+      "right": "funding.investors",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "海岬生态徒步工作室",
+      "said": "目前能自负盈亏吗？",
+      "right": "funding.costs",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "Thanks for making time. We're a small river outfitter getting ready for spring.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "For budgeting purposes, what would the monthly subscription be during our pilot?",
+      "right": "price.monthly",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "price"
+      ],
+      "text": "Sure. The pilot is 450 dollars a month. And there is no setup fee."
+    },
+    {
+      "version": 2,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "Any initial configuration charge?",
+      "right": "price.setup",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "price"
+      ],
+      "text": "Good question. There's no setup fee."
+    },
+    {
+      "version": 2,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "And how many weeks?",
+      "right": "pilot.length",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "price"
+      ],
+      "text": "Happy to explain. Our pilot is 450 dollars a month."
+    },
+    {
+      "version": 2,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "Could all seven of our guides participate at one river location?",
+      "right": "pilot.size",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "Can we pause mid-pilot?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "pilot"
+      ],
+      "text": "The trial takes six weeks. Also, our pilot includes one location and up to 10 guides."
+    },
+    {
+      "version": 2,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "Notice period to cancel?",
+      "right": "contract.notice",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "contract"
+      ],
+      "text": "You sign no long contract. You may leave with 30 days of notice."
+    },
+    {
+      "version": 2,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "Okay, that's useful. Our office manager will appreciate the flexibility.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "Sometimes a storm forces us to shut down a departure. Is there a way to cancel it all at once?",
+      "right": "weather.cancel",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "weather"
+      ],
+      "text": "Sure. You may call off a tour in one step. Every guest gets a message and can choose a new date or a refund."
+    },
+    {
+      "version": 2,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "Automatic weather detection?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "weather"
+      ],
+      "text": "As I said, in bad weather, you can call off a tour in one step."
+    },
+    {
+      "version": 2,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "After that cancellation, what options are available to our guests?",
+      "right": "weather.guests",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "weather"
+      ],
+      "text": "Good question. If a tour is called off, every guest gets a message and can pick a new date or a refund."
+    },
+    {
+      "version": 2,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "Does your system let a customer transfer the value of a canceled reservation to a gift voucher?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "vouchers"
+      ],
+      "text": "Happy to explain. For gifts and offers, you can sell gift vouchers and create promo codes. Each code can have its own end date."
+    },
+    {
+      "version": 2,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "Can guests sign waivers online?",
+      "right": "waivers.sign",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "waivers"
+      ],
+      "text": "For waivers, guests can sign your waiver on their phone when they book. And the signed copy is kept with the booking."
+    },
+    {
+      "version": 2,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "By the way, have you ever gone whitewater rafting yourself?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Red Canyon Paddle Company",
+      "said": "One final detail: where would our staff find a guest's signed waiver afterward?",
+      "right": "waivers.copy",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "waivers"
+      ],
+      "text": "For your records, the signed copy stays with the booking."
+    },
+    {
+      "version": 2,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "Good morning. We currently organize guided rides across private ranch trails.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "Our customers often speak languages other than English. Which languages can they use on your reservation page?",
+      "right": "languages.page",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "languages"
+      ],
+      "text": "Sure. The page is offered in English, Spanish and French."
+    },
+    {
+      "version": 2,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "Our ranch logo too?",
+      "right": "branding.logo",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "branding"
+      ],
+      "text": "Good question. On the design side, you can put your logo and colors on the booking page. Also, our name stays in small print at the bottom."
+    },
+    {
+      "version": 2,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "Will your name remain?",
+      "right": "branding.our-name",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "branding"
+      ],
+      "text": "Happy to explain. On the booking page, our name stays in small print at the bottom."
+    },
+    {
+      "version": 2,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "When riders book, can they use their card to make an advance deposit?",
+      "right": "payments.card",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "payments"
+      ],
+      "text": "When they book, guests can pay by card, either a deposit or the full price. Refunds follow the rules you set."
+    },
+    {
+      "version": 2,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "Is Apple Pay accepted?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "payments"
+      ],
+      "text": "Again, as for payments, guests can pay by card, either a deposit or the full price."
+    },
+    {
+      "version": 2,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "Can we sell gift vouchers?",
+      "right": "vouchers.sell",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "vouchers"
+      ],
+      "text": "You may sell gift vouchers and make promo codes. Each code can have an end date."
+    },
+    {
+      "version": 2,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "Great. We're hoping those vouchers will bring in more winter business.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "There are parts of our property without mobile coverage. Can our guides still open that day's booking list?",
+      "right": "offline.view",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Sure. On the trail, guides can open the day's bookings without a signal. Changes sync once the guides are back online."
+    },
+    {
+      "version": 2,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "Offline trail maps?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Just to repeat, out there, guides can see the day's bookings without a signal."
+    },
+    {
+      "version": 2,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "When a guide returns to an area with mobile reception, what happens to any booking changes?",
+      "right": "offline.sync",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Good question. For the team, changes sync once the guides are back online."
+    },
+    {
+      "version": 2,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "Separate guide logins?",
+      "right": "roles.login",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "roles"
+      ],
+      "text": "Happy to explain. On access, each person gets their own login. For privacy inside your team, owners can see everything, and guides can see only their own tours."
+    },
+    {
+      "version": 2,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "Would the system be able to record a horse's veterinary inspection history?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "We import your existing bookings from a spreadsheet. Setting up takes about one week."
+    },
+    {
+      "version": 2,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "What can guides actually see?",
+      "right": "roles.rights",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "roles"
+      ],
+      "text": "On permissions, owners see everything, and guides see only their own tours. Each person has their own login."
+    },
+    {
+      "version": 2,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "Completely unrelated question: do you prefer horses or dogs?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Northwood Horseback Adventures",
+      "said": "If we send a support email during the pilot, what response time should we expect?",
+      "right": "support.reply",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "support"
+      ],
+      "text": "Sure. Our support team answers within one working day by email. For now there is no weekend support during the pilot."
+    },
+    {
+      "version": 2,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "你好，我们是做山地骑行体验的，主要客户是当地周末出游的家庭。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "我们有不同型号和数量的自行车，这些实物装备可以录入你们的系统吗？",
+      "right": "equipment.list",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "可以登记自行车、船只和其他装备。另外，这个系统会防止行程卖出超过装备数量的名额。"
+    },
+    {
+      "version": 2,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "车不够会超卖吗？",
+      "right": "equipment.limit",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "预订系统不会让行程卖出超过装备数量的名额。"
+    },
+    {
+      "version": 2,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "能登记维修日期吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "这个问题很好。您可以登记自行车、船只和其他装备。"
+    },
+    {
+      "version": 2,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "有时候两个团会选中同一位领队，系统会允许出现这种重复安排吗？",
+      "right": "double-booking.result",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "double-booking"
+      ],
+      "text": "我来说明一下。在系统里，同一位导游不会被重复预订。产品把导游和时间段绑在一起锁定。"
+    },
+    {
+      "version": 2,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "具体怎么防止？",
+      "right": "double-booking.lock",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "security"
+      ],
+      "text": "好的。客户数据在传输和存储时都加密。还有，我们尚未完成外部安全审计。"
+    },
+    {
+      "version": 2,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "领队能互换班次吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "security"
+      ],
+      "text": "再说一遍，数据在传输和存储时都加密。"
+    },
+    {
+      "version": 2,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "明白了，我们目前还在使用一个比较复杂的手工排班表。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "以后每周检查经营情况时，系统可以提供哪些固定的报告指标？",
+      "right": "reports.weekly",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reports"
+      ],
+      "text": "您会有一份每周报告，包括预订、收入和空位。另外，需要时可以把报告导出为表格。"
+    },
+    {
+      "version": 2,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "能生成现金流预测吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "兼职领队每天工作的时间不同，系统可以统计他们实际完成的工时吗？",
+      "right": "guide-pay.hours",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "guide-pay"
+      ],
+      "text": "产品会统计每位导游的工作时间。我们的系统不处理工资发放，您可以把工时导出到工资软件。"
+    },
+    {
+      "version": 2,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "能直接结工资吗？",
+      "right": "guide-pay.payroll",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "guide-pay"
+      ],
+      "text": "这个问题很好。它不处理工资发放，您可以把工时导出到工资软件。"
+    },
+    {
+      "version": 2,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "顺便问个题外话，你平常喜欢骑自行车还是跑步？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "客户预约以后，你们会在什么时候给他们发送什么形式的通知？",
+      "right": "reminders.messages",
+      "good": false,
+      "action": "clarify",
+      "cards": [
+        "roadmap",
+        "contract"
+      ],
+      "text": "您是想问后续计划，还是合同？"
+    },
+    {
+      "version": 2,
+      "meeting": "松岭山地骑行俱乐部",
+      "said": "通知文案能改吗？",
+      "right": "reminders.wording",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reminders"
+      ],
+      "text": "我来说明一下。大部分文字都可以修改。客人预订时会收到邮件，出发前一天会收到短信。"
+    },
+    {
+      "version": 2,
+      "meeting": "海岬生态徒步工作室",
+      "said": "您好，我们刚刚开始做几个海岸徒步线路，想看看今年能不能把预约流程数字化。",
+      "right": "silent",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "好的。准备工作大约需要一周。我们会帮您从表格导入您现有的预订。"
+    },
+    {
+      "version": 2,
+      "meeting": "海岬生态徒步工作室",
+      "said": "我们目前所有预约都存在电子表格里面，接入你们系统的时候可以帮忙迁移吗？",
+      "right": "onboarding.import",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "海岬生态徒步工作室",
+      "said": "大概多久能配好？",
+      "right": "onboarding.time",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "刚才说过，准备工作大概需要一周。"
+    },
+    {
+      "version": 2,
+      "meeting": "海岬生态徒步工作室",
+      "said": "有专人培训吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "海岬生态徒步工作室",
+      "said": "我们未来可能会增加一些新的运营点，常规账户能够同时管理多个地点吗？",
+      "right": "locations.many",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "locations"
+      ],
+      "text": "如果有分店，一个账号能管理多个地点。还有，试用期间只设置一个地点。"
+    },
+    {
+      "version": 2,
+      "meeting": "海岬生态徒步工作室",
+      "said": "试用只能开一个吗？",
+      "right": "locations.pilot",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "locations"
+      ],
+      "text": "关于试用，试用期间只设置一个地点。"
+    },
+    {
+      "version": 2,
+      "meeting": "海岬生态徒步工作室",
+      "said": "门店能独立收款吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "locations"
+      ],
+      "text": "这个问题很好。关于地点，一个账号能管理多个地点。另外，试用期间我们只设置一个地点。"
+    },
+    {
+      "version": 2,
+      "meeting": "海岬生态徒步工作室",
+      "said": "这样也可以，我们先选最成熟的线路来做测试。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "海岬生态徒步工作室",
+      "said": "客人提交预约后，他们的个人资料会保留在哪个地区？",
+      "right": "data.region",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "data"
+      ],
+      "text": "我来说明一下。客户资料留在您选择的地区。我们的客户随时可以导出或删除数据。"
+    },
+    {
+      "version": 2,
+      "meeting": "海岬生态徒步工作室",
+      "said": "能随时删吗？",
+      "right": "data.export",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "data"
+      ],
+      "text": "好的。您可以随时导出或删除数据。"
+    },
+    {
+      "version": 2,
+      "meeting": "海岬生态徒步工作室",
+      "said": "有数据备份吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "data"
+      ],
+      "text": "重复一下，您随时可以导出或删除数据。"
+    },
+    {
+      "version": 2,
+      "meeting": "海岬生态徒步工作室",
+      "said": "客户资料在传输和保存的过程中，你们会采取加密保护吗？",
+      "right": "security.encryption",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "security"
+      ],
+      "text": "我们的数据在传输和存储时都加密。还有，我们目前尚未完成外部安全审计。"
+    },
+    {
+      "version": 2,
+      "meeting": "海岬生态徒步工作室",
+      "said": "外部审计做完了吗？",
+      "right": "security.audit",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "security"
+      ],
+      "text": "公司目前还没有完成外部安全审计。"
+    },
+    {
+      "version": 2,
+      "meeting": "海岬生态徒步工作室",
+      "said": "说到海岸徒步，你有没有特别喜欢的海边城市？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "discount"
+      ],
+      "text": "这个问题很好。折扣方面，目前没有其他折扣。关于优惠，提前付一年的话，价格会降低 10%。"
+    },
+    {
+      "version": 2,
+      "meeting": "海岬生态徒步工作室",
+      "said": "我们也想了解你们公司的发展情况，目前是否有外部投资者参与？",
+      "right": "funding.investors",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "team",
+        "funding"
+      ],
+      "text": "我来说明一下。我们公司是12 个人的团队。另外，我们公司没有外部投资者。"
+    },
+    {
+      "version": 2,
+      "meeting": "海岬生态徒步工作室",
+      "said": "目前能自负盈亏吗？",
+      "right": "funding.costs",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "funding"
+      ],
+      "text": "好的。公司没有外部投资人。公司现在由两位创始人拥有。还有，这家公司从去年起已经能负担自己的成本。"
+    }
+  ]
+}

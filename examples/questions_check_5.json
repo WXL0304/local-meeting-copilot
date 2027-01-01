@@ -1,0 +1,1658 @@
+{
+ "note": "For the final measurement of search by meaning. Written on 1 January 2027 by another Claude, which audits this project, from the list of facts only. It opened no example, older set or result while writing and did not run the program, but it wrote check_3, check_4 and an audit in the same session, and had been told that the set by GPT before this one failed and that its questions are longer and more formal. The set by GPT is the main measurement. 40 of the follow-ups without an answer are close to the subject and 20 are small talk; of the other questions without an answer the first half is close to the subject. Written after the rule was committed (04facaf). Do not adjust the program after reading these results; write a new set instead. 7 questions were taken out before the first run, because an example or an older set has the same words.",
+ "answerable": [
+  {
+   "card": "price",
+   "facts": [
+    "price.monthly"
+   ],
+   "q": "麻烦您报一下试用阶段每个月的费用，我要写进这周给董事会的材料里。"
+  },
+  {
+   "card": "price",
+   "facts": [
+    "price.setup"
+   ],
+   "q": "In addition to the recurring fee, should we budget for any one-off charges for configuration or installation?"
+  },
+  {
+   "card": "pilot",
+   "facts": [
+    "pilot.length"
+   ],
+   "q": "您好，我们想先小范围试一试再决定，请问这个试用阶段总共持续几个星期？"
+  },
+  {
+   "card": "pilot",
+   "facts": [
+    "pilot.size"
+   ],
+   "q": "so there's me plus nine guides, all out of the one hut. does that still squeeze into your trial thing?"
+  },
+  {
+   "card": "contract",
+   "facts": [
+    "contract.none",
+    "contract.notice"
+   ],
+   "q": "Before our legal department gets involved, could you clarify whether a long-term commitment is required of us?"
+  },
+  {
+   "card": "contract",
+   "facts": [
+    "contract.notice"
+   ],
+   "q": "要是生意不好做不下去了，跟你们解约得提前多长时间打招呼啊？"
+  },
+  {
+   "card": "data",
+   "facts": [
+    "data.region"
+   ],
+   "q": "根据我们当地的法规，游客信息不得出境，请问贵方能否保证数据留在指定的区域内？"
+  },
+  {
+   "card": "data",
+   "facts": [
+    "data.export"
+   ],
+   "q": "Should we decide to end the cooperation, are we entitled to retrieve our records and have them erased on your side?"
+  },
+  {
+   "card": "security",
+   "facts": [
+    "security.encryption"
+   ],
+   "q": "Could you describe how personal details are protected while being transmitted to and kept on your servers?"
+  },
+  {
+   "card": "security",
+   "facts": [
+    "security.audit"
+   ],
+   "q": "采购部让我问一句，贵公司的系统有没有通过独立机构的安全审查？"
+  },
+  {
+   "card": "integrations",
+   "facts": [
+    "integrations.now"
+   ],
+   "q": "我们官网是外包做的，想在上面直接放一个订票的窗口，你们能配合吗？"
+  },
+  {
+   "card": "integrations",
+   "or": [
+    "roadmap"
+   ],
+   "facts": [
+    "integrations.accounting",
+    "roadmap.later"
+   ],
+   "q": "honestly I'm fed up typing every sale into my accounts program by hand, will yours ever do that for me?"
+  },
+  {
+   "card": "support",
+   "facts": [
+    "support.reply"
+   ],
+   "q": "Could you tell us the response time we may expect when submitting a request to your support team in writing?"
+  },
+  {
+   "card": "support",
+   "facts": [
+    "support.weekend"
+   ],
+   "q": "试用的时候万一礼拜六早上系统出毛病，客人都在排队，我打给谁呀？"
+  },
+  {
+   "card": "team",
+   "facts": [
+    "team.size"
+   ],
+   "q": "冒昧问一下，贵公司现在一共有多少名员工，能支撑得住我们这种旺季的量吗？"
+  },
+  {
+   "card": "team",
+   "facts": [
+    "team.background"
+   ],
+   "q": "no offence but most IT people have never set foot in a raft. have yours ever run trips themselves?"
+  },
+  {
+   "card": "customers",
+   "facts": [
+    "customers.count"
+   ],
+   "q": "In order to assess the maturity of your product, we would like to know how many operators are actively using it."
+  },
+  {
+   "card": "customers",
+   "facts": [
+    "customers.references"
+   ],
+   "q": "老实讲我更相信同行的话，有没有哪家老板愿意接个电话跟我说说真实感受？"
+  },
+  {
+   "card": "double-booking",
+   "facts": [
+    "double-booking.lock",
+    "double-booking.result"
+   ],
+   "q": "请问当两位客人几乎在同一时刻预约同一名向导时，系统采取什么机制来避免冲突？"
+  },
+  {
+   "card": "double-booking",
+   "facts": [
+    "double-booking.result",
+    "double-booking.lock"
+   ],
+   "q": "last july poor Mike had two groups waiting for him at 8. that can't happen with your software, right?"
+  },
+  {
+   "card": "offline",
+   "facts": [
+    "offline.view",
+    "offline.sync"
+   ],
+   "q": "In areas without mobile coverage, will our guides retain access to the schedule for that day?"
+  },
+  {
+   "card": "offline",
+   "facts": [
+    "offline.sync"
+   ],
+   "q": "导游在林子里没网的时候改了人数，等下山连上网，店里的电脑上会跟着变吗？"
+  },
+  {
+   "card": "languages",
+   "facts": [
+    "languages.page"
+   ],
+   "q": "我们这边西班牙来的骑行团特别多，他们自己上网订的时候看得到西语界面吗？"
+  },
+  {
+   "card": "onboarding",
+   "facts": [
+    "onboarding.time"
+   ],
+   "q": "Assuming we reach an agreement this Friday, by what date could your system realistically be operational for us?"
+  },
+  {
+   "card": "onboarding",
+   "facts": [
+    "onboarding.import"
+   ],
+   "q": "my wife keeps every reservation in this monster spreadsheet, can you lot pull that in or is she retyping all of it?"
+  },
+  {
+   "card": "roadmap",
+   "facts": [
+    "roadmap.next"
+   ],
+   "q": "请介绍一下贵公司即将发布的新版本中会增加哪些功能。"
+  },
+  {
+   "card": "roadmap",
+   "or": [
+    "integrations"
+   ],
+   "facts": [
+    "roadmap.later",
+    "integrations.accounting"
+   ],
+   "q": "With regard to your longer-term product plans, what is scheduled to follow the waiting lists?"
+  },
+  {
+   "card": "payments",
+   "facts": [
+    "payments.card"
+   ],
+   "q": "客人订的时候能直接刷卡吗？有的想全付，有的只肯先给一点押着。"
+  },
+  {
+   "card": "payments",
+   "facts": [
+    "payments.refunds"
+   ],
+   "q": "When a guest pulls out at the last minute, whose policy determines the amount that is returned to them?"
+  },
+  {
+   "card": "waivers",
+   "facts": [
+    "waivers.sign"
+   ],
+   "q": "我们想取消现场填写的纸质免责声明，改由客人在预订时自行签署，贵系统是否支持？"
+  },
+  {
+   "card": "waivers",
+   "facts": [
+    "waivers.copy"
+   ],
+   "q": "our insurance guy always asks for the signed form after an accident. would I still be able to find it with you?"
+  },
+  {
+   "card": "weather",
+   "facts": [
+    "weather.cancel"
+   ],
+   "q": "雷阵雨说来就来，下午那个团我想马上撤掉，是不是点一下就好？"
+  },
+  {
+   "card": "weather",
+   "facts": [
+    "weather.guests"
+   ],
+   "q": "In the event that an excursion is cancelled owing to high winds, what options are offered to the participants?"
+  },
+  {
+   "card": "reports",
+   "facts": [
+    "reports.weekly"
+   ],
+   "q": "想问问有没有那种固定发过来的统计，让我看看这礼拜卖得咋样、空了几个座？"
+  },
+  {
+   "card": "reports",
+   "facts": [
+    "reports.export"
+   ],
+   "q": "We analyse all our figures in Excel. Is there a means of transferring your weekly report into that format?"
+  },
+  {
+   "card": "roles",
+   "facts": [
+    "roles.login"
+   ],
+   "q": "我们店里有六个人要用电脑，是共用一个账户，还是一人一个？"
+  },
+  {
+   "card": "roles",
+   "facts": [
+    "roles.rights"
+   ],
+   "q": "our summer guides come and go, and I'd hate for them to poke around in our turnover. are they kept out of that?"
+  },
+  {
+   "card": "branding",
+   "facts": [
+    "branding.logo"
+   ],
+   "q": "Our marketing department requires that customer-facing pages follow our corporate design. Can the booking page be adapted accordingly?"
+  },
+  {
+   "card": "branding",
+   "facts": [
+    "branding.our-name"
+   ],
+   "q": "客人付款的页面上会写着你们公司的牌子吗？我们不太想让人知道用的是外面的系统。"
+  },
+  {
+   "card": "locations",
+   "facts": [
+    "locations.many"
+   ],
+   "q": "贵系统是否支持在同一账户下统一管理分布在不同城市的多个营业网点？"
+  },
+  {
+   "card": "locations",
+   "or": [
+    "pilot"
+   ],
+   "facts": [
+    "locations.pilot",
+    "pilot.size"
+   ],
+   "q": "we've a shop in the village and another up at the lake. both in the trial or do I have to pick one?"
+  },
+  {
+   "card": "uptime",
+   "facts": [
+    "uptime.quarter"
+   ],
+   "q": "Please provide the availability figure of your service for the most recent quarter."
+  },
+  {
+   "card": "uptime",
+   "facts": [
+    "uptime.status"
+   ],
+   "q": "要是哪天你们那边瘫痪了，会不会老老实实告诉大家，在哪能看到？"
+  },
+  {
+   "card": "equipment",
+   "facts": [
+    "equipment.list"
+   ],
+   "q": "Our inventory comprises canoes, paddles and life jackets. Can these items be recorded in your system?"
+  },
+  {
+   "card": "equipment",
+   "facts": [
+    "equipment.limit"
+   ],
+   "q": "我就八套潜水服，上次硬是收了十个人的钱，尴尬死了，你们这个能防住吗？"
+  },
+  {
+   "card": "vouchers",
+   "facts": [
+    "vouchers.sell"
+   ],
+   "q": "folks keep asking for something to put under the christmas tree, like a card for a trail ride. can your thing sell those?"
+  },
+  {
+   "card": "vouchers",
+   "facts": [
+    "vouchers.end"
+   ],
+   "q": "我们计划在国庆期间发放折扣码，请问能否设定一个日期，到期后自动停止使用？"
+  },
+  {
+   "card": "discount",
+   "facts": [
+    "discount.annual"
+   ],
+   "q": "What reduction would apply if our company were to settle the annual amount in advance?"
+  },
+  {
+   "card": "discount",
+   "facts": [
+    "discount.others"
+   ],
+   "q": "一年的钱我一下子拿不出来，除了这个年付的便宜，还有没有别的能少一点的办法？"
+  },
+  {
+   "card": "guide-pay",
+   "facts": [
+    "guide-pay.hours"
+   ],
+   "q": "Is the system capable of recording the total number of hours worked by each of our guides?"
+  },
+  {
+   "card": "guide-pay",
+   "facts": [
+    "guide-pay.payroll"
+   ],
+   "q": "发工资我最头疼了，每个月算来算去，这个活儿能不能干脆丢给你们的系统？"
+  },
+  {
+   "card": "reminders",
+   "facts": [
+    "reminders.messages"
+   ],
+   "q": "half my no-shows swear nobody told them about the trip. do you nudge people before the day?"
+  },
+  {
+   "card": "reminders",
+   "facts": [
+    "reminders.wording"
+   ],
+   "q": "贵系统自动发送给游客的信息内容，我们是否可以根据公司的风格进行调整？"
+  },
+  {
+   "card": "tax",
+   "facts": [
+    "tax.receipt"
+   ],
+   "q": "Corporate clients frequently request documentation that states the applicable VAT rate. Is this issued to them?"
+  },
+  {
+   "card": "tax",
+   "facts": [
+    "tax.filing"
+   ],
+   "q": "你们既然都知道我们卖了多少，那营业税能不能顺手帮我们报上去？"
+  },
+  {
+   "card": "difference",
+   "facts": [
+    "difference.focus",
+    "difference.others"
+   ],
+   "q": "In what respect is your product better suited to guided excursions than its competitors?"
+  },
+  {
+   "card": "difference",
+   "facts": [
+    "difference.others"
+   ],
+   "q": "我侄子推荐了一个理发店也在用的那种预约软件，便宜得很，它跟你们的到底差在哪儿？"
+  },
+  {
+   "card": "funding",
+   "facts": [
+    "funding.owners",
+    "funding.investors"
+   ],
+   "q": "For our supplier register, please state who holds the ownership of your company."
+  },
+  {
+   "card": "funding",
+   "facts": [
+    "funding.investors",
+    "funding.owners"
+   ],
+   "q": "你们是拿了别人的投资在做，还是完全靠自己？我怕投资人一撤你们就没了。"
+  },
+  {
+   "card": "funding",
+   "facts": [
+    "funding.costs"
+   ],
+   "q": "我上一家供应商旺季的时候突然倒闭了，你们自己挣的钱够付开销吗？"
+  }
+ ],
+ "unanswerable": [
+  "Would it be feasible to migrate our e-mail newsletter subscribers into your platform?",
+  "can I let my regulars book before everybody else does?",
+  "Please indicate whether your company holds professional liability insurance.",
+  "does it print name badges for the groups?",
+  "Are we permitted to resell your software to neighbouring businesses?",
+  "what happens if a guest's card gets declined, does the seat go back on sale?",
+  "Could participants be assigned to different buses automatically?",
+  "if my cousin signs up because of me, do I get something for it?",
+  "Is it possible to restrict bookings to participants above a certain age?",
+  "do you guys have a little widget that shows how many people are looking at a tour right now?",
+  "请问贵公司是否可以提供产品操作的视频教程？",
+  "客人吃素还是吃荤能不能在订的时候勾一下？",
+  "系统是否支持按照汇率自动换算成外币价格？",
+  "有人投诉导游的时候，系统里能留个记录吗？",
+  "贵公司能否承诺未来三年内不涨价？",
+  "能不能让两个导游搭档带一个大团？",
+  "我能不能把几条线路打包成一个套餐来卖？",
+  "请问贵方是否接受以银行承兑汇票的方式支付费用？",
+  "客人订了没付钱，过多久位子会自动放出来？",
+  "你们这个软件在老款的安卓手机上跑得动吗？",
+  "Would you happen to know a decent dentist around here?",
+  "why do cats always knock things off the table?",
+  "What year did the first person land on the moon?",
+  "ugh, my back is killing me, any tips?",
+  "Could you tell me which side of the road they drive on in Japan?",
+  "did you grow up on a farm or something?",
+  "How many minutes should rice simmer?",
+  "you into board games at all?",
+  "Which planet has the most moons?",
+  "reckon it's worth seeing that new superhero film?",
+  "请问中国一共有多少个省级行政区？",
+  "你说我该不该给孩子报个钢琴班？",
+  "晚上老是睡不着，你有什么办法没？",
+  "一年当中白天最长的是哪一天？",
+  "你是怎么想到做销售这行的？",
+  "去云南玩几月份去最合适？",
+  "鸡蛋是放冰箱好还是放外面好？",
+  "诸葛亮是哪个朝代的人？",
+  "你们公司楼下停车好停吗？",
+  "你周围有人学打网球吗？"
+ ],
+ "statements": [],
+ "follow_ups": [
+  {
+   "before": "Could our staff change the reminder texts themselves?",
+   "q": "Monthly fee for the pilot?",
+   "card": "price",
+   "facts": [
+    "price.monthly"
+   ]
+  },
+  {
+   "before": "请问试用阶段的月费是多少？",
+   "q": "另外的安装费用呢？",
+   "card": "price",
+   "facts": [
+    "price.setup"
+   ]
+  },
+  {
+   "before": "你们的试用每个月要交多少？",
+   "q": "总共试几周啊？",
+   "card": "pilot",
+   "facts": [
+    "pilot.length"
+   ]
+  },
+  {
+   "before": "Is there a receipt that shows the tax?",
+   "q": "Minimum contract length?",
+   "card": "contract",
+   "facts": [
+    "contract.none",
+    "contract.notice"
+   ]
+  },
+  {
+   "before": "是不是得签一份很长的合同？",
+   "q": "退出的话要提前几天？",
+   "card": "contract",
+   "facts": [
+    "contract.notice"
+   ]
+  },
+  {
+   "before": "每周的报告里都有哪些内容？",
+   "q": "客户资料的存放地区？",
+   "card": "data",
+   "facts": [
+    "data.region"
+   ]
+  },
+  {
+   "before": "Do we choose where our records are kept?",
+   "q": "And getting a copy of them?",
+   "card": "data",
+   "facts": [
+    "data.export"
+   ]
+  },
+  {
+   "before": "Are there any vouchers we could sell?",
+   "q": "Encryption of customer records?",
+   "card": "security",
+   "facts": [
+    "security.encryption"
+   ]
+  },
+  {
+   "before": "数据传输过程是加密的吗？",
+   "q": "第三方审计做了没？",
+   "card": "security",
+   "facts": [
+    "security.audit"
+   ]
+  },
+  {
+   "before": "退款的标准由哪一方来定？",
+   "q": "和谷歌日历打通了吗？",
+   "card": "integrations",
+   "facts": [
+    "integrations.now"
+   ]
+  },
+  {
+   "before": "Which outside tools are connected already?",
+   "q": "Bookkeeping tools as well?",
+   "card": "integrations",
+   "or": [
+    "roadmap"
+   ],
+   "facts": [
+    "integrations.accounting",
+    "roadmap.later"
+   ]
+  },
+  {
+   "before": "May guests put down a deposit by card?",
+   "q": "Usual response time by email?",
+   "card": "support",
+   "facts": [
+    "support.reply"
+   ]
+  },
+  {
+   "before": "贵公司的客服一般几时回信？",
+   "q": "礼拜天找得到你们不？",
+   "card": "support",
+   "facts": [
+    "support.weekend"
+   ]
+  },
+  {
+   "before": "系统上个季度的可用率如何？",
+   "q": "贵司目前的人员规模？",
+   "card": "team",
+   "facts": [
+    "team.size"
+   ]
+  },
+  {
+   "before": "Roughly how many employees do you have?",
+   "q": "Any former tour guides among them?",
+   "card": "team",
+   "facts": [
+    "team.background"
+   ]
+  },
+  {
+   "before": "Is our logo allowed on the booking page?",
+   "q": "Current number of customers?",
+   "card": "customers",
+   "facts": [
+    "customers.count"
+   ]
+  },
+  {
+   "before": "已经有多少旅行社在使用？",
+   "q": "可否提供客户电话咨询？",
+   "card": "customers",
+   "facts": [
+    "customers.references"
+   ]
+  },
+  {
+   "before": "客人能在手机上签署免责声明吗？",
+   "q": "时间冲突怎么防？",
+   "card": "double-booking",
+   "facts": [
+    "double-booking.lock",
+    "double-booking.result"
+   ]
+  },
+  {
+   "before": "How does it handle two requests for one guide?",
+   "q": "No overlaps at all, then?",
+   "card": "double-booking",
+   "facts": [
+    "double-booking.result",
+    "double-booking.lock"
+   ]
+  },
+  {
+   "before": "Who exactly owns your company?",
+   "q": "Access to bookings without coverage?",
+   "card": "offline",
+   "facts": [
+    "offline.view",
+    "offline.sync"
+   ]
+  },
+  {
+   "before": "没有网络时，向导还能打开当天的预订吗？",
+   "q": "信号恢复了数据咋办？",
+   "card": "offline",
+   "facts": [
+    "offline.sync"
+   ]
+  },
+  {
+   "before": "促销码可不可以设置有效期？",
+   "q": "预订页提供哪些语种？",
+   "card": "languages",
+   "facts": [
+    "languages.page"
+   ]
+  },
+  {
+   "before": "Do you work out the guides' hours for us?",
+   "q": "Expected time until launch?",
+   "card": "onboarding",
+   "facts": [
+    "onboarding.time"
+   ]
+  },
+  {
+   "before": "从开始到上线大约需要多久？",
+   "q": "旧表格里的单子呢？",
+   "card": "onboarding",
+   "facts": [
+    "onboarding.import"
+   ]
+  },
+  {
+   "before": "Does every employee get personal access?",
+   "q": "Features in the upcoming version?",
+   "card": "roadmap",
+   "facts": [
+    "roadmap.next"
+   ]
+  },
+  {
+   "before": "候补名单是下一版的功能吗？",
+   "q": "候补名单之后呢？",
+   "card": "roadmap",
+   "or": [
+    "integrations"
+   ],
+   "facts": [
+    "roadmap.later",
+    "integrations.accounting"
+   ]
+  },
+  {
+   "before": "一个账户可以包含几个营业点？",
+   "q": "支持刷卡预付吗？",
+   "card": "payments",
+   "facts": [
+    "payments.card"
+   ]
+  },
+  {
+   "before": "Are customers able to pay by card up front?",
+   "q": "And the money-back rules?",
+   "card": "payments",
+   "facts": [
+    "payments.refunds"
+   ]
+  },
+  {
+   "before": "What was your uptime over the last quarter?",
+   "q": "Paperless liability forms?",
+   "card": "waivers",
+   "facts": [
+    "waivers.sign"
+   ]
+  },
+  {
+   "before": "免责书可以在手机上完成签署吗？",
+   "q": "签好的那张存哪了？",
+   "card": "waivers",
+   "facts": [
+    "waivers.copy"
+   ]
+  },
+  {
+   "before": "公司的运营成本能自己覆盖吗？",
+   "q": "恶劣天气如何停团？",
+   "card": "weather",
+   "facts": [
+    "weather.cancel"
+   ]
+  },
+  {
+   "before": "How do I call a tour off when a storm hits?",
+   "q": "Who lets the guests know?",
+   "card": "weather",
+   "facts": [
+    "weather.guests"
+   ]
+  },
+  {
+   "before": "Are there dates when promo codes stop working?",
+   "q": "A regular overview of our income?",
+   "card": "reports",
+   "facts": [
+    "reports.weekly"
+   ]
+  },
+  {
+   "before": "有没有按周统计的收入报告？",
+   "q": "导出成电子表格呢？",
+   "card": "reports",
+   "facts": [
+    "reports.export"
+   ]
+  },
+  {
+   "before": "头盔和船只能在系统里登记吗？",
+   "q": "员工是各用各的账户吗？",
+   "card": "roles",
+   "facts": [
+    "roles.login"
+   ]
+  },
+  {
+   "before": "Does each colleague sign in with their own account?",
+   "q": "What's visible to a guide?",
+   "card": "roles",
+   "facts": [
+    "roles.rights"
+   ]
+  },
+  {
+   "before": "Is it possible to pay for a full year at once?",
+   "q": "Our own look on the page?",
+   "card": "branding",
+   "facts": [
+    "branding.logo"
+   ]
+  },
+  {
+   "before": "预订页面可以换成本公司的标志吗？",
+   "q": "页面上还留你们名字不？",
+   "card": "branding",
+   "facts": [
+    "branding.our-name"
+   ]
+  },
+  {
+   "before": "你们会代为申报税款吗？",
+   "q": "同时管理多家门店？",
+   "card": "locations",
+   "facts": [
+    "locations.many"
+   ]
+  },
+  {
+   "before": "Does a single account stretch to several sites?",
+   "q": "Just one while we're testing?",
+   "card": "locations",
+   "or": [
+    "pilot"
+   ],
+   "facts": [
+    "locations.pilot",
+    "pilot.size"
+   ]
+  },
+  {
+   "before": "Would we need to pay anything for installation?",
+   "q": "Recent reliability figures?",
+   "card": "uptime",
+   "facts": [
+    "uptime.quarter"
+   ]
+  },
+  {
+   "before": "上季度服务中断得多不多？",
+   "q": "中断记录在哪里公布？",
+   "card": "uptime",
+   "facts": [
+    "uptime.status"
+   ]
+  },
+  {
+   "before": "客人会不会在出发前收到提醒？",
+   "q": "装备清单录得进去吗？",
+   "card": "equipment",
+   "facts": [
+    "equipment.list"
+   ]
+  },
+  {
+   "before": "Is it possible to register our saddles and bikes?",
+   "q": "And once they're all taken?",
+   "card": "equipment",
+   "facts": [
+    "equipment.limit"
+   ]
+  },
+  {
+   "before": "How do you store the signed waivers?",
+   "q": "Gift cards for our guests?",
+   "card": "vouchers",
+   "facts": [
+    "vouchers.sell"
+   ]
+  },
+  {
+   "before": "可以通过系统发放优惠码吗？",
+   "q": "过期时间能定吗？",
+   "card": "vouchers",
+   "facts": [
+    "vouchers.end"
+   ]
+  },
+  {
+   "before": "你们公司是否有外部股东？",
+   "q": "年付有什么优惠？",
+   "card": "discount",
+   "facts": [
+    "discount.annual"
+   ]
+  },
+  {
+   "before": "How much do we save with annual payment?",
+   "q": "Other price reductions?",
+   "card": "discount",
+   "facts": [
+    "discount.others"
+   ]
+  },
+  {
+   "before": "Who built the product, and do they know tourism?",
+   "q": "Automatic tracking of working hours?",
+   "card": "guide-pay",
+   "facts": [
+    "guide-pay.hours"
+   ]
+  },
+  {
+   "before": "导游的工作时长是自动统计的吗？",
+   "q": "工资发放包不包？",
+   "card": "guide-pay",
+   "facts": [
+    "guide-pay.payroll"
+   ]
+  },
+  {
+   "before": "试用期内最多可以加入几名导游？",
+   "q": "给客人发哪些通知？",
+   "card": "reminders",
+   "facts": [
+    "reminders.messages"
+   ]
+  },
+  {
+   "before": "What messages go out to guests before a trip?",
+   "q": "Our own text instead of yours?",
+   "card": "reminders",
+   "facts": [
+    "reminders.wording"
+   ]
+  },
+  {
+   "before": "Do you run your own status page?",
+   "q": "Receipts including VAT?",
+   "card": "tax",
+   "facts": [
+    "tax.receipt"
+   ]
+  },
+  {
+   "before": "客人拿到的收据有没有税率？",
+   "q": "税务申报谁来做？",
+   "card": "tax",
+   "facts": [
+    "tax.filing"
+   ]
+  },
+  {
+   "before": "签约之后多久能撤销？",
+   "q": "贵产品的主要优势？",
+   "card": "difference",
+   "facts": [
+    "difference.focus",
+    "difference.others"
+   ]
+  },
+  {
+   "before": "What is special about your approach to guided tours?",
+   "q": "General booking software, by comparison?",
+   "card": "difference",
+   "facts": [
+    "difference.others"
+   ]
+  },
+  {
+   "before": "Can people still get a refund after a storm?",
+   "q": "Ownership of the company?",
+   "card": "funding",
+   "facts": [
+    "funding.owners",
+    "funding.investors"
+   ]
+  },
+  {
+   "before": "公司的所有者是哪些人？",
+   "q": "有没有外来的资金？",
+   "card": "funding",
+   "facts": [
+    "funding.investors",
+    "funding.owners"
+   ]
+  },
+  {
+   "before": "Have you passed an external security audit?",
+   "q": "Is the company self-sustaining?",
+   "card": "funding",
+   "facts": [
+    "funding.costs"
+   ]
+  }
+ ],
+ "follow_ups_unanswerable": [
+  {
+   "before": "Would guests be able to pay a deposit?",
+   "q": "Accepted card brands?"
+  },
+  {
+   "before": "Is a written contract required?",
+   "q": "Governing law?"
+  },
+  {
+   "before": "Where do you keep customer data?",
+   "q": "Data retention period?"
+  },
+  {
+   "before": "Has anybody audited your security?",
+   "q": "Two-factor sign-in?"
+  },
+  {
+   "before": "What does your product integrate with today?",
+   "q": "Any link to Salesforce?"
+  },
+  {
+   "before": "How do I reach support?",
+   "q": "Support in Spanish too?"
+  },
+  {
+   "before": "How many people work at your company?",
+   "q": "Number of developers?"
+  },
+  {
+   "before": "Could I talk to an existing customer?",
+   "q": "Any customers in our town?"
+  },
+  {
+   "before": "Can the same guide be double-booked?",
+   "q": "Buffer time between two tours?"
+  },
+  {
+   "before": "How long would onboarding take?",
+   "q": "Is there a training manual?"
+  },
+  {
+   "before": "How are refunds handled?",
+   "q": "Handling of disputed card charges?"
+  },
+  {
+   "before": "Is it easy to cancel a tour in bad weather?",
+   "q": "Automatic weather alerts?"
+  },
+  {
+   "before": "Do you provide a weekly report?",
+   "q": "Figures per guide as well?"
+  },
+  {
+   "before": "What are guides allowed to see?",
+   "q": "Can I hide phone numbers?"
+  },
+  {
+   "before": "Can we put our colors on the booking page?",
+   "q": "Our own domain name?"
+  },
+  {
+   "before": "Do you stop us from overselling equipment?",
+   "q": "Sizes for the wetsuits too?"
+  },
+  {
+   "before": "Can we create promo codes?",
+   "q": "Codes for one tour only?"
+  },
+  {
+   "before": "Do guests receive a reminder message?",
+   "q": "A second one that morning?"
+  },
+  {
+   "before": "试用期一共是多长时间？",
+   "q": "试用期可以延长吗？"
+  },
+  {
+   "before": "年付能便宜多少？",
+   "q": "支持按季度付款吗？"
+  },
+  {
+   "before": "可以随时删除我们的数据吗？",
+   "q": "删除后有书面证明吗？"
+  },
+  {
+   "before": "系统支持哪些外部工具？",
+   "q": "和企业微信能对接吗？"
+  },
+  {
+   "before": "周末有没有技术支持？",
+   "q": "晚上十点有人值班吗？"
+  },
+  {
+   "before": "你们有几位员工？",
+   "q": "办公地点在哪儿？"
+  },
+  {
+   "before": "向导离线时能修改内容吗？",
+   "q": "照片也能离线上传吗？"
+  },
+  {
+   "before": "上线大约要花多长时间？",
+   "q": "需要我们派人配合吗？"
+  },
+  {
+   "before": "客人可以网上刷卡吗？",
+   "q": "到店付现金行不行？"
+  },
+  {
+   "before": "客人怎么签免责书？",
+   "q": "未成年人由谁签？"
+  },
+  {
+   "before": "取消行程后客人可以改期吗？",
+   "q": "改期要不要手续费？"
+  },
+  {
+   "before": "周报包含空位的数量吗？",
+   "q": "能看到客人来自哪里吗？"
+  },
+  {
+   "before": "每位员工都有独立账号吗？",
+   "q": "离职的人怎么停用？"
+  },
+  {
+   "before": "一个账号可以管理多个地点吗？",
+   "q": "各店能分开结账吗？"
+  },
+  {
+   "before": "服务中断会公布吗？",
+   "q": "中断了有没有补偿？"
+  },
+  {
+   "before": "可以登记我们的自行车吗？",
+   "q": "能记录维修费用吗？"
+  },
+  {
+   "before": "礼品券可以在线销售吗？",
+   "q": "礼品券能转送别人吗？"
+  },
+  {
+   "before": "收据上可以显示税率吗？",
+   "q": "收据能打成中英双语吗？"
+  },
+  {
+   "before": "Who founded the company?",
+   "q": "Favourite holiday destination?"
+  },
+  {
+   "before": "Do you offer support on Sundays?",
+   "q": "Your plans for New Year?"
+  },
+  {
+   "before": "How big is your customer base?",
+   "q": "Know any good jokes?"
+  },
+  {
+   "before": "Can guides work without a connection?",
+   "q": "Ever been lost in the woods?"
+  },
+  {
+   "before": "What languages can guests book in?",
+   "q": "How's your Italian?"
+  },
+  {
+   "before": "Can we use our own logo?",
+   "q": "Nice jacket, where's it from?"
+  },
+  {
+   "before": "Are you funded by investors?",
+   "q": "Lottery numbers for tonight?"
+  },
+  {
+   "before": "Does the system send reminders?",
+   "q": "Did you remember your umbrella?"
+  },
+  {
+   "before": "Can I get a weekly summary?",
+   "q": "Busy week for you so far?"
+  },
+  {
+   "before": "试用的价格是多少？",
+   "q": "你午饭吃了什么？"
+  },
+  {
+   "before": "公司成立以来赚钱吗？",
+   "q": "你喜欢现在的工作吗？"
+  },
+  {
+   "before": "上个季度稳定性如何？",
+   "q": "你身体最近还好吧？"
+  },
+  {
+   "before": "可以设置有期限的优惠码吗？",
+   "q": "你平时在哪儿买菜？"
+  },
+  {
+   "before": "团队里有旅游行业的人吗？",
+   "q": "你最想去哪个国家？"
+  },
+  {
+   "before": "下雨的时候怎么通知客人？",
+   "q": "你那儿下雪了没有？"
+  },
+  {
+   "before": "支持导入以前的订单吗？",
+   "q": "你收集邮票吗？"
+  },
+  {
+   "before": "你们和其他软件有何区别？",
+   "q": "你觉得咖啡苦不苦？"
+  },
+  {
+   "before": "需要签长期协议吗？",
+   "q": "你的字写得好看吗？"
+  }
+ ],
+ "messages": [
+  {
+   "q": "Could you confirm the monthly rate during the pilot, its duration, and the number of guides it includes?",
+   "facts": [
+    [
+     "price.monthly"
+    ],
+    [
+     "pilot.length"
+    ],
+    [
+     "pilot.size"
+    ]
+   ],
+   "open": false
+  },
+  {
+   "q": "hey, two things, do people get told when a trip's off and can they pick another day?",
+   "facts": [
+    [
+     "weather.guests"
+    ],
+    [
+     "weather.guests"
+    ]
+   ],
+   "open": false
+  },
+  {
+   "q": "We would like to know who owns the business as well as whether it finances itself from its own income.",
+   "facts": [
+    [
+     "funding.owners",
+     "funding.investors"
+    ],
+    [
+     "funding.costs"
+    ]
+   ],
+   "open": false
+  },
+  {
+   "q": "can I chuck my kayaks in there? and does it shout when I've run out of them?",
+   "facts": [
+    [
+     "equipment.list"
+    ],
+    [
+     "equipment.limit"
+    ]
+   ],
+   "open": false
+  },
+  {
+   "q": "Please explain how double bookings are avoided, and also which information each guide can access.",
+   "facts": [
+    [
+     "double-booking.lock",
+     "double-booking.result"
+    ],
+    [
+     "roles.rights"
+    ]
+   ],
+   "open": false
+  },
+  {
+   "q": "Do we sign up for a year or what, and if not how quick can I get out?",
+   "facts": [
+    [
+     "contract.none",
+     "contract.notice"
+    ],
+    [
+     "contract.notice"
+    ]
+   ],
+   "open": false
+  },
+  {
+   "q": "We are interested in the languages of the booking page. In addition, may our logo be displayed there?",
+   "facts": [
+    [
+     "languages.page"
+    ],
+    [
+     "branding.logo"
+    ]
+   ],
+   "open": false
+  },
+  {
+   "q": "so the text messages to guests, when do they go out? and am I stuck with your wording?",
+   "facts": [
+    [
+     "reminders.messages"
+    ],
+    [
+     "reminders.wording"
+    ]
+   ],
+   "open": false
+  },
+  {
+   "q": "Our questions concern support: what is the typical reply time, is assistance offered at weekends during the pilot, and where are outages announced?",
+   "facts": [
+    [
+     "support.reply"
+    ],
+    [
+     "support.weekend"
+    ],
+    [
+     "uptime.status"
+    ]
+   ],
+   "open": false
+  },
+  {
+   "q": "ok so how many of you are there, how many customers have you got, and can I ring one up?",
+   "facts": [
+    [
+     "team.size"
+    ],
+    [
+     "customers.count"
+    ],
+    [
+     "customers.references"
+    ]
+   ],
+   "open": false
+  },
+  {
+   "q": "请问数据存放的地区可以由我们指定吗？日后能否全部导出？",
+   "facts": [
+    [
+     "data.region"
+    ],
+    [
+     "data.export"
+    ]
+   ],
+   "open": false
+  },
+  {
+   "q": "装一次要多久，老订单你们帮着搬不，要不要另外交安装费？",
+   "facts": [
+    [
+     "onboarding.time"
+    ],
+    [
+     "onboarding.import"
+    ],
+    [
+     "price.setup"
+    ]
+   ],
+   "open": false
+  },
+  {
+   "q": "我想了解贵公司的安全措施，包括数据是否加密以及是否接受过外部审计。",
+   "facts": [
+    [
+     "security.encryption"
+    ],
+    [
+     "security.audit"
+    ]
+   ],
+   "open": false
+  },
+  {
+   "q": "礼品卡能卖不？还有打折码能不能只用到月底？",
+   "facts": [
+    [
+     "vouchers.sell"
+    ],
+    [
+     "vouchers.end"
+    ]
+   ],
+   "open": false
+  },
+  {
+   "q": "请说明预付一年的优惠幅度，以及目前是否还有其他优惠。",
+   "facts": [
+    [
+     "discount.annual"
+    ],
+    [
+     "discount.others"
+    ]
+   ],
+   "open": false
+  },
+  {
+   "q": "没信号导游能看单子不，改了东西回头会不会丢？",
+   "facts": [
+    [
+     "offline.view",
+     "offline.sync"
+    ],
+    [
+     "offline.sync"
+    ]
+   ],
+   "open": false
+  },
+  {
+   "q": "系统会不会记导游干了几个钟头？那工资呢，也归你们管？",
+   "facts": [
+    [
+     "guide-pay.hours"
+    ],
+    [
+     "guide-pay.payroll"
+    ]
+   ],
+   "open": false
+  },
+  {
+   "q": "贵产品目前可与哪些工具对接？今后是否会支持财务软件？",
+   "facts": [
+    [
+     "integrations.now"
+    ],
+    [
+     "integrations.accounting",
+     "roadmap.later"
+    ]
+   ],
+   "open": false
+  },
+  {
+   "q": "客人在哪儿签那个免责的东西？签完放哪？收据上写税率不？",
+   "facts": [
+    [
+     "waivers.sign"
+    ],
+    [
+     "waivers.copy"
+    ],
+    [
+     "tax.receipt"
+    ]
+   ],
+   "open": false
+  },
+  {
+   "q": "想请教三点：试用为期多久、是否收取安装费、试用期间能否开通多个地点？",
+   "facts": [
+    [
+     "pilot.length"
+    ],
+    [
+     "price.setup"
+    ],
+    [
+     "locations.pilot",
+     "pilot.size"
+    ]
+   ],
+   "open": false
+  },
+  {
+   "q": "Do you provide hardware for the front desk? Moreover, is there a charge for the initial setup?",
+   "facts": [
+    [
+     "price.setup"
+    ]
+   ],
+   "open": true
+  },
+  {
+   "q": "do you pass my guests' addresses on to anyone? and what's coming in the next update?",
+   "facts": [
+    [
+     "roadmap.next"
+    ]
+   ],
+   "open": true
+  },
+  {
+   "q": "Is there an upper limit on the number of guests per month, and can one account include several branches?",
+   "facts": [
+    [
+     "locations.many"
+    ]
+   ],
+   "open": true
+  },
+  {
+   "q": "you got a mate who does websites? also do I get some kind of weekly numbers from you?",
+   "facts": [
+    [
+     "reports.weekly"
+    ]
+   ],
+   "open": true
+  },
+  {
+   "q": "Would a representative be able to visit us on site? We would also like to know how refunds are determined and whether card payments are possible.",
+   "facts": [
+    [
+     "payments.refunds"
+    ],
+    [
+     "payments.card"
+    ]
+   ],
+   "open": true
+  },
+  {
+   "q": "请问贵公司有没有代理商政策？另外，试用期是几周？",
+   "facts": [
+    [
+     "pilot.length"
+    ]
+   ],
+   "open": true
+  },
+  {
+   "q": "能给我留个你的私人电话不？对了你们多少家客户了？",
+   "facts": [
+    [
+     "customers.count"
+    ]
+   ],
+   "open": true
+  },
+  {
+   "q": "系统可否识别客人的护照信息？每名员工是否拥有独立的登录账户？",
+   "facts": [
+    [
+     "roles.login"
+    ]
+   ],
+   "open": true
+  },
+  {
+   "q": "你们有没有打算做酒店的生意，顺便问下上季度系统掉没掉过链子？",
+   "facts": [
+    [
+     "uptime.quarter"
+    ]
+   ],
+   "open": true
+  },
+  {
+   "q": "团费能不能让客人分期付？大风天撤团麻不麻烦？签约要签几年？",
+   "facts": [
+    [
+     "weather.cancel"
+    ],
+    [
+     "contract.none",
+     "contract.notice"
+    ]
+   ],
+   "open": true
+  },
+  {
+   "q": "What distinguishes you from general booking systems, and could you share your sales figures for last year?",
+   "facts": [
+    [
+     "difference.focus",
+     "difference.others"
+    ]
+   ],
+   "open": true
+  },
+  {
+   "q": "does your name show up on my page? and can I put a video behind the text?",
+   "facts": [
+    [
+     "branding.our-name"
+    ]
+   ],
+   "open": true
+  },
+  {
+   "q": "Are tax returns part of your service? If so or if not, which accountant do you work with yourselves?",
+   "facts": [
+    [
+     "tax.filing"
+    ]
+   ],
+   "open": true
+  },
+  {
+   "q": "can you hook up to my google calendar, and will it ping my smartwatch?",
+   "facts": [
+    [
+     "integrations.now"
+    ]
+   ],
+   "open": true
+  },
+  {
+   "q": "How much notice is needed to cancel? Is the data encrypted? And may we see the source code?",
+   "facts": [
+    [
+     "contract.notice"
+    ],
+    [
+     "security.encryption"
+    ]
+   ],
+   "open": true
+  },
+  {
+   "q": "团队里有没有懂旅游的？你们平均工资多少啊？",
+   "facts": [
+    [
+     "team.background"
+    ]
+   ],
+   "open": true
+  },
+  {
+   "q": "请问周末是否提供支持？如需紧急上门服务，费用如何计算？",
+   "facts": [
+    [
+     "support.weekend"
+    ]
+   ],
+   "open": true
+  },
+  {
+   "q": "客人能在网上签免责书吗，签的时候能不能顺便录个像？",
+   "facts": [
+    [
+     "waivers.sign"
+    ]
+   ],
+   "open": true
+  },
+  {
+   "q": "报告可以存成表格吗？能不能直接投到店里的电视上？",
+   "facts": [
+    [
+     "reports.export"
+    ]
+   ],
+   "open": true
+  },
+  {
+   "q": "试用一个月多少钱，老数据能导进来不，你们能不能送我几件工作服？",
+   "facts": [
+    [
+     "price.monthly"
+    ],
+    [
+     "onboarding.import"
+    ]
+   ],
+   "open": true
+  }
+ ]
+}

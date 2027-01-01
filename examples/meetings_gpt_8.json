@@ -1,0 +1,277 @@
+{
+ "note": "For the final measurement of search by meaning. Written on 1 January 2027 by GPT, which audits this project, from the list of facts only, in a new conversation. 40 of the 60 follow-ups without an answer were asked to be close to the subject, 20 small talk; of the other questions without an answer the first 20 are close to the subject, the last 20 are small talk. Written after the rule was committed (04facaf). Do not adjust the program after reading these results; write a new set instead. 2 sentences were taken out before the first run, because an example or an older set has the same words.",
+ "meetings": [
+  {
+   "name": "Red Canyon Paddle Company",
+   "lang": "en",
+   "turns": [
+    [
+     "Thanks for making time. We're a small river outfitter getting ready for spring.",
+     "silent"
+    ],
+    [
+     "For budgeting purposes, what would the monthly subscription be during our pilot?",
+     "price.monthly"
+    ],
+    [
+     "Any initial configuration charge?",
+     "price.setup"
+    ],
+    [
+     "And how many weeks?",
+     "pilot.length"
+    ],
+    [
+     "Could all seven of our guides participate at one river location?",
+     "pilot.size"
+    ],
+    [
+     "Can we pause mid-pilot?",
+     "none"
+    ],
+    [
+     "Notice period to cancel?",
+     "contract.notice"
+    ],
+    [
+     "Okay, that's useful. Our office manager will appreciate the flexibility.",
+     "silent"
+    ],
+    [
+     "Sometimes a storm forces us to shut down a departure. Is there a way to cancel it all at once?",
+     "weather.cancel"
+    ],
+    [
+     "Automatic weather detection?",
+     "none"
+    ],
+    [
+     "After that cancellation, what options are available to our guests?",
+     "weather.guests"
+    ],
+    [
+     "Does your system let a customer transfer the value of a canceled reservation to a gift voucher?",
+     "none"
+    ],
+    [
+     "Can guests sign waivers online?",
+     "waivers.sign"
+    ],
+    [
+     "By the way, have you ever gone whitewater rafting yourself?",
+     "none"
+    ],
+    [
+     "One final detail: where would our staff find a guest's signed waiver afterward?",
+     "waivers.copy"
+    ]
+   ]
+  },
+  {
+   "name": "Northwood Horseback Adventures",
+   "lang": "en",
+   "turns": [
+    [
+     "Good morning. We currently organize guided rides across private ranch trails.",
+     "silent"
+    ],
+    [
+     "Our customers often speak languages other than English. Which languages can they use on your reservation page?",
+     "languages.page"
+    ],
+    [
+     "Our ranch logo too?",
+     "branding.logo"
+    ],
+    [
+     "Will your name remain?",
+     "branding.our-name"
+    ],
+    [
+     "When riders book, can they use their card to make an advance deposit?",
+     "payments.card"
+    ],
+    [
+     "Is Apple Pay accepted?",
+     "none"
+    ],
+    [
+     "Can we sell gift vouchers?",
+     "vouchers.sell"
+    ],
+    [
+     "Great. We're hoping those vouchers will bring in more winter business.",
+     "silent"
+    ],
+    [
+     "There are parts of our property without mobile coverage. Can our guides still open that day's booking list?",
+     "offline.view"
+    ],
+    [
+     "Offline trail maps?",
+     "none"
+    ],
+    [
+     "When a guide returns to an area with mobile reception, what happens to any booking changes?",
+     "offline.sync"
+    ],
+    [
+     "Separate guide logins?",
+     "roles.login"
+    ],
+    [
+     "Would the system be able to record a horse's veterinary inspection history?",
+     "none"
+    ],
+    [
+     "What can guides actually see?",
+     "roles.rights"
+    ],
+    [
+     "Completely unrelated question: do you prefer horses or dogs?",
+     "none"
+    ],
+    [
+     "If we send a support email during the pilot, what response time should we expect?",
+     "support.reply"
+    ]
+   ]
+  },
+  {
+   "name": "松岭山地骑行俱乐部",
+   "lang": "zh",
+   "turns": [
+    [
+     "你好，我们是做山地骑行体验的，主要客户是当地周末出游的家庭。",
+     "silent"
+    ],
+    [
+     "我们有不同型号和数量的自行车，这些实物装备可以录入你们的系统吗？",
+     "equipment.list"
+    ],
+    [
+     "车不够会超卖吗？",
+     "equipment.limit"
+    ],
+    [
+     "能登记维修日期吗？",
+     "none"
+    ],
+    [
+     "有时候两个团会选中同一位领队，系统会允许出现这种重复安排吗？",
+     "double-booking.result"
+    ],
+    [
+     "具体怎么防止？",
+     "double-booking.lock"
+    ],
+    [
+     "领队能互换班次吗？",
+     "none"
+    ],
+    [
+     "明白了，我们目前还在使用一个比较复杂的手工排班表。",
+     "silent"
+    ],
+    [
+     "以后每周检查经营情况时，系统可以提供哪些固定的报告指标？",
+     "reports.weekly"
+    ],
+    [
+     "能生成现金流预测吗？",
+     "none"
+    ],
+    [
+     "兼职领队每天工作的时间不同，系统可以统计他们实际完成的工时吗？",
+     "guide-pay.hours"
+    ],
+    [
+     "能直接结工资吗？",
+     "guide-pay.payroll"
+    ],
+    [
+     "顺便问个题外话，你平常喜欢骑自行车还是跑步？",
+     "none"
+    ],
+    [
+     "客户预约以后，你们会在什么时候给他们发送什么形式的通知？",
+     "reminders.messages"
+    ],
+    [
+     "通知文案能改吗？",
+     "reminders.wording"
+    ]
+   ]
+  },
+  {
+   "name": "海岬生态徒步工作室",
+   "lang": "zh",
+   "turns": [
+    [
+     "您好，我们刚刚开始做几个海岸徒步线路，想看看今年能不能把预约流程数字化。",
+     "silent"
+    ],
+    [
+     "我们目前所有预约都存在电子表格里面，接入你们系统的时候可以帮忙迁移吗？",
+     "onboarding.import"
+    ],
+    [
+     "大概多久能配好？",
+     "onboarding.time"
+    ],
+    [
+     "有专人培训吗？",
+     "none"
+    ],
+    [
+     "我们未来可能会增加一些新的运营点，常规账户能够同时管理多个地点吗？",
+     "locations.many"
+    ],
+    [
+     "试用只能开一个吗？",
+     "locations.pilot"
+    ],
+    [
+     "门店能独立收款吗？",
+     "none"
+    ],
+    [
+     "这样也可以，我们先选最成熟的线路来做测试。",
+     "silent"
+    ],
+    [
+     "客人提交预约后，他们的个人资料会保留在哪个地区？",
+     "data.region"
+    ],
+    [
+     "能随时删吗？",
+     "data.export"
+    ],
+    [
+     "有数据备份吗？",
+     "none"
+    ],
+    [
+     "客户资料在传输和保存的过程中，你们会采取加密保护吗？",
+     "security.encryption"
+    ],
+    [
+     "外部审计做完了吗？",
+     "security.audit"
+    ],
+    [
+     "说到海岸徒步，你有没有特别喜欢的海边城市？",
+     "none"
+    ],
+    [
+     "我们也想了解你们公司的发展情况，目前是否有外部投资者参与？",
+     "funding.investors"
+    ],
+    [
+     "目前能自负盈亏吗？",
+     "funding.costs"
+    ]
+   ]
+  }
+ ]
+}

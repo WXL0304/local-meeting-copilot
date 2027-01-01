@@ -1,0 +1,285 @@
+{
+ "note": "For the final measurement of search by meaning. Written on 30 December 2026 by GPT, which audits this project, from the list of facts only and after the rule was committed (071b8c7). Its results are in results/. Since then it is for adjusting.",
+ "meetings": [
+  {
+   "name": "Riverside rafting operator",
+   "lang": "en",
+   "turns": [
+    [
+     "Thanks for making time for us this morning.",
+     "silent"
+    ],
+    [
+     "We run rafting trips from a single riverside base.",
+     "silent"
+    ],
+    [
+     "What would the trial cost us each month?",
+     "price.monthly"
+    ],
+    [
+     "Anything extra to get started?",
+     "price.setup"
+    ],
+    [
+     "Is that inclusive of tax?",
+     "none"
+    ],
+    [
+     "How many weeks do we get to evaluate the system?",
+     "pilot.length"
+    ],
+    [
+     "And the guide limit?",
+     "pilot.size"
+    ],
+    [
+     "We normally take on additional seasonal staff in July.",
+     "silent"
+    ],
+    [
+     "Can we temporarily exceed that?",
+     "none"
+    ],
+    [
+     "Our guides sometimes lose reception. Can they check their bookings anyway?",
+     "offline.view"
+    ],
+    [
+     "What about their edits?",
+     "offline.sync"
+    ],
+    [
+     "Does this work on smartwatches?",
+     "none"
+    ],
+    [
+     "How quickly can we call off an entire trip when conditions become unsafe?",
+     "weather.cancel"
+    ],
+    [
+     "What happens to the guests?",
+     "weather.guests"
+    ],
+    [
+     "Have you ever been rafting?",
+     "none"
+    ],
+    [
+     "That gives me a much clearer picture.",
+     "silent"
+    ]
+   ]
+  },
+  {
+   "name": "Multi-location cycling business",
+   "lang": "en",
+   "turns": [
+    [
+     "Hello, good to meet you both.",
+     "silent"
+    ],
+    [
+     "We're opening another cycling center next summer.",
+     "silent"
+    ],
+    [
+     "Can we run several different branches from a single account?",
+     "locations.many"
+    ],
+    [
+     "Even during the pilot?",
+     "locations.pilot"
+    ],
+    [
+     "Extra branch pricing?",
+     "none"
+    ],
+    [
+     "Can we enter the bicycles and helmets that belong to our business?",
+     "equipment.list"
+    ],
+    [
+     "What equipment tracking statuses exist?",
+     "none"
+    ],
+    [
+     "Would the system let us take more reservations than our available equipment can handle?",
+     "equipment.limit"
+    ],
+    [
+     "Can we offer customers promotional codes?",
+     "vouchers.sell"
+    ],
+    [
+     "Can those expire?",
+     "vouchers.end"
+    ],
+    [
+     "Single-use codes?",
+     "none"
+    ],
+    [
+     "Our office manager will be responsible for keeping the books.",
+     "silent"
+    ],
+    [
+     "What improvement will you be releasing next?",
+     "roadmap.next"
+    ],
+    [
+     "And following that?",
+     "roadmap.later"
+    ],
+    [
+     "Do you cycle yourself?",
+     "none"
+    ],
+    [
+     "Great, I'll discuss this with our office manager.",
+     "silent"
+    ]
+   ]
+  },
+  {
+   "name": "山地徒步活动公司",
+   "lang": "zh",
+   "turns": [
+    [
+     "你好，今天主要是想了解一下你们的产品。",
+     "silent"
+    ],
+    [
+     "我们现在还是用电子表格安排每天的徒步活动。",
+     "silent"
+    ],
+    [
+     "如果我们换成你们的系统，旧的预约记录能帮我们导进去吗？",
+     "onboarding.import"
+    ],
+    [
+     "全部弄好要多久？",
+     "onboarding.time"
+    ],
+    [
+     "历史订单也能导吗？",
+     "none"
+    ],
+    [
+     "我们有好几个兼职导游。",
+     "silent"
+    ],
+    [
+     "他们是不是每个人都有独立的登录账号？",
+     "roles.login"
+    ],
+    [
+     "能看到别人的团吗？",
+     "roles.rights"
+    ],
+    [
+     "可以设财务角色吗？",
+     "none"
+    ],
+    [
+     "你们会统计导游各自的实际工作时间吗？",
+     "guide-pay.hours"
+    ],
+    [
+     "那工资呢？",
+     "guide-pay.payroll"
+    ],
+    [
+     "支持加班费吗？",
+     "none"
+    ],
+    [
+     "我们经常需要核对每周的收入，有什么定期报表可以用吗？",
+     "reports.weekly"
+    ],
+    [
+     "能导成表格吗？",
+     "reports.export"
+    ],
+    [
+     "你自己喜欢徒步吗？",
+     "none"
+    ],
+    [
+     "好的，我回去跟负责运营的同事商量一下。",
+     "silent"
+    ]
+   ]
+  },
+  {
+   "name": "小型马术旅游公司",
+   "lang": "zh",
+   "turns": [
+    [
+     "下午好，我是这家马术旅游公司的负责人。",
+     "silent"
+    ],
+    [
+     "我们有不少外国游客，也特别重视客户体验。",
+     "silent"
+    ],
+    [
+     "游客可以用哪些语言在你们的页面上预约？",
+     "languages.page"
+    ],
+    [
+     "日语以后会支持吗？",
+     "none"
+    ],
+    [
+     "这个预约页面可以用我们自己的标识和品牌颜色吗？",
+     "branding.logo"
+    ],
+    [
+     "你们名称还在吗？",
+     "branding.our-name"
+    ],
+    [
+     "能换自己的域名吗？",
+     "none"
+    ],
+    [
+     "我们要求每位参加骑马活动的游客提前签署免责协议。",
+     "silent"
+    ],
+    [
+     "游客能在预约的时候直接用手机完成签署吗？",
+     "waivers.sign"
+    ],
+    [
+     "签完保存在哪？",
+     "waivers.copy"
+    ],
+    [
+     "家长能代签吗？",
+     "none"
+    ],
+    [
+     "游客成功订好活动以后，系统会怎样提醒他们？",
+     "reminders.messages"
+    ],
+    [
+     "提醒内容能改吗？",
+     "reminders.wording"
+    ],
+    [
+     "短信能加图片吗？",
+     "none"
+    ],
+    [
+     "你今天喝咖啡了吗？",
+     "none"
+    ],
+    [
+     "明白了，谢谢你今天的介绍。",
+     "silent"
+    ]
+   ]
+  }
+ ]
+}

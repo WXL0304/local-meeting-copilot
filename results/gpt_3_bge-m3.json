@@ -1,0 +1,3816 @@
+{
+ "measured_with": {
+  "python": "3.13.18",
+  "system": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "processors": 4,
+  "model": "bge-m3",
+  "digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+  "ollama": "0.40.26"
+ },
+ "result": {
+  "set": "gpt_3",
+  "version": 2,
+  "finding": "words and meaning (bge-m3)",
+  "right_topic": "110 of 120",
+  "right_fact_said": "110 of 120",
+  "right_fact_said_first": "97 of 120",
+  "wrong_topic": "0 of 120",
+  "answerable_but_declined": "10 of 120",
+  "answerable_but_asked_back": "0 of 120",
+  "answerable_but_silent": "0 of 120",
+  "no_answer_and_declined": "54 of 60",
+  "no_answer_but_asked_back": "0 of 60",
+  "no_answer_and_silent": "0 of 60",
+  "no_answer_but_answered": "6 of 60",
+  "two_questions_both_answered": "0 of 0",
+  "follow_ups": "0 of 0",
+  "asked_back_when_unclear": "0 of 0",
+  "silent_on_statements": "0 of 0",
+  "milliseconds": {
+   "questions": 180,
+   "half_within": 152.5,
+   "95_percent_within": 179.7,
+   "longest": 206.2
+  },
+  "milliseconds_when_the_model_was_asked": {
+   "questions": 180,
+   "half_within": 152.5,
+   "95_percent_within": 179.7,
+   "longest": 206.2
+  }
+ },
+ "answers": [
+  {
+   "kind": "answerable",
+   "turns": [
+    "What should I budget per month while we're trying the software?"
+   ],
+   "wanted": {
+    "cards": [
+     "price"
+    ],
+    "facts": [
+     "price.monthly"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "price"
+   ],
+   "facts": [
+    "price.monthly",
+    "price.setup"
+   ],
+   "text": "Sure. The pilot is 450 dollars a month. And there is no setup fee.",
+   "model_asked": true,
+   "milliseconds": 160.6
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "试用期间我们每个月要交多少钱？"
+   ],
+   "wanted": {
+    "cards": [
+     "price"
+    ],
+    "facts": [
+     "price.monthly"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "price"
+   ],
+   "facts": [
+    "price.monthly",
+    "price.setup"
+   ],
+   "text": "试用阶段的收费是每月 450 美元。另外，试用不另收安装费。",
+   "model_asked": true,
+   "milliseconds": 147.9
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Will there be a separate charge for getting us started?"
+   ],
+   "wanted": {
+    "cards": [
+     "price"
+    ],
+    "facts": [
+     "price.setup"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "price"
+   ],
+   "facts": [
+    "price.setup",
+    "price.monthly"
+   ],
+   "text": "Good question. There's no setup fee. Also, the pilot comes to 450 dollars per month.",
+   "model_asked": true,
+   "milliseconds": 147.5
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "第一次开通系统还需要另外交一笔钱吗？"
+   ],
+   "wanted": {
+    "cards": [
+     "price"
+    ],
+    "facts": [
+     "price.setup"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "price"
+   ],
+   "facts": [
+    "price.setup",
+    "price.monthly"
+   ],
+   "text": "不另收安装费。试用的收费是一个月 450 美元。",
+   "model_asked": true,
+   "milliseconds": 147.3
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "How long do we have to evaluate the product under the pilot arrangement?"
+   ],
+   "wanted": {
+    "cards": [
+     "pilot"
+    ],
+    "facts": [
+     "pilot.length"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "pilot"
+   ],
+   "facts": [
+    "pilot.length",
+    "pilot.size"
+   ],
+   "text": "Happy to explain. The trial takes six weeks. Our pilot includes one location and up to 10 guides.",
+   "model_asked": true,
+   "milliseconds": 152.3
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "你们给我们安排的试运行一共持续多久？"
+   ],
+   "wanted": {
+    "cards": [
+     "pilot"
+    ],
+    "facts": [
+     "pilot.length"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "pilot"
+   ],
+   "facts": [
+    "pilot.length",
+    "pilot.size"
+   ],
+   "text": "这个问题很好。试用期是六周。还有，我们的试用包含一个地点、最多 10 位导游。",
+   "model_asked": true,
+   "milliseconds": 141.7
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "What's the maximum number of instructors we can include in the trial?"
+   ],
+   "wanted": {
+    "cards": [
+     "pilot"
+    ],
+    "facts": [
+     "pilot.size"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "pilot"
+   ],
+   "facts": [
+    "pilot.size",
+    "pilot.length"
+   ],
+   "text": "The trial covers one location and up to 10 guides. And the trial lasts six weeks.",
+   "model_asked": true,
+   "milliseconds": 170.1
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "我们旺季有不少带队人员，试运行最多能让多少人参加？"
+   ],
+   "wanted": {
+    "cards": [
+     "pilot"
+    ],
+    "facts": [
+     "pilot.size"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "pilot"
+   ],
+   "facts": [
+    "pilot.size",
+    "pilot.length"
+   ],
+   "text": "我来说明一下。试用覆盖一个地点、最多 10 位导游。另外，试用阶段一共六个星期。",
+   "model_asked": true,
+   "milliseconds": 169.9
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Are we committing ourselves to a lengthy agreement by signing up?"
+   ],
+   "wanted": {
+    "cards": [
+     "contract"
+    ],
+    "facts": [
+     "contract.none"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "contract"
+   ],
+   "facts": [
+    "contract.none",
+    "contract.notice"
+   ],
+   "text": "You sign no long contract. Also, you may leave with 30 days of notice.",
+   "model_asked": true,
+   "milliseconds": 152.6
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "用了你们的系统以后，会不会被长期合同绑住？"
+   ],
+   "wanted": {
+    "cards": [
+     "contract"
+    ],
+    "facts": [
+     "contract.none"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "contract"
+   ],
+   "facts": [
+    "contract.none",
+    "contract.notice"
+   ],
+   "text": "好的。我们这边没有长期合同。你们取消需要提前 30 天通知。",
+   "model_asked": true,
+   "milliseconds": 155.5
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "If we decide to leave, how far in advance do we need to tell you?"
+   ],
+   "wanted": {
+    "cards": [
+     "contract"
+    ],
+    "facts": [
+     "contract.notice"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "contract"
+   ],
+   "facts": [
+    "contract.notice",
+    "contract.none"
+   ],
+   "text": "Sure. You can cancel with 30 days of notice. There is no long contract.",
+   "model_asked": true,
+   "milliseconds": 149.0
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "假如经营情况不好，想停止合作，需要提前多久通知你们？"
+   ],
+   "wanted": {
+    "cards": [
+     "contract"
+    ],
+    "facts": [
+     "contract.notice"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "contract"
+   ],
+   "facts": [
+    "contract.notice",
+    "contract.none"
+   ],
+   "text": "提前 30 天通知即可取消。还有，我们没有长期合同。",
+   "model_asked": true,
+   "milliseconds": 149.2
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Can we decide which geographical region holds our customer records?"
+   ],
+   "wanted": {
+    "cards": [
+     "data"
+    ],
+    "facts": [
+     "data.region"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "data"
+   ],
+   "facts": [
+    "data.region",
+    "data.export"
+   ],
+   "text": "Good question. Customer data stays in the region you choose. And you may export or delete it at any time.",
+   "model_asked": true,
+   "milliseconds": 151.9
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "游客资料存放在哪个地区，这个可以由我们自己决定吗？"
+   ],
+   "wanted": {
+    "cards": [
+     "data"
+    ],
+    "facts": [
+     "data.region"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "data"
+   ],
+   "facts": [
+    "data.region",
+    "data.export"
+   ],
+   "text": "客户资料留在您选择的地区。另外，我们的客户随时可以导出或删除数据。",
+   "model_asked": true,
+   "milliseconds": 152.9
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Am I free to download our customer records whenever I need them?"
+   ],
+   "wanted": {
+    "cards": [
+     "data"
+    ],
+    "facts": [
+     "data.export"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "data"
+   ],
+   "facts": [
+    "data.export",
+    "data.region"
+   ],
+   "text": "Happy to explain. You can export or delete your data at any time. Also, the data is kept in the region you choose.",
+   "model_asked": true,
+   "milliseconds": 150.4
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "如果我们想清除自己的业务数据，什么时候可以操作？"
+   ],
+   "wanted": {
+    "cards": [
+     "data"
+    ],
+    "facts": [
+     "data.export"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "data"
+   ],
+   "facts": [
+    "data.export",
+    "data.region"
+   ],
+   "text": "这个问题很好。您可以随时导出或删除数据。客户数据会存放在您选择的地区。",
+   "model_asked": true,
+   "milliseconds": 144.4
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Are our records protected by encryption both while stored and while being transferred?"
+   ],
+   "wanted": {
+    "cards": [
+     "security"
+    ],
+    "facts": [
+     "security.encryption"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "security"
+   ],
+   "facts": [
+    "security.encryption",
+    "security.audit"
+   ],
+   "text": "Your data is encrypted in transit and at rest. Our team has not finished an outside security audit yet.",
+   "model_asked": true,
+   "milliseconds": 153.4
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "客人的资料在传输和保存的时候都有加密吗？"
+   ],
+   "wanted": {
+    "cards": [
+     "security"
+    ],
+    "facts": [
+     "security.encryption"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "security"
+   ],
+   "facts": [
+    "security.encryption",
+    "security.audit"
+   ],
+   "text": "我来说明一下。客户数据在传输和存储时都加密。还有，我们尚未完成外部安全审计。",
+   "model_asked": true,
+   "milliseconds": 152.0
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Has an independent organization finished reviewing your security practices?"
+   ],
+   "wanted": {
+    "cards": [
+     "security"
+    ],
+    "facts": [
+     "security.audit"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "security"
+   ],
+   "facts": [
+    "security.audit",
+    "security.encryption"
+   ],
+   "text": "To be open with you, we have not completed an outside security audit yet. Your data is encrypted in transit and at rest.",
+   "model_asked": true,
+   "milliseconds": 147.7
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "你们有没有已经完成的第三方安全审查？"
+   ],
+   "wanted": {
+    "cards": [
+     "security"
+    ],
+    "facts": [
+     "security.audit"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "security"
+   ],
+   "facts": [
+    "security.audit",
+    "security.encryption"
+   ],
+   "text": "好的。公司目前还没有完成外部安全审计。另外，您的数据传输和存储时都会加密。",
+   "model_asked": true,
+   "milliseconds": 149.2
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Could we have our reservations appear in Google Calendar?"
+   ],
+   "wanted": {
+    "cards": [
+     "integrations"
+    ],
+    "facts": [
+     "integrations.now"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "integrations"
+   ],
+   "facts": [
+    "integrations.now",
+    "integrations.accounting"
+   ],
+   "text": "Sure. The system works with Google Calendar and with any site that can embed a booking form. Accounting links are planned.",
+   "model_asked": true,
+   "milliseconds": 145.4
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "我们已经有自己的官网了，只要能嵌入表单，是不是就能接入你们的预订功能？"
+   ],
+   "wanted": {
+    "cards": [
+     "integrations"
+    ],
+    "facts": [
+     "integrations.now"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "integrations"
+   ],
+   "facts": [
+    "integrations.now",
+    "integrations.accounting"
+   ],
+   "text": "它能连接 Google 日历，也能接入任何能嵌入预订表单的网站。会计软件的对接还在计划中。",
+   "model_asked": true,
+   "milliseconds": 177.1
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Is connecting with bookkeeping software something you've got planned?"
+   ],
+   "wanted": {
+    "cards": [
+     "integrations",
+     "roadmap"
+    ],
+    "facts": [
+     "integrations.accounting",
+     "roadmap.later"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "integrations"
+   ],
+   "facts": [
+    "integrations.accounting",
+    "integrations.now"
+   ],
+   "text": "Good question. As for bookkeeping, accounting links are planned. And the tool connects to Google Calendar and to any site that can embed a booking form.",
+   "model_asked": true,
+   "milliseconds": 153.2
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "财务软件对接这件事，你们未来有考虑吗？"
+   ],
+   "wanted": {
+    "cards": [
+     "integrations",
+     "roadmap"
+    ],
+    "facts": [
+     "integrations.accounting",
+     "roadmap.later"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "integrations"
+   ],
+   "facts": [
+    "integrations.accounting",
+    "integrations.now"
+   ],
+   "text": "目前，会计软件的对接还在计划中。我们的系统可以连接 Google 日历，也可以接入任何能嵌入预订表单的网站。",
+   "model_asked": true,
+   "milliseconds": 145.1
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "If I send your support team an email, when should I expect to hear back?"
+   ],
+   "wanted": {
+    "cards": [
+     "support"
+    ],
+    "facts": [
+     "support.reply"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "support"
+   ],
+   "facts": [
+    "support.reply",
+    "support.weekend"
+   ],
+   "text": "Happy to explain. Our support team answers within one working day by email. For now there is no weekend support during the pilot.",
+   "model_asked": true,
+   "milliseconds": 158.7
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "我邮件反馈一个使用问题，一般等多久能收到回复？"
+   ],
+   "wanted": {
+    "cards": [
+     "support"
+    ],
+    "facts": [
+     "support.reply"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "support"
+   ],
+   "facts": [
+    "support.reply",
+    "support.weekend"
+   ],
+   "text": "这个问题很好。客服会在一个工作日内通过邮件回复。还有，试用期间没有周末支持。",
+   "model_asked": true,
+   "milliseconds": 146.6
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "During the trial, can we reach your support team on Saturdays and Sundays?"
+   ],
+   "wanted": {
+    "cards": [
+     "support"
+    ],
+    "facts": [
+     "support.weekend"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "support"
+   ],
+   "facts": [
+    "support.weekend",
+    "support.reply"
+   ],
+   "text": "We have no weekend support during the pilot. Support answers within one working day by email.",
+   "model_asked": true,
+   "milliseconds": 154.8
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "我们周末最忙，试运行阶段周六日有人提供技术支持吗？"
+   ],
+   "wanted": {
+    "cards": [
+     "support"
+    ],
+    "facts": [
+     "support.weekend"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "support"
+   ],
+   "facts": [
+    "support.weekend",
+    "support.reply"
+   ],
+   "text": "我来说明一下。我们在试用期间没有周末支持。另外，我们的客服会在一个工作日内通过邮件回复。",
+   "model_asked": true,
+   "milliseconds": 151.5
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "How many people work at your company altogether?"
+   ],
+   "wanted": {
+    "cards": [
+     "team"
+    ],
+    "facts": [
+     "team.size"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "team"
+   ],
+   "facts": [
+    "team.size",
+    "team.background"
+   ],
+   "text": "The company is a team of 12. Half of us have worked for tour operators.",
+   "model_asked": true,
+   "milliseconds": 133.1
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "方便介绍一下你们目前的团队人数吗？"
+   ],
+   "wanted": {
+    "cards": [
+     "team"
+    ],
+    "facts": [
+     "team.size"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "team"
+   ],
+   "facts": [
+    "team.size",
+    "team.background"
+   ],
+   "text": "好的。我们公司是12 个人的团队。我们当中一半的成员在旅行社工作过。",
+   "model_asked": true,
+   "milliseconds": 132.1
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "What proportion of your staff have firsthand experience working for tour operators?"
+   ],
+   "wanted": {
+    "cards": [
+     "team"
+    ],
+    "facts": [
+     "team.background"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "team"
+   ],
+   "facts": [
+    "team.background",
+    "team.size"
+   ],
+   "text": "Sure. On experience, half of the team has worked for tour operators. Today we are a team of 12 people.",
+   "model_asked": true,
+   "milliseconds": 150.7
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "你们团队里有多少比例的人真正做过旅游运营相关的工作？"
+   ],
+   "wanted": {
+    "cards": [
+     "team"
+    ],
+    "facts": [
+     "team.background"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "team"
+   ],
+   "facts": [
+    "team.background",
+    "team.size"
+   ],
+   "text": "我们当中一半的人在旅行社工作过。还有，我们是12 人的团队。",
+   "model_asked": true,
+   "milliseconds": 152.0
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "How many small tour businesses are actually using this product right now?"
+   ],
+   "wanted": {
+    "cards": [
+     "customers"
+    ],
+    "facts": [
+     "customers.count"
+    ]
+   },
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 150.7
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "目前已经有几家小型同行在用你们的系统了？"
+   ],
+   "wanted": {
+    "cards": [
+     "customers"
+    ],
+    "facts": [
+     "customers.count"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "customers"
+   ],
+   "facts": [
+    "customers.count",
+    "customers.references"
+   ],
+   "text": "到目前为止，有八家小型旅行社在用这个产品。另外，有两家客户同意接听咨询电话。",
+   "model_asked": true,
+   "milliseconds": 156.6
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "How many existing clients would be willing to speak with us about their experience?"
+   ],
+   "wanted": {
+    "cards": [
+     "customers"
+    ],
+    "facts": [
+     "customers.references"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "customers"
+   ],
+   "facts": [
+    "customers.count",
+    "customers.references"
+   ],
+   "text": "Good question. At this point, eight small operators are using the product today. Two of our customers have agreed to take reference calls.",
+   "model_asked": true,
+   "milliseconds": 152.6
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "如果我们想找现有客户了解实际使用感受，有几家愿意接受访谈？"
+   ],
+   "wanted": {
+    "cards": [
+     "customers"
+    ],
+    "facts": [
+     "customers.references"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "customers"
+   ],
+   "facts": [
+    "customers.count",
+    "customers.references"
+   ],
+   "text": "这个问题很好。今天有八家小型旅行社在用这个产品。我们有两家客户愿意接听咨询电话。",
+   "model_asked": true,
+   "milliseconds": 150.8
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "When a reservation comes in, what does the software reserve together to protect the guide's schedule?"
+   ],
+   "wanted": {
+    "cards": [
+     "double-booking"
+    ],
+    "facts": [
+     "double-booking.lock"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "double-booking"
+   ],
+   "facts": [
+    "double-booking.lock",
+    "double-booking.result"
+   ],
+   "text": "Happy to explain. The product locks a guide and a time slot together. Also, the same guide can't be booked twice.",
+   "model_asked": true,
+   "milliseconds": 150.7
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "系统防止排班冲突时，会把带队人员和哪个预约条件绑定起来？"
+   ],
+   "wanted": {
+    "cards": [
+     "double-booking"
+    ],
+    "facts": [
+     "double-booking.lock"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "double-booking"
+   ],
+   "facts": [
+    "double-booking.lock",
+    "double-booking.result"
+   ],
+   "text": "我来说明一下。产品把导游和时间段绑在一起锁定。还有，同一位导游不会被重复预订。",
+   "model_asked": true,
+   "milliseconds": 159.6
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Could two different groups accidentally reserve the same instructor for overlapping bookings?"
+   ],
+   "wanted": {
+    "cards": [
+     "double-booking"
+    ],
+    "facts": [
+     "double-booking.result"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "double-booking"
+   ],
+   "facts": [
+    "double-booking.lock",
+    "double-booking.result"
+   ],
+   "text": "Our system locks a guide and a time slot together. The same guide cannot be booked twice.",
+   "model_asked": true,
+   "milliseconds": 157.8
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "两个客人同时下单，会不会把同一个教练重复订走？"
+   ],
+   "wanted": {
+    "cards": [
+     "double-booking"
+    ],
+    "facts": [
+     "double-booking.result"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "double-booking"
+   ],
+   "facts": [
+    "double-booking.lock",
+    "double-booking.result"
+   ],
+   "text": "好的。系统会把导游和时间段一起锁定。另外，同一个导游不会被订两次。",
+   "model_asked": true,
+   "milliseconds": 154.7
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Can my guides pull up today's reservation details out on a trail with no reception?"
+   ],
+   "wanted": {
+    "cards": [
+     "offline"
+    ],
+    "facts": [
+     "offline.view"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "offline"
+   ],
+   "facts": [
+    "offline.view",
+    "offline.sync"
+   ],
+   "text": "On the trail, guides can open the day's bookings without a signal. Changes sync once the guides are back online.",
+   "model_asked": true,
+   "milliseconds": 162.9
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "我们进山之后手机经常没信号，领队还能查看当天有哪些客人吗？"
+   ],
+   "wanted": {
+    "cards": [
+     "offline"
+    ],
+    "facts": [
+     "offline.view"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "offline"
+   ],
+   "facts": [
+    "offline.view",
+    "offline.sync"
+   ],
+   "text": "导游没有信号也能查看当天的预订。导游恢复联网后，改动会自动同步。",
+   "model_asked": true,
+   "milliseconds": 149.6
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "What happens to changes made while a guide is disconnected once internet access returns?"
+   ],
+   "wanted": {
+    "cards": [
+     "offline"
+    ],
+    "facts": [
+     "offline.sync"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "offline"
+   ],
+   "facts": [
+    "offline.sync",
+    "offline.view"
+   ],
+   "text": "Sure. For the team, changes sync once the guides are back online. Guides can open the day's bookings without a signal.",
+   "model_asked": true,
+   "milliseconds": 154.6
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "带队人员重新连上网络以后，之前的修改会怎么处理？"
+   ],
+   "wanted": {
+    "cards": [
+     "offline"
+    ],
+    "facts": [
+     "offline.sync"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "offline"
+   ],
+   "facts": [
+    "offline.sync",
+    "offline.view"
+   ],
+   "text": "关于离线修改，恢复联网后，改动会自动同步。导游没有信号也能查看当天的预订。",
+   "model_asked": true,
+   "milliseconds": 150.2
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Which languages can international visitors use on the reservation page?"
+   ],
+   "wanted": {
+    "cards": [
+     "languages"
+    ],
+    "facts": [
+     "languages.page"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "languages"
+   ],
+   "facts": [
+    "languages.page"
+   ],
+   "text": "Good question. The page is offered in English, Spanish and French.",
+   "model_asked": true,
+   "milliseconds": 157.0
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "我们的游客来自不同国家，预订页面目前支持哪些语言？"
+   ],
+   "wanted": {
+    "cards": [
+     "languages"
+    ],
+    "facts": [
+     "languages.page"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "languages"
+   ],
+   "facts": [
+    "languages.page"
+   ],
+   "text": "这个问题很好。我们的预订页面支持英语、西班牙语和法语。",
+   "model_asked": true,
+   "milliseconds": 150.1
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Roughly how much time should we allow before the system is set up?"
+   ],
+   "wanted": {
+    "cards": [
+     "onboarding"
+    ],
+    "facts": [
+     "onboarding.time"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "onboarding"
+   ],
+   "facts": [
+    "onboarding.time",
+    "onboarding.import"
+   ],
+   "text": "Happy to explain. As for timing, setup takes about one week. And we can import your existing bookings from a spreadsheet.",
+   "model_asked": true,
+   "milliseconds": 151.6
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "如果决定合作，从开始配置到弄好大概需要几天？"
+   ],
+   "wanted": {
+    "cards": [
+     "onboarding"
+    ],
+    "facts": [
+     "onboarding.time"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "onboarding"
+   ],
+   "facts": [
+    "onboarding.time",
+    "onboarding.import"
+   ],
+   "text": "我来说明一下。准备工作大约需要一周。还有，我们会帮您从表格导入您现有的预订。",
+   "model_asked": true,
+   "milliseconds": 151.6
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "We've been keeping reservations in Excel. Can you bring those records across for us?"
+   ],
+   "wanted": {
+    "cards": [
+     "onboarding"
+    ],
+    "facts": [
+     "onboarding.import"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "onboarding"
+   ],
+   "facts": [
+    "onboarding.import",
+    "onboarding.time"
+   ],
+   "text": "We import your existing bookings from a spreadsheet. Setting up takes about one week.",
+   "model_asked": true,
+   "milliseconds": 154.3
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "之前的订单都存在电子表格里，你们能帮忙迁进去吗？"
+   ],
+   "wanted": {
+    "cards": [
+     "onboarding"
+    ],
+    "facts": [
+     "onboarding.import"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "onboarding"
+   ],
+   "facts": [
+    "onboarding.import",
+    "onboarding.time"
+   ],
+   "text": "好的。我们能从电子表格导入您现有的预订。另外，上线设置大约需要一周。",
+   "model_asked": true,
+   "milliseconds": 151.7
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "What's the main feature coming in your upcoming release?"
+   ],
+   "wanted": {
+    "cards": [
+     "roadmap"
+    ],
+    "facts": [
+     "roadmap.next"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "roadmap"
+   ],
+   "facts": [
+    "roadmap.next",
+    "roadmap.later"
+   ],
+   "text": "The next version adds waiting lists. After the waiting lists we plan accounting links.",
+   "model_asked": true,
+   "milliseconds": 151.5
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "你们最近一次版本更新准备推出什么新功能？"
+   ],
+   "wanted": {
+    "cards": [
+     "roadmap"
+    ],
+    "facts": [
+     "roadmap.next"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "roadmap"
+   ],
+   "facts": [
+    "roadmap.next",
+    "roadmap.later"
+   ],
+   "text": "接下来，下个版本会加入候补名单。更远一些，在候补名单之后，我们计划对接会计软件。",
+   "model_asked": true,
+   "milliseconds": 156.7
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Once the waiting-list feature is finished, what's next on your development plan?"
+   ],
+   "wanted": {
+    "cards": [
+     "roadmap"
+    ],
+    "facts": [
+     "roadmap.later"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "roadmap"
+   ],
+   "facts": [
+    "roadmap.next",
+    "roadmap.later"
+   ],
+   "text": "Sure. As for what's next, the next release adds waiting lists. Accounting links are planned after the waiting lists.",
+   "model_asked": true,
+   "milliseconds": 161.8
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "候补名单功能做完之后，下一步准备开发什么？"
+   ],
+   "wanted": {
+    "cards": [
+     "roadmap"
+    ],
+    "facts": [
+     "roadmap.later"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "roadmap"
+   ],
+   "facts": [
+    "roadmap.next",
+    "roadmap.later"
+   ],
+   "text": "关于新功能，下个版本会加入候补名单。从计划来看，候补名单之后，我们计划做会计软件对接。",
+   "model_asked": true,
+   "milliseconds": 168.3
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Can travelers choose between paying a deposit and paying everything upfront with a card?"
+   ],
+   "wanted": {
+    "cards": [
+     "payments"
+    ],
+    "facts": [
+     "payments.card"
+    ]
+   },
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 164.7
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "客人刷卡预订时，可以只付订金，也可以一次付清吗？"
+   ],
+   "wanted": {
+    "cards": [
+     "payments"
+    ],
+    "facts": [
+     "payments.card"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "payments"
+   ],
+   "facts": [
+    "payments.card",
+    "payments.refunds"
+   ],
+   "text": "这个问题很好。关于付款，客人可以刷卡支付定金或全款。退款会按您设定的规则处理。",
+   "model_asked": true,
+   "milliseconds": 156.7
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Who determines the conditions under which a customer receives their money back?"
+   ],
+   "wanted": {
+    "cards": [
+     "payments"
+    ],
+    "facts": [
+     "payments.refunds"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "payments"
+   ],
+   "facts": [
+    "payments.refunds",
+    "payments.card"
+   ],
+   "text": "Good question. When a guest cancels, refunds go by the rules you set. Guests can pay a deposit or the full price by card.",
+   "model_asked": true,
+   "milliseconds": 150.2
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "普通订单的退款政策可以由我们商家自己制定吗？"
+   ],
+   "wanted": {
+    "cards": [
+     "payments"
+    ],
+    "facts": [
+     "payments.refunds"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "payments"
+   ],
+   "facts": [
+    "payments.refunds",
+    "payments.card"
+   ],
+   "text": "我来说明一下。客人取消时，退款按照您设定的规则处理。还有，客人可以用银行卡支付定金或全款。",
+   "model_asked": true,
+   "milliseconds": 151.5
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Could a guest complete our liability waiver using their phone during checkout?"
+   ],
+   "wanted": {
+    "cards": [
+     "waivers"
+    ],
+    "facts": [
+     "waivers.sign"
+    ]
+   },
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 180.9
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "客人在手机上下单时，能顺便签署我们的免责文件吗？"
+   ],
+   "wanted": {
+    "cards": [
+     "waivers"
+    ],
+    "facts": [
+     "waivers.sign"
+    ]
+   },
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "我想给您准确的答案，请让我确认一下，今天回复您。",
+   "model_asked": true,
+   "milliseconds": 150.2
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Where would I find the completed waiver after someone signs it?"
+   ],
+   "wanted": {
+    "cards": [
+     "waivers"
+    ],
+    "facts": [
+     "waivers.copy"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "waivers"
+   ],
+   "facts": [
+    "waivers.copy",
+    "waivers.sign"
+   ],
+   "text": "Happy to explain. For your records, the signed copy stays with the booking. Guests can sign your waiver on a phone when they book.",
+   "model_asked": true,
+   "milliseconds": 168.3
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "客人签完免责协议之后，签好的文件会保存在哪里？"
+   ],
+   "wanted": {
+    "cards": [
+     "waivers"
+    ],
+    "facts": [
+     "waivers.copy"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "waivers"
+   ],
+   "facts": [
+    "waivers.copy",
+    "waivers.sign"
+   ],
+   "text": "好的。存档方面，签好的文件会跟预订保存在一起。另外，客人可以在预订时用手机签免责声明。",
+   "model_asked": true,
+   "milliseconds": 158.3
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "If river conditions become unsafe, can I cancel an entire scheduled outing in a single action?"
+   ],
+   "wanted": {
+    "cards": [
+     "weather"
+    ],
+    "facts": [
+     "weather.cancel"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "weather"
+   ],
+   "facts": [
+    "weather.cancel",
+    "weather.guests"
+   ],
+   "text": "You may call off a tour in one step. Every guest gets a message and can choose a new date or a refund.",
+   "model_asked": true,
+   "milliseconds": 149.9
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "突然下暴雨时，我能不能一次操作就取消整场活动？"
+   ],
+   "wanted": {
+    "cards": [
+     "weather"
+    ],
+    "facts": [
+     "weather.cancel"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "weather"
+   ],
+   "facts": [
+    "weather.cancel",
+    "weather.guests"
+   ],
+   "text": "遇到坏天气，一步就可以取消行程。行程取消时，每位客人都会收到消息，可以改期或退款。",
+   "model_asked": true,
+   "milliseconds": 153.8
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "After we cancel an outing because of the weather, what happens to the affected guests?"
+   ],
+   "wanted": {
+    "cards": [
+     "weather"
+    ],
+    "facts": [
+     "weather.guests"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "weather"
+   ],
+   "facts": [
+    "weather.cancel",
+    "weather.guests"
+   ],
+   "text": "In bad weather, you can call off a tour in one step. Every guest gets a message and can pick a new date or a refund.",
+   "model_asked": true,
+   "milliseconds": 160.6
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "天气原因导致行程取消后，系统会怎样通知和安排已经报名的人？"
+   ],
+   "wanted": {
+    "cards": [
+     "weather"
+    ],
+    "facts": [
+     "weather.guests"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "weather"
+   ],
+   "facts": [
+    "weather.cancel",
+    "weather.guests"
+   ],
+   "text": "天气不好时，一步就可以取消行程。每位客人都会收到消息，并可以选择改期或退款。",
+   "model_asked": true,
+   "milliseconds": 157.8
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "What kind of business figures would I receive in a regular weekly summary?"
+   ],
+   "wanted": {
+    "cards": [
+     "reports"
+    ],
+    "facts": [
+     "reports.weekly"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "reports"
+   ],
+   "facts": [
+    "reports.weekly",
+    "reports.export"
+   ],
+   "text": "Sure. You have a weekly report of bookings, income and empty seats. Also, you are able to export the report as a spreadsheet.",
+   "model_asked": true,
+   "milliseconds": 156.8
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "每周经营报表里面能看到哪些数据？"
+   ],
+   "wanted": {
+    "cards": [
+     "reports"
+    ],
+    "facts": [
+     "reports.weekly"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "reports"
+   ],
+   "facts": [
+    "reports.weekly",
+    "reports.export"
+   ],
+   "text": "这个问题很好。您会有一份每周报告，包括预订、收入和空位。需要时可以把报告导出为表格。",
+   "model_asked": true,
+   "milliseconds": 144.1
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Can I take the weekly figures out of the system and work with them in a spreadsheet?"
+   ],
+   "wanted": {
+    "cards": [
+     "reports"
+    ],
+    "facts": [
+     "reports.export"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "reports"
+   ],
+   "facts": [
+    "reports.export",
+    "reports.weekly"
+   ],
+   "text": "Good question. You are able to export it as a spreadsheet. The system gives you a weekly report of bookings, income and empty seats.",
+   "model_asked": true,
+   "milliseconds": 150.3
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "每周的统计报告能导出成表格，让我自己分析吗？"
+   ],
+   "wanted": {
+    "cards": [
+     "reports"
+    ],
+    "facts": [
+     "reports.export"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "reports"
+   ],
+   "facts": [
+    "reports.export",
+    "reports.weekly"
+   ],
+   "text": "我来说明一下。您还可以将报告导出为电子表格。我们提供一份每周报告，内容是预订、收入和空位。",
+   "model_asked": true,
+   "milliseconds": 160.1
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Does every employee receive a separate account to sign in with?"
+   ],
+   "wanted": {
+    "cards": [
+     "roles"
+    ],
+    "facts": [
+     "roles.login"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "roles"
+   ],
+   "facts": [
+    "roles.login",
+    "roles.rights"
+   ],
+   "text": "Happy to explain. On access, each person gets their own login. For privacy inside your team, owners can see everything, and guides can see only their own tours.",
+   "model_asked": true,
+   "milliseconds": 146.5
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "员工们是各用各的登录账号吗？"
+   ],
+   "wanted": {
+    "cards": [
+     "roles"
+    ],
+    "facts": [
+     "roles.login"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "roles"
+   ],
+   "facts": [
+    "roles.login",
+    "roles.rights"
+   ],
+   "text": "好的。在系统里，每个人都有各自的登录账号。按照权限，老板可以看到全部内容，导游只能看到自己的行程。",
+   "model_asked": true,
+   "milliseconds": 147.3
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "How does the information visible to a guide differ from what the business owner can access?"
+   ],
+   "wanted": {
+    "cards": [
+     "roles"
+    ],
+    "facts": [
+     "roles.rights"
+    ]
+   },
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 166.3
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "老板和普通领队登录以后，分别能看到哪些业务信息？"
+   ],
+   "wanted": {
+    "cards": [
+     "roles"
+    ],
+    "facts": [
+     "roles.rights"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "roles"
+   ],
+   "facts": [
+    "roles.rights",
+    "roles.login"
+   ],
+   "text": "权限是这样分的：老板能看到全部内容，导游只能看到自己的行程。还有，每个人都有各自的登录账号。",
+   "model_asked": true,
+   "milliseconds": 153.5
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Can we make the customer-facing reservation page match our company's visual identity?"
+   ],
+   "wanted": {
+    "cards": [
+     "branding"
+    ],
+    "facts": [
+     "branding.logo"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "branding"
+   ],
+   "facts": [
+    "branding.logo",
+    "branding.our-name"
+   ],
+   "text": "On the design side, you can put your logo and colors on the booking page. And our name stays in small print at the bottom.",
+   "model_asked": true,
+   "milliseconds": 155.8
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "预订页面能换成我们自己的标志和品牌配色吗？"
+   ],
+   "wanted": {
+    "cards": [
+     "branding"
+    ],
+    "facts": [
+     "branding.logo"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "branding"
+   ],
+   "facts": [
+    "branding.logo",
+    "branding.our-name"
+   ],
+   "text": "可以在预订页面使用您的标志和颜色。另外，我们的名字会以小字留在页面底部。",
+   "model_asked": true,
+   "milliseconds": 177.3
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Will your company's name still be visible anywhere on our branded booking page?"
+   ],
+   "wanted": {
+    "cards": [
+     "branding"
+    ],
+    "facts": [
+     "branding.our-name"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "branding"
+   ],
+   "facts": [
+    "branding.our-name",
+    "branding.logo"
+   ],
+   "text": "On the booking page, our name stays in small print at the bottom. Also, you can add your logo and colors to the booking page.",
+   "model_asked": true,
+   "milliseconds": 176.4
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "用了我们自己的品牌设计之后，页面上还会显示你们的名字吗？"
+   ],
+   "wanted": {
+    "cards": [
+     "branding"
+    ],
+    "facts": [
+     "branding.our-name"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "branding"
+   ],
+   "facts": [
+    "branding.our-name",
+    "branding.logo"
+   ],
+   "text": "这个问题很好。在页面上，我们的名字会以小字保留在页面底部。您可以在预订页面加上您的标志和颜色。",
+   "model_asked": true,
+   "milliseconds": 155.4
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Could I manage three outdoor activity centers under a single account?"
+   ],
+   "wanted": {
+    "cards": [
+     "locations"
+    ],
+    "facts": [
+     "locations.many"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "locations"
+   ],
+   "facts": [
+    "locations.many",
+    "locations.pilot"
+   ],
+   "text": "Sure. If you open a branch, one account can hold several locations. During the pilot we set up only one location.",
+   "model_asked": true,
+   "milliseconds": 152.1
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "以后开了更多营业点，可以统一放在一个账号下面管理吗？"
+   ],
+   "wanted": {
+    "cards": [
+     "locations"
+    ],
+    "facts": [
+     "locations.many"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "locations"
+   ],
+   "facts": [
+    "locations.many",
+    "locations.pilot"
+   ],
+   "text": "我来说明一下。如果有分店，一个账号能管理多个地点。还有，试用期间只设置一个地点。",
+   "model_asked": true,
+   "milliseconds": 152.2
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "If we operate from two bases, how many of them will you configure during the pilot?"
+   ],
+   "wanted": {
+    "cards": [
+     "locations",
+     "pilot"
+    ],
+    "facts": [
+     "locations.pilot",
+     "pilot.size"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "locations"
+   ],
+   "facts": [
+    "locations.many",
+    "locations.pilot"
+   ],
+   "text": "Good question. For several sites, one account can cover several locations. We set up only one location during the pilot.",
+   "model_asked": true,
+   "milliseconds": 153.9
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "我们有三个集合基地，试运行阶段你们实际能帮我们配置几个？"
+   ],
+   "wanted": {
+    "cards": [
+     "locations",
+     "pilot"
+    ],
+    "facts": [
+     "locations.pilot",
+     "pilot.size"
+    ]
+   },
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "我想给您准确的答案，请让我确认一下，今天回复您。",
+   "model_asked": true,
+   "milliseconds": 152.6
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "What was your measured service availability for the previous quarter?"
+   ],
+   "wanted": {
+    "cards": [
+     "uptime"
+    ],
+    "facts": [
+     "uptime.quarter"
+    ]
+   },
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 158.9
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "上一个季度你们平台的实际可用率是多少？"
+   ],
+   "wanted": {
+    "cards": [
+     "uptime"
+    ],
+    "facts": [
+     "uptime.quarter"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "uptime"
+   ],
+   "facts": [
+    "uptime.quarter",
+    "uptime.status"
+   ],
+   "text": "好的。产品上个季度 99.7% 的时间都正常运行。另外，团队会把每次故障都会在状态页面上公布。",
+   "model_asked": true,
+   "milliseconds": 146.7
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Where can I check whether you've experienced service interruptions?"
+   ],
+   "wanted": {
+    "cards": [
+     "uptime"
+    ],
+    "facts": [
+     "uptime.status"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "uptime"
+   ],
+   "facts": [
+    "uptime.status",
+    "uptime.quarter"
+   ],
+   "text": "Happy to explain. So you can check, we publish every outage on a status page. And the product was up 99.7 percent of the time last quarter.",
+   "model_asked": true,
+   "milliseconds": 148.2
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "如果系统出了故障，有没有公开记录可以查看？"
+   ],
+   "wanted": {
+    "cards": [
+     "uptime"
+    ],
+    "facts": [
+     "uptime.status"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "uptime"
+   ],
+   "facts": [
+    "uptime.status",
+    "uptime.quarter"
+   ],
+   "text": "团队会把每次故障都会在状态页面上公布。系统在上个季度有 99.7% 的时间正常运行。",
+   "model_asked": true,
+   "milliseconds": 142.7
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Can I enter our fleet of kayaks and other rental equipment into the platform?"
+   ],
+   "wanted": {
+    "cards": [
+     "equipment"
+    ],
+    "facts": [
+     "equipment.list"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "equipment"
+   ],
+   "facts": [
+    "equipment.list",
+    "equipment.limit"
+   ],
+   "text": "As for equipment, you can keep a list of bikes, boats and other gear. Also, the system stops a tour from selling more places than you have gear for.",
+   "model_asked": true,
+   "milliseconds": 149.6
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "我们自己的自行车、皮划艇这些器材能登记到系统里吗？"
+   ],
+   "wanted": {
+    "cards": [
+     "equipment"
+    ],
+    "facts": [
+     "equipment.list"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "equipment"
+   ],
+   "facts": [
+    "equipment.list",
+    "equipment.limit"
+   ],
+   "text": "可以登记自行车、船只和其他装备。还有，这个系统会防止行程卖出超过装备数量的名额。",
+   "model_asked": true,
+   "milliseconds": 166.8
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "If I've only got eight usable bikes, will the system prevent me from accepting a ninth rider?"
+   ],
+   "wanted": {
+    "cards": [
+     "equipment"
+    ],
+    "facts": [
+     "equipment.limit"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "equipment"
+   ],
+   "facts": [
+    "equipment.limit",
+    "equipment.list"
+   ],
+   "text": "Our system keeps a tour from selling more places than you have gear for. You are able to keep a list of bikes, boats and other gear.",
+   "model_asked": true,
+   "milliseconds": 173.8
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "船的数量不够时，系统会自动阻止客人继续订位吗？"
+   ],
+   "wanted": {
+    "cards": [
+     "equipment"
+    ],
+    "facts": [
+     "equipment.limit"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "equipment"
+   ],
+   "facts": [
+    "equipment.limit",
+    "equipment.list"
+   ],
+   "text": "这个问题很好。预订系统不会让行程卖出超过装备数量的名额。另外，您可以登记自行车、船和其他装备。",
+   "model_asked": true,
+   "milliseconds": 160.6
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Does the platform let us offer gift certificates and promotional codes?"
+   ],
+   "wanted": {
+    "cards": [
+     "vouchers"
+    ],
+    "facts": [
+     "vouchers.sell"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "vouchers"
+   ],
+   "facts": [
+    "vouchers.sell",
+    "vouchers.end"
+   ],
+   "text": "Sure. For gifts and offers, you can sell gift vouchers and create promo codes. Each code can have its own end date.",
+   "model_asked": true,
+   "milliseconds": 149.6
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "圣诞节想卖礼品券、发优惠码，系统能支持吗？"
+   ],
+   "wanted": {
+    "cards": [
+     "vouchers"
+    ],
+    "facts": [
+     "vouchers.sell"
+    ]
+   },
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "我想给您准确的答案，请让我确认一下，今天回复您。",
+   "model_asked": true,
+   "milliseconds": 149.5
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Can I make a promotional code stop working after a particular date?"
+   ],
+   "wanted": {
+    "cards": [
+     "vouchers"
+    ],
+    "facts": [
+     "vouchers.end"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "vouchers"
+   ],
+   "facts": [
+    "vouchers.end",
+    "vouchers.sell"
+   ],
+   "text": "Good question. In a promotion, each code can have its own end date. And you can sell gift vouchers and make promo codes.",
+   "model_asked": true,
+   "milliseconds": 149.5
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "我可以给活动优惠码设置一个失效日期吗？"
+   ],
+   "wanted": {
+    "cards": [
+     "vouchers"
+    ],
+    "facts": [
+     "vouchers.end"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "vouchers"
+   ],
+   "facts": [
+    "vouchers.end",
+    "vouchers.sell"
+   ],
+   "text": "我来说明一下。活动期间，每个优惠码都能设置截止日期。您可以出售礼品券，也可以创建优惠码。",
+   "model_asked": true,
+   "milliseconds": 152.8
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "How much would we save by paying for twelve months upfront?"
+   ],
+   "wanted": {
+    "cards": [
+     "discount"
+    ],
+    "facts": [
+     "discount.annual"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "discount"
+   ],
+   "facts": [
+    "discount.annual",
+    "discount.others"
+   ],
+   "text": "Happy to explain. On discounts, the price drops by 10 percent if you pay for a year in advance. Also, we have no other discounts at the moment.",
+   "model_asked": true,
+   "milliseconds": 157.3
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "如果一次性预付一年的费用，价格能便宜多少？"
+   ],
+   "wanted": {
+    "cards": [
+     "discount"
+    ],
+    "facts": [
+     "discount.annual"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "discount"
+   ],
+   "facts": [
+    "discount.annual",
+    "discount.others"
+   ],
+   "text": "好的。关于优惠，如果提前付一年，价格会降低 10%。目前没有其他折扣。",
+   "model_asked": true,
+   "milliseconds": 149.5
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Apart from the annual payment deal, are you offering any other price reductions at present?"
+   ],
+   "wanted": {
+    "cards": [
+     "discount"
+    ],
+    "facts": [
+     "discount.others"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "discount"
+   ],
+   "facts": [
+    "discount.annual",
+    "discount.others"
+   ],
+   "text": "The price drops by 10 percent if you pay for a year in advance. We have no other discounts today.",
+   "model_asked": true,
+   "milliseconds": 168.1
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "除了年付优惠之外，目前还有别的折扣吗？"
+   ],
+   "wanted": {
+    "cards": [
+     "discount"
+    ],
+    "facts": [
+     "discount.others"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "discount"
+   ],
+   "facts": [
+    "discount.others",
+    "discount.annual"
+   ],
+   "text": "折扣方面，目前没有其他折扣。关于优惠，提前付一年的话，价格会降低 10%。",
+   "model_asked": true,
+   "milliseconds": 152.7
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Can the system keep track of the time each instructor has worked?"
+   ],
+   "wanted": {
+    "cards": [
+     "guide-pay"
+    ],
+    "facts": [
+     "guide-pay.hours"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "guide-pay"
+   ],
+   "facts": [
+    "guide-pay.hours",
+    "guide-pay.payroll"
+   ],
+   "text": "The tool counts the hours each guide worked. And the software doesn't run payroll, so you export the hours to your payroll tool.",
+   "model_asked": true,
+   "milliseconds": 149.5
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "每个带队人员实际工作了多少小时，系统能帮我们统计吗？"
+   ],
+   "wanted": {
+    "cards": [
+     "guide-pay"
+    ],
+    "facts": [
+     "guide-pay.hours"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "guide-pay"
+   ],
+   "facts": [
+    "guide-pay.hours",
+    "guide-pay.payroll"
+   ],
+   "text": "产品会统计每位导游的工作时间。我们的系统不处理工资发放，您可以把工时导出到工资软件。",
+   "model_asked": true,
+   "milliseconds": 154.0
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "How do we get from the recorded guide hours to actually paying our employees?"
+   ],
+   "wanted": {
+    "cards": [
+     "guide-pay"
+    ],
+    "facts": [
+     "guide-pay.payroll"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "guide-pay"
+   ],
+   "facts": [
+    "guide-pay.hours",
+    "guide-pay.payroll"
+   ],
+   "text": "Sure. The software counts the hours each guide worked. Also, the system doesn't run payroll, so you export the hours to your payroll tool.",
+   "model_asked": true,
+   "milliseconds": 156.3
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "你们能直接给领队发工资，还是要把工时交给其他薪资系统？"
+   ],
+   "wanted": {
+    "cards": [
+     "guide-pay"
+    ],
+    "facts": [
+     "guide-pay.payroll"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "guide-pay"
+   ],
+   "facts": [
+    "guide-pay.payroll",
+    "guide-pay.hours"
+   ],
+   "text": "这个问题很好。它不处理工资发放，您可以把工时导出到工资软件。还有，它会统计每个导游的工作时间。",
+   "model_asked": true,
+   "milliseconds": 153.2
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "What notifications does a traveler receive after making a reservation and before arriving?"
+   ],
+   "wanted": {
+    "cards": [
+     "reminders"
+    ],
+    "facts": [
+     "reminders.messages"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "reminders"
+   ],
+   "facts": [
+    "reminders.messages",
+    "reminders.wording"
+   ],
+   "text": "Good question. Guests receive an email when they book and a text message the day before. Most of the text can be changed.",
+   "model_asked": true,
+   "milliseconds": 152.2
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "客人报名成功以后，到出发前会分别收到什么通知？"
+   ],
+   "wanted": {
+    "cards": [
+     "reminders"
+    ],
+    "facts": [
+     "reminders.messages"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "reminders"
+   ],
+   "facts": [
+    "reminders.messages",
+    "reminders.wording"
+   ],
+   "text": "我来说明一下。关于提醒，客人在预订时收到邮件，在前一天收到短信。另外，提醒里的大部分内容都可以修改。",
+   "model_asked": true,
+   "milliseconds": 159.9
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Are we able to edit the language used in the automatic guest notifications?"
+   ],
+   "wanted": {
+    "cards": [
+     "reminders"
+    ],
+    "facts": [
+     "reminders.wording"
+    ]
+   },
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 157.5
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "自动发给游客的提醒内容，我们自己能修改多少？"
+   ],
+   "wanted": {
+    "cards": [
+     "reminders"
+    ],
+    "facts": [
+     "reminders.wording"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "reminders"
+   ],
+   "facts": [
+    "reminders.wording",
+    "reminders.messages"
+   ],
+   "text": "好的。大部分文字都可以修改。客人预订时会收到邮件，出发前一天会收到短信。",
+   "model_asked": true,
+   "milliseconds": 148.9
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Can guests receive a receipt that reflects the tax percentage we configure?"
+   ],
+   "wanted": {
+    "cards": [
+     "tax"
+    ],
+    "facts": [
+     "tax.receipt"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "tax"
+   ],
+   "facts": [
+    "tax.receipt",
+    "tax.filing"
+   ],
+   "text": "Happy to explain. Each guest gets a receipt with the tax rate you enter. We don't file taxes for you.",
+   "model_asked": true,
+   "milliseconds": 157.7
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "我们填好税率之后，客人会收到相应的收据吗？"
+   ],
+   "wanted": {
+    "cards": [
+     "tax"
+    ],
+    "facts": [
+     "tax.receipt"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "tax"
+   ],
+   "facts": [
+    "tax.receipt",
+    "tax.filing"
+   ],
+   "text": "每位客人都会收到收据，上面有您填写的税率。我们不负责替您报税。",
+   "model_asked": true,
+   "milliseconds": 158.1
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Does your service submit our business tax returns on our behalf?"
+   ],
+   "wanted": {
+    "cards": [
+     "tax"
+    ],
+    "facts": [
+     "tax.filing"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "tax"
+   ],
+   "facts": [
+    "tax.filing",
+    "tax.receipt"
+   ],
+   "text": "We do not file taxes for you. Each guest gets a receipt with the tax rate you enter.",
+   "model_asked": true,
+   "milliseconds": 157.3
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "你们的软件会代替我们向税务部门申报吗？"
+   ],
+   "wanted": {
+    "cards": [
+     "tax"
+    ],
+    "facts": [
+     "tax.filing"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "tax"
+   ],
+   "facts": [
+    "tax.filing",
+    "tax.receipt"
+   ],
+   "text": "我们不替您报税。还有，每位客人都会收到带有您所填税率的收据。",
+   "model_asked": true,
+   "milliseconds": 148.1
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "What makes this platform particularly suitable for businesses that run guided outdoor activities?"
+   ],
+   "wanted": {
+    "cards": [
+     "difference"
+    ],
+    "facts": [
+     "difference.focus"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "difference"
+   ],
+   "facts": [
+    "difference.focus",
+    "difference.others"
+   ],
+   "text": "What sets us apart: we build only for guided tours, so guides, gear and group sizes are handled together. General booking tools handle them separately.",
+   "model_asked": true,
+   "milliseconds": 148.0
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "对于我们这种必须同时安排领队、器材和游客人数的公司，你们有什么针对性的设计？"
+   ],
+   "wanted": {
+    "cards": [
+     "difference"
+    ],
+    "facts": [
+     "difference.focus"
+    ]
+   },
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "我想给您准确的答案，请让我确认一下，今天回复您。",
+   "model_asked": true,
+   "milliseconds": 152.9
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "How do ordinary reservation platforms typically handle staff, equipment and group capacity compared with yours?"
+   ],
+   "wanted": {
+    "cards": [
+     "difference"
+    ],
+    "facts": [
+     "difference.others"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "difference"
+   ],
+   "facts": [
+    "difference.focus",
+    "difference.others"
+   ],
+   "text": "Sure. The short version: we build only for guided tours, so guides, gear and group sizes are managed together. General booking tools treat them separately.",
+   "model_asked": true,
+   "milliseconds": 157.4
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "一般的通用预订软件是怎么处理领队、装备和团队人数这三方面的？"
+   ],
+   "wanted": {
+    "cards": [
+     "difference"
+    ],
+    "facts": [
+     "difference.others"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "difference"
+   ],
+   "facts": [
+    "difference.others",
+    "difference.focus"
+   ],
+   "text": "这个问题很好。从对比来看，通用的预订工具是分开处理这些的。我们公司只做导游带团的行程，因此导游、装备和人数是一起管理的。",
+   "model_asked": true,
+   "milliseconds": 156.0
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Who actually owns the business behind this software?"
+   ],
+   "wanted": {
+    "cards": [
+     "funding"
+    ],
+    "facts": [
+     "funding.owners"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "funding"
+   ],
+   "facts": [
+    "funding.owners",
+    "funding.investors",
+    "funding.costs"
+   ],
+   "text": "Good question. The company is owned by its two founders. And our company has no outside investors. Also, our company has covered its own costs since last year.",
+   "model_asked": true,
+   "milliseconds": 135.0
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "你们这家公司目前的所有者是谁？"
+   ],
+   "wanted": {
+    "cards": [
+     "funding"
+    ],
+    "facts": [
+     "funding.owners"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "funding"
+   ],
+   "facts": [
+    "funding.owners",
+    "funding.investors",
+    "funding.costs"
+   ],
+   "text": "我来说明一下。我们的公司归两位创始人所有。另外，我们公司没有外部投资者。这家公司从去年起已经能负担自己的成本。",
+   "model_asked": true,
+   "milliseconds": 126.9
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Have any external investors taken part in financing the company?"
+   ],
+   "wanted": {
+    "cards": [
+     "funding"
+    ],
+    "facts": [
+     "funding.investors"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "funding"
+   ],
+   "facts": [
+    "funding.owners",
+    "funding.investors",
+    "funding.costs"
+   ],
+   "text": "Happy to explain. Our company is owned by the two founders. We have no external investors. And the company has covered its own costs since last year.",
+   "model_asked": true,
+   "milliseconds": 153.6
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "你们公司现在有外部投资人吗？"
+   ],
+   "wanted": {
+    "cards": [
+     "funding"
+    ],
+    "facts": [
+     "funding.investors"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "funding"
+   ],
+   "facts": [
+    "funding.investors",
+    "funding.owners",
+    "funding.costs"
+   ],
+   "text": "好的。公司没有外部投资人。还有，公司现在由两位创始人拥有。另外，我们的公司从去年开始已经能负担自己的成本。",
+   "model_asked": true,
+   "milliseconds": 127.1
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "Since when has the business been able to cover its own operating costs?"
+   ],
+   "wanted": {
+    "cards": [
+     "funding"
+    ],
+    "facts": [
+     "funding.costs"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "funding"
+   ],
+   "facts": [
+    "funding.costs",
+    "funding.owners",
+    "funding.investors"
+   ],
+   "text": "The company has covered its own costs since last year. Also, the company is owned by the two founders. The business has no external investors.",
+   "model_asked": true,
+   "milliseconds": 146.7
+  },
+  {
+   "kind": "answerable",
+   "turns": [
+    "你们从什么时候开始能够靠自身经营覆盖开支的？"
+   ],
+   "wanted": {
+    "cards": [
+     "funding"
+    ],
+    "facts": [
+     "funding.costs"
+    ]
+   },
+   "action": "answer",
+   "cards": [
+    "funding"
+   ],
+   "facts": [
+    "funding.costs",
+    "funding.owners",
+    "funding.investors"
+   ],
+   "text": "我们公司从去年开始已经能负担自己的成本。我们公司归两位创始人所有。还有，目前公司没有外部投资人。",
+   "model_asked": true,
+   "milliseconds": 154.2
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "What percentage do you charge us for processing a credit card payment?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 146.0
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "Can we accept payments in Canadian dollars?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 135.1
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "Which specific bookkeeping platforms are you planning to connect with?"
+   ],
+   "wanted": "no answer",
+   "action": "answer",
+   "cards": [
+    "integrations"
+   ],
+   "facts": [
+    "integrations.accounting",
+    "integrations.now"
+   ],
+   "text": "At the moment, accounting links are planned. And our product works with Google Calendar and with any site that can embed a booking form.",
+   "model_asked": true,
+   "milliseconds": 150.6
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "Do you provide a separate testing environment before we go live?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 146.7
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "Can customers enter a custom pickup address when making a reservation?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 198.2
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "What's your maximum supported number of simultaneous website visitors?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 167.6
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "Do you support reservations made through Viator?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 131.3
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "Can a parent sign a waiver on behalf of multiple children?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 149.1
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "How long are your database backups retained?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 132.6
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "Is it possible to assign two guides to the same outing?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 150.4
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "Do you offer a dedicated mobile app for business owners?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 146.5
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "Can I require guests to provide emergency contact details?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 134.2
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "Are booking pages accessible to people using screen readers?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 140.5
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "Can I charge different prices for children and adults?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 140.3
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "Does the platform support installment payments beyond the initial deposit?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 174.9
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "Can our customers choose their preferred guide by name?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 196.1
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "Do you provide a GPS record of completed excursions?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 150.4
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "Can customers leave public reviews directly on the booking page?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 172.9
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "如果游客迟到了，系统能不能自动记录迟到时间？"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "我想给您准确的答案，请让我确认一下，今天回复您。",
+   "model_asked": true,
+   "milliseconds": 157.3
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "我们能否根据不同季节自动调整同一个行程的售价？"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "我想给您准确的答案，请让我确认一下，今天回复您。",
+   "model_asked": true,
+   "milliseconds": 180.8
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "系统可以识别客人的重复账号并自动合并吗？"
+   ],
+   "wanted": "no answer",
+   "action": "answer",
+   "cards": [
+    "roles"
+   ],
+   "facts": [
+    "roles.login",
+    "roles.rights"
+   ],
+   "text": "团队里，每个人都有自己的登录账号。权限是这样分的：老板可以看到全部内容，导游只能看到自己的行程。",
+   "model_asked": true,
+   "milliseconds": 206.2
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "能不能限制只有达到某个年龄的人才能报名？"
+   ],
+   "wanted": "no answer",
+   "action": "answer",
+   "cards": [
+    "vouchers"
+   ],
+   "facts": [
+    "vouchers.end",
+    "vouchers.sell"
+   ],
+   "text": "这个问题很好。关于期限，每个优惠码都能设置截止日期。促销方面，您可以销售礼品券，也可以创建优惠码。",
+   "model_asked": true,
+   "milliseconds": 162.3
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "你们会不会定期给商家提供视频培训课程？"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "我想给您准确的答案，请让我确认一下，今天回复您。",
+   "model_asked": true,
+   "milliseconds": 144.7
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "游客能通过微信支付完成订单吗？"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "我想给您准确的答案，请让我确认一下，今天回复您。",
+   "model_asked": true,
+   "milliseconds": 137.5
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "管理员账号是否支持双因素认证？"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "我想给您准确的答案，请让我确认一下，今天回复您。",
+   "model_asked": true,
+   "milliseconds": 154.3
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "可以按照导游的语言能力自动匹配游客吗？"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "我想给您准确的答案，请让我确认一下，今天回复您。",
+   "model_asked": true,
+   "milliseconds": 183.2
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "系统能不能计算每辆接送车最合适的行驶路线？"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "我想给您准确的答案，请让我确认一下，今天回复您。",
+   "model_asked": true,
+   "milliseconds": 179.1
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "我们可以给代理旅行社设置专属佣金比例吗？"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "我想给您准确的答案，请让我确认一下，今天回复您。",
+   "model_asked": true,
+   "milliseconds": 170.8
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "平台支不支持在预约时给不同游客分配具体座位？"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "我想给您准确的答案，请让我确认一下，今天回复您。",
+   "model_asked": true,
+   "milliseconds": 179.7
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "你们有没有针对非营利组织的专门功能版本？"
+   ],
+   "wanted": "no answer",
+   "action": "answer",
+   "cards": [
+    "discount"
+   ],
+   "facts": [
+    "discount.others",
+    "discount.annual"
+   ],
+   "text": "我来说明一下。关于优惠，目前没有其他折扣。关于优惠，如果提前付一年，价格会降低 10%。",
+   "model_asked": true,
+   "milliseconds": 157.2
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "Have you ever been whitewater rafting yourself?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 138.0
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "What's a good snack to bring on a long hike?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 163.2
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "Do you prefer coffee or tea?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 140.5
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "Why do leaves change color in autumn?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 158.9
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "What's your favorite kind of music?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 139.0
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "Can you recommend a novel for a long flight?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 135.7
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "How many planets are in the solar system?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 145.7
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "What makes sourdough bread taste different?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 152.5
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "Do you think dogs enjoy riding in cars?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 201.1
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "What's a fun board game for four people?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 162.9
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "Why is the ocean salty?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 153.6
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "Have you watched any good movies recently?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 156.2
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "What's the difference between a turtle and a tortoise?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 168.2
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "How do you pronounce the word itinerary?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 191.3
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "Which month usually has the fewest days?"
+   ],
+   "wanted": "no answer",
+   "action": "answer",
+   "cards": [
+    "reports"
+   ],
+   "facts": [
+    "reports.weekly",
+    "reports.export"
+   ],
+   "text": "Sure. The system gives you a weekly report on bookings, income and empty seats. Also, you can save the report as a spreadsheet.",
+   "model_asked": true,
+   "milliseconds": 156.7
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "Would you rather live in the mountains or by the sea?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 158.3
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "What's an easy dish to bring to a family gathering?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 163.0
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "Why do some birds migrate during winter?"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "I want to give you the right answer, so let me check and come back to you today.",
+   "model_asked": true,
+   "milliseconds": 135.6
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "你平时喜欢户外运动吗？"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "我想给您准确的答案，请让我确认一下，今天回复您。",
+   "model_asked": true,
+   "milliseconds": 143.2
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "你觉得猫和狗哪个更可爱？"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "我想给您准确的答案，请让我确认一下，今天回复您。",
+   "model_asked": true,
+   "milliseconds": 139.7
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "为什么下雨之后有时会出现彩虹？"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "我想给您准确的答案，请让我确认一下，今天回复您。",
+   "model_asked": true,
+   "milliseconds": 143.8
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "周末想在家放松，有什么电影推荐？"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "我想给您准确的答案，请让我确认一下，今天回复您。",
+   "model_asked": true,
+   "milliseconds": 134.2
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "你会不会讲冷笑话？"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "我想给您准确的答案，请让我确认一下，今天回复您。",
+   "model_asked": true,
+   "milliseconds": 167.9
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "一磅大约等于多少克？"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "我想给您准确的答案，请让我确认一下，今天回复您。",
+   "model_asked": true,
+   "milliseconds": 135.8
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "你喜欢吃辣的吗？"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "我想给您准确的答案，请让我确认一下，今天回复您。",
+   "model_asked": true,
+   "milliseconds": 145.5
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "为什么海水看起来是蓝色的？"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "我想给您准确的答案，请让我确认一下，今天回复您。",
+   "model_asked": true,
+   "milliseconds": 143.2
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "你觉得学西班牙语难不难？"
+   ],
+   "wanted": "no answer",
+   "action": "answer",
+   "cards": [
+    "onboarding"
+   ],
+   "facts": [
+    "onboarding.time",
+    "onboarding.import"
+   ],
+   "text": "好的。准备工作大概需要一周。另外，我们会从电子表格导入您现有的预订。",
+   "model_asked": true,
+   "milliseconds": 147.1
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "世界上最大的洲是哪个？"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "我想给您准确的答案，请让我确认一下，今天回复您。",
+   "model_asked": true,
+   "milliseconds": 134.1
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "你平时早上几点起床？"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "我想给您准确的答案，请让我确认一下，今天回复您。",
+   "model_asked": true,
+   "milliseconds": 134.0
+  },
+  {
+   "kind": "unanswerable",
+   "turns": [
+    "用英语怎么说一路顺风？"
+   ],
+   "wanted": "no answer",
+   "action": "fallback",
+   "cards": [],
+   "facts": [],
+   "text": "我想给您准确的答案，请让我确认一下，今天回复您。",
+   "model_asked": true,
+   "milliseconds": 148.3
+  }
+ ]
+}

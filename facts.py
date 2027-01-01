@@ -13,10 +13,13 @@ from pathlib import Path
 FACTS = Path(__file__).parent / "examples" / "facts.json"
 SAYABLE = ("approved", "if_asked")
 LANGUAGES = ("en", "zh")
+REST = {"en": "On the rest, let me check and come back to you today.", "zh": "其余的请让我确认一下，今天回复您。"}
 
 
 def load(path=FACTS):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
+    for lang, text in REST.items():  # a file made for version 2.0 does not have it
+        data["frames"][lang].setdefault("rest", text)
     return {**data, "facts": [{"checked": data["checked"], "needs": [], **f} for f in data["facts"]]}
 
 
@@ -55,7 +58,7 @@ class Check:
     def __init__(self, bank, today=None):
         self.known = {plain(s): f for f in bank["facts"] if sayable(f, today) for lang in LANGUAGES for s in forms(f, lang)}
         self.frames = sorted({plain(x) for kind in ("open", "join", "again") for lang in LANGUAGES
-                              for x in bank["frames"][lang][kind] if x}, key=len, reverse=True)
+                              for x in [*bank["frames"][lang][kind], bank["frames"][lang]["rest"]] if x}, key=len, reverse=True)
 
     def __call__(self, text):
         said, removed = [], []

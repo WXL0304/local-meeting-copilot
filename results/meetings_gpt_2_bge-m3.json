@@ -1,0 +1,1421 @@
+{
+  "version_1": {
+    "questions": 31,
+    "right": 7,
+    "only_part": 0,
+    "off_topic": 6,
+    "no_direct_answer": 18,
+    "no_answer_exists": 17,
+    "declined": 12,
+    "statements": 16,
+    "silent": 16,
+    "unclear_or_repeat": 0,
+    "handled": 0
+  },
+  "version_2": {
+    "questions": 31,
+    "right": 27,
+    "only_part": 0,
+    "off_topic": 2,
+    "no_direct_answer": 2,
+    "no_answer_exists": 17,
+    "declined": 9,
+    "statements": 16,
+    "silent": 14,
+    "unclear_or_repeat": 0,
+    "handled": 0,
+    "unsupported_sentences": 0
+  },
+  "transcript": [
+    {
+      "version": 1,
+      "meeting": "Riverside rafting operator",
+      "said": "Thanks for making time for us this morning.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside rafting operator",
+      "said": "We run rafting trips from a single riverside base.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside rafting operator",
+      "said": "What would the trial cost us each month?",
+      "right": "price.monthly",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "price"
+      ],
+      "text": "The pilot costs 450 dollars a month, with no setup fee."
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside rafting operator",
+      "said": "Anything extra to get started?",
+      "right": "price.setup",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "Setup takes about one week. We import your existing bookings from a spreadsheet."
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside rafting operator",
+      "said": "Is that inclusive of tax?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "tax"
+      ],
+      "text": "Each guest gets a receipt with the tax rate you enter. We do not file taxes for you."
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside rafting operator",
+      "said": "How many weeks do we get to evaluate the system?",
+      "right": "pilot.length",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "Setup takes about one week. We import your existing bookings from a spreadsheet."
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside rafting operator",
+      "said": "And the guide limit?",
+      "right": "pilot.size",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "double-booking"
+      ],
+      "text": "The system locks a guide and a time slot together, so the same guide cannot be booked twice."
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside rafting operator",
+      "said": "We normally take on additional seasonal staff in July.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside rafting operator",
+      "said": "Can we temporarily exceed that?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside rafting operator",
+      "said": "Our guides sometimes lose reception. Can they check their bookings anyway?",
+      "right": "offline.view",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "double-booking"
+      ],
+      "text": "The system locks a guide and a time slot together, so the same guide cannot be booked twice."
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside rafting operator",
+      "said": "What about their edits?",
+      "right": "offline.sync",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "Setup takes about one week. We import your existing bookings from a spreadsheet."
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside rafting operator",
+      "said": "Does this work on smartwatches?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "integrations"
+      ],
+      "text": "It connects to Google Calendar and to any site that can embed a booking form. Accounting links are planned."
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside rafting operator",
+      "said": "How quickly can we call off an entire trip when conditions become unsafe?",
+      "right": "weather.cancel",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "weather"
+      ],
+      "text": "You can call off a tour in one step. Every guest gets a message and can pick a new date or a refund."
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside rafting operator",
+      "said": "What happens to the guests?",
+      "right": "weather.guests",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside rafting operator",
+      "said": "Have you ever been rafting?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Riverside rafting operator",
+      "said": "That gives me a much clearer picture.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Multi-location cycling business",
+      "said": "Hello, good to meet you both.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Multi-location cycling business",
+      "said": "We're opening another cycling center next summer.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Multi-location cycling business",
+      "said": "Can we run several different branches from a single account?",
+      "right": "locations.many",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "locations"
+      ],
+      "text": "One account can hold several locations. During the pilot we set up only one."
+    },
+    {
+      "version": 1,
+      "meeting": "Multi-location cycling business",
+      "said": "Even during the pilot?",
+      "right": "locations.pilot",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "locations"
+      ],
+      "text": "One account can hold several locations. During the pilot we set up only one."
+    },
+    {
+      "version": 1,
+      "meeting": "Multi-location cycling business",
+      "said": "Extra branch pricing?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "locations"
+      ],
+      "text": "One account can hold several locations. During the pilot we set up only one."
+    },
+    {
+      "version": 1,
+      "meeting": "Multi-location cycling business",
+      "said": "Can we enter the bicycles and helmets that belong to our business?",
+      "right": "equipment.list",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "tax"
+      ],
+      "text": "Each guest gets a receipt with the tax rate you enter. We do not file taxes for you."
+    },
+    {
+      "version": 1,
+      "meeting": "Multi-location cycling business",
+      "said": "What equipment tracking statuses exist?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "You can list bikes, boats and other gear. The system stops a tour from selling more places than you have gear for."
+    },
+    {
+      "version": 1,
+      "meeting": "Multi-location cycling business",
+      "said": "Would the system let us take more reservations than our available equipment can handle?",
+      "right": "equipment.limit",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "You can list bikes, boats and other gear. The system stops a tour from selling more places than you have gear for."
+    },
+    {
+      "version": 1,
+      "meeting": "Multi-location cycling business",
+      "said": "Can we offer customers promotional codes?",
+      "right": "vouchers.sell",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "vouchers"
+      ],
+      "text": "You can sell gift vouchers and create promo codes. Each code can have an end date."
+    },
+    {
+      "version": 1,
+      "meeting": "Multi-location cycling business",
+      "said": "Can those expire?",
+      "right": "vouchers.end",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Multi-location cycling business",
+      "said": "Single-use codes?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "vouchers"
+      ],
+      "text": "You can sell gift vouchers and create promo codes. Each code can have an end date."
+    },
+    {
+      "version": 1,
+      "meeting": "Multi-location cycling business",
+      "said": "Our office manager will be responsible for keeping the books.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Multi-location cycling business",
+      "said": "What improvement will you be releasing next?",
+      "right": "roadmap.next",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "roadmap"
+      ],
+      "text": "The next release adds waiting lists. After that we plan accounting links."
+    },
+    {
+      "version": 1,
+      "meeting": "Multi-location cycling business",
+      "said": "And following that?",
+      "right": "roadmap.later",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Multi-location cycling business",
+      "said": "Do you cycle yourself?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Multi-location cycling business",
+      "said": "Great, I'll discuss this with our office manager.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山地徒步活动公司",
+      "said": "你好，今天主要是想了解一下你们的产品。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山地徒步活动公司",
+      "said": "我们现在还是用电子表格安排每天的徒步活动。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山地徒步活动公司",
+      "said": "如果我们换成你们的系统，旧的预约记录能帮我们导进去吗？",
+      "right": "onboarding.import",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山地徒步活动公司",
+      "said": "全部弄好要多久？",
+      "right": "onboarding.time",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山地徒步活动公司",
+      "said": "历史订单也能导吗？",
+      "right": "none",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山地徒步活动公司",
+      "said": "我们有好几个兼职导游。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山地徒步活动公司",
+      "said": "他们是不是每个人都有独立的登录账号？",
+      "right": "roles.login",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山地徒步活动公司",
+      "said": "能看到别人的团吗？",
+      "right": "roles.rights",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山地徒步活动公司",
+      "said": "可以设财务角色吗？",
+      "right": "none",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山地徒步活动公司",
+      "said": "你们会统计导游各自的实际工作时间吗？",
+      "right": "guide-pay.hours",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山地徒步活动公司",
+      "said": "那工资呢？",
+      "right": "guide-pay.payroll",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山地徒步活动公司",
+      "said": "支持加班费吗？",
+      "right": "none",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山地徒步活动公司",
+      "said": "我们经常需要核对每周的收入，有什么定期报表可以用吗？",
+      "right": "reports.weekly",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山地徒步活动公司",
+      "said": "能导成表格吗？",
+      "right": "reports.export",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山地徒步活动公司",
+      "said": "你自己喜欢徒步吗？",
+      "right": "none",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "山地徒步活动公司",
+      "said": "好的，我回去跟负责运营的同事商量一下。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "小型马术旅游公司",
+      "said": "下午好，我是这家马术旅游公司的负责人。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "小型马术旅游公司",
+      "said": "我们有不少外国游客，也特别重视客户体验。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "小型马术旅游公司",
+      "said": "游客可以用哪些语言在你们的页面上预约？",
+      "right": "languages.page",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "小型马术旅游公司",
+      "said": "日语以后会支持吗？",
+      "right": "none",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "小型马术旅游公司",
+      "said": "这个预约页面可以用我们自己的标识和品牌颜色吗？",
+      "right": "branding.logo",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "小型马术旅游公司",
+      "said": "你们名称还在吗？",
+      "right": "branding.our-name",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "小型马术旅游公司",
+      "said": "能换自己的域名吗？",
+      "right": "none",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "小型马术旅游公司",
+      "said": "我们要求每位参加骑马活动的游客提前签署免责协议。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "小型马术旅游公司",
+      "said": "游客能在预约的时候直接用手机完成签署吗？",
+      "right": "waivers.sign",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "小型马术旅游公司",
+      "said": "签完保存在哪？",
+      "right": "waivers.copy",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "小型马术旅游公司",
+      "said": "家长能代签吗？",
+      "right": "none",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "小型马术旅游公司",
+      "said": "游客成功订好活动以后，系统会怎样提醒他们？",
+      "right": "reminders.messages",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "小型马术旅游公司",
+      "said": "提醒内容能改吗？",
+      "right": "reminders.wording",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "小型马术旅游公司",
+      "said": "短信能加图片吗？",
+      "right": "none",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "小型马术旅游公司",
+      "said": "你今天喝咖啡了吗？",
+      "right": "none",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "小型马术旅游公司",
+      "said": "明白了，谢谢你今天的介绍。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside rafting operator",
+      "said": "Thanks for making time for us this morning.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside rafting operator",
+      "said": "We run rafting trips from a single riverside base.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside rafting operator",
+      "said": "What would the trial cost us each month?",
+      "right": "price.monthly",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "price"
+      ],
+      "text": "Sure. The pilot is 450 dollars a month. And there is no setup fee."
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside rafting operator",
+      "said": "Anything extra to get started?",
+      "right": "price.setup",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "price"
+      ],
+      "text": "Good question. There's no setup fee."
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside rafting operator",
+      "said": "Is that inclusive of tax?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "tax"
+      ],
+      "text": "Happy to explain. Each guest gets a receipt with the tax rate you enter. Also, we don't file taxes for you."
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside rafting operator",
+      "said": "How many weeks do we get to evaluate the system?",
+      "right": "pilot.length",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "pilot"
+      ],
+      "text": "The trial takes six weeks. Our pilot includes one location and up to 10 guides."
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside rafting operator",
+      "said": "And the guide limit?",
+      "right": "pilot.size",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "pilot"
+      ],
+      "text": "The trial covers one location and up to 10 guides."
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside rafting operator",
+      "said": "We normally take on additional seasonal staff in July.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside rafting operator",
+      "said": "Can we temporarily exceed that?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "pilot"
+      ],
+      "text": "Sure. The pilot lasts six weeks."
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside rafting operator",
+      "said": "Our guides sometimes lose reception. Can they check their bookings anyway?",
+      "right": "offline.view",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Good question. On the trail, guides can open the day's bookings without a signal. Changes sync once the guides are back online."
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside rafting operator",
+      "said": "What about their edits?",
+      "right": "offline.sync",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Happy to explain. For the team, changes sync once the guides are back online."
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside rafting operator",
+      "said": "Does this work on smartwatches?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside rafting operator",
+      "said": "How quickly can we call off an entire trip when conditions become unsafe?",
+      "right": "weather.cancel",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "weather"
+      ],
+      "text": "You may call off a tour in one step. Every guest gets a message and can choose a new date or a refund."
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside rafting operator",
+      "said": "What happens to the guests?",
+      "right": "weather.guests",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "weather"
+      ],
+      "text": "If a tour is called off, every guest gets a message and can pick a new date or a refund."
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside rafting operator",
+      "said": "Have you ever been rafting?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Riverside rafting operator",
+      "said": "That gives me a much clearer picture.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Multi-location cycling business",
+      "said": "Hello, good to meet you both.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Multi-location cycling business",
+      "said": "We're opening another cycling center next summer.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Multi-location cycling business",
+      "said": "Can we run several different branches from a single account?",
+      "right": "locations.many",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Multi-location cycling business",
+      "said": "Even during the pilot?",
+      "right": "locations.pilot",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "support"
+      ],
+      "text": "Sure. We have no weekend support during the pilot. Support answers within one working day by email."
+    },
+    {
+      "version": 2,
+      "meeting": "Multi-location cycling business",
+      "said": "Extra branch pricing?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Multi-location cycling business",
+      "said": "Can we enter the bicycles and helmets that belong to our business?",
+      "right": "equipment.list",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Multi-location cycling business",
+      "said": "What equipment tracking statuses exist?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "Good question. As for equipment, you can keep a list of bikes, boats and other gear. And the system stops a tour from selling more places than you have gear for."
+    },
+    {
+      "version": 2,
+      "meeting": "Multi-location cycling business",
+      "said": "Would the system let us take more reservations than our available equipment can handle?",
+      "right": "equipment.limit",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "Happy to explain. Our system keeps a tour from selling more places than you have gear for."
+    },
+    {
+      "version": 2,
+      "meeting": "Multi-location cycling business",
+      "said": "Can we offer customers promotional codes?",
+      "right": "vouchers.sell",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "vouchers"
+      ],
+      "text": "For gifts and offers, you can sell gift vouchers and create promo codes. Each code can have its own end date."
+    },
+    {
+      "version": 2,
+      "meeting": "Multi-location cycling business",
+      "said": "Can those expire?",
+      "right": "vouchers.end",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "vouchers"
+      ],
+      "text": "In a promotion, each code can have its own end date."
+    },
+    {
+      "version": 2,
+      "meeting": "Multi-location cycling business",
+      "said": "Single-use codes?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "vouchers"
+      ],
+      "text": "Sure. You may sell gift vouchers and make promo codes."
+    },
+    {
+      "version": 2,
+      "meeting": "Multi-location cycling business",
+      "said": "Our office manager will be responsible for keeping the books.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Multi-location cycling business",
+      "said": "What improvement will you be releasing next?",
+      "right": "roadmap.next",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "roadmap"
+      ],
+      "text": "Good question. The next version adds waiting lists. After the waiting lists we plan accounting links."
+    },
+    {
+      "version": 2,
+      "meeting": "Multi-location cycling business",
+      "said": "And following that?",
+      "right": "roadmap.later",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "roadmap"
+      ],
+      "text": "Happy to explain. Down the road, after the waiting lists we plan accounting links."
+    },
+    {
+      "version": 2,
+      "meeting": "Multi-location cycling business",
+      "said": "Do you cycle yourself?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Multi-location cycling business",
+      "said": "Great, I'll discuss this with our office manager.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "山地徒步活动公司",
+      "said": "你好，今天主要是想了解一下你们的产品。",
+      "right": "silent",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "山地徒步活动公司",
+      "said": "我们现在还是用电子表格安排每天的徒步活动。",
+      "right": "silent",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "山地徒步活动公司",
+      "said": "如果我们换成你们的系统，旧的预约记录能帮我们导进去吗？",
+      "right": "onboarding.import",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "我们能从电子表格导入您现有的预订。另外，上线设置大约需要一周。"
+    },
+    {
+      "version": 2,
+      "meeting": "山地徒步活动公司",
+      "said": "全部弄好要多久？",
+      "right": "onboarding.time",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "准备工作大约需要一周。"
+    },
+    {
+      "version": 2,
+      "meeting": "山地徒步活动公司",
+      "said": "历史订单也能导吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "这个问题很好。我们可以帮您从表格导入您现有的预订。"
+    },
+    {
+      "version": 2,
+      "meeting": "山地徒步活动公司",
+      "said": "我们有好几个兼职导游。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "山地徒步活动公司",
+      "said": "他们是不是每个人都有独立的登录账号？",
+      "right": "roles.login",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "roles"
+      ],
+      "text": "我来说明一下。在系统里，每个人都有各自的登录账号。按照权限，老板可以看到全部内容，导游只能看到自己的行程。"
+    },
+    {
+      "version": 2,
+      "meeting": "山地徒步活动公司",
+      "said": "能看到别人的团吗？",
+      "right": "roles.rights",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "roles"
+      ],
+      "text": "好的。权限是这样分的：老板能看到全部内容，导游只能看到自己的行程。"
+    },
+    {
+      "version": 2,
+      "meeting": "山地徒步活动公司",
+      "said": "可以设财务角色吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "山地徒步活动公司",
+      "said": "你们会统计导游各自的实际工作时间吗？",
+      "right": "guide-pay.hours",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "guide-pay"
+      ],
+      "text": "产品会统计每位导游的工作时间。我们的系统不处理工资发放，您可以把工时导出到工资软件。"
+    },
+    {
+      "version": 2,
+      "meeting": "山地徒步活动公司",
+      "said": "那工资呢？",
+      "right": "guide-pay.payroll",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "guide-pay"
+      ],
+      "text": "它不处理工资发放，您可以把工时导出到工资软件。"
+    },
+    {
+      "version": 2,
+      "meeting": "山地徒步活动公司",
+      "said": "支持加班费吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "guide-pay"
+      ],
+      "text": "这个问题很好。我们的系统会统计每位导游的工作时间。"
+    },
+    {
+      "version": 2,
+      "meeting": "山地徒步活动公司",
+      "said": "我们经常需要核对每周的收入，有什么定期报表可以用吗？",
+      "right": "reports.weekly",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reports"
+      ],
+      "text": "我来说明一下。您会有一份每周报告，包括预订、收入和空位。需要时可以把报告导出为表格。"
+    },
+    {
+      "version": 2,
+      "meeting": "山地徒步活动公司",
+      "said": "能导成表格吗？",
+      "right": "reports.export",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reports"
+      ],
+      "text": "好的。您还可以将报告导出为电子表格。"
+    },
+    {
+      "version": 2,
+      "meeting": "山地徒步活动公司",
+      "said": "你自己喜欢徒步吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "山地徒步活动公司",
+      "said": "好的，我回去跟负责运营的同事商量一下。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "小型马术旅游公司",
+      "said": "下午好，我是这家马术旅游公司的负责人。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "小型马术旅游公司",
+      "said": "我们有不少外国游客，也特别重视客户体验。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "小型马术旅游公司",
+      "said": "游客可以用哪些语言在你们的页面上预约？",
+      "right": "languages.page",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "languages"
+      ],
+      "text": "我们的预订页面支持英语、西班牙语和法语。"
+    },
+    {
+      "version": 2,
+      "meeting": "小型马术旅游公司",
+      "said": "日语以后会支持吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "languages"
+      ],
+      "text": "再说一遍，客人看到的页面支持英语、西班牙语和法语。"
+    },
+    {
+      "version": 2,
+      "meeting": "小型马术旅游公司",
+      "said": "这个预约页面可以用我们自己的标识和品牌颜色吗？",
+      "right": "branding.logo",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "branding"
+      ],
+      "text": "可以在预订页面使用您的标志和颜色。还有，我们的名字会以小字留在页面底部。"
+    },
+    {
+      "version": 2,
+      "meeting": "小型马术旅游公司",
+      "said": "你们名称还在吗？",
+      "right": "branding.our-name",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "funding"
+      ],
+      "text": "这个问题很好。我们公司从去年开始已经能负担自己的成本。另外，公司现在由两位创始人拥有。我们公司没有外部投资者。"
+    },
+    {
+      "version": 2,
+      "meeting": "小型马术旅游公司",
+      "said": "能换自己的域名吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "小型马术旅游公司",
+      "said": "我们要求每位参加骑马活动的游客提前签署免责协议。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "小型马术旅游公司",
+      "said": "游客能在预约的时候直接用手机完成签署吗？",
+      "right": "waivers.sign",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "waivers"
+      ],
+      "text": "我来说明一下。不用纸，客人可以在预订时用手机签免责声明。还有，签好的文件会和预订保存在一起。"
+    },
+    {
+      "version": 2,
+      "meeting": "小型马术旅游公司",
+      "said": "签完保存在哪？",
+      "right": "waivers.copy",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "waivers"
+      ],
+      "text": "好的。存档方面，签好的文件会跟预订保存在一起。"
+    },
+    {
+      "version": 2,
+      "meeting": "小型马术旅游公司",
+      "said": "家长能代签吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "小型马术旅游公司",
+      "said": "游客成功订好活动以后，系统会怎样提醒他们？",
+      "right": "reminders.messages",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reminders"
+      ],
+      "text": "关于提醒，客人在预订时收到邮件，在前一天收到短信。另外，提醒里的大部分内容都可以修改。"
+    },
+    {
+      "version": 2,
+      "meeting": "小型马术旅游公司",
+      "said": "提醒内容能改吗？",
+      "right": "reminders.wording",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reminders"
+      ],
+      "text": "大部分文字都可以修改。"
+    },
+    {
+      "version": 2,
+      "meeting": "小型马术旅游公司",
+      "said": "短信能加图片吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "reminders"
+      ],
+      "text": "这个问题很好。客人预订时会收到邮件，出发前一天会收到短信。"
+    },
+    {
+      "version": 2,
+      "meeting": "小型马术旅游公司",
+      "said": "你今天喝咖啡了吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "小型马术旅游公司",
+      "said": "明白了，谢谢你今天的介绍。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    }
+  ]
+}

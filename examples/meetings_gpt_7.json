@@ -1,0 +1,269 @@
+{
+ "note": "For the final measurement of search by meaning. Written on 1 January 2027 by GPT, which audits this project, from the list of facts only, in a new conversation. 40 of the 60 follow-ups without an answer were asked to be close to the subject, 20 small talk; of the other questions without an answer the first 20 are close to the subject, the last 20 are small talk. Written after the rule was committed (88ec812). Its results are in results/. Since then it is for adjusting. 4 sentences were taken out before the first run, because an example or an older set has the same words.",
+ "meetings": [
+  {
+   "name": "Cedar Bend Canoe Trips",
+   "lang": "en",
+   "turns": [
+    [
+     "Morning! We're a small canoe outfitter operating along a fairly remote stretch of river.",
+     "silent"
+    ],
+    [
+     "During an evaluation, how many members of our guiding crew could participate?",
+     "pilot.size"
+    ],
+    [
+     "Our guides often arrive before the office opens. Can they retrieve today's reservations in areas without reception?",
+     "offline.view"
+    ],
+    [
+     "Will their edits sync later?",
+     "offline.sync"
+    ],
+    [
+     "That's useful. The river valley has terrible mobile coverage.",
+     "silent"
+    ],
+    [
+     "We also rent paddles and canoes. Can those items be registered in the system?",
+     "equipment.list"
+    ],
+    [
+     "What if gear runs out?",
+     "equipment.limit"
+    ],
+    [
+     "Ever paddled a canoe?",
+     "none"
+    ],
+    [
+     "Can we automatically reserve a replacement paddle whenever a guest reports that theirs is damaged?",
+     "none"
+    ],
+    [
+     "When dangerous river conditions force us to cancel a departure, how complicated is the cancellation process?",
+     "weather.cancel"
+    ],
+    [
+     "That would certainly save us a few phone calls.",
+     "silent"
+    ],
+    [
+     "Could your software retrieve live water-level readings from our local monitoring station?",
+     "none"
+    ],
+    [
+     "A separate question before we finish: when is a departing guest sent a text reminder?",
+     "reminders.messages"
+    ]
+   ]
+  },
+  {
+   "name": "Harbor Lantern Walking Tours",
+   "lang": "en",
+   "turns": [
+    [
+     "Hello there. We organize evening history walks for visitors around the old harbor.",
+     "silent"
+    ],
+    [
+     "We're redesigning our reservation website. Can it display our own brand colors and logo?",
+     "branding.logo"
+    ],
+    [
+     "Does your name remain?",
+     "branding.our-name"
+    ],
+    [
+     "Custom background videos too?",
+     "none"
+    ],
+    [
+     "We get a considerable number of international visitors. Which languages can the reservation page display?",
+     "languages.page"
+    ],
+    [
+     "And your booking-page website integrations?",
+     "integrations.now"
+    ],
+    [
+     "Our current site already supports embedded forms, so that sounds promising.",
+     "silent"
+    ],
+    [
+     "If we offer customers a chance to buy a tour for someone else, is there a feature for that?",
+     "vouchers.sell"
+    ],
+    [
+     "Can promo codes expire?",
+     "vouchers.end"
+    ],
+    [
+     "Your favorite historical period?",
+     "none"
+    ],
+    [
+     "Could a customer redeem several different gift vouchers on a single reservation?",
+     "none"
+    ],
+    [
+     "We're interested in what we're paying guides for. Does your system keep a record of their working hours?",
+     "guide-pay.hours"
+    ],
+    [
+     "Can it handle payroll too?",
+     "guide-pay.payroll"
+    ],
+    [
+     "Our accountant normally processes wages on Friday.",
+     "silent"
+    ],
+    [
+     "Would you be able to produce automatic commission statements for the hotels that refer customers to us?",
+     "none"
+    ],
+    [
+     "While we're discussing expenses, what's the saving if we pay for twelve months upfront?",
+     "discount.annual"
+    ]
+   ]
+  },
+  {
+   "name": "松谷亲子骑行营",
+   "lang": "zh",
+   "turns": [
+    [
+     "你好，我们主要在郊外做亲子自行车体验活动，周末特别忙。",
+     "silent"
+    ],
+    [
+     "如果有家长替孩子报名，客人能不能在预约时用手机签署免责协议？",
+     "waivers.sign"
+    ],
+    [
+     "能代签多份吗？",
+     "none"
+    ],
+    [
+     "自行车数量有时候会限制我们能够接待的客人，系统能不能防止名额卖得超过装备数量？",
+     "equipment.limit"
+    ],
+    [
+     "哪些装备能录？",
+     "equipment.list"
+    ],
+    [
+     "我们还有头盔和一些备用自行车，平常都是人工整理。",
+     "silent"
+    ],
+    [
+     "如果两位客人同时预订有同一名领队负责的活动，领队分配会不会重复？",
+     "double-booking.result"
+    ],
+    [
+     "具体锁定什么？",
+     "double-booking.lock"
+    ],
+    [
+     "你常骑车吗？",
+     "none"
+    ],
+    [
+     "如果游客身高不符合某款自行车的使用要求，系统能否主动阻止他报名？",
+     "none"
+    ],
+    [
+     "结束一天的工作以后，老板和普通领队在后台能够看到相同范围的数据吗？",
+     "roles.rights"
+    ],
+    [
+     "他们各自登录吗？",
+     "roles.login"
+    ],
+    [
+     "这个安排比较符合我们目前的人员管理方式。",
+     "silent"
+    ],
+    [
+     "如果周末有领队忘带钥匙，你能推荐一种方便管理钥匙的设备吗？",
+     "none"
+    ],
+    [
+     "对了，试用期间的周末有没有客服？",
+     "support.weekend"
+    ]
+   ]
+  },
+  {
+   "name": "云岭观星徒步社",
+   "lang": "zh",
+   "turns": [
+    [
+     "下午好，我们这边组织夜间观星徒步，最近准备开设第二个集合点。",
+     "silent"
+    ],
+    [
+     "以后我们开通正式版，一个账号能不能同时管理不同营业地点？",
+     "locations.many"
+    ],
+    [
+     "那试用阶段呢？",
+     "locations.pilot"
+    ],
+    [
+     "能跨店调装备吗？",
+     "none"
+    ],
+    [
+     "我们的老板很关注投入，请问试用期间每个月的固定费用是多少？",
+     "price.monthly"
+    ],
+    [
+     "首次安装另收费？",
+     "price.setup"
+    ],
+    [
+     "明白了，我会把这些费用写进我们的采购申请。",
+     "silent"
+    ],
+    [
+     "如果试用结束后发现不适合我们的经营方式，取消服务需要提前多久通知你们？",
+     "contract.notice"
+    ],
+    [
+     "有长期合约吗？",
+     "contract.none"
+    ],
+    [
+     "你喜欢看星星吗？",
+     "none"
+    ],
+    [
+     "我们希望按照不同日期的月相来自动安排路线，你们能接入相关的天文数据吗？",
+     "none"
+    ],
+    [
+     "因为晚上有时会临时遇到恶劣天气，取消一个团后，已经报名的人会收到怎样的处理安排？",
+     "weather.guests"
+    ],
+    [
+     "撤团要几步？",
+     "weather.cancel"
+    ],
+    [
+     "减少逐个联系游客的时间，对我们来说挺重要的。",
+     "silent"
+    ],
+    [
+     "有没有办法按照客人以前走过的路线自动推荐新的徒步线路？",
+     "none"
+    ],
+    [
+     "最后想问一下，你们会在哪里公布系统中断的情况？",
+     "uptime.status"
+    ]
+   ]
+  }
+ ]
+}

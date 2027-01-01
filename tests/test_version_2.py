@@ -1,9 +1,11 @@
 import json
 import re
 import sys
+import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -13,6 +15,7 @@ import evaluate  # noqa: E402
 import facts  # noqa: E402
 import finder  # noqa: E402
 from dialogue import Dialogue, is_question, split  # noqa: E402
+from local_model import ModelError  # noqa: E402
 
 BANK = facts.load()
 CARDS = json.loads((ROOT / "examples" / "cards.json").read_text(encoding="utf-8"))["cards"]
@@ -137,10 +140,21 @@ class Conversation(unittest.TestCase):
         for q in ("Do you have an office in Denver we could visit?", "昨晚谁赢了比赛"):
             self.assertEqual(Dialogue(BANK).reply(q)["action"], "fallback", q)
 
+    def test_a_file_of_facts_from_version_2_0_still_works(self):
+        old = json.loads((ROOT / "examples" / "facts.json").read_text(encoding="utf-8"))
+        for lang in old["frames"]:
+            del old["frames"][lang]["rest"]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "facts.json"
+            path.write_text(json.dumps(old), encoding="utf-8")
+            bank = facts.load(path)
+        self.assertEqual(bank, facts.load())
+        self.assertEqual(Dialogue(bank).reply("How much is the pilot?")["cards"], ["price"])
+
     def test_a_local_model_only_names_the_card(self):
-        prompts, real = [], copilot.ollama
+        prompts, seconds, real = [], [], copilot.ollama
         try:
-            copilot.ollama = lambda model, prompt, **k: prompts.append(prompt) or "[weather]"
+            copilot.ollama = lambda model, prompt, **k: seconds.append(k["seconds"]) or prompts.append(prompt) or "[weather]"
             d = Dialogue(BANK, "m", CARDS)
             r = d.reply("Do you own any patents?")
             self.assertEqual(r["cards"], ["weather"])
@@ -148,6 +162,15 @@ class Conversation(unittest.TestCase):
             self.assertEqual(len(prompts), 1)
             d.reply("How much is the pilot?")
             self.assertEqual(len(prompts), 1)  # sure without help
+            d.reply("Do you own any patents?")
+            self.assertEqual(seconds, [60, 10])  # the first question also loads the model
+            seconds.clear()
+            with mock.patch.object(copilot, "ollama", lambda model, prompt, **k: seconds.append(k["seconds"]) or (_ for _ in ()).throw(ModelError("gone"))):
+                d = Dialogue(BANK, "m", CARDS)
+                for _ in range(3):
+                    d.reply("Do you own any patents?")
+                    d.back_at = 0  # a minute later
+            self.assertEqual(seconds, [60, 10, 10])  # also after a failure, so that a conversation does not stand still
         finally:
             copilot.ollama = real
 
@@ -160,14 +183,14 @@ class Finding(unittest.TestCase):
 
     def test_questions_for_measuring_are_not_learned(self):
         learned = {facts.plain(q).rstrip("?？") for f in BANK["facts"] for lang in facts.LANGUAGES for q in f[lang]["ask"]}
-        for name in ("heldout", "sealed_v2"):
+        for name in ("heldout", "sealed_v2", "gpt_1", "gpt_2", "gpt_3"):
             tests = json.loads((ROOT / "examples" / f"questions_{name}.json").read_text(encoding="utf-8"))
             self.assertEqual(sum(facts.plain(q["q"]).rstrip("?？") in learned for q in tests["answerable"]), 0, name)
 
     def test_measured_results_have_not_dropped(self):
-        for name, floor in (("dev", 57), ("dev2", 40), ("heldout", 69), ("sealed_v2", 80)):
+        for name, floor in (("dev", 57), ("dev2", 40), ("heldout", 69), ("sealed_v2", 80), ("gpt_2", 77), ("gpt_3", 108), ("gpt_4", 47), ("gpt_5", 38), ("gpt_6", 47)):
             r = evaluate.version_2(name)
-            self.assertGreaterEqual(int(r["right_answer"].split()[0]), floor, name)
+            self.assertGreaterEqual(int(r["right_topic"].split()[0]), floor, name)
 
     def test_simulated_meetings_have_not_dropped(self):
         for name, floor in (("meetings", 96), ("meetings_2", 44)):

@@ -1,0 +1,1332 @@
+{
+ "note": "For adjusting follow-ups: short questions in the middle of a conversation, half of them without an answer. 119 are Claude's own; the other 180 are 60 questions of the Claude audit of e6da54e, each asked after three different ones. Invented, written by Claude.",
+ "answerable": [],
+ "unanswerable": [],
+ "follow_ups": [
+  {
+   "before": "How much is the pilot?",
+   "q": "For how long?",
+   "card": "pilot"
+  },
+  {
+   "before": "How long is the pilot?",
+   "q": "How much?",
+   "card": "price"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Per month?",
+   "card": "price"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Any setup fee?",
+   "card": "price"
+  },
+  {
+   "before": "Is there a contract?",
+   "q": "How much notice?",
+   "card": "contract"
+  },
+  {
+   "before": "Is there a contract?",
+   "q": "And if we want out?",
+   "card": "contract"
+  },
+  {
+   "before": "Where is our data stored?",
+   "q": "Is it encrypted?",
+   "card": "security"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Who checked that?",
+   "card": "security"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Any outside audit?",
+   "card": "security"
+  },
+  {
+   "before": "Can guests pay by card?",
+   "q": "And refunds?",
+   "card": "payments"
+  },
+  {
+   "before": "Does it work offline?",
+   "q": "And when they reconnect?",
+   "card": "offline"
+  },
+  {
+   "before": "Does it work offline?",
+   "q": "What about changes?",
+   "card": "offline"
+  },
+  {
+   "before": "Can guests sign waivers?",
+   "q": "Do they get a copy?",
+   "card": "waivers"
+  },
+  {
+   "before": "What if a storm comes?",
+   "q": "Are the guests told?",
+   "card": "weather"
+  },
+  {
+   "before": "What if a storm comes?",
+   "q": "Who tells the guests?",
+   "card": "weather"
+  },
+  {
+   "before": "Do you send weekly reports?",
+   "q": "Can I export them?",
+   "card": "reports"
+  },
+  {
+   "before": "Do guides get their own login?",
+   "q": "What can they see?",
+   "card": "roles"
+  },
+  {
+   "before": "Can we add our logo?",
+   "q": "And our own name?",
+   "card": "branding"
+  },
+  {
+   "before": "Can we run three locations?",
+   "q": "Even in the pilot?",
+   "card": "locations"
+  },
+  {
+   "before": "Do you have a status page?",
+   "q": "How was last quarter?",
+   "card": "uptime"
+  },
+  {
+   "before": "Do you sell gift vouchers?",
+   "q": "Do they expire?",
+   "card": "vouchers"
+  },
+  {
+   "before": "Is there a yearly discount?",
+   "q": "Any others?",
+   "card": "discount"
+  },
+  {
+   "before": "Can it add up guide hours?",
+   "q": "And pay them?",
+   "card": "guide-pay"
+  },
+  {
+   "before": "Do guests get reminders?",
+   "q": "Can we change the text?",
+   "card": "reminders"
+  },
+  {
+   "before": "Do receipts show tax?",
+   "q": "And filing it?",
+   "card": "tax"
+  },
+  {
+   "before": "Who owns the company?",
+   "q": "Any investors?",
+   "card": "funding"
+  },
+  {
+   "before": "Who owns the company?",
+   "q": "How do you stay afloat?",
+   "card": "funding"
+  },
+  {
+   "before": "How many customers do you have?",
+   "q": "Can I call one?",
+   "card": "customers"
+  },
+  {
+   "before": "How many people are on your team?",
+   "q": "What did they do before?",
+   "card": "team"
+  },
+  {
+   "before": "Does it connect to our calendar?",
+   "q": "And Xero?",
+   "card": "integrations"
+  },
+  {
+   "before": "How long does setup take?",
+   "q": "Can you import our spreadsheet?",
+   "card": "onboarding"
+  },
+  {
+   "before": "How do you stop double bookings?",
+   "q": "And the second guest?",
+   "card": "double-booking"
+  },
+  {
+   "before": "What is coming next?",
+   "q": "What comes later?",
+   "card": "roadmap"
+  },
+  {
+   "before": "What makes you different?",
+   "q": "And the others?",
+   "card": "difference"
+  },
+  {
+   "before": "Is the booking page in Spanish?",
+   "q": "Which other languages?",
+   "card": "languages"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "多长时间？",
+   "card": "pilot"
+  },
+  {
+   "before": "试用多久？",
+   "q": "每月多少钱？",
+   "card": "price"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "有安装费吗？",
+   "card": "price"
+  },
+  {
+   "before": "要签合同吗？",
+   "q": "想退出呢？",
+   "card": "contract"
+  },
+  {
+   "before": "要签合同吗？",
+   "q": "提前多久说？",
+   "card": "contract"
+  },
+  {
+   "before": "数据存在哪里？",
+   "q": "加密了吗？",
+   "card": "security"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "有人审计过吗？",
+   "card": "security"
+  },
+  {
+   "before": "客人能刷卡吗？",
+   "q": "能退款吗？",
+   "card": "payments"
+  },
+  {
+   "before": "没信号能用吗？",
+   "q": "改动会同步吗？",
+   "card": "offline"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "他们有副本吗？",
+   "card": "waivers"
+  },
+  {
+   "before": "天气不好怎么办？",
+   "q": "客人会知道吗？",
+   "card": "weather"
+  },
+  {
+   "before": "有每周报告吗？",
+   "q": "能导出吗？",
+   "card": "reports"
+  },
+  {
+   "before": "能放我们的标志吗？",
+   "q": "名字也能换吗？",
+   "card": "branding"
+  },
+  {
+   "before": "能卖礼品券吗？",
+   "q": "有效期多久？",
+   "card": "vouchers"
+  },
+  {
+   "before": "年付有折扣吗？",
+   "q": "还有别的优惠吗？",
+   "card": "discount"
+  },
+  {
+   "before": "能统计导游工时吗？",
+   "q": "能发工资吗？",
+   "card": "guide-pay"
+  },
+  {
+   "before": "有提醒邮件吗？",
+   "q": "内容能改吗？",
+   "card": "reminders"
+  },
+  {
+   "before": "你们有多少客户？",
+   "q": "能联系一个吗？",
+   "card": "customers"
+  },
+  {
+   "before": "公司是谁的？",
+   "q": "有投资人吗？",
+   "card": "funding"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Can guests sign waivers?",
+   "card": "waivers"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Do you support refunds?",
+   "card": "payments"
+  },
+  {
+   "before": "Do you do weekend support?",
+   "q": "What does it cost?",
+   "card": "price"
+  },
+  {
+   "before": "Can we add our logo?",
+   "q": "Does it work offline?",
+   "card": "offline"
+  },
+  {
+   "before": "Do vouchers expire?",
+   "q": "How big is your team?",
+   "card": "team"
+  },
+  {
+   "before": "Do you run payroll?",
+   "q": "Who owns the company?",
+   "card": "funding"
+  },
+  {
+   "before": "Is there a status page?",
+   "q": "Can we import our bookings?",
+   "card": "onboarding"
+  },
+  {
+   "before": "Can guests pay by card?",
+   "q": "Is there a contract?",
+   "card": "contract"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "支持退款吗？",
+   "card": "payments"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "周末有客服吗？",
+   "card": "support"
+  },
+  {
+   "before": "你们有几个人？",
+   "q": "要签合同吗？",
+   "card": "contract"
+  },
+  {
+   "before": "能刷卡吗？",
+   "q": "没网能用吗？",
+   "card": "offline"
+  },
+  {
+   "before": "能卖礼品券吗？",
+   "q": "数据存哪里？",
+   "card": "data"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "How much is it monthly?",
+   "card": "price"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "How much is it monthly?",
+   "card": "price"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "How much is it monthly?",
+   "card": "price"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "How big is your team?",
+   "card": "team"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "How big is your team?",
+   "card": "team"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "How big is your team?",
+   "card": "team"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Is guest data encrypted?",
+   "card": "security"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Is guest data encrypted?",
+   "card": "security"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Is guest data encrypted?",
+   "card": "security"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Can guests pay by card?",
+   "card": "payments"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Can guests pay by card?",
+   "card": "payments"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Can guests pay by card?",
+   "card": "payments"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Do you do weekend support?",
+   "card": "support"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Do you do weekend support?",
+   "card": "support"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Do you do weekend support?",
+   "card": "support"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Can we add our logo?",
+   "card": "branding"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Can we add our logo?",
+   "card": "branding"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Can we add our logo?",
+   "card": "branding"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Do vouchers expire?",
+   "card": "vouchers"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Do vouchers expire?",
+   "card": "vouchers"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Do vouchers expire?",
+   "card": "vouchers"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Do you run payroll?",
+   "card": "guide-pay"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Do you run payroll?",
+   "card": "guide-pay"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Do you run payroll?",
+   "card": "guide-pay"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Do you have outside investors?",
+   "card": "funding"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Do you have outside investors?",
+   "card": "funding"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Do you have outside investors?",
+   "card": "funding"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Is there a status page?",
+   "card": "uptime"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Is there a status page?",
+   "card": "uptime"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Is there a status page?",
+   "card": "uptime"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "试用期多长？",
+   "card": "pilot"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "试用期多长？",
+   "card": "pilot"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "试用期多长？",
+   "card": "pilot"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "要签长期合同吗？",
+   "card": "contract"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "要签长期合同吗？",
+   "card": "contract"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "要签长期合同吗？",
+   "card": "contract"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "能导出数据吗？",
+   "card": "data"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "能导出数据吗？",
+   "card": "data"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "能导出数据吗？",
+   "card": "data"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "周末有客服吗？",
+   "card": "support"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "周末有客服吗？",
+   "card": "support"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "周末有客服吗？",
+   "card": "support"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "你们有几个人？",
+   "card": "team"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "你们有几个人？",
+   "card": "team"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "你们有几个人？",
+   "card": "team"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "能刷卡付款吗？",
+   "card": "payments"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "能刷卡付款吗？",
+   "card": "payments"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "能刷卡付款吗？",
+   "card": "payments"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "有外部投资吗？",
+   "card": "funding"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "有外部投资吗？",
+   "card": "funding"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "有外部投资吗？",
+   "card": "funding"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "优惠码会过期吗？",
+   "card": "vouchers"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "优惠码会过期吗？",
+   "card": "vouchers"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "优惠码会过期吗？",
+   "card": "vouchers"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "没信号能用吗？",
+   "card": "offline"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "没信号能用吗？",
+   "card": "offline"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "没信号能用吗？",
+   "card": "offline"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "你们帮忙报税吗？",
+   "card": "tax"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "你们帮忙报税吗？",
+   "card": "tax"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "你们帮忙报税吗？",
+   "card": "tax"
+  }
+ ],
+ "follow_ups_unanswerable": [
+  {
+   "before": "How much is the pilot?",
+   "q": "Can I pay in euros?"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Do you take cheques?"
+  },
+  {
+   "before": "How long is the pilot?",
+   "q": "Is there a student rate?"
+  },
+  {
+   "before": "Is there a contract?",
+   "q": "Who is your lawyer?"
+  },
+  {
+   "before": "Is there a contract?",
+   "q": "Can I see your bylaws?"
+  },
+  {
+   "before": "Where is our data stored?",
+   "q": "Do you use blockchain?"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Do you have a bug bounty?"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Is there fingerprint login?"
+  },
+  {
+   "before": "Can guests pay by card?",
+   "q": "Do you accept Apple Pay?"
+  },
+  {
+   "before": "Can guests pay by card?",
+   "q": "Can they tip the guide?"
+  },
+  {
+   "before": "Does it work offline?",
+   "q": "Is there a desktop app?"
+  },
+  {
+   "before": "Does it work offline?",
+   "q": "Does it show maps?"
+  },
+  {
+   "before": "Can guests sign waivers?",
+   "q": "Can they upload photos?"
+  },
+  {
+   "before": "What if a storm comes?",
+   "q": "Do you sell umbrellas?"
+  },
+  {
+   "before": "Do you send weekly reports?",
+   "q": "Can it predict demand?"
+  },
+  {
+   "before": "Can we add our logo?",
+   "q": "Can you design a website?"
+  },
+  {
+   "before": "Can we run three locations?",
+   "q": "Do you rent offices?"
+  },
+  {
+   "before": "Do you have a status page?",
+   "q": "Do you have a podcast?"
+  },
+  {
+   "before": "Do you sell gift vouchers?",
+   "q": "Is there a loyalty program?"
+  },
+  {
+   "before": "How many people are on your team?",
+   "q": "How old is the founder?"
+  },
+  {
+   "before": "How many people are on your team?",
+   "q": "Where did you study?"
+  },
+  {
+   "before": "Who owns the company?",
+   "q": "Will you go public?"
+  },
+  {
+   "before": "How long does setup take?",
+   "q": "Can you visit us?"
+  },
+  {
+   "before": "What is coming next?",
+   "q": "Will there be VR tours?"
+  },
+  {
+   "before": "Do guests get reminders?",
+   "q": "Can you send texts?"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Did you watch the game?"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Is it raining there?"
+  },
+  {
+   "before": "Can guests pay by card?",
+   "q": "Do you like coffee?"
+  },
+  {
+   "before": "Is there a contract?",
+   "q": "How was your Christmas?"
+  },
+  {
+   "before": "Does it work offline?",
+   "q": "Can you see my cat?"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "能用支付宝吗？"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "能给回扣吗？"
+  },
+  {
+   "before": "要签合同吗？",
+   "q": "能见你们老板吗？"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "用的什么数据库？"
+  },
+  {
+   "before": "数据存在哪里？",
+   "q": "用区块链吗？"
+  },
+  {
+   "before": "客人能刷卡吗？",
+   "q": "能收现金吗？"
+  },
+  {
+   "before": "没信号能用吗？",
+   "q": "有电脑版吗？"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "能传照片吗？"
+  },
+  {
+   "before": "天气不好怎么办？",
+   "q": "卖雨伞吗？"
+  },
+  {
+   "before": "有每周报告吗？",
+   "q": "能预测客流吗？"
+  },
+  {
+   "before": "能放我们的标志吗？",
+   "q": "能做网站吗？"
+  },
+  {
+   "before": "能卖礼品券吗？",
+   "q": "有会员制吗？"
+  },
+  {
+   "before": "你们有几个人？",
+   "q": "老板多大了？"
+  },
+  {
+   "before": "你们有多少客户？",
+   "q": "能上市吗？"
+  },
+  {
+   "before": "有提醒邮件吗？",
+   "q": "能发短信吗？"
+  },
+  {
+   "before": "试用多久？",
+   "q": "你吃饭了吗？"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "今天冷不冷？"
+  },
+  {
+   "before": "要签合同吗？",
+   "q": "你喜欢喝茶吗？"
+  },
+  {
+   "before": "能刷卡吗？",
+   "q": "你会唱歌吗？"
+  },
+  {
+   "before": "公司是谁的？",
+   "q": "你老家在哪？"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Do you accept Bitcoin?"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Do you accept Bitcoin?"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Do you accept Bitcoin?"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Can I pay with PayPal?"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Can I pay with PayPal?"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Can I pay with PayPal?"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Do you have an iPhone app?"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Do you have an iPhone app?"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Do you have an iPhone app?"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Do you support Face ID?"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Do you support Face ID?"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Do you support Face ID?"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Where is your office?"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Where is your office?"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Where is your office?"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Do you have an API?"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Do you have an API?"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Do you have an API?"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Can it send push notifications?"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Can it send push notifications?"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Can it send push notifications?"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Does it integrate with Slack?"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Does it integrate with Slack?"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Does it integrate with Slack?"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Do you offer live chat?"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Do you offer live chat?"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Do you offer live chat?"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Who is your CEO?"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Who is your CEO?"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Who is your CEO?"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Can we record phone calls?"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Can we record phone calls?"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Can we record phone calls?"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Do you use Amazon servers?"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Do you use Amazon servers?"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Do you use Amazon servers?"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Is there a dark mode?"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Is there a dark mode?"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Is there a dark mode?"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Do you plan insurance sales?"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Do you plan insurance sales?"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Do you plan insurance sales?"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Can it translate guest reviews?"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Can it translate guest reviews?"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Can it translate guest reviews?"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Do you run ads?"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Do you run ads?"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Do you run ads?"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Can it print name badges?"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Can it print name badges?"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Can it print name badges?"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Are you hiring?"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Are you hiring?"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Are you hiring?"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Do you sell our data?"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Do you sell our data?"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Do you sell our data?"
+  },
+  {
+   "before": "How much is the pilot?",
+   "q": "Does it work with Alexa?"
+  },
+  {
+   "before": "Is the data encrypted?",
+   "q": "Does it work with Alexa?"
+  },
+  {
+   "before": "Can guests sign a waiver?",
+   "q": "Does it work with Alexa?"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "可以用微信支付吗？"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "可以用微信支付吗？"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "可以用微信支付吗？"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "有安卓应用吗？"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "有安卓应用吗？"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "有安卓应用吗？"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "你们老板是谁？"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "你们老板是谁？"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "你们老板是谁？"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "办公室在哪里？"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "办公室在哪里？"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "办公室在哪里？"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "能开专用发票吗？"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "能开专用发票吗？"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "能开专用发票吗？"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "可以分期付款吗？"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "可以分期付款吗？"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "可以分期付款吗？"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "能接入抖音吗？"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "能接入抖音吗？"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "能接入抖音吗？"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "有没有接口文档？"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "有没有接口文档？"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "有没有接口文档？"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "支持指纹登录吗？"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "支持指纹登录吗？"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "支持指纹登录吗？"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "能群发微信吗？"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "能群发微信吗？"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "能群发微信吗？"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "可以语音下单吗？"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "可以语音下单吗？"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "可以语音下单吗？"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "有人脸识别吗？"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "有人脸识别吗？"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "有人脸识别吗？"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "能看导游定位吗？"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "能看导游定位吗？"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "能看导游定位吗？"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "你们招人吗？"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "你们招人吗？"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "你们招人吗？"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "能租车吗？"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "能租车吗？"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "能租车吗？"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "有积分制度吗？"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "有积分制度吗？"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "有积分制度吗？"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "有保险吗？"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "有保险吗？"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "有保险吗？"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "能打印门票吗？"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "能打印门票吗？"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "能打印门票吗？"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "可以改源代码吗？"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "可以改源代码吗？"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "可以改源代码吗？"
+  },
+  {
+   "before": "试用要多少钱？",
+   "q": "有深色模式吗？"
+  },
+  {
+   "before": "数据加密吗？",
+   "q": "有深色模式吗？"
+  },
+  {
+   "before": "客人能签免责书吗？",
+   "q": "有深色模式吗？"
+  },
+  {
+   "before": "Can guests pay by card?",
+   "q": "How long do refunds take?"
+  },
+  {
+   "before": "客人能刷卡吗？",
+   "q": "退款要多久？"
+  }
+ ]
+}

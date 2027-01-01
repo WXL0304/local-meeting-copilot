@@ -1,0 +1,1407 @@
+{
+  "version_1": {
+    "questions": 27,
+    "right": 7,
+    "only_part": 0,
+    "off_topic": 5,
+    "no_direct_answer": 15,
+    "no_answer_exists": 17,
+    "declined": 9,
+    "statements": 20,
+    "silent": 20,
+    "unclear_or_repeat": 0,
+    "handled": 0
+  },
+  "version_2": {
+    "questions": 27,
+    "right": 23,
+    "only_part": 0,
+    "off_topic": 1,
+    "no_direct_answer": 3,
+    "no_answer_exists": 17,
+    "declined": 13,
+    "statements": 20,
+    "silent": 20,
+    "unclear_or_repeat": 0,
+    "handled": 0,
+    "unsupported_sentences": 0
+  },
+  "transcript": [
+    {
+      "version": 1,
+      "meeting": "Harbor sailing excursions",
+      "said": "Good afternoon. I'm responsible for reservations at our sailing school.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor sailing excursions",
+      "said": "We recently started offering private sunset cruises.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor sailing excursions",
+      "said": "Can passengers secure their reservation by paying part of the total price?",
+      "right": "payments.card",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "price"
+      ],
+      "text": "The pilot costs 450 dollars a month, with no setup fee."
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor sailing excursions",
+      "said": "Can they pay in installments?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "guide-pay"
+      ],
+      "text": "The system counts the hours each guide worked. It does not run payroll, so you export the hours to your payroll tool."
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor sailing excursions",
+      "said": "Who determines their refund conditions?",
+      "right": "payments.refunds",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "payments"
+      ],
+      "text": "Guests can pay a deposit or the full price by card. Refunds follow the rules you set."
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor sailing excursions",
+      "said": "Can we specify blackout dates?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "vouchers"
+      ],
+      "text": "You can sell gift vouchers and create promo codes. Each code can have an end date."
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor sailing excursions",
+      "said": "We occasionally have to suspend an entire sailing departure because of rough water.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor sailing excursions",
+      "said": "Is there a way to cancel that entire departure in a single operation?",
+      "right": "weather.cancel",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "contract"
+      ],
+      "text": "There is no long contract. You can cancel with 30 days of notice."
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor sailing excursions",
+      "said": "What choices do passengers get?",
+      "right": "weather.guests",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "Setup takes about one week. We import your existing bookings from a spreadsheet."
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor sailing excursions",
+      "said": "Can they transfer to competitors?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "difference"
+      ],
+      "text": "We build only for guided tours, so guides, gear and group sizes are handled together. General booking tools treat them separately."
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor sailing excursions",
+      "said": "We also want to know what our income looks like each week.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor sailing excursions",
+      "said": "What information would your weekly business summary give us?",
+      "right": "reports.weekly",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reports"
+      ],
+      "text": "There is a weekly report of bookings, income and empty seats. You can export it as a spreadsheet."
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor sailing excursions",
+      "said": "Can we download that?",
+      "right": "reports.export",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor sailing excursions",
+      "said": "Can reports include fuel costs?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "reports"
+      ],
+      "text": "There is a weekly report of bookings, income and empty seats. You can export it as a spreadsheet."
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor sailing excursions",
+      "said": "Do you get seasick?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "Setup takes about one week. We import your existing bookings from a spreadsheet."
+    },
+    {
+      "version": 1,
+      "meeting": "Harbor sailing excursions",
+      "said": "All right, that covers most of my concerns.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Woodland birdwatching tours",
+      "said": "Hi there. My wife and I organize small wildlife tours.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Woodland birdwatching tours",
+      "said": "Some of our visitors arrive from Europe and South America.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Woodland birdwatching tours",
+      "said": "Which languages can those visitors use when making their reservation?",
+      "right": "languages.page",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "customers"
+      ],
+      "text": "Eight small operators use the product today. Two have agreed to take reference calls."
+    },
+    {
+      "version": 1,
+      "meeting": "Woodland birdwatching tours",
+      "said": "Any automatic language detection?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "languages"
+      ],
+      "text": "The booking page is available in English, Spanish and French."
+    },
+    {
+      "version": 1,
+      "meeting": "Woodland birdwatching tours",
+      "said": "Would we be able to display our woodland tour logo on the reservation screen?",
+      "right": "branding.logo",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "branding"
+      ],
+      "text": "You can add your logo and colors to the booking page. Our name stays in small print at the bottom."
+    },
+    {
+      "version": 1,
+      "meeting": "Woodland birdwatching tours",
+      "said": "Does your name stay there?",
+      "right": "branding.our-name",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "branding"
+      ],
+      "text": "You can add your logo and colors to the booking page. Our name stays in small print at the bottom."
+    },
+    {
+      "version": 1,
+      "meeting": "Woodland birdwatching tours",
+      "said": "Can we add video backgrounds?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "branding"
+      ],
+      "text": "You can add your logo and colors to the booking page. Our name stays in small print at the bottom."
+    },
+    {
+      "version": 1,
+      "meeting": "Woodland birdwatching tours",
+      "said": "At the moment we have a lot of repeat visitors who recommend us to friends.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Woodland birdwatching tours",
+      "said": "Can we sell gift vouchers through the booking system?",
+      "right": "vouchers.sell",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "vouchers"
+      ],
+      "text": "You can sell gift vouchers and create promo codes. Each code can have an end date."
+    },
+    {
+      "version": 1,
+      "meeting": "Woodland birdwatching tours",
+      "said": "Can promotional codes expire?",
+      "right": "vouchers.end",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "vouchers"
+      ],
+      "text": "You can sell gift vouchers and create promo codes. Each code can have an end date."
+    },
+    {
+      "version": 1,
+      "meeting": "Woodland birdwatching tours",
+      "said": "Can we restrict code redemptions?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "vouchers"
+      ],
+      "text": "You can sell gift vouchers and create promo codes. Each code can have an end date."
+    },
+    {
+      "version": 1,
+      "meeting": "Woodland birdwatching tours",
+      "said": "I'd also like to understand the size of the company supplying our software.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Woodland birdwatching tours",
+      "said": "How many staff members do you currently employ?",
+      "right": "team.size",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "roles"
+      ],
+      "text": "Each person has their own login. Owners see everything, and guides see only their own tours."
+    },
+    {
+      "version": 1,
+      "meeting": "Woodland birdwatching tours",
+      "said": "How many have operator experience?",
+      "right": "team.background",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "team"
+      ],
+      "text": "We are a team of 12, and half of us have worked for tour operators."
+    },
+    {
+      "version": 1,
+      "meeting": "Woodland birdwatching tours",
+      "said": "Are you interested in wildlife?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Woodland birdwatching tours",
+      "said": "Thank you. I'll bring this information to our next planning session.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "城市美食步行团",
+      "said": "你好，我们是一家组织城市美食体验的小公司。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "城市美食步行团",
+      "said": "平常主要带游客去当地餐厅和食品市场。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "城市美食步行团",
+      "said": "我们的工作人员经常需要同时处理餐厅预约，你们现在能和哪些外部系统连接？",
+      "right": "integrations.now",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "城市美食步行团",
+      "said": "能接微信吗？",
+      "right": "none",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "城市美食步行团",
+      "said": "财务软件有规划吗？",
+      "right": "integrations.accounting",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "城市美食步行团",
+      "said": "我们可以自己填写游客收据上使用的税率吗？",
+      "right": "tax.receipt",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "城市美食步行团",
+      "said": "那税务申报呢？",
+      "right": "tax.filing",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "城市美食步行团",
+      "said": "能开企业发票吗？",
+      "right": "none",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "城市美食步行团",
+      "said": "我们的游客有时候会记错第二天的集合安排。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "城市美食步行团",
+      "said": "预约成功之后以及出发之前，你们会给游客发送什么通知？",
+      "right": "reminders.messages",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "城市美食步行团",
+      "said": "能换我们的说法吗？",
+      "right": "reminders.wording",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "城市美食步行团",
+      "said": "能单独通知餐厅吗？",
+      "right": "none",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "城市美食步行团",
+      "said": "我们的会计希望把未来一年的费用尽早安排好。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "城市美食步行团",
+      "said": "预付一年便宜多少？",
+      "right": "discount.annual",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "城市美食步行团",
+      "said": "你喜欢吃辣吗？",
+      "right": "none",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "城市美食步行团",
+      "said": "行，这些信息足够我先做一个预算了。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "大家好，我负责我们公司的活动安全和系统采购。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "我们开展峡谷探险，对游客信息的安全特别重视。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "游客资料在网络传输和长期保存的时候，你们采用加密保护吗？",
+      "right": "security.encryption",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "外部机构审过吗？",
+      "right": "security.audit",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "支持安全日志吗？",
+      "right": "none",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "我们能自己选择客户资料的保存地区吗？",
+      "right": "data.region",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "那可以全部导出吗？",
+      "right": "data.export",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "导出文件有密码吗？",
+      "right": "none",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "我们经常需要准备不同数量的安全绳和头盔。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "这些活动器材可以登记到系统里面吗？",
+      "right": "equipment.list",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "数量不够会超卖吗？",
+      "right": "equipment.limit",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "能设装备报废日期？",
+      "right": "none",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "还有一个问题，我们比较关心软件供应商的长期经营能力。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "你们有外部投资人参与出资吗？",
+      "right": "funding.investors",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "你怕不怕高？",
+      "right": "none",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "好，我已经记下今天讨论的主要内容了。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor sailing excursions",
+      "said": "Good afternoon. I'm responsible for reservations at our sailing school.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor sailing excursions",
+      "said": "We recently started offering private sunset cruises.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor sailing excursions",
+      "said": "Can passengers secure their reservation by paying part of the total price?",
+      "right": "payments.card",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "payments"
+      ],
+      "text": "Sure. When they book, guests can pay by card, either a deposit or the full price. Refunds follow the rules you set."
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor sailing excursions",
+      "said": "Can they pay in installments?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor sailing excursions",
+      "said": "Who determines their refund conditions?",
+      "right": "payments.refunds",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "payments"
+      ],
+      "text": "Good question. When a guest cancels, refunds go by the rules you set."
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor sailing excursions",
+      "said": "Can we specify blackout dates?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor sailing excursions",
+      "said": "We occasionally have to suspend an entire sailing departure because of rough water.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor sailing excursions",
+      "said": "Is there a way to cancel that entire departure in a single operation?",
+      "right": "weather.cancel",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "weather"
+      ],
+      "text": "Happy to explain. You may call off a tour in one step. Every guest gets a message and can choose a new date or a refund."
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor sailing excursions",
+      "said": "What choices do passengers get?",
+      "right": "weather.guests",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor sailing excursions",
+      "said": "Can they transfer to competitors?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor sailing excursions",
+      "said": "We also want to know what our income looks like each week.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor sailing excursions",
+      "said": "What information would your weekly business summary give us?",
+      "right": "reports.weekly",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reports"
+      ],
+      "text": "You have a weekly report of bookings, income and empty seats. And you are able to export the report as a spreadsheet."
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor sailing excursions",
+      "said": "Can we download that?",
+      "right": "reports.export",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reports"
+      ],
+      "text": "You are able to export it as a spreadsheet."
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor sailing excursions",
+      "said": "Can reports include fuel costs?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "reports"
+      ],
+      "text": "Sure. The system gives you a weekly report on bookings, income and empty seats."
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor sailing excursions",
+      "said": "Do you get seasick?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Harbor sailing excursions",
+      "said": "All right, that covers most of my concerns.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Woodland birdwatching tours",
+      "said": "Hi there. My wife and I organize small wildlife tours.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Woodland birdwatching tours",
+      "said": "Some of our visitors arrive from Europe and South America.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Woodland birdwatching tours",
+      "said": "Which languages can those visitors use when making their reservation?",
+      "right": "languages.page",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "languages"
+      ],
+      "text": "Good question. The page is offered in English, Spanish and French."
+    },
+    {
+      "version": 2,
+      "meeting": "Woodland birdwatching tours",
+      "said": "Any automatic language detection?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Woodland birdwatching tours",
+      "said": "Would we be able to display our woodland tour logo on the reservation screen?",
+      "right": "branding.logo",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "branding"
+      ],
+      "text": "Happy to explain. On the design side, you can put your logo and colors on the booking page. Also, our name stays in small print at the bottom."
+    },
+    {
+      "version": 2,
+      "meeting": "Woodland birdwatching tours",
+      "said": "Does your name stay there?",
+      "right": "branding.our-name",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "branding"
+      ],
+      "text": "On the booking page, our name stays in small print at the bottom."
+    },
+    {
+      "version": 2,
+      "meeting": "Woodland birdwatching tours",
+      "said": "Can we add video backgrounds?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Woodland birdwatching tours",
+      "said": "At the moment we have a lot of repeat visitors who recommend us to friends.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Woodland birdwatching tours",
+      "said": "Can we sell gift vouchers through the booking system?",
+      "right": "vouchers.sell",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Woodland birdwatching tours",
+      "said": "Can promotional codes expire?",
+      "right": "vouchers.end",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "vouchers"
+      ],
+      "text": "In a promotion, each code can have its own end date. You can sell gift vouchers and make promo codes."
+    },
+    {
+      "version": 2,
+      "meeting": "Woodland birdwatching tours",
+      "said": "Can we restrict code redemptions?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "vouchers"
+      ],
+      "text": "Sure. For gifts and offers, you can sell gift vouchers and create promo codes."
+    },
+    {
+      "version": 2,
+      "meeting": "Woodland birdwatching tours",
+      "said": "I'd also like to understand the size of the company supplying our software.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Woodland birdwatching tours",
+      "said": "How many staff members do you currently employ?",
+      "right": "team.size",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "team"
+      ],
+      "text": "Good question. The company is a team of 12. Half of us have worked for tour operators."
+    },
+    {
+      "version": 2,
+      "meeting": "Woodland birdwatching tours",
+      "said": "How many have operator experience?",
+      "right": "team.background",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "team"
+      ],
+      "text": "As I said, we're a team of 12 people."
+    },
+    {
+      "version": 2,
+      "meeting": "Woodland birdwatching tours",
+      "said": "Are you interested in wildlife?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Woodland birdwatching tours",
+      "said": "Thank you. I'll bring this information to our next planning session.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "城市美食步行团",
+      "said": "你好，我们是一家组织城市美食体验的小公司。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "城市美食步行团",
+      "said": "平常主要带游客去当地餐厅和食品市场。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "城市美食步行团",
+      "said": "我们的工作人员经常需要同时处理餐厅预约，你们现在能和哪些外部系统连接？",
+      "right": "integrations.now",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "城市美食步行团",
+      "said": "能接微信吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "城市美食步行团",
+      "said": "财务软件有规划吗？",
+      "right": "integrations.accounting",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "integrations"
+      ],
+      "text": "目前，会计软件的对接还在计划中。我们的系统可以连接 Google 日历，也可以接入任何能嵌入预订表单的网站。"
+    },
+    {
+      "version": 2,
+      "meeting": "城市美食步行团",
+      "said": "我们可以自己填写游客收据上使用的税率吗？",
+      "right": "tax.receipt",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "tax"
+      ],
+      "text": "每位客人都会收到收据，上面有您填写的税率。另外，我们不负责替您报税。"
+    },
+    {
+      "version": 2,
+      "meeting": "城市美食步行团",
+      "said": "那税务申报呢？",
+      "right": "tax.filing",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "tax"
+      ],
+      "text": "这个问题很好。我们不替您报税。"
+    },
+    {
+      "version": 2,
+      "meeting": "城市美食步行团",
+      "said": "能开企业发票吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "城市美食步行团",
+      "said": "我们的游客有时候会记错第二天的集合安排。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "城市美食步行团",
+      "said": "预约成功之后以及出发之前，你们会给游客发送什么通知？",
+      "right": "reminders.messages",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reminders"
+      ],
+      "text": "我来说明一下。关于提醒，客人在预订时收到邮件，在前一天收到短信。提醒里的大部分内容都可以修改。"
+    },
+    {
+      "version": 2,
+      "meeting": "城市美食步行团",
+      "said": "能换我们的说法吗？",
+      "right": "reminders.wording",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reminders"
+      ],
+      "text": "好的。大部分文字都可以修改。"
+    },
+    {
+      "version": 2,
+      "meeting": "城市美食步行团",
+      "said": "能单独通知餐厅吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "reminders"
+      ],
+      "text": "客人预订时会收到邮件，出发前一天会收到短信。"
+    },
+    {
+      "version": 2,
+      "meeting": "城市美食步行团",
+      "said": "我们的会计希望把未来一年的费用尽早安排好。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "城市美食步行团",
+      "said": "预付一年便宜多少？",
+      "right": "discount.annual",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "discount"
+      ],
+      "text": "关于优惠，如果提前付一年，价格会降低 10%。还有，目前没有其他折扣。"
+    },
+    {
+      "version": 2,
+      "meeting": "城市美食步行团",
+      "said": "你喜欢吃辣吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "城市美食步行团",
+      "said": "行，这些信息足够我先做一个预算了。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "大家好，我负责我们公司的活动安全和系统采购。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "我们开展峡谷探险，对游客信息的安全特别重视。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "游客资料在网络传输和长期保存的时候，你们采用加密保护吗？",
+      "right": "security.encryption",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "security"
+      ],
+      "text": "这个问题很好。客户数据在传输和存储时都加密。另外，我们尚未完成外部安全审计。"
+    },
+    {
+      "version": 2,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "外部机构审过吗？",
+      "right": "security.audit",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "security"
+      ],
+      "text": "我来说明一下。公司目前还没有完成外部安全审计。"
+    },
+    {
+      "version": 2,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "支持安全日志吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "security"
+      ],
+      "text": "好的。数据在传输和存储时都加密。"
+    },
+    {
+      "version": 2,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "我们能自己选择客户资料的保存地区吗？",
+      "right": "data.region",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "data"
+      ],
+      "text": "客户资料留在您选择的地区。我们的客户随时可以导出或删除数据。"
+    },
+    {
+      "version": 2,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "那可以全部导出吗？",
+      "right": "data.export",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "data"
+      ],
+      "text": "您可以随时导出或删除数据。"
+    },
+    {
+      "version": 2,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "导出文件有密码吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "我们经常需要准备不同数量的安全绳和头盔。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "这些活动器材可以登记到系统里面吗？",
+      "right": "equipment.list",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "这个问题很好。可以登记自行车、船只和其他装备。还有，这个系统会防止行程卖出超过装备数量的名额。"
+    },
+    {
+      "version": 2,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "数量不够会超卖吗？",
+      "right": "equipment.limit",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "我来说明一下。预订系统不会让行程卖出超过装备数量的名额。"
+    },
+    {
+      "version": 2,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "能设装备报废日期？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "还有一个问题，我们比较关心软件供应商的长期经营能力。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "你们有外部投资人参与出资吗？",
+      "right": "funding.investors",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "funding"
+      ],
+      "text": "好的。公司没有外部投资人。另外，公司现在由两位创始人拥有。这家公司从去年起已经能负担自己的成本。"
+    },
+    {
+      "version": 2,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "你怕不怕高？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "峡谷探险与绳降公司",
+      "said": "好，我已经记下今天讨论的主要内容了。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    }
+  ]
+}

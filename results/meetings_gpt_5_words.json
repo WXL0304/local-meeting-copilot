@@ -1,0 +1,1375 @@
+{
+  "version_1": {
+    "questions": 30,
+    "right": 11,
+    "only_part": 0,
+    "off_topic": 4,
+    "no_direct_answer": 15,
+    "no_answer_exists": 16,
+    "declined": 3,
+    "asked_back_instead": 0,
+    "silent_instead": 8,
+    "statements": 15,
+    "silent": 15,
+    "unclear_or_repeat": 0,
+    "handled": 0
+  },
+  "version_2": {
+    "questions": 30,
+    "right": 25,
+    "only_part": 0,
+    "off_topic": 2,
+    "no_direct_answer": 3,
+    "no_answer_exists": 16,
+    "declined": 4,
+    "asked_back_instead": 0,
+    "silent_instead": 0,
+    "statements": 15,
+    "silent": 14,
+    "unclear_or_repeat": 0,
+    "handled": 0,
+    "unsupported_sentences": 0
+  },
+  "transcript": [
+    {
+      "version": 1,
+      "meeting": "Willow Bend Paddling",
+      "said": "Morning, thanks for making time for our little paddling business.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Willow Bend Paddling",
+      "said": "We've been taking reservations over the phone for nearly eight years.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Willow Bend Paddling",
+      "said": "What would we actually be paying each month during the evaluation?",
+      "right": "price.monthly",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "price"
+      ],
+      "text": "The pilot costs 450 dollars a month, with no setup fee."
+    },
+    {
+      "version": 1,
+      "meeting": "Willow Bend Paddling",
+      "said": "Anything to get us started?",
+      "right": "price.setup",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "Setup takes about one week. We import your existing bookings from a spreadsheet."
+    },
+    {
+      "version": 1,
+      "meeting": "Willow Bend Paddling",
+      "said": "Which currencies, though?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Willow Bend Paddling",
+      "said": "We have two different stretches of river where we operate.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Willow Bend Paddling",
+      "said": "How many of those locations can be included in our initial trial?",
+      "right": "locations.pilot",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "pilot"
+      ],
+      "text": "The pilot runs for six weeks with one location and up to 10 guides."
+    },
+    {
+      "version": 1,
+      "meeting": "Willow Bend Paddling",
+      "said": "Maximum number of guides?",
+      "right": "pilot.size",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "reports"
+      ],
+      "text": "There is a weekly report of bookings, income and empty seats. You can export it as a spreadsheet."
+    },
+    {
+      "version": 1,
+      "meeting": "Willow Bend Paddling",
+      "said": "Can we keep separate customer databases for the two locations?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "data"
+      ],
+      "text": "Customer data stays in the region you choose, and you can export or delete it at any time."
+    },
+    {
+      "version": 1,
+      "meeting": "Willow Bend Paddling",
+      "said": "Some of our launches are miles away from the nearest mobile tower.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Willow Bend Paddling",
+      "said": "Will our guides still be able to open that day's reservation list down there?",
+      "right": "offline.view",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Guides can open the day's bookings without a signal. Changes sync when they are back online."
+    },
+    {
+      "version": 1,
+      "meeting": "Willow Bend Paddling",
+      "said": "Once reception comes back?",
+      "right": "offline.sync",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Guides can open the day's bookings without a signal. Changes sync when they are back online."
+    },
+    {
+      "version": 1,
+      "meeting": "Willow Bend Paddling",
+      "said": "Works with satellite phones?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "integrations"
+      ],
+      "text": "It connects to Google Calendar and to any site that can embed a booking form. Accounting links are planned."
+    },
+    {
+      "version": 1,
+      "meeting": "Willow Bend Paddling",
+      "said": "Have you ever paddled the Colorado River yourself?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Willow Bend Paddling",
+      "said": "How does the system make sure that we don't sell more seats than we have boats for?",
+      "right": "equipment.limit",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "You can list bikes, boats and other gear. The system stops a tour from selling more places than you have gear for."
+    },
+    {
+      "version": 1,
+      "meeting": "Willow Bend Paddling",
+      "said": "Can we record those boats?",
+      "right": "equipment.list",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "You can list bikes, boats and other gear. The system stops a tour from selling more places than you have gear for."
+    },
+    {
+      "version": 1,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "Hello, everyone. We're looking forward to getting our summer schedules sorted.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "Our office team currently manages everything through a collection of spreadsheets.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "Would your team be able to bring our existing reservations into the platform?",
+      "right": "onboarding.import",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "team"
+      ],
+      "text": "We are a team of 12, and half of us have worked for tour operators."
+    },
+    {
+      "version": 1,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "How long for setup?",
+      "right": "onboarding.time",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "Setup takes about one week. We import your existing bookings from a spreadsheet."
+    },
+    {
+      "version": 1,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "Any staff training sessions?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "Setup takes about one week. We import your existing bookings from a spreadsheet."
+    },
+    {
+      "version": 1,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "My mechanics and ride leaders are going to use the same system.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "Would each member of staff sign in using separate credentials?",
+      "right": "roles.login",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "roles"
+      ],
+      "text": "Each person has their own login. Owners see everything, and guides see only their own tours."
+    },
+    {
+      "version": 1,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "What can ride leaders see?",
+      "right": "roles.rights",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "roles"
+      ],
+      "text": "Each person has their own login. Owners see everything, and guides see only their own tours."
+    },
+    {
+      "version": 1,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "Temporary accounts for contractors?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "roles"
+      ],
+      "text": "Each person has their own login. Owners see everything, and guides see only their own tours."
+    },
+    {
+      "version": 1,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "Getting our payroll sorted at the end of the month takes forever.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "Does your software keep track of how long each ride leader has worked?",
+      "right": "guide-pay.hours",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "guide-pay"
+      ],
+      "text": "The system counts the hours each guide worked. It does not run payroll, so you export the hours to your payroll tool."
+    },
+    {
+      "version": 1,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "Handles their actual pay too?",
+      "right": "guide-pay.payroll",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "guide-pay"
+      ],
+      "text": "The system counts the hours each guide worked. It does not run payroll, so you export the hours to your payroll tool."
+    },
+    {
+      "version": 1,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "Can we track overtime premiums?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 1,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "By the way, do you know any nice cycling routes near the coast?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "integrations"
+      ],
+      "text": "It connects to Google Calendar and to any site that can embed a booking form. Accounting links are planned."
+    },
+    {
+      "version": 1,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "We normally send information to customers shortly before their ride; what notifications would your software handle for us?",
+      "right": "reminders.messages",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reminders"
+      ],
+      "text": "Guests get an email when they book and a text message the day before. Most of the wording can be changed."
+    },
+    {
+      "version": 1,
+      "meeting": "云岭自然步道社",
+      "said": "你好，我们几个人一起经营周末自然教育徒步活动。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭自然步道社",
+      "said": "最近参加活动的外地游客越来越多了。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭自然步道社",
+      "said": "游客打开你们的订票页面以后，可以选择哪些语言？",
+      "right": "languages.page",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭自然步道社",
+      "said": "有德语版本吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭自然步道社",
+      "said": "你们的名字还显示吗？",
+      "right": "branding.our-name",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭自然步道社",
+      "said": "可以换页面字体吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭自然步道社",
+      "said": "我们每次出发之前都要收集所有人的免责协议。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭自然步道社",
+      "said": "客人在报名的时候就可以用手机把免责协议签好吗？",
+      "right": "waivers.sign",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭自然步道社",
+      "said": "支持手写板吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭自然步道社",
+      "said": "有机会可以来参加我们的观鸟活动，你喜欢观鸟吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭自然步道社",
+      "said": "我们有时候需要因为山里的天气突变临时停止整个活动，系统可以直接取消整场吗？",
+      "right": "weather.cancel",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭自然步道社",
+      "said": "取消后客人呢？",
+      "right": "weather.guests",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭自然步道社",
+      "said": "那我的财务人员需要知道游客退款时具体是按照谁的规则执行。",
+      "right": "payments.refunds",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "云岭自然步道社",
+      "said": "游客能先付定金吗？",
+      "right": "payments.card",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松原马术旅行社",
+      "said": "早上好，我们是做草原骑马旅行的小团队。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松原马术旅行社",
+      "said": "过去一直用纸笔记录报名，现在订单多了就有些忙不过来。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松原马术旅行社",
+      "said": "目前已经有多少家小型旅游经营者在用你们的软件？",
+      "right": "customers.count",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松原马术旅行社",
+      "said": "几家愿意接推荐电话？",
+      "right": "customers.references",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松原马术旅行社",
+      "said": "有马术客户吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松原马术旅行社",
+      "said": "我们最担心的是到了旺季以后出了问题找不到人。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松原马术旅行社",
+      "said": "如果我们通过邮件反馈系统问题，通常多久能得到你们的回复？",
+      "right": "support.reply",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松原马术旅行社",
+      "said": "周末也能找客服吗？",
+      "right": "support.weekend",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松原马术旅行社",
+      "said": "有在线人工客服吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松原马术旅行社",
+      "said": "另外，财务希望我们不要只凭感觉判断经营状况。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松原马术旅行社",
+      "said": "系统每周会向我们提供哪些经营数据？",
+      "right": "reports.weekly",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松原马术旅行社",
+      "said": "周报能导出吗？",
+      "right": "reports.export",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松原马术旅行社",
+      "said": "能直接生成季度利润表吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松原马术旅行社",
+      "said": "对了，你会骑马吗？",
+      "right": "none",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松原马术旅行社",
+      "said": "我们希望给圣诞节期间发出去的促销代码设置使用期限，这个可以实现吗？",
+      "right": "vouchers.end",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 1,
+      "meeting": "松原马术旅行社",
+      "said": "也能卖礼品券吗？",
+      "right": "vouchers.sell",
+      "good": false,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Willow Bend Paddling",
+      "said": "Morning, thanks for making time for our little paddling business.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Willow Bend Paddling",
+      "said": "We've been taking reservations over the phone for nearly eight years.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Willow Bend Paddling",
+      "said": "What would we actually be paying each month during the evaluation?",
+      "right": "price.monthly",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "price"
+      ],
+      "text": "Sure. The pilot is 450 dollars a month. And there is no setup fee."
+    },
+    {
+      "version": 2,
+      "meeting": "Willow Bend Paddling",
+      "said": "Anything to get us started?",
+      "right": "price.setup",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "Good question. As for timing, setup takes about one week. Also, we can import your existing bookings from a spreadsheet."
+    },
+    {
+      "version": 2,
+      "meeting": "Willow Bend Paddling",
+      "said": "Which currencies, though?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "Happy to explain. We import your existing bookings from a spreadsheet."
+    },
+    {
+      "version": 2,
+      "meeting": "Willow Bend Paddling",
+      "said": "We have two different stretches of river where we operate.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Willow Bend Paddling",
+      "said": "How many of those locations can be included in our initial trial?",
+      "right": "locations.pilot",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "pilot"
+      ],
+      "text": "The trial covers one location and up to 10 guides. The trial lasts six weeks."
+    },
+    {
+      "version": 2,
+      "meeting": "Willow Bend Paddling",
+      "said": "Maximum number of guides?",
+      "right": "pilot.size",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "pilot"
+      ],
+      "text": "As I said, the pilot is for one location and up to 10 guides."
+    },
+    {
+      "version": 2,
+      "meeting": "Willow Bend Paddling",
+      "said": "Can we keep separate customer databases for the two locations?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "locations"
+      ],
+      "text": "If you open a branch, one account can hold several locations. During the pilot we set up only one location."
+    },
+    {
+      "version": 2,
+      "meeting": "Willow Bend Paddling",
+      "said": "Some of our launches are miles away from the nearest mobile tower.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Willow Bend Paddling",
+      "said": "Will our guides still be able to open that day's reservation list down there?",
+      "right": "offline.view",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Sure. On the trail, guides can open the day's bookings without a signal. Changes sync once the guides are back online."
+    },
+    {
+      "version": 2,
+      "meeting": "Willow Bend Paddling",
+      "said": "Once reception comes back?",
+      "right": "offline.sync",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "offline"
+      ],
+      "text": "Good question. For the team, changes sync once the guides are back online."
+    },
+    {
+      "version": 2,
+      "meeting": "Willow Bend Paddling",
+      "said": "Works with satellite phones?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "support"
+      ],
+      "text": "Happy to explain. Our support team answers within one working day by email. For now there is no weekend support during the pilot."
+    },
+    {
+      "version": 2,
+      "meeting": "Willow Bend Paddling",
+      "said": "Have you ever paddled the Colorado River yourself?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Willow Bend Paddling",
+      "said": "How does the system make sure that we don't sell more seats than we have boats for?",
+      "right": "equipment.limit",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "Our system keeps a tour from selling more places than you have gear for. And you are able to keep a list of bikes, boats and other gear."
+    },
+    {
+      "version": 2,
+      "meeting": "Willow Bend Paddling",
+      "said": "Can we record those boats?",
+      "right": "equipment.list",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "equipment"
+      ],
+      "text": "As for equipment, you can keep a list of bikes, boats and other gear."
+    },
+    {
+      "version": 2,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "Hello, everyone. We're looking forward to getting our summer schedules sorted.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "Our office team currently manages everything through a collection of spreadsheets.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "Would your team be able to bring our existing reservations into the platform?",
+      "right": "onboarding.import",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "Sure. During setup, we bring in your existing bookings from a spreadsheet. Setting up takes about one week."
+    },
+    {
+      "version": 2,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "How long for setup?",
+      "right": "onboarding.time",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "Good question. In general, setting up takes about one week."
+    },
+    {
+      "version": 2,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "Any staff training sessions?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "onboarding"
+      ],
+      "text": "Again, as a rule, getting set up takes about one week."
+    },
+    {
+      "version": 2,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "My mechanics and ride leaders are going to use the same system.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "Would each member of staff sign in using separate credentials?",
+      "right": "roles.login",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "roles"
+      ],
+      "text": "Happy to explain. On access, each person gets their own login. For privacy inside your team, owners can see everything, and guides can see only their own tours."
+    },
+    {
+      "version": 2,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "What can ride leaders see?",
+      "right": "roles.rights",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "roles"
+      ],
+      "text": "On permissions, owners see everything, and guides see only their own tours."
+    },
+    {
+      "version": 2,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "Temporary accounts for contractors?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "roles"
+      ],
+      "text": "Just to repeat, for privacy inside your team, owners see everything, and guides see only their own tours."
+    },
+    {
+      "version": 2,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "Getting our payroll sorted at the end of the month takes forever.",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "Does your software keep track of how long each ride leader has worked?",
+      "right": "guide-pay.hours",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "Handles their actual pay too?",
+      "right": "guide-pay.payroll",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "guide-pay"
+      ],
+      "text": "The tool does not run payroll, so you export the hours to your payroll tool. Also, the software adds up the hours each guide worked."
+    },
+    {
+      "version": 2,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "Can we track overtime premiums?",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "guide-pay"
+      ],
+      "text": "Sure. The tool counts the hours each guide worked."
+    },
+    {
+      "version": 2,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "By the way, do you know any nice cycling routes near the coast?",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "I want to give you the right answer, so let me check and come back to you today."
+    },
+    {
+      "version": 2,
+      "meeting": "Meadow Circuit Cycling",
+      "said": "We normally send information to customers shortly before their ride; what notifications would your software handle for us?",
+      "right": "reminders.messages",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reminders"
+      ],
+      "text": "Good question. Guests receive an email when they book and a text message the day before. Most of the text can be changed."
+    },
+    {
+      "version": 2,
+      "meeting": "云岭自然步道社",
+      "said": "你好，我们几个人一起经营周末自然教育徒步活动。",
+      "right": "silent",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "support"
+      ],
+      "text": "我们在试用期间没有周末支持。另外，我们的客服会在一个工作日内通过邮件回复。"
+    },
+    {
+      "version": 2,
+      "meeting": "云岭自然步道社",
+      "said": "最近参加活动的外地游客越来越多了。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "云岭自然步道社",
+      "said": "游客打开你们的订票页面以后，可以选择哪些语言？",
+      "right": "languages.page",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "云岭自然步道社",
+      "said": "有德语版本吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "languages"
+      ],
+      "text": "我们的预订页面支持英语、西班牙语和法语。"
+    },
+    {
+      "version": 2,
+      "meeting": "云岭自然步道社",
+      "said": "你们的名字还显示吗？",
+      "right": "branding.our-name",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "branding"
+      ],
+      "text": "这个问题很好。在页面上，我们的名字会以小字保留在页面底部。您可以在预订页面加上您的标志和颜色。"
+    },
+    {
+      "version": 2,
+      "meeting": "云岭自然步道社",
+      "said": "可以换页面字体吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "branding"
+      ],
+      "text": "我来说明一下。可以在预订页面使用您的标志和颜色。"
+    },
+    {
+      "version": 2,
+      "meeting": "云岭自然步道社",
+      "said": "我们每次出发之前都要收集所有人的免责协议。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "云岭自然步道社",
+      "said": "客人在报名的时候就可以用手机把免责协议签好吗？",
+      "right": "waivers.sign",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "waivers"
+      ],
+      "text": "好的。不用纸，客人可以在预订时用手机签免责声明。还有，签好的文件会和预订保存在一起。"
+    },
+    {
+      "version": 2,
+      "meeting": "云岭自然步道社",
+      "said": "支持手写板吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "support"
+      ],
+      "text": "客服会在一个工作日内通过邮件回复。另外，试用期间没有周末支持。"
+    },
+    {
+      "version": 2,
+      "meeting": "云岭自然步道社",
+      "said": "有机会可以来参加我们的观鸟活动，你喜欢观鸟吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "云岭自然步道社",
+      "said": "我们有时候需要因为山里的天气突变临时停止整个活动，系统可以直接取消整场吗？",
+      "right": "weather.cancel",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "weather"
+      ],
+      "text": "遇到坏天气，一步就可以取消行程。行程取消时，每位客人都会收到消息，可以改期或退款。"
+    },
+    {
+      "version": 2,
+      "meeting": "云岭自然步道社",
+      "said": "取消后客人呢？",
+      "right": "weather.guests",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "weather"
+      ],
+      "text": "这个问题很好。客人方面，每位客人都会收到消息，并可以选择改期或退款。"
+    },
+    {
+      "version": 2,
+      "meeting": "云岭自然步道社",
+      "said": "那我的财务人员需要知道游客退款时具体是按照谁的规则执行。",
+      "right": "payments.refunds",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "payments"
+      ],
+      "text": "我来说明一下。客人取消时，退款按照您设定的规则处理。客人可以用银行卡支付定金或全款。"
+    },
+    {
+      "version": 2,
+      "meeting": "云岭自然步道社",
+      "said": "游客能先付定金吗？",
+      "right": "payments.card",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "payments"
+      ],
+      "text": "好的。关于付款，客人可以刷卡支付定金或全款。"
+    },
+    {
+      "version": 2,
+      "meeting": "松原马术旅行社",
+      "said": "早上好，我们是做草原骑马旅行的小团队。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "松原马术旅行社",
+      "said": "过去一直用纸笔记录报名，现在订单多了就有些忙不过来。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "松原马术旅行社",
+      "said": "目前已经有多少家小型旅游经营者在用你们的软件？",
+      "right": "customers.count",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "customers"
+      ],
+      "text": "到目前为止，有八家小型旅行社在用这个产品。还有，有两家客户同意接听咨询电话。"
+    },
+    {
+      "version": 2,
+      "meeting": "松原马术旅行社",
+      "said": "几家愿意接推荐电话？",
+      "right": "customers.references",
+      "good": false,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "松原马术旅行社",
+      "said": "有马术客户吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "customers"
+      ],
+      "text": "再说一遍，今天有八家小型旅行社在用这个产品。"
+    },
+    {
+      "version": 2,
+      "meeting": "松原马术旅行社",
+      "said": "我们最担心的是到了旺季以后出了问题找不到人。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "松原马术旅行社",
+      "said": "如果我们通过邮件反馈系统问题，通常多久能得到你们的回复？",
+      "right": "support.reply",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "support"
+      ],
+      "text": "客服团队在一个工作日内用邮件回复。另外，试用期间周末没有客服。"
+    },
+    {
+      "version": 2,
+      "meeting": "松原马术旅行社",
+      "said": "周末也能找客服吗？",
+      "right": "support.weekend",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "support"
+      ],
+      "text": "这个问题很好。现在，试用期间没有周末支持。"
+    },
+    {
+      "version": 2,
+      "meeting": "松原马术旅行社",
+      "said": "有在线人工客服吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "support"
+      ],
+      "text": "我来说明一下。支持团队会在一个工作日内通过邮件回复。"
+    },
+    {
+      "version": 2,
+      "meeting": "松原马术旅行社",
+      "said": "另外，财务希望我们不要只凭感觉判断经营状况。",
+      "right": "silent",
+      "good": true,
+      "action": "silent",
+      "cards": [],
+      "text": ""
+    },
+    {
+      "version": 2,
+      "meeting": "松原马术旅行社",
+      "said": "系统每周会向我们提供哪些经营数据？",
+      "right": "reports.weekly",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reports"
+      ],
+      "text": "好的。您会有一份每周报告，包括预订、收入和空位。需要时可以把报告导出为表格。"
+    },
+    {
+      "version": 2,
+      "meeting": "松原马术旅行社",
+      "said": "周报能导出吗？",
+      "right": "reports.export",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "reports"
+      ],
+      "text": "您还可以将报告导出为电子表格。"
+    },
+    {
+      "version": 2,
+      "meeting": "松原马术旅行社",
+      "said": "能直接生成季度利润表吗？",
+      "right": "none",
+      "good": false,
+      "action": "answer",
+      "cards": [
+        "contract"
+      ],
+      "text": "提前 30 天通知即可取消。还有，我们没有长期合同。"
+    },
+    {
+      "version": 2,
+      "meeting": "松原马术旅行社",
+      "said": "对了，你会骑马吗？",
+      "right": "none",
+      "good": true,
+      "action": "fallback",
+      "cards": [],
+      "text": "我想给您准确的答案，请让我确认一下，今天回复您。"
+    },
+    {
+      "version": 2,
+      "meeting": "松原马术旅行社",
+      "said": "我们希望给圣诞节期间发出去的促销代码设置使用期限，这个可以实现吗？",
+      "right": "vouchers.end",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "vouchers"
+      ],
+      "text": "这个问题很好。活动期间，每个优惠码都能设置截止日期。您可以出售礼品券，也可以创建优惠码。"
+    },
+    {
+      "version": 2,
+      "meeting": "松原马术旅行社",
+      "said": "也能卖礼品券吗？",
+      "right": "vouchers.sell",
+      "good": true,
+      "action": "answer",
+      "cards": [
+        "vouchers"
+      ],
+      "text": "我来说明一下。您能出售礼品券，也可以创建优惠码。"
+    }
+  ]
+}

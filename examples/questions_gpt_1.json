@@ -1,0 +1,301 @@
+{
+ "note": "For adjusting search by meaning. Written on 30 December 2026 by GPT, which audits this project, as the final measurement of an earlier attempt. The statements are Claude's.",
+ "answerable": [
+  {
+   "card": "price",
+   "q": "What number should I put in our monthly software expense forecast for the initial rollout?"
+  },
+  {
+   "card": "price",
+   "q": "Would the initial configuration be billed separately from the regular monthly charge?"
+  },
+  {
+   "card": "pilot",
+   "q": "We've got eighteen trip leaders. How many of them could participate in the initial evaluation?"
+  },
+  {
+   "card": "pilot",
+   "q": "Once we begin evaluating the platform, how much time will we have to decide whether it suits us?"
+  },
+  {
+   "card": "contract",
+   "q": "Does signing up mean we're obliged to keep paying for the entire season?"
+  },
+  {
+   "card": "contract",
+   "q": "If we decide to end the arrangement, how far in advance must we notify you?"
+  },
+  {
+   "card": "data",
+   "q": "Can our organization choose the geographical region in which traveler records are kept?"
+  },
+  {
+   "card": "data",
+   "q": "Could I download a copy of our customer records without having to close the account first?"
+  },
+  {
+   "card": "security",
+   "q": "Is personal information protected both while being transmitted and once it's saved in your system?"
+  },
+  {
+   "card": "security",
+   "q": "Has an independent cybersecurity specialist formally examined your platform yet?"
+  },
+  {
+   "card": "integrations",
+   "q": "Could we insert your reservation widget into our existing web pages rather than replace them?"
+  },
+  {
+   "card": "integrations",
+   "q": "Is there a way to link our tour schedule with Google's scheduling application?"
+  },
+  {
+   "card": "support",
+   "q": "If I write to your help desk on Wednesday, what turnaround should I plan around?"
+  },
+  {
+   "card": "support",
+   "q": "Do I need to make my own arrangements for technical assistance on Sundays while we're testing?"
+  },
+  {
+   "card": "team",
+   "q": "How many people currently make up your entire organization?"
+  },
+  {
+   "card": "team",
+   "q": "What proportion of your employees have actually worked for businesses that organize excursions?"
+  },
+  {
+   "card": "customers",
+   "q": "How many businesses are actually using your platform for their operations today?"
+  },
+  {
+   "card": "customers",
+   "q": "Of your existing customers, how many have agreed to speak with prospective buyers?"
+  },
+  {
+   "card": "double-booking",
+   "q": "Could our reservation desk accidentally allocate Maya to two excursions that both begin at nine?"
+  },
+  {
+   "card": "double-booking",
+   "q": "Once a guide's afternoon assignment is confirmed, what stops another reservation from using that person at the same time?"
+  },
+  {
+   "card": "offline",
+   "q": "Reception disappears out on the river. Can a trip leader still pull up today's passenger reservations?"
+  },
+  {
+   "card": "offline",
+   "q": "If someone makes an adjustment in airplane mode, will it reach the central system once reception returns?"
+  },
+  {
+   "card": "languages",
+   "q": "We're advertising heavily in Quebec. Could those visitors complete their reservations in French?"
+  },
+  {
+   "card": "languages",
+   "q": "What localized versions of the public reservation screen can we offer international visitors?"
+  },
+  {
+   "card": "onboarding",
+   "q": "What sort of lead time should I allow between choosing your software and actually running our operation on it?"
+  },
+  {
+   "card": "onboarding",
+   "q": "Our upcoming reservations are currently recorded in spreadsheet rows. Can you bring those across during implementation?"
+  },
+  {
+   "card": "roadmap",
+   "q": "Which improvement will customers see first in the upcoming version of the software?"
+  },
+  {
+   "card": "roadmap",
+   "q": "Where does connecting to financial software sit in your sequence of upcoming releases?"
+  },
+  {
+   "card": "payments",
+   "q": "Could someone secure a reservation by charging only part of the fare to their bank card?"
+  },
+  {
+   "card": "payments",
+   "q": "When a customer backs out, does our business determine the reimbursement policy or does your platform?"
+  },
+  {
+   "card": "waivers",
+   "q": "Could a hiker complete our risk acknowledgment electronically while making their reservation?"
+  },
+  {
+   "card": "waivers",
+   "q": "Where would our operations manager find the document a participant signed after making a reservation?"
+  },
+  {
+   "card": "weather",
+   "q": "If rising river levels force us to abandon an excursion, can we notify everybody booked on it in a single operation?"
+  },
+  {
+   "card": "weather",
+   "q": "Once we withdraw an outing for safety reasons, what options are available to the affected passengers?"
+  },
+  {
+   "card": "reports",
+   "q": "Is there a regular summary that shows both our sales and the capacity we failed to fill?"
+  },
+  {
+   "card": "reports",
+   "q": "Could my finance assistant download the weekly operating summary in a spreadsheet format?"
+  },
+  {
+   "card": "roles",
+   "q": "Can freelance trip leaders inspect everybody else's itineraries, or just their own assignments?"
+  },
+  {
+   "card": "roles",
+   "q": "As the proprietor, would I have full visibility while individual crew members use their own credentials?"
+  },
+  {
+   "card": "branding",
+   "q": "Could the reservation screen carry the same visual identity as our printed promotional materials?"
+  },
+  {
+   "card": "branding",
+   "q": "Can customers book without seeing any mention of the software supplier, or does your identity remain visible?"
+  },
+  {
+   "card": "locations",
+   "q": "Would managing our inland and seaside departure bases require separate accounts?"
+  },
+  {
+   "card": "locations",
+   "q": "If we add another operating base next year, can we keep it within our existing account structure?"
+  },
+  {
+   "card": "uptime",
+   "q": "For the most recently completed quarter, what percentage of the time was the platform reachable?"
+  },
+  {
+   "card": "uptime",
+   "q": "Is there a public record where I can review interruptions to your service?"
+  },
+  {
+   "card": "equipment",
+   "q": "Our capacity is limited by the paddleboards we own. Could your software enforce that physical limit?"
+  },
+  {
+   "card": "equipment",
+   "q": "Can we register the items our excursions require so reservations reflect the amount of kit actually available?"
+  },
+  {
+   "card": "vouchers",
+   "q": "A parent wants to purchase an excursion as a birthday present for their child to redeem later. Is that supported?"
+  },
+  {
+   "card": "vouchers",
+   "q": "Could a promotional code automatically become invalid after a specified day?"
+  },
+  {
+   "card": "discount",
+   "q": "If we combine twelve monthly payments into one advance payment, what saving would we receive?"
+  },
+  {
+   "card": "discount",
+   "q": "Are there any special reductions available apart from paying for the entire year in advance?"
+  },
+  {
+   "card": "guide-pay",
+   "q": "Could I obtain a tally of the time each instructor spent working so our administrator can prepare their wages?"
+  },
+  {
+   "card": "guide-pay",
+   "q": "Does your platform handle the actual wage processing, or would we still need our separate payroll application?"
+  },
+  {
+   "card": "reminders",
+   "q": "When someone reserves a Thursday outing, at what stages before departure does the system contact them?"
+  },
+  {
+   "card": "reminders",
+   "q": "Can we customize the wording of the pre-trip notification to remind passengers what they should bring?"
+  },
+  {
+   "card": "tax",
+   "q": "If I enter our local sales tax percentage, will the customer's proof of payment reflect it?"
+  },
+  {
+   "card": "tax",
+   "q": "When filing deadlines come around, does your software submit the tax paperwork on behalf of the operator?"
+  },
+  {
+   "card": "difference",
+   "q": "We're considering a generic appointment scheduling application. What's the advantage of choosing something specifically built for excursions?"
+  },
+  {
+   "card": "difference",
+   "q": "What aspects of an excursion does your system manage together that ordinary reservation platforms tend to handle separately?"
+  },
+  {
+   "card": "funding",
+   "q": "Is the equity held by the people who started the business, or have external backers bought into it?"
+  },
+  {
+   "card": "funding",
+   "q": "Since when has the business been able to cover its own running expenses?"
+  }
+ ],
+ "unanswerable": [
+  "What percentage does your payment processor deduct from each reservation?",
+  "How many business days does it take for card receipts to reach our bank account?",
+  "Can passengers add a gratuity for their instructor during online checkout?",
+  "Can the system automatically charge the outstanding balance three days before departure?",
+  "Once we erase a customer's record, how long does a copy remain in your backup files?",
+  "Could our employees authenticate through our company's existing Microsoft single sign-on system?",
+  "How frequently are the cryptographic keys used to secure stored customer information rotated?",
+  "If two guides edit the same reservation while disconnected, which modification takes precedence when they reconnect?",
+  "Can I schedule the weekly operational summary to be emailed automatically to our board members?",
+  "Does your platform have a direct integration with FareHarbor's reservation API?",
+  "Can I download every signed liability document for the entire season in a single ZIP archive?",
+  "Can customers opt to receive their departure notifications through WhatsApp?",
+  "Could Japanese visitors complete their purchases in yen instead of dollars?",
+  "Can the system automatically cancel an excursion if fewer than four participants have registered by the previous evening?",
+  "What happens to an unused gift voucher after its redemption deadline passes?",
+  "If somebody disputes a card transaction through their bank, who pays the chargeback penalty?",
+  "Has your reservation interface been independently certified against WCAG accessibility standards?",
+  "What is the maximum number of simultaneous reservations your platform has been load-tested to handle?",
+  "Can passengers select different meal preferences for each person in their reservation?",
+  "Does your software optimize the driving route for picking up passengers from several hotels?",
+  "Do you know what time the public library closes on Fridays?",
+  "What kind of keyboard are you using for this call?",
+  "Have you personally ever visited Iceland?",
+  "What's the capital city of New Zealand?",
+  "What was the final score in yesterday's Lakers game?",
+  "Is the cafe across from your office open right now?",
+  "Do you have a good recipe for sourdough pancakes?",
+  "Which planet is closest to the Sun?",
+  "What song was playing just before we joined this call?",
+  "Who was the first person to reach the South Pole?",
+  "How much does a gallon of milk cost in your neighborhood?",
+  "Did you watch the awards ceremony last night?",
+  "What model is the monitor sitting on your desk?",
+  "How many minutes should I cook an egg if I want a runny yolk?",
+  "When is your birthday, by the way?",
+  "How can you tell a moth apart from a butterfly?",
+  "Is there going to be a lunar eclipse this month?",
+  "Who wrote the novel The Hobbit?",
+  "How many keys are there on a standard full-size piano?",
+  "What does RSVP stand for?"
+ ],
+ "statements": [
+  "We had a lovely group from Norway last week.",
+  "The new trail is finally open.",
+  "My colleague joins in five minutes.",
+  "That sounds sensible to me.",
+  "I'll share my screen now.",
+  "We started the company in 2009.",
+  "Our guides love the early shift.",
+  "It has been raining here since Monday.",
+  "Let's move on to the next point.",
+  "I wrote that down, thanks.",
+  "Our busiest month is August.",
+  "The kids enjoyed the kayaks most."
+ ]
+}

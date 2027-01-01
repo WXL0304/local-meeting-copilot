@@ -1,0 +1,1184 @@
+{
+ "note": "For the final measurement of search by meaning. Written on 30 December 2026 by GPT, which audits this project, from the list of facts only and after the rule was committed (cd61239). Its results are in results/. Since then it is for adjusting. 40 of the 60 follow-ups without an answer are close to the subject, 20 are small talk; of the other questions without an answer the first 20 are close to the subject, the last 20 are small talk. 1 of GPT's follow-ups were taken out before the first run, because an example question has the same words.",
+ "answerable": [
+  {
+   "card": "price",
+   "facts": [
+    "price.monthly"
+   ],
+   "q": "我们准备申请一笔新软件的试用预算，按照你们目前的试点方案，每个月需要预留多少美元作为订阅支出？"
+  },
+  {
+   "card": "price",
+   "facts": [
+    "price.setup"
+   ],
+   "q": "我们的预算表把每月订阅支出和一次性实施支出分开记录，第一次部署你们的产品时，是否存在另外的实施费用？"
+  },
+  {
+   "card": "pilot",
+   "facts": [
+    "pilot.length"
+   ],
+   "q": "我打算把新旧两套预约系统并行比较一段时间，你们提供的试点周期总共包含多少个星期？"
+  },
+  {
+   "card": "pilot",
+   "facts": [
+    "pilot.size"
+   ],
+   "q": "我们计划选择部分门店和员工先参与实际测试，你们允许一家旅游经营商在试点中纳入多少个经营地点和多少位导游？"
+  },
+  {
+   "card": "contract",
+   "facts": [
+    "contract.none"
+   ],
+   "q": "我们是一家只在夏季开展活动的公司，不希望被多年期服务协议限制，你们是否要求客户承担长期合同义务？"
+  },
+  {
+   "card": "contract",
+   "facts": [
+    "contract.notice"
+   ],
+   "q": "如果到了淡季我们决定停止使用你们的软件，最迟应该提前多少天正式告知你们这一决定？"
+  },
+  {
+   "card": "data",
+   "facts": [
+    "data.region"
+   ],
+   "q": "我们的合作伙伴要求确认游客资料的存放区域，如果我们指定某个区域，数据会按照这个选择保存吗？"
+  },
+  {
+   "card": "data",
+   "facts": [
+    "data.export"
+   ],
+   "q": "对于已经录入你们平台的经营和客户资料，我们是否保留随时将其导出或者彻底删除的自主权？"
+  },
+  {
+   "card": "security",
+   "facts": [
+    "security.encryption"
+   ],
+   "q": "从游客提交个人资料到系统长期保存这些资料的过程中，你们有没有对传输阶段和存储阶段的信息提供加密保护？"
+  },
+  {
+   "card": "security",
+   "facts": [
+    "security.audit"
+   ],
+   "q": "在供应商安全审查材料里，我们能否填写你们已经完成外部机构的信息安全审计这一项？"
+  },
+  {
+   "card": "integrations",
+   "facts": [
+    "integrations.now"
+   ],
+   "q": "我们目前通过谷歌日历安排导游，也有一个对外展示旅游线路的网站，现阶段你们的产品具备哪些可以直接使用的外部连接能力？"
+  },
+  {
+   "card": "integrations",
+   "facts": [
+    "integrations.accounting"
+   ],
+   "q": "我们希望将来减少人工整理预约数据再交给会计的工作量，你们有没有把与会计系统建立连接作为后续开发方向？"
+  },
+  {
+   "card": "support",
+   "facts": [
+    "support.reply"
+   ],
+   "q": "我们希望了解服务响应方面的安排，如果运营人员通过邮件提交一个使用问题，通常需要等待多久才能收到你们的回复？"
+  },
+  {
+   "card": "support",
+   "facts": [
+    "support.weekend"
+   ],
+   "q": "我们提供的旅行项目主要集中在周末营业，希望事先确认试点阶段是否也有人负责周六和周日的客户支持。"
+  },
+  {
+   "card": "team",
+   "facts": [
+    "team.size"
+   ],
+   "q": "在评估长期合作的供应商时，我们会记录对方企业当前的员工规模，请问你们整个团队现阶段由多少人组成？"
+  },
+  {
+   "card": "team",
+   "facts": [
+    "team.background"
+   ],
+   "q": "我希望了解设计这套产品的人对实际旅游运营有没有亲身经验，你们团队中曾经为旅游经营商工作过的人员占多大比例？"
+  },
+  {
+   "card": "customers",
+   "facts": [
+    "customers.count"
+   ],
+   "q": "为了判断这套产品已经进入市场的程度，我想知道当前实际在使用它的小型旅游经营商总共有多少家？"
+  },
+  {
+   "card": "customers",
+   "facts": [
+    "customers.references"
+   ],
+   "q": "我们在采购新软件之前通常会和真实用户进行电话沟通，你们现在有多少客户已经同意接受这种交流？"
+  },
+  {
+   "card": "double-booking",
+   "facts": [
+    "double-booking.lock"
+   ],
+   "q": "如果一名领队正在被安排参加上午十点的观鸟活动，系统内部会采用什么方式把这名领队与对应时间的预约绑定起来？"
+  },
+  {
+   "card": "double-booking",
+   "facts": [
+    "double-booking.result"
+   ],
+   "q": "假如两个预约请求几乎同时提交，并且都需要使用同一位导游的同一段时间，你们的平台是否可能把两个预约都确认下来？"
+  },
+  {
+   "card": "offline",
+   "facts": [
+    "offline.view"
+   ],
+   "q": "我们的洞穴探险领队经常进入地下没有任何网络信号的区域，他们在这些地方是否还能够查看自己当天需要接待的游客预约？"
+  },
+  {
+   "card": "offline",
+   "facts": [
+    "offline.sync"
+   ],
+   "q": "我们有时需要在没有网络的野外调整预约记录，这些修改会在设备重新获得网络连接之后自动同步吗？"
+  },
+  {
+   "card": "languages",
+   "facts": [
+    "languages.page"
+   ],
+   "q": "我们的客源主要来自北美、拉丁美洲和欧洲，请问游客直接访问的在线预约页面目前提供哪几种语言版本？"
+  },
+  {
+   "card": "onboarding",
+   "facts": [
+    "onboarding.time"
+   ],
+   "q": "我们计划在新的旅游季开始之前完成系统部署，从正式着手实施到基本开通，一般需要在日程上安排多长时间？"
+  },
+  {
+   "card": "onboarding",
+   "facts": [
+    "onboarding.import"
+   ],
+   "q": "我们已经积累了一批未来几个月的有效预约，目前全部记录在电子表格中，你们能否在切换系统的时候帮助我们迁移这些记录？"
+  },
+  {
+   "card": "roadmap",
+   "facts": [
+    "roadmap.next"
+   ],
+   "q": "如果现在成为你们的客户，最近一次即将发布的产品更新会增加什么以前没有的功能？"
+  },
+  {
+   "card": "roadmap",
+   "facts": [
+    "roadmap.later"
+   ],
+   "q": "听说你们正在开发游客候补报名功能，我想了解完成这项功能之后，你们计划继续开发哪个方面的能力？"
+  },
+  {
+   "card": "payments",
+   "facts": [
+    "payments.card"
+   ],
+   "q": "对于价格比较高的私人带团活动，部分客人想先付订金锁定位置，另一些人想直接付清，你们的银行卡支付功能能够同时满足这两种付款需求吗？"
+  },
+  {
+   "card": "payments",
+   "facts": [
+    "payments.refunds"
+   ],
+   "q": "我们的过夜探险活动和普通半日游采用不同的退款条件，游客退款时可以依据经营商自己设置的规则进行处理吗？"
+  },
+  {
+   "card": "waivers",
+   "facts": [
+    "waivers.sign"
+   ],
+   "q": "为了减少游客抵达集合地点后的排队时间，我们想把免责协议的签署提前到线上预约环节，客人可以直接在手机上完成吗？"
+  },
+  {
+   "card": "waivers",
+   "facts": [
+    "waivers.copy"
+   ],
+   "q": "If a dispute comes up several weeks after a trip, where in the system would our manager find the liability document already signed by that particular customer?"
+  },
+  {
+   "card": "weather",
+   "facts": [
+    "weather.cancel"
+   ],
+   "q": "When a dangerous river condition forces us to abandon a scheduled departure, can we cancel the activity as a whole rather than opening every individual reservation?"
+  },
+  {
+   "card": "weather",
+   "facts": [
+    "weather.guests"
+   ],
+   "q": "After we cancel a departure because outdoor conditions are unsuitable, how does the platform communicate with affected participants and what choices do they receive?"
+  },
+  {
+   "card": "reports",
+   "facts": [
+    "reports.weekly"
+   ],
+   "q": "For our regular management meeting, what information could we expect to find in the system's recurring weekly summary of operational performance?"
+  },
+  {
+   "card": "reports",
+   "facts": [
+    "reports.export"
+   ],
+   "q": "Our office administrator prefers to work with spreadsheet files for internal analysis. Is it possible to transfer the platform's weekly summary into that format?"
+  },
+  {
+   "card": "roles",
+   "facts": [
+    "roles.login"
+   ],
+   "q": "Instead of circulating one password among temporary staff, can we give each employee an individually assigned way of signing into the system?"
+  },
+  {
+   "card": "roles",
+   "facts": [
+    "roles.rights"
+   ],
+   "q": "If a seasonal trip leader signs into the platform, how would their access to tour records differ from the access given to our business owner?"
+  },
+  {
+   "card": "branding",
+   "facts": [
+    "branding.logo"
+   ],
+   "q": "We want the reservation experience to feel like an extension of our established adventure brand. Which visual branding elements can we bring to the booking screen?"
+  },
+  {
+   "card": "branding",
+   "facts": [
+    "branding.our-name"
+   ],
+   "q": "Even after applying our own visual identity to the reservation interface, will visitors still encounter a mention of your company anywhere on that page?"
+  },
+  {
+   "card": "locations",
+   "facts": [
+    "locations.many"
+   ],
+   "q": "Our business is considering opening a second coastal excursion center while keeping administration centralized. Can different operating locations belong to one account?"
+  },
+  {
+   "card": "locations",
+   "facts": [
+    "locations.pilot"
+   ],
+   "q": "If we select your trial offering before rolling the platform out across all our outlets, how many physical operating locations would you initially configure?"
+  },
+  {
+   "card": "uptime",
+   "facts": [
+    "uptime.quarter"
+   ],
+   "q": "For our vendor reliability assessment, could you provide the historical percentage of time the platform was operational over the most recently completed quarter?"
+  },
+  {
+   "card": "uptime",
+   "facts": [
+    "uptime.status"
+   ],
+   "q": "When our reservation desk notices that your service is unavailable, is there an official public place where we can find information about service interruptions?"
+  },
+  {
+   "card": "equipment",
+   "facts": [
+    "equipment.list"
+   ],
+   "q": "Besides assigning excursion leaders, we have to administer a stock of recreational equipment including boats and bicycles. Can we register these physical assets in the platform?"
+  },
+  {
+   "card": "equipment",
+   "facts": [
+    "equipment.limit"
+   ],
+   "q": "When only three suitable kayaks remain available for a scheduled departure, will the software prevent us from confirming more participants than we can physically equip?"
+  },
+  {
+   "card": "vouchers",
+   "facts": [
+    "vouchers.sell"
+   ],
+   "q": "For the upcoming holiday period, we'd like customers to purchase excursion gifts for friends and use promotional codes from our marketing campaigns. Are those options supported?"
+  },
+  {
+   "card": "vouchers",
+   "facts": [
+    "vouchers.end"
+   ],
+   "q": "We intend to run a promotion that should stop being valid when the summer festival finishes. Can an individual promotional code be assigned a specific expiration date?"
+  },
+  {
+   "card": "discount",
+   "facts": [
+    "discount.annual"
+   ],
+   "q": "Our finance director is open to paying the entire year's subscription in advance if the reduction in price is worthwhile. What percentage saving would that produce?"
+  },
+  {
+   "card": "discount",
+   "facts": [
+    "discount.others"
+   ],
+   "q": "Setting aside the reduction associated with paying twelve months upfront, are there any additional discount arrangements presently being offered to prospective operators?"
+  },
+  {
+   "card": "guide-pay",
+   "facts": [
+    "guide-pay.hours"
+   ],
+   "q": "Several of our excursion leaders are compensated according to time worked rather than the number of trips completed. Can the platform accumulate their individual working hours?"
+  },
+  {
+   "card": "guide-pay",
+   "facts": [
+    "guide-pay.payroll"
+   ],
+   "q": "Once the working time of each guide has been recorded, does your product actually perform wage processing or do we need another application to complete that part?"
+  },
+  {
+   "card": "reminders",
+   "facts": [
+    "reminders.messages"
+   ],
+   "q": "What communication sequence should a traveler expect from the system between successfully making a reservation and arriving for the scheduled excursion?"
+  },
+  {
+   "card": "reminders",
+   "facts": [
+    "reminders.wording"
+   ],
+   "q": "We have developed our own preferred way of addressing guests and would like automated communications to reflect it. How much control do we have over the message wording?"
+  },
+  {
+   "card": "tax",
+   "facts": [
+    "tax.receipt"
+   ],
+   "q": "If our office enters the applicable local tax percentage into the software, will the document given to each paying customer reflect that tax rate?"
+  },
+  {
+   "card": "tax",
+   "facts": [
+    "tax.filing"
+   ],
+   "q": "When the government's periodic tax reporting deadline arrives, will your software submit our business tax filings on our behalf?"
+  },
+  {
+   "card": "difference",
+   "facts": [
+    "difference.focus"
+   ],
+   "q": "We are comparing several appointment and reservation products. What makes the underlying design of your platform particularly relevant to businesses employing guides and managing shared equipment?"
+  },
+  {
+   "card": "difference",
+   "facts": [
+    "difference.others"
+   ],
+   "q": "In a conventional reservation application that wasn't designed specifically for guided excursions, are guide assignments, physical equipment and participant capacity normally coordinated as a single combined operation?"
+  },
+  {
+   "card": "funding",
+   "facts": [
+    "funding.owners"
+   ],
+   "q": "As part of our supplier review, could you explain whether ownership of your company remains with the individuals who originally established it?"
+  },
+  {
+   "card": "funding",
+   "facts": [
+    "funding.investors"
+   ],
+   "q": "Has the business obtained capital from venture funds, angel investors or other people outside the founding ownership group?"
+  },
+  {
+   "card": "funding",
+   "facts": [
+    "funding.costs"
+   ],
+   "q": "Given that we would rely on this service for our daily reservations, we'd like to understand whether the company's ongoing operating expenses are already covered by its own business activity."
+  }
+ ],
+ "unanswerable": [
+  "Can an existing reservation be transferred from one guide to another without generating a new confirmation message?",
+  "Does the platform allow us to collect emergency contact details separately for every participant in a group reservation?",
+  "Can our customers make reservations by scanning a QR code displayed at a hotel reception desk?",
+  "Is there a way to prevent an excursion from departing until a minimum number of paid participants has been reached?",
+  "Can customers buy a membership that includes a fixed number of excursions each month?",
+  "Does the software provide a real-time map showing where every excursion group is currently located?",
+  "Can we sell additional items such as packed lunches and water bottles during the reservation process?",
+  "Will the system automatically adjust the displayed departure time when someone visits from a different time zone?",
+  "Does the reservation platform allow customers to select a preferred seat on a sightseeing boat?",
+  "Can we send abandoned-cart reminders to visitors who start making a reservation but never complete the payment?",
+  "我们能不能给同一条旅游线路设置工作日价格和节假日价格，并让系统依据选定日期自动切换？",
+  "对于乘坐观光船的游客，系统是否允许每个人在预约时自行填写饮食过敏情况？",
+  "如果我们通过酒店推荐获得游客预约，能不能自动计算应该支付给该酒店的推荐佣金？",
+  "系统有没有功能可以给每一件出租装备生成独立的二维码，方便员工扫码领取和归还？",
+  "游客预约多日活动的时候，能否在同一次操作里选择不同日期对应的住宿选项？",
+  "如果管理员错误地修改了某条预约记录，我们可以查看此前版本并恢复修改之前的内容吗？",
+  "能不能根据客户过去参加活动的次数，为符合条件的老客户自动发放预订优惠？",
+  "对于需要提供体检证明才能参加的探险项目，系统能否自动审核游客提交的相关文件？",
+  "如果我们有多个营销合作伙伴，可以为他们分别生成推广链接，并查看各自带来的预约数量吗？",
+  "系统是否支持把导游每天完成的游客签到工作汇总成一份单独的考勤报告？",
+  "What's the best way to keep a houseplant alive when you're away for a week?",
+  "Have you ever visited a national park in New Zealand?",
+  "Why do some people get hiccups after drinking something cold?",
+  "Would you rather spend an afternoon at a museum or at a baseball game?",
+  "What are some interesting places to visit on a first trip to Scotland?",
+  "How many minutes does it usually take to cook an ordinary boiled egg?",
+  "Do you have a favorite character from a children's book?",
+  "What's the difference between a comet and an asteroid?",
+  "Have you learned anything interesting outside work this month?",
+  "What would you bring to a picnic with old school friends?",
+  "你小时候最喜欢的课外活动是什么？",
+  "你知道企鹅为什么不能像其他鸟类一样飞起来吗？",
+  "如果我要送刚搬进新家的朋友一份礼物，你有什么建议？",
+  "你平时会选择听广播节目还是听播客？",
+  "一天里面什么时候拍海边的照片比较好看？",
+  "你知道国际象棋里面的马是怎么走的吗？",
+  "为什么冬天从室外走进温暖的房间时眼镜容易起雾？",
+  "如果有机会学一门新的乐器，你最想学哪一种？",
+  "你比较喜欢自己开车旅行还是坐火车旅行？",
+  "你知道蜂蜜为什么放久了有时候会变成固体吗？"
+ ],
+ "statements": [],
+ "follow_ups": [
+  {
+   "before": "Are there any customers who would be comfortable discussing their experience with us?",
+   "q": "Where are completed waivers filed?",
+   "card": "waivers",
+   "facts": [
+    "waivers.copy"
+   ]
+  },
+  {
+   "before": "Can visitors reserve an activity in French through your website?",
+   "q": "One-step cancellation for whole trips?",
+   "card": "weather",
+   "facts": [
+    "weather.cancel"
+   ]
+  },
+  {
+   "before": "Does the system allow our company to establish its own refund conditions?",
+   "q": "What does the weekly report contain?",
+   "card": "reports",
+   "facts": [
+    "reports.weekly"
+   ]
+  },
+  {
+   "before": "How much of your staff comes from the tour operating industry?",
+   "q": "Separate logins for individual employees?",
+   "card": "roles",
+   "facts": [
+    "roles.login"
+   ]
+  },
+  {
+   "before": "Can our customers reserve a place by paying a deposit?",
+   "q": "Can booking pages match brands?",
+   "card": "branding",
+   "facts": [
+    "branding.logo"
+   ]
+  },
+  {
+   "before": "How much advance warning is required before terminating our subscription?",
+   "q": "Multiple sites under one account?",
+   "card": "locations",
+   "facts": [
+    "locations.many"
+   ]
+  },
+  {
+   "before": "Can you transfer reservations stored in our existing spreadsheet?",
+   "q": "Last quarter's actual uptime?",
+   "card": "uptime",
+   "facts": [
+    "uptime.quarter"
+   ]
+  },
+  {
+   "before": "Have you introduced long-term subscription discounts?",
+   "q": "Can I register our gear?",
+   "card": "equipment",
+   "facts": [
+    "equipment.list"
+   ]
+  },
+  {
+   "before": "How does the service protect confidential information during transmission?",
+   "q": "Gift certificates available to sell?",
+   "card": "vouchers",
+   "facts": [
+    "vouchers.sell"
+   ]
+  },
+  {
+   "before": "Will your upcoming version have a waiting-list feature?",
+   "q": "Savings for twelve months prepaid?",
+   "card": "discount",
+   "facts": [
+    "discount.annual"
+   ]
+  },
+  {
+   "before": "Can the platform handle our existing website's embedded reservation form?",
+   "q": "Are individual guide hours recorded?",
+   "card": "guide-pay",
+   "facts": [
+    "guide-pay.hours"
+   ]
+  },
+  {
+   "before": "How many separate businesses are paying attention to your product through actual use?",
+   "q": "When are guest notifications sent?",
+   "card": "reminders",
+   "facts": [
+    "reminders.messages"
+   ]
+  },
+  {
+   "before": "What happens when a trip has fewer available bicycles than available places?",
+   "q": "Receipts with our tax percentage?",
+   "card": "tax",
+   "facts": [
+    "tax.receipt"
+   ]
+  },
+  {
+   "before": "Can we retrieve all the customer information we have put into your service?",
+   "q": "What's your product's industry focus?",
+   "card": "difference",
+   "facts": [
+    "difference.focus"
+   ]
+  },
+  {
+   "before": "How soon after sending an email should our staff hear back from support?",
+   "q": "Who holds the company's ownership?",
+   "card": "funding",
+   "facts": [
+    "funding.owners"
+   ]
+  },
+  {
+   "before": "If a storm shuts down tomorrow's sailing excursion, can I cancel the entire departure at once?",
+   "q": "What are passengers offered afterward?",
+   "card": "weather",
+   "facts": [
+    "weather.guests"
+   ]
+  },
+  {
+   "before": "Does your regular operational summary include unused tour places?",
+   "q": "Can I download that summary?",
+   "card": "reports",
+   "facts": [
+    "reports.export"
+   ]
+  },
+  {
+   "before": "Would every member of my reservation staff have separate login credentials?",
+   "q": "What can leaders actually access?",
+   "card": "roles",
+   "facts": [
+    "roles.rights"
+   ]
+  },
+  {
+   "before": "Could the reservation screen display our adventure company's visual identity?",
+   "q": "Would your branding remain visible?",
+   "card": "branding",
+   "facts": [
+    "branding.our-name"
+   ]
+  },
+  {
+   "before": "We're considering operating our two mountain lodges from the same subscription. Is that possible?",
+   "q": "How many during initial testing?",
+   "card": "locations",
+   "facts": [
+    "locations.pilot"
+   ]
+  },
+  {
+   "before": "What percentage of operating time was your platform available during the previous quarter?",
+   "q": "Where are interruptions documented?",
+   "card": "uptime",
+   "facts": [
+    "uptime.status"
+   ]
+  },
+  {
+   "before": "Can we enter every paddleboard and kayak into the equipment inventory?",
+   "q": "Will reservations respect those quantities?",
+   "card": "equipment",
+   "facts": [
+    "equipment.limit"
+   ]
+  },
+  {
+   "before": "Could we create promotional codes for our autumn birdwatching season?",
+   "q": "Can those have expiration dates?",
+   "card": "vouchers",
+   "facts": [
+    "vouchers.end"
+   ]
+  },
+  {
+   "before": "If we make a single payment covering an entire year, are we eligible for a lower price?",
+   "q": "Any additional reductions available?",
+   "card": "discount",
+   "facts": [
+    "discount.others"
+   ]
+  },
+  {
+   "before": "Can we obtain a record of the time worked by each of our excursion leaders?",
+   "q": "Can it process their wages?",
+   "card": "guide-pay",
+   "facts": [
+    "guide-pay.payroll"
+   ]
+  },
+  {
+   "before": "What automated communications will customers receive after reserving a place and before their trip?",
+   "q": "Can we personalize those messages?",
+   "card": "reminders",
+   "facts": [
+    "reminders.wording"
+   ]
+  },
+  {
+   "before": "Does the system produce customer receipts using our specified tax percentage?",
+   "q": "Do you submit returns too?",
+   "card": "tax",
+   "facts": [
+    "tax.filing"
+   ]
+  },
+  {
+   "before": "How does your specialized software bring guides, equipment availability and group capacity together?",
+   "q": "How do general-purpose alternatives differ?",
+   "card": "difference",
+   "facts": [
+    "difference.others"
+   ]
+  },
+  {
+   "before": "Does ownership of the business remain entirely with the original founders?",
+   "q": "Any independent investors involved?",
+   "card": "funding",
+   "facts": [
+    "funding.investors"
+   ]
+  },
+  {
+   "before": "Your business hasn't taken money from external investors, correct?",
+   "q": "So, financially self-sufficient?",
+   "card": "funding",
+   "facts": [
+    "funding.costs"
+   ]
+  },
+  {
+   "before": "假如导游忘记提前下载预约信息，没有手机信号时还能查看当天的订单吗？",
+   "q": "每月收多少美元？",
+   "card": "price",
+   "facts": [
+    "price.monthly"
+   ]
+  },
+  {
+   "before": "系统能否限制普通导游只能访问自己负责的活动？",
+   "q": "首次开通收费吗？",
+   "card": "price",
+   "facts": [
+    "price.setup"
+   ]
+  },
+  {
+   "before": "你们能不能记录每一趟活动使用的装备数量，并以此限制销售？",
+   "q": "试用一共几周？",
+   "card": "pilot",
+   "facts": [
+    "pilot.length"
+   ]
+  },
+  {
+   "before": "请问贵公司现在的股东都是哪些人？",
+   "q": "试点覆盖什么规模？",
+   "card": "pilot",
+   "facts": [
+    "pilot.size"
+   ]
+  },
+  {
+   "before": "关于我们的现有预约记录，你们是否可以提供迁移服务？",
+   "q": "必须长期签约吗？",
+   "card": "contract",
+   "facts": [
+    "contract.none"
+   ]
+  },
+  {
+   "before": "已经完成签署的游客免责协议会和预约记录一起保存吗？",
+   "q": "客户资料存哪儿？",
+   "card": "data",
+   "facts": [
+    "data.region"
+   ]
+  },
+  {
+   "before": "预订完成后，游客会通过什么方式收到系统提醒？",
+   "q": "资料会加密吗？",
+   "card": "security",
+   "facts": [
+    "security.encryption"
+   ]
+  },
+  {
+   "before": "我们每个人是否都可以拥有独立的系统登录凭证？",
+   "q": "现在能接什么？",
+   "card": "integrations",
+   "facts": [
+    "integrations.now"
+   ]
+  },
+  {
+   "before": "你们会不会按照我们指定的税率给游客生成收据？",
+   "q": "客服多久回邮件？",
+   "card": "support",
+   "facts": [
+    "support.reply"
+   ]
+  },
+  {
+   "before": "我们支付全年费用的话，可以获得怎样的价格减免？",
+   "q": "已有几家商户在用？",
+   "card": "customers",
+   "facts": [
+    "customers.count"
+   ]
+  },
+  {
+   "before": "你们的系统可以为我们的新店开通独立的经营地点吗？",
+   "q": "如何防导游撞单？",
+   "card": "double-booking",
+   "facts": [
+    "double-booking.lock"
+   ]
+  },
+  {
+   "before": "平台有没有专门面向户外旅游业务的设计特点？",
+   "q": "断网能查当天订单？",
+   "card": "offline",
+   "facts": [
+    "offline.view"
+   ]
+  },
+  {
+   "before": "游客购买的礼品凭证可以通过你们的系统销售吗？",
+   "q": "预订页支持啥语言？",
+   "card": "languages",
+   "facts": [
+    "languages.page"
+   ]
+  },
+  {
+   "before": "平台运行出现故障之后，你们一般会在哪里发布相关信息？",
+   "q": "能导入旧订单吗？",
+   "card": "onboarding",
+   "facts": [
+    "onboarding.import"
+   ]
+  },
+  {
+   "before": "我们这种淡旺季特别明显的公司，使用系统需要签长期协议吗？",
+   "q": "退出提前几天？",
+   "card": "contract",
+   "facts": [
+    "contract.notice"
+   ]
+  },
+  {
+   "before": "由我们选择保存地区之后，客户资料是不是会一直留在那个地区？",
+   "q": "那能自己删掉吗？",
+   "card": "data",
+   "facts": [
+    "data.export"
+   ]
+  },
+  {
+   "before": "你们在保存客户资料以及通过网络传输资料的时候都有加密吗？",
+   "q": "第三方审过没？",
+   "card": "security",
+   "facts": [
+    "security.audit"
+   ]
+  },
+  {
+   "before": "你们目前是否能与谷歌日历和支持嵌入预约表单的网站连接？",
+   "q": "财务对接以后呢？",
+   "card": "integrations",
+   "facts": [
+    "integrations.accounting"
+   ]
+  },
+  {
+   "before": "在试用阶段，如果我们发邮件求助，通常什么时间会有人理我们？",
+   "q": "试点周日呢？",
+   "card": "support",
+   "facts": [
+    "support.weekend"
+   ]
+  },
+  {
+   "before": "你们研发和运营整个业务的团队目前一共有多少名成员？",
+   "q": "几位在同行干过？",
+   "card": "team",
+   "facts": [
+    "team.background"
+   ]
+  },
+  {
+   "before": "这套软件已经被多少家小型旅游经营商正式采用？",
+   "q": "有愿接电话的吗？",
+   "card": "customers",
+   "facts": [
+    "customers.references"
+   ]
+  },
+  {
+   "before": "你们是不是会把每一位导游和他负责的那个时间段做关联锁定？",
+   "q": "那还会撞单吗？",
+   "card": "double-booking",
+   "facts": [
+    "double-booking.result"
+   ]
+  },
+  {
+   "before": "在山里没有手机信号时，负责带队的人能否打开当天的游客预约信息？",
+   "q": "改动何时同步？",
+   "card": "offline",
+   "facts": [
+    "offline.sync"
+   ]
+  },
+  {
+   "before": "如果我们提供一份现有预约信息的电子表格，你们能够在开通过程中把这些内容迁移过去吗？",
+   "q": "整个开通要多久？",
+   "card": "onboarding",
+   "facts": [
+    "onboarding.time"
+   ]
+  },
+  {
+   "before": "你们把财务软件接口安排在后面的产品开发计划里了吗？",
+   "q": "在它之前加啥？",
+   "card": "roadmap",
+   "facts": [
+    "roadmap.next"
+   ]
+  },
+  {
+   "before": "你们下一次产品升级主要会给旅游经营者增加什么功能？",
+   "q": "紧接着做什么？",
+   "card": "roadmap",
+   "facts": [
+    "roadmap.later"
+   ]
+  },
+  {
+   "before": "对于已经付款但后来不能参加活动的游客，退款会按照我们设定的规则处理吗？",
+   "q": "最初怎么付款？",
+   "card": "payments",
+   "facts": [
+    "payments.card"
+   ]
+  },
+  {
+   "before": "客人预订活动时可以通过银行卡交部分款项或者全额付款吗？",
+   "q": "退多少由谁定？",
+   "card": "payments",
+   "facts": [
+    "payments.refunds"
+   ]
+  },
+  {
+   "before": "客人完成免责协议之后，电子签署文件会保留在对应的预约记录里吗？",
+   "q": "预订时手机签？",
+   "card": "waivers",
+   "facts": [
+    "waivers.sign"
+   ]
+  }
+ ],
+ "follow_ups_unanswerable": [
+  {
+   "before": "What is the monthly subscription amount for a participating pilot operator?",
+   "q": "Any nonprofit rate?"
+  },
+  {
+   "before": "How long can we operate the pilot before evaluating the results?",
+   "q": "Can we extend it free?"
+  },
+  {
+   "before": "Can we withdraw from the service by giving thirty days' notice?",
+   "q": "Are unused months prorated?"
+  },
+  {
+   "before": "Will customer information remain within the geographic region we select?",
+   "q": "Can regions be changed later?"
+  },
+  {
+   "before": "Has your company completed an external assessment of its cybersecurity?",
+   "q": "Do you carry cyber insurance?"
+  },
+  {
+   "before": "Does the reservation platform have an integration with Google Calendar?",
+   "q": "Does it connect to Outlook?"
+  },
+  {
+   "before": "Do you import the existing booking records we provide?",
+   "q": "Can pictures be imported too?"
+  },
+  {
+   "before": "How soon will somebody reply to our emailed support inquiry?",
+   "q": "Can we escalate urgent tickets?"
+  },
+  {
+   "before": "How many customers have agreed to share their experiences with prospective buyers?",
+   "q": "Any written case studies?"
+  },
+  {
+   "before": "Will the platform prevent a guide from receiving overlapping assignments?",
+   "q": "Does it enforce rest breaks?"
+  },
+  {
+   "before": "Can a disconnected device display the current day's bookings?",
+   "q": "Does it cache tomorrow's schedule?"
+  },
+  {
+   "before": "Which languages are offered on the customer-facing reservation page?",
+   "q": "Can we translate custom fields?"
+  },
+  {
+   "before": "Are deposits accepted through the card payment system?",
+   "q": "Can guests split payments?"
+  },
+  {
+   "before": "Where does the system retain a student's signed liability waiver?",
+   "q": "Can witnesses countersign?"
+  },
+  {
+   "before": "Will every visitor receive a notification when a departure is canceled?",
+   "q": "Can relatives receive notifications too?"
+  },
+  {
+   "before": "Does your weekly operating report include income?",
+   "q": "Can I schedule monthly reports?"
+  },
+  {
+   "before": "Does the account owner have full access to the company's reservation information?",
+   "q": "Can permissions expire automatically?"
+  },
+  {
+   "before": "Can our booking page display our company's logo?",
+   "q": "Can we upload custom fonts?"
+  },
+  {
+   "before": "Can the system restrict bookings according to available gear quantities?",
+   "q": "Does it track maintenance history?"
+  },
+  {
+   "before": "Do guests receive an email after confirming their reservation?",
+   "q": "Can customers unsubscribe from texts?"
+  },
+  {
+   "before": "Is our payroll provider still necessary to finish paying our excursion leaders?",
+   "q": "Are you working from home?"
+  },
+  {
+   "before": "Can we apply our preferred tax rate to customer receipts?",
+   "q": "Do you have any siblings?"
+  },
+  {
+   "before": "Which functionality will be implemented after the waiting lists?",
+   "q": "What's your favorite season?"
+  },
+  {
+   "before": "Can we transfer existing reservations from our spreadsheet?",
+   "q": "Are you watching the Olympics?"
+  },
+  {
+   "before": "Will the same guide be protected against two simultaneous reservations?",
+   "q": "Have you been to Alaska?"
+  },
+  {
+   "before": "Has the company's business been covering its own expenses?",
+   "q": "Can you play chess?"
+  },
+  {
+   "before": "Does the company have investors from outside its founding team?",
+   "q": "When's your birthday?"
+  },
+  {
+   "before": "Would our guests see your name somewhere on our booking screen?",
+   "q": "What's your favorite dessert?"
+  },
+  {
+   "before": "Can our subscription accommodate multiple operational locations?",
+   "q": "Is tomorrow a full moon?"
+  },
+  {
+   "before": "When the internet connection returns, are offline modifications synchronized?",
+   "q": "How deep is Lake Tahoe?"
+  },
+  {
+   "before": "新公司加入试点的时候需要支付开通费用吗？",
+   "q": "接受银行汇款吗？"
+  },
+  {
+   "before": "目前参加试点最多能安排多少位带团人员？",
+   "q": "能中途换人吗？"
+  },
+  {
+   "before": "如果我们愿意提前付款一年，可以得到什么优惠？",
+   "q": "续费自动扣款吗？"
+  },
+  {
+   "before": "客户随时要求移除自己的资料时，我们可以执行吗？",
+   "q": "删除后能找回吗？"
+  },
+  {
+   "before": "你们目前会把客户信息加密保存吗？",
+   "q": "支持双重认证吗？"
+  },
+  {
+   "before": "财务软件接口是否已经列入你们的未来计划？",
+   "q": "接口需要另收费吗？"
+  },
+  {
+   "before": "试点期间周六或者周日有工作人员提供帮助吗？",
+   "q": "能预约远程指导吗？"
+  },
+  {
+   "before": "你们现有团队有多少人在旅游经营商那里工作过？",
+   "q": "技术主管是谁？"
+  },
+  {
+   "before": "你们已经获得过外部投资吗？",
+   "q": "公司注册在哪国？"
+  },
+  {
+   "before": "系统通过什么方式避免两个订单同时占用同一位导游？",
+   "q": "能设换班间隔吗？"
+  },
+  {
+   "before": "导游断网之后对预约记录做的修改会在恢复网络时同步吗？",
+   "q": "同步失败会提醒吗？"
+  },
+  {
+   "before": "开通预约系统一般需要等待多长时间？",
+   "q": "培训有几节课？"
+  },
+  {
+   "before": "下一次更新的系统是不是会支持候补名单？",
+   "q": "候补能自动排序吗？"
+  },
+  {
+   "before": "游客预约的时候可以用银行卡支付全部款项吗？",
+   "q": "能刷储值卡吗？"
+  },
+  {
+   "before": "我们自己设置的退款政策会由系统遵循吗？",
+   "q": "退款几天到账？"
+  },
+  {
+   "before": "游客在手机上完成的协议签署记录会保存到预约下面吗？",
+   "q": "能用手写签名吗？"
+  },
+  {
+   "before": "如果我们取消整个旅行活动，客人是否能选择改期？",
+   "q": "改期能选别的路线？"
+  },
+  {
+   "before": "经营周报里面会显示活动没有售出去的名额吗？",
+   "q": "有预测报表吗？"
+  },
+  {
+   "before": "我们可以在系统里加入现有的船只和其他活动器材吗？",
+   "q": "能登记设备寿命吗？"
+  },
+  {
+   "before": "每次预约成功后客户都会收到电子邮件吗？",
+   "q": "能看邮件打开率吗？"
+  },
+  {
+   "before": "你们是否会统计每位活动领队的出勤时间？",
+   "q": "你喝过奶茶吗？"
+  },
+  {
+   "before": "游客收到的收据采用的是我们自行填写的税率吗？",
+   "q": "你会不会做饭？"
+  },
+  {
+   "before": "你们是否属于专门服务带团旅游经营商的软件公司？",
+   "q": "最近看球了吗？"
+  },
+  {
+   "before": "公司现在是不是主要由两位创始人拥有？",
+   "q": "你去过冰岛吗？"
+  },
+  {
+   "before": "游客签好的免责书能在原来的预约记录里找到吗？",
+   "q": "今天心情如何？"
+  },
+  {
+   "before": "促销代码可以指定某一天过期吗？",
+   "q": "你喜欢什么花？"
+  },
+  {
+   "before": "账户所有者能查看所有导游负责的团队吗？",
+   "q": "你懂摄影吗？"
+  },
+  {
+   "before": "你们的预约系统在上个季度的服务可用率是多少？",
+   "q": "现在几点钟了？"
+  },
+  {
+   "before": "我们能够自行修改发送给游客的提醒文字吗？",
+   "q": "你爱看漫画吗？"
+  },
+  {
+   "before": "我们不继续使用产品的时候需要提前通知你们多久？",
+   "q": "火星有多大？"
+  }
+ ]
+}
