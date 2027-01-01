@@ -1,5 +1,5 @@
 {
- "note": "For the final measurement of search by meaning. Written on 31 December 2026 by another Claude, the independent checker of this project, from the list of facts only and after the rule was committed (c34d18b). It did not open any question set or example while writing and did not run the program, but it had seen the code and parts of older sets in earlier audits. Do not adjust the program after reading these results; write a new set instead. 7 questions were taken out before the first run, because an example has the same words. One more was found later and left in: Have you won any awards?",
+ "note": "For the final measurement of search by meaning. Written on 31 December 2026 by another Claude, the independent checker of this project, from the list of facts only and after the rule was committed (c34d18b). It did not open any question set or example while writing and did not run the program, but it had seen the code and parts of older sets in earlier audits. Its results are in results/. Since then it is for adjusting. 7 questions were taken out before the first run, because an example has the same words. One more was found later and left in: Have you won any awards?",
  "answerable": [
   {
    "card": "price",
